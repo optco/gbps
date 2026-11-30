@@ -252,8 +252,8 @@
         .rc-area{fill:rgba(0,86,179,.12)}
         .rc-line{fill:none;stroke:rgba(0,86,179,.6);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
         .rc-guide{stroke:rgba(0,0,0,.15);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
-        .rc-now{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #1e8e4e}
-        .rc-dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#1e8e4e}
+        .rc-now{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #d32f2f}
+        .rc-dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#d32f2f}
         .rc-t{position:absolute;font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;color:rgba(0,86,179,.85);white-space:nowrap}
         .rc-t.dim{color:#8a97a5;font-weight:400}
         .rc-hours{position:relative;height:12px}
@@ -1040,47 +1040,43 @@ html::before {
     }
 
     function renderRainChart(fc) {
-        const box = document.getElementById('rainChart');
-        if (!box) return;
-        box.innerHTML = '';
-        const h = fc.hourly;
-        if (!h || !h.time || !h.precipitation_probability) return;
-        const today = fc.daily.time[0];
-        const v = [];
-        h.time.forEach((t, i) => { if (t.startsWith(today)) v.push(h.precipitation_probability[i] || 0); });
-        if (v.length < 2) return;
+    const box = document.getElementById('rainChart');
+    if (!box) return;
+    box.innerHTML = '';
+    const h = fc.hourly;
+    if (!h || !h.time || !h.precipitation_probability) return;
+    const today = fc.daily.time[0];
+    const v = [];
+    h.time.forEach((t, i) => { if (t.startsWith(today)) v.push(h.precipitation_probability[i] || 0); });
+    if (v.length < 2) return;
 
-        const n = v.length;
-        const X = i => i / (n - 1) * 100;
-        const Y = p => 100 - p * 0.8;               // leaves headroom for the peak label
-        const line = 'M' + v.map((p, i) => X(i).toFixed(2) + ',' + Y(p).toFixed(2)).join(' L');
-        const area = line + ' L100,100 L0,100 Z';
+    const n = v.length;
+    const X = i => i / (n - 1) * 100;
+    const Y = p => 100 - p * 0.8; // Maps 0% to 100 (bottom), 100% to 20 (top)
+    const line = 'M' + v.map((p, i) => X(i).toFixed(2) + ',' + Y(p).toFixed(2)).join(' L');
+    const area = line + ' L100,100 L0,100 Z';
 
-        let peakI = 0;
-        v.forEach((p, i) => { if (p > v[peakI]) peakI = i; });
-        const peak = v[peakI];
+    const nowH = Math.min(n - 1, new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000).getUTCHours());
+    const nx = X(nowH), ny = Y(v[nowH]);
 
-        const nowH = Math.min(n - 1, new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000).getUTCHours());
-        const nx = X(nowH), ny = Y(v[nowH]);
-
-        let html = '<div class="rc-plot">' +
-            '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
-            '<line class="rc-guide" x1="0" x2="100" y1="' + Y(50) + '" y2="' + Y(50) + '"/>' +
-            '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
-            '<div class="rc-now" style="left:' + nx + '%"></div>' +
-            '<div class="rc-dot" style="left:' + nx + '%;top:' + ny + '%"></div>' +
-            '<div class="rc-t dim" style="right:0;top:' + Y(50) + '%;transform:translateY(-120%)">50%</div>';
-        if (peak > 0) {
-            const px = Math.max(4, Math.min(96, X(peakI)));
-            html += '<div class="rc-t" style="left:' + px + '%;top:' + Y(peak) + '%;transform:translate(-50%,-130%)">' + peak + '%</div>';
-        }
-        html += '</div><div class="rc-hours">';
-        [0, 6, 12, 18].forEach(hr => {
-            html += '<span style="left:' + X(hr) + '%' + (hr === 0 ? ';transform:none' : '') + '">' + String(hr).padStart(2, '0') + 'h</span>';
-        });
-        html += '</div>';
-        box.innerHTML = html;
-    }
+    let html = '<div class="rc-plot">' +
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
+        '<line class="rc-guide" x1="0" x2="100" y1="' + Y(50) + '" y2="' + Y(50) + '"/>' +
+        '<line class="rc-guide" x1="0" x2="100" y1="' + Y(100) + '" y2="' + Y(100) + '"/>' +
+        '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
+        '<div class="rc-now" style="left:' + nx + '%"></div>' +
+        '<div class="rc-dot" style="left:' + nx + '%;top:' + ny + '%"></div>' +
+		'<div class="rc-t dim" style="right:0;top:' + Y(0) + '%;transform:translateY(1%)">Rain</div>' +
+        '<div class="rc-t dim" style="right:0;top:' + Y(50) + '%;transform:translateY(-120%)">50%</div>' +
+        '<div class="rc-t dim" style="right:0;top:' + Y(100) + '%;transform:translateY(-120%)">100%</div>' +
+        '</div><div class="rc-hours">';
+        
+    [0, 6, 12, 18].forEach(hr => {
+        html += '<span style="left:' + X(hr) + '%' + (hr === 0 ? ';transform:none' : '') + '">' + String(hr).padStart(2, '0') + 'h</span>';
+    });
+    html += '</div>';
+    box.innerHTML = html;
+}
 
     // ========== WEATHER BACKGROUND ==========
     function setWeatherBg(code, isDay) {
