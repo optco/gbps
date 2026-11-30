@@ -133,15 +133,15 @@
             margin-bottom: 0.75rem;
         }
         .sky-arc-wrap {
-    position: absolute;
-   bottom: calc(100% + 20px);
-    left: 0;
-    width: 100%;
-    height: 250px;
-    pointer-events: none;
-    z-index: 0;
-    overflow: visible;
-}
+            position: absolute;
+            bottom: calc(100% + 20px);
+            left: 0;
+            width: 100%;
+            height: 250px;
+            pointer-events: none;
+            z-index: 0;
+            overflow: visible;
+        }
         .sky-arc {
             width: 100%;
             height: 100%;
@@ -271,6 +271,7 @@
 @property --d2 { syntax: '<color>'; inherits: true; initial-value: #7DD3FC; }
 
 :root {
+  --z-toast: 1050;
   --bg-base: #F8FAFC;
   --blob-opacity: 1;
   --d1: #BAE6FD;
@@ -334,17 +335,44 @@ html::before {
   html::before, body::before, body::after { display: none !important; }
   html { background: #fff !important; }
 }
+
+.toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-toast);
+    max-width: min(90vw, 420px);
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.9);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 4px);
+}
     </style>
 </head>
 <body>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div class="title-row empty" id="titleRow">
-        <div class="title-block"> <div class="title-meta" id="titleMeta" hidden>
+        <div class="title-block"><div class="title-meta" id="titleMeta" hidden>
             <span id="metaDate"></span> <i class="fa-solid fa-clock"></i>
             <span id="metaTime"></span>
         </div>
             <div id="cityCountry" class="city-country"></div>
             <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
         </div>
+        
         <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
     </div>
     
@@ -437,22 +465,22 @@ html::before {
     let unit = 'C';
     try { if (localStorage.getItem('tempUnit') === 'F') unit = 'F'; } catch (_) {}
     const fmtT = c => Math.round(unit === 'F' ? c * 9 / 5 + 32 : c);
-    const tvText = (c, withUnit) => `${fmtT(c)}°${withUnit ? unit : ''}`;
+    const tvText = c => `${fmtT(c)}°${unit}`;
     const tv = (c, withUnit) =>
-        `<span class="tv" data-c="${c}"${withUnit ? ' data-u="1"' : ''}>${tvText(c, withUnit)}</span>`;
+        `<span class="tv" data-c="${c}"${withUnit ? ' data-u="1"' : ''}>${tvText(c)}</span>`;
     const tvEl = (c, withUnit) => {
         const s = document.createElement('span');
         s.className = 'tv';
         s.dataset.c = c;
         if (withUnit) s.dataset.u = '1';
-        s.textContent = tvText(c, withUnit);
+        s.textContent = tvText(c);
         return s;
     };
     function updateTemps() {
         document.querySelectorAll('.tv').forEach(el => {
             const c = parseFloat(el.dataset.c);
             if (isNaN(c)) return;
-            el.textContent = tvText(c, !!el.dataset.u);
+            el.textContent = tvText(c);
         });
     }
 
@@ -482,6 +510,44 @@ html::before {
     const placeName = l => [l.name, l.admin1, l.country].filter(Boolean).join(', ');
     const setStatus = msg => { statusDiv.textContent = msg; };
     const showError = msg => { errorDiv.textContent = `Error: ${msg}`; };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    let toastHideTimer = null;
+    let fallbackTimer = null;
+
+    function hideToast() {
+        clearTimeout(toastTimer);
+        clearTimeout(toastHideTimer);
+        clearTimeout(fallbackTimer);
+        if (!toastEl) return;
+        toastEl.classList.remove('show');
+        toastHideTimer = setTimeout(() => {
+            if (!toastEl.classList.contains('show')) toastEl.hidden = true;
+        }, 260);
+    }
+
+    function showToast(message, duration = 3000, fallbackTimeout = 0) {
+        if (!toastEl) return;
+        clearTimeout(toastTimer);
+        clearTimeout(toastHideTimer);
+        clearTimeout(fallbackTimer);
+        
+        toastEl.textContent = message;
+        toastEl.hidden = false;
+        requestAnimationFrame(() => toastEl.classList.add('show'));
+        
+        if (duration > 0) {
+            toastTimer = setTimeout(hideToast, duration);
+        }
+        
+        if (fallbackTimeout > 0) {
+            fallbackTimer = setTimeout(() => {
+                hideToast();
+                setStatus('Location request timed out. Please try again or search manually.');
+            }, fallbackTimeout);
+        }
+    }
 
     function hideSuggestions() {
         clearTimeout(debounceTimer);
@@ -586,7 +652,7 @@ html::before {
         hideSuggestions();
         if (!navigator.geolocation) { showError('Geolocation is not supported by this browser.'); return; }
         locBtn.classList.add('busy');
-        setStatus('Finding your location...');
+        showToast('Finding your location...', 0, 10000);
         navigator.geolocation.getCurrentPosition(async pos => {
             const { latitude, longitude } = pos.coords;
             const loc = { name: 'Your location', latitude, longitude, admin1: '', country: '' };
@@ -603,12 +669,15 @@ html::before {
                 }
             } catch (e) { }
             locBtn.classList.remove('busy');
+            hideToast();
+            setStatus('Loading forecast...');
             setMyLocation(loc, false);
             selectedLoc = loc;
             input.value = loc.name === 'Your location' ? '' : placeName(loc);
             loadForecast(loc);
         }, err => {
             locBtn.classList.remove('busy');
+            hideToast();
             setStatus('');
             showError(err.code === 1
                 ? 'Location permission was denied. Allow it in your browser settings, or type a city.'
@@ -1079,37 +1148,37 @@ html::before {
                 const card = document.createElement('div');
 
                 if (i === 0) {
-    const fullDate = d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const rain = fc.daily.precipitation_probability_max && fc.daily.precipitation_probability_max[i];
-    const wind = fc.daily.wind_speed_10m_max && fc.daily.wind_speed_10m_max[i];
-    const sunrise = fc.daily.sunrise && fc.daily.sunrise[i];
-    const sunset = fc.daily.sunset && fc.daily.sunset[i];
-    const cur = fc.current || {};
-    const curTemp = cur.temperature_2m != null ? cur.temperature_2m : max;
-    const curCode = cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[i];
-    const [curPhrase, curIcon] = WMO[curCode] || ['No data', '❔'];
-    card.className = 'today-card';
-    card.innerHTML = `
-        <div class="today-head">
-            <span class="today-label">Today</span>
-            <span class="today-date">${fullDate}</span>
-        </div>
-        <div class="today-body">
-            <div class="today-icon">${curIcon}</div>
-            <div class="today-main">
-                <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span></div>
-<div class="today-cond">${curPhrase} · Low ${tv(min, true)}</div>
-            </div>
-            <div class="today-meta">
-                ${rain != null ? `<div>💧 Rain chance: ${rain}%</div>` : ''}
-                ${wind != null ? `<div>💨 Max wind: ${Math.round(wind)} km/h</div>` : ''}
-                ${sunrise ? `<div>🌅 Sunrise: ${sunrise.slice(11, 16)}</div>` : ''}
-                ${sunset ? `<div>🌇 Sunset: ${sunset.slice(11, 16)}</div>` : ''}
-            </div>
-        </div>
-        <div class="prayer" id="prayerBox"></div>`;
-    const hourly = buildHourly(fc, dateStr);
-    if (hourly) card.appendChild(hourly);
+                    const fullDate = d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                    const rain = fc.daily.precipitation_probability_max && fc.daily.precipitation_probability_max[i];
+                    const wind = fc.daily.wind_speed_10m_max && fc.daily.wind_speed_10m_max[i];
+                    const sunrise = fc.daily.sunrise && fc.daily.sunrise[i];
+                    const sunset = fc.daily.sunset && fc.daily.sunset[i];
+                    const cur = fc.current || {};
+                    const curTemp = cur.temperature_2m != null ? cur.temperature_2m : max;
+                    const curCode = cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[i];
+                    const [curPhrase, curIcon] = WMO[curCode] || ['No data', '❔'];
+                    card.className = 'today-card';
+                    card.innerHTML = `
+                        <div class="today-head">
+                            <span class="today-label">Today</span>
+                            <span class="today-date">${fullDate}</span>
+                        </div>
+                        <div class="today-body">
+                            <div class="today-icon">${curIcon}</div>
+                            <div class="today-main">
+                                <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span></div>
+                                <div class="today-cond">${curPhrase} · Low ${tv(min, true)}</div>
+                            </div>
+                            <div class="today-meta">
+                                ${rain != null ? `<div>💧 Rain chance: ${rain}%</div>` : ''}
+                                ${wind != null ? `<div>💨 Max wind: ${Math.round(wind)} km/h</div>` : ''}
+                                ${sunrise ? `<div>🌅 Sunrise: ${sunrise.slice(11, 16)}</div>` : ''}
+                                ${sunset ? `<div>🌇 Sunset: ${sunset.slice(11, 16)}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="prayer" id="prayerBox"></div>`;
+                    const hourly = buildHourly(fc, dateStr);
+                    if (hourly) card.appendChild(hourly);
                 }
                 else {
                     const dayName = d.toLocaleDateString('en-US', { weekday: 'short' });
@@ -1138,7 +1207,7 @@ html::before {
             const headC = cur.temperature_2m != null ? cur.temperature_2m : fc.daily.temperature_2m_max[0];
             headTemp.dataset.c = headC;
             headTemp.dataset.u = '1';
-            headTemp.textContent = tvText(headC, true);
+            headTemp.textContent = tvText(headC);
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             loadPrayer(loc, fc);
             onForecastLoaded(loc, fc);
@@ -1291,10 +1360,10 @@ html::before {
     if (skyArcInterval) clearInterval(skyArcInterval);
     skyArcInterval = setInterval(() => updateSkyArc(lastFc), 60000);
 
-  const GEO_URL = 'https://geo-worker.tan360.workers.dev/';
+    const GEO_URL = 'https://geo-worker.tan360.workers.dev/';
 
     async function autoLoadByIP() {
-        setStatus('Detecting your approximate location...');
+        showToast('Detecting your approximate location...', 0, 5000);
         const sources = [
             async () => {
                 const r = await fetch(GEO_URL);
@@ -1317,8 +1386,13 @@ html::before {
         for (const src of sources) {
             try { const r = await src(); if (r && r.name && r.latitude != null) { loc = r; break; } } catch (e) { }
         }
-        if (!loc || selectedLoc || input.value.trim()) { if (!selectedLoc) setStatus(''); return; }
+        if (!loc || selectedLoc || input.value.trim()) { 
+            hideToast();
+            if (!selectedLoc) setStatus(''); 
+            return; 
+        }
 
+        hideToast();
         setMyLocation(loc, true);
         selectedLoc = loc;
         input.value = placeName(loc);
@@ -1333,6 +1407,5 @@ html::before {
     window.addEventListener('resize', layoutSky);
     </script>
     <script src="https://itesteye.com/load.js"></script>
-
 </body>
 </html>
