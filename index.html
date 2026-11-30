@@ -564,7 +564,14 @@ html::before {
     let currentPrayer = null;
 
     const placeName = l => [l.name, l.admin1, l.country].filter(Boolean).join(', ');
-    const setStatus = msg => { statusDiv.textContent = msg; };
+    // The "14-day forecast for..." line belongs to the Forecast tab only. Other tabs hide it;
+    // the Map tab still shows short progress messages such as "Finding place...".
+    function syncStatus() {
+        const t = statusDiv.textContent || '';
+        statusDiv.hidden = currentView === 'past' || currentView === 'hist' ||
+                           (currentView === 'map' && t.startsWith('14-day'));
+    }
+    const setStatus = msg => { statusDiv.textContent = msg; syncStatus(); };
     const showError = msg => { errorDiv.textContent = `Error: ${msg}`; };
 
     const toastEl = document.getElementById('toast');
@@ -960,7 +967,7 @@ html::before {
         mapView.hidden = !isMap;
         pastView.hidden = view !== 'past';
         histView.hidden = view !== 'hist';
-        statusDiv.hidden = (view === 'past' || view === 'hist');   // "14-day forecast for..." only fits Forecast/Map
+        syncStatus();
         btnForecast.setAttribute('aria-pressed', String(view === 'forecast'));
         btnPast.setAttribute('aria-pressed', String(view === 'past'));
         btnHist.setAttribute('aria-pressed', String(view === 'hist'));
