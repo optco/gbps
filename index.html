@@ -365,7 +365,10 @@ html::before {
                 </defs>
                 
                <!-- <line x1="20" y1="248" x2="980" y2="248" stroke="rgba(0,86,179,0.2)" stroke-width="2" stroke-linecap="round"/> -->
-                <path class="arc-path" d="M 10 248 Q 500 20 990 248" fill="none" stroke="rgba(255,213,79,0.8)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+                                <path class="arc-path" d="M 10 248 Q 500 20 990 248" fill="none" stroke="rgba(255,213,79,0.8)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+                
+                <!-- Sun moved here to render BEHIND the dots and labels -->
+                <circle id="sun" cx="50" cy="248" r="16" fill="url(#sunGrad)" filter="url(#glow)" opacity="0"/>
                 
                 <circle id="dot-Fajr" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Fajr</title></circle>
                 <circle id="dot-Sunrise" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Sunrise</title></circle>
@@ -375,7 +378,6 @@ html::before {
                 <circle id="dot-Isha" cx="950" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Isha</title></circle>
 
                 <g id="skyLabels"></g>
-                <circle id="sun" cx="50" cy="248" r="16" fill="url(#sunGrad)" filter="url(#glow)" opacity="0"/>
             </svg>
         </div>
         
