@@ -110,6 +110,22 @@
             white-space: nowrap;
         }
         .head-temp:empty { display: none; }
+
+        /* Date (left) and city local time (right), above the temperature */
+        .title-meta {
+            order: -2;                       /* above the temperature (order: -1) */
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: ui-monospace, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(0,0,0,.4);
+        }
+        .title-meta[hidden] { display: none; }
         
         .search-wrapper {
             position: relative;
@@ -324,6 +340,10 @@ html::before {
         <div class="title-block">
             <div id="cityCountry" class="city-country"></div>
             <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+        </div>
+        <div class="title-meta" id="titleMeta" hidden>
+            <span id="metaDate"></span>
+            <span id="metaTime"></span>
         </div>
         <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
     </div>
@@ -1006,6 +1026,25 @@ html::before {
         document.documentElement.dataset.weather = w;
     }
 
+    // ========== CITY DATE + LOCAL TIME (above the temperature) ==========
+    let cityOffset = null;
+    const titleMeta = document.getElementById('titleMeta');
+    const metaDate = document.getElementById('metaDate');
+    const metaTime = document.getElementById('metaTime');
+
+    function renderMeta() {
+        if (cityOffset == null) { titleMeta.hidden = true; return; }
+        const local = new Date(Date.now() + cityOffset * 1000);   // shifted so UTC getters = city local time
+        metaDate.textContent = local.toLocaleDateString('en-US', {
+            weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+        });
+        metaTime.textContent = local.toLocaleTimeString('en-US', {
+            hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC'
+        });
+        titleMeta.hidden = false;
+    }
+    setInterval(renderMeta, 10000);
+
     async function loadForecast(loc) {
         if (forecastAbort) forecastAbort.abort();
         forecastAbort = new AbortController();
@@ -1014,6 +1053,8 @@ html::before {
         document.getElementById('rainChart').innerHTML = '';
         headTemp.textContent = '';
         delete headTemp.dataset.c;
+        cityOffset = null;
+        renderMeta();
         currentPrayerTimes = null;
         setStatus('Loading...');
         try {
@@ -1087,6 +1128,8 @@ html::before {
             cityTitle.textContent = loc.name;
             cityCountry.textContent = loc.country || '';
             titleRow.classList.remove('empty');
+            cityOffset = fc.utc_offset_seconds || 0;
+            renderMeta();
             renderRainChart(fc);
             // Set weather background and header temperature based on current conditions
             const cur = fc.current || {};
