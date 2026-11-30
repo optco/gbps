@@ -244,6 +244,9 @@
         .error { color: #d32f2f; margin-top: 1rem; font-weight: bold; }
         .status {color: #666; margin: 0.5rem 0 0.75rem 0; /* top right bottom left */ }
 
+        /* Make the hidden attribute always win (.calendar sets display:grid, which was overriding it) */
+        [hidden] { display: none !important; }
+
         /* ===== Last 10 Days + Historical tabs ===== */
         .view-toggle button { padding: 0.5rem 0.9rem; }
         @media (max-width: 520px) { .view-toggle button { padding: 0.5rem 0.55rem; font-size: 0.82rem; } }
