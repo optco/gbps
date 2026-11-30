@@ -960,6 +960,7 @@ html::before {
         mapView.hidden = !isMap;
         pastView.hidden = view !== 'past';
         histView.hidden = view !== 'hist';
+        statusDiv.hidden = (view === 'past' || view === 'hist');   // "14-day forecast for..." only fits Forecast/Map
         btnForecast.setAttribute('aria-pressed', String(view === 'forecast'));
         btnPast.setAttribute('aria-pressed', String(view === 'past'));
         btnHist.setAttribute('aria-pressed', String(view === 'hist'));
