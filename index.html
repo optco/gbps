@@ -569,7 +569,7 @@ html::before {
     function syncStatus() {
         const t = statusDiv.textContent || '';
         statusDiv.hidden = currentView === 'past' || currentView === 'hist' ||
-                           (currentView === 'map' && t.startsWith('14-day'));
+                           currentView === 'map';
     }
     const setStatus = msg => { statusDiv.textContent = msg; syncStatus(); };
     const showError = msg => { errorDiv.textContent = `Error: ${msg}`; };
@@ -1016,7 +1016,7 @@ html::before {
         const token = ++pickToken;
         const { lat, lng } = ll;
         errorDiv.textContent = '';
-        setStatus('Finding place...');
+        showToast('Finding place...', 0);
         const loc = { name: `${lat.toFixed(2)}°, ${lng.toFixed(2)}°`, admin1: '', country: '', latitude: lat, longitude: lng };
         try {
             const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);
@@ -1034,7 +1034,7 @@ html::before {
         selectedLoc = loc;
         input.value = placeName(loc);
         flyNext = false;
-        loadForecast(loc);
+        loadForecast(loc).finally(() => { if (token === pickToken) hideToast(); });
     }
 
     function buildPopup() {
