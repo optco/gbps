@@ -46,7 +46,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
-<link rel="stylesheet" href="https://itesteye.com/bg.css?v=2">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
@@ -247,6 +246,74 @@
         @media (max-width: 600px) {
             .sky-arc-wrap { height: 170px; }
         }
+        /* ===== Sky background: weather-driven half discs ===== */
+@property --d1 { syntax: '<color>'; inherits: true; initial-value: #BAE6FD; }
+@property --d2 { syntax: '<color>'; inherits: true; initial-value: #7DD3FC; }
+
+:root {
+  --bg-base: #F8FAFC;
+  --blob-opacity: 1;
+  --d1: #BAE6FD;
+  --d2: #7DD3FC;
+  --disc1: min(1000px, 150vw);
+  --disc2: min(620px, 95vw);
+  --d2-left: 75%;
+  transition: --d1 1.2s ease, --d2 1.2s ease;
+}
+
+/* blue -> blue+grey -> greys -> dark grey */
+:root[data-weather="sunny"]     { --d1: #BAE6FD; --d2: #7DD3FC; --d2-left: 75%; }
+:root[data-weather="partly"]    { --d1: #BAE6FD; --d2: #CBD5E1; --d2-left: 72%; }
+:root[data-weather="cloudy"]    { --d1: #D3D8DE; --d2: #E6E9ED; }
+:root[data-weather="fog"]       { --d1: #E0E3E7; --d2: #EEF0F2; }
+:root[data-weather="rain"]      { --d1: #B6BFC9; --d2: #D5DBE1; }
+:root[data-weather="rain-dark"] { --d1: #8C97A3; --d2: #B2BBC5; }
+:root[data-weather="storm"]     { --d1: #6B7580; --d2: #4B5563; }
+:root[data-weather="snow"]      { --d1: #E1EFFA; --d2: #F3F8FC; }
+:root[data-weather="night"]     { --d1: #C5CBEF; --d2: #DADFF6; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg-base: #0e151b; --blob-opacity: .35; }
+}
+:root[data-theme="dark"] { --bg-base: #0e151b; --blob-opacity: .35; }
+
+html { background: var(--bg-base) !important; }
+body { background: transparent !important; min-height: 100vh; }
+
+html::before, body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+body::before {
+  width: var(--disc1); height: var(--disc1);
+  top: calc(var(--disc1) / -2);
+  left: 50%; margin-left: calc(var(--disc1) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, var(--d1) 30%, transparent 70%);
+  opacity: calc(.95 * var(--blob-opacity));
+}
+body::after {
+  width: var(--disc2); height: var(--disc2);
+  top: calc(var(--disc2) / -2);
+  left: var(--d2-left); margin-left: calc(var(--disc2) / -2);
+  background: radial-gradient(circle, var(--d2) 0%, var(--d2) 30%, transparent 70%);
+  opacity: calc(.85 * var(--blob-opacity));
+}
+html::before {
+  width: min(1500px, 200vw); height: min(1500px, 200vw);
+  top: calc(min(1500px, 200vw) / -2);
+  left: 50%; margin-left: calc(min(1500px, 200vw) / -2);
+  background: radial-gradient(circle, var(--d1) 0%, transparent 65%);
+  opacity: calc(.3 * var(--blob-opacity));
+}
+
+@media print {
+  html::before, body::before, body::after { display: none !important; }
+  html { background: #fff !important; }
+}
     </style>
 </head>
 <body>
