@@ -115,7 +115,7 @@
         .title-meta {
             order: -2;                       /* above the temperature (order: -1) */
             width: 100%;
-            display: flex;
+            display: fixed;
             justify-content: space-between;
             align-items: center;
             font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -342,7 +342,7 @@ html::before {
             <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
         </div>
         <div class="title-meta" id="titleMeta" hidden>
-            <span id="metaDate"></span>
+            <span id="metaDate"></span> | 
             <span id="metaTime"></span>
         </div>
         <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
@@ -1039,7 +1039,7 @@ html::before {
             weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
         });
         metaTime.textContent = local.toLocaleTimeString('en-US', {
-            hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC'
+            hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'UTC'
         });
         titleMeta.hidden = false;
     }
