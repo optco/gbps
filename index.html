@@ -73,7 +73,7 @@
             font-size: clamp(3rem, 12vw, 6.5rem); 
             font-weight: 800; 
             line-height: 0.8;
-            padding-bottom: 0.12em;   /* keeps the last line sitting on the rain line */
+            padding-bottom: 0.02em;   /* keeps the last line sitting on the rain line */
             letter-spacing: -0.045em; 
             overflow-wrap: anywhere;
             background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.15) 100%);
@@ -461,7 +461,28 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 .suggestions { background: var(--sug-bg); border: 1px solid var(--glass-edge); border-radius: 16px; box-shadow: 0 18px 40px -16px rgba(10,30,80,.35); }
 .suggestions li small { color: var(--muted); }
 .suggestions li:hover, .suggestions li.active { background: rgba(43,108,255,.10); }
+/* #histGo: toggle-tab size, active-chip colors */
+#histGo {
+  padding: .5rem 1rem;          /* size from active view-toggle tab */
+  font-size: .95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid #0056b3;    /* same as .chip */
+  color: #fff;
+  background: #0056b3;          /* same as active .chip */
+  cursor: pointer;
+}
+#histGo:hover {
+  background: #004494;          /* generic button:hover blue, keeps it readable */
+}
+#histGo:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 2px;
+}
 
+@media (max-width: 520px) {
+  #histGo { padding: .45rem .6rem; font-size: .8rem; }
+}
 /* tabs: glass segmented control */
 .toolbar .view-toggle { border: 1px solid var(--glass-edge); background: var(--glass); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow); overflow: visible; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .toolbar .view-toggle button { background: transparent; color: var(--muted); border-radius: 999px; font-weight: 600; padding: .5rem 1rem; }
