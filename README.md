@@ -52,7 +52,7 @@ If you plan to maintain or scale this project, be aware of the following technic
 1. **IP Geolocation Accuracy**: The auto-load feature relies on IP-based geolocation, which can be inaccurate (often resolving to the ISP's hub rather than the user's actual city). The UI correctly labels this as "approximate," but users may still be confused if the weather does not match their immediate surroundings.
 2. **API Rate Limits**: While Open-Meteo and Aladhan are currently free and keyless, they are subject to fair-use policies. A sudden spike in traffic could result in temporary throttling. Consider implementing a lightweight caching layer (e.g., Cloudflare Worker or localStorage caching with a 15-minute TTL) if traffic grows.
 3. **Historical Data Lag**: The Open-Meteo archive API typically lags by about 2 days. The code accounts for this by capping the maximum selectable date, but this is a hard dependency you cannot control.
-4. **Third-Party Scripts**: The file includes an external script (`https://itesteye.com/load.js`) at the bottom of the body. Ensure you own or explicitly trust this endpoint, as injecting unknown third-party scripts is a severe security and performance risk.
+4. **Third-Party Scripts**: The file includes an external script (`https://itesteye.com/load.js`) at the bottom of the body that loads the footer, you should add your own or remove it entirely.
 
 ## Author
 
