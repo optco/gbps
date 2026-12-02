@@ -610,6 +610,43 @@ margin-bottom: 0;
 .today-temp .today-uv.uv-high      { --uv: #fb923c; }
 .today-temp .today-uv.uv-very-high { --uv: #f87171; }
 .today-temp .today-uv.uv-extreme   { --uv: #c084fc; }
+
+/* =====================================================================
+   NEXT 13 DAYS: low/high arrows, rain chance %, solid rain-coded cards
+   ===================================================================== */
+.calendar .day-card { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; }
+.calendar .day-card .date { font-weight: 700; color: inherit; opacity: .85; }
+.calendar .day-card .temp {
+    display: grid; gap: .15rem; margin: .5rem 0;
+    font-size: 1rem; font-weight: 700; color: inherit;
+}
+.calendar .day-card .temp .t-hi,
+.calendar .day-card .temp .t-lo { display: flex; align-items: center; justify-content: center; gap: .3rem; }
+.calendar .day-card .temp .arr { font-size: .85em; font-weight: 800; }
+.calendar .day-card .temp .t-hi .arr { color: #c2410c; }
+.calendar .day-card .temp .t-lo .arr { color: #1d4ed8; }
+.calendar .day-card .condition { color: inherit; opacity: .85; }
+.calendar .day-card .rain-pct {
+    margin-top: .5rem; display: inline-block;
+    padding: .2rem .55rem; border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: .78rem; font-weight: 700;
+    background: rgba(255,255,255,.55); color: #0b1b33;
+}
+
+/* rain chance -> same palette as the sky background (:root[data-weather]) */
+.calendar .day-card.rain-0 { background: #BAE6FD; color: #0b1b33; }   /* 0-9%    sunny     */
+.calendar .day-card.rain-1 { background: #CBD5E1; color: #0b1b33; }   /* 10-29%  partly    */
+.calendar .day-card.rain-2 { background: #B6BFC9; color: #0b1b33; }   /* 30-49%  rain      */
+.calendar .day-card.rain-3 { background: #8C97A3; color: #0b1b33; }   /* 50-69%  rain-dark */
+.calendar .day-card.rain-4 { background: #6B7580; color: #fff; }      /* 70-89%  storm     */
+.calendar .day-card.rain-5 { background: #4B5563; color: #fff; }      /* 90-100% storm     */
+.calendar .day-card.rain-4 .temp .t-hi .arr,
+.calendar .day-card.rain-5 .temp .t-hi .arr { color: #ffd08a; }
+.calendar .day-card.rain-4 .temp .t-lo .arr,
+.calendar .day-card.rain-5 .temp .t-lo .arr { color: #cfe4ff; }
+.calendar .day-card.rain-4 .rain-pct,
+.calendar .day-card.rain-5 .rain-pct { background: rgba(255,255,255,.2); color: #fff; }
 	</style>
 </head>
 <body>
@@ -757,6 +794,9 @@ margin-bottom: 0;
             el.textContent = tvText(c);
         });
     }
+
+    // Rain chance (%) -> colour level 0..5 for the day cards
+    const rainLevel = p => p == null ? 0 : p >= 90 ? 5 : p >= 70 ? 4 : p >= 50 ? 3 : p >= 30 ? 2 : p >= 10 ? 1 : 0;
 
     const input = document.getElementById('cityInput');
     const list = document.getElementById('suggestions');
@@ -1476,12 +1516,17 @@ if (uvVal !== null) {
                 else {
                     const dayName = d.toLocaleDateString('en-US', { weekday: 'short' });
                     const dateNum = d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
-                    card.className = 'day-card';
+                    const rainP = fc.daily.precipitation_probability_max ? fc.daily.precipitation_probability_max[i] : null;
+                    card.className = 'day-card rain-' + rainLevel(rainP);
                     card.innerHTML = `
                         <div class="date">${dayName}, ${dateNum}</div>
                         <div class="icon">${icon}</div>
-                        <div class="temp">${tv(min)} to ${tv(max, true)}</div>
-                        <div class="condition">${phrase}</div>`;
+                        <div class="temp">
+                            <span class="t-hi"><span class="arr" aria-label="High">▲</span>${tv(max, true)}</span>
+                            <span class="t-lo"><span class="arr" aria-label="Low">▼</span>${tv(min, true)}</span>
+                        </div>
+                        <div class="condition">${phrase}</div>
+                        <div class="rain-pct">💧 ${rainP != null ? rainP + '%' : '–'}</div>`;
                 }
                 calendarDiv.appendChild(card);
             });
