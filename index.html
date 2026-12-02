@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-
+        
         /* City name on the left, current temperature on the right, same line */
         .title-row {
             position: relative;
@@ -555,45 +555,28 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 #mapView { animation: viewFade .28s ease both; }
 @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-/* shared top bar */
-header.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 1rem;background:var(--glass);border-bottom:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
-.topbar .logo{display:flex;align-items:center;gap:.5rem}
-.topbar .logo img{height:24px;width:auto;display:block}
-.topbar .tag{font:600 .58rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
-.topbar nav{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
-.topbar nav a{padding:.28rem .7rem;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);text-decoration:none}
-.topbar nav a:hover{background:rgba(43,108,255,.10)}
-.topbar nav a[aria-current="page"]{background:rgba(43,108,255,.14)}
-@media (max-width:520px){.topbar nav a{padding:.25rem .45rem;font-size:.66rem}}
-
-/* let the bar span the full width: the 900px limit moves to a wrapper */
-body{max-width:none;margin:0;padding:0}
-.page{max-width:900px;margin:0 auto;padding:1.25rem 1rem 2rem}
-
-/* LAST RULES (must stay at the end so they win): less empty space above the sun arc */
-/* The arc is 250px tall (170px on phones) plus a 20px gap above the search box.
-   Reserve that much room so the sticky top bar can never cover the sun. */
-.title-row { margin: 8px 0 .5rem; min-height: 275px; }
-@media (max-width: 600px) { .title-row { min-height: 195px; } }
-.title-row.empty { display: flex; visibility: hidden; }   /* keep the space before the first forecast loads */
-.page { padding-top: .5rem; }
-    </style>
+   /* header (compact) */
+header{flex:none;position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 1rem;background:var(--glass);border-bottom:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.logo{display:flex;align-items:center;gap:.5rem}
+.fixed-center-img{height:24px;width:auto;display:block}
+.status-text{font:600 .58rem var(--mono);letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
+.header-status{font-size:.8rem;display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+.header-status a{padding:.28rem .7rem;border-radius:999px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.header-status a:hover{background:rgba(43,108,255,.10);text-decoration:none}
+	</style>
 </head>
 <body>
+	
+  <div class="logo">
+    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">BETA</span>
+  </div>
+  <nav class="header-status" aria-label="Tools">
+    <a href="speed">Speed Test</a>
+    <a href="map">World Map Tool</a>
+    <a href="osint">OSINT Resources</a>
+  </nav>
+
     <div class="grid-bg" aria-hidden="true"></div>
-
-    <header class="topbar">
-      <div class="logo"><img src="gbps.png" alt="gbps.me"><span class="tag">WEATHER</span></div>
-      <nav aria-label="Tools">
-        <a href="speed">Speed Test</a>
-        <a href="weather" aria-current="page">Weather</a>
-        <a href="map">World Map Tool</a>
-        <a href="osint">OSINT Resources</a>
-      </nav>
-    </header>
-
-    <div class="page">
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div class="title-row empty" id="titleRow">
         <div class="title-block"><div class="title-meta" id="titleMeta" hidden>
@@ -690,8 +673,7 @@ body{max-width:none;margin:0;padding:0}
             <button type="button" class="chip" data-p="30y" aria-pressed="false">Last 30 years</button>
         </div>
         <div id="histOut"></div>
-    </div><!-- end of #histView -->
-    </div><!-- closes .page -->
+    </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
@@ -1328,7 +1310,7 @@ body{max-width:none;margin:0;padding:0}
         '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
         '<div class="rc-now" style="left:' + nx + '%"></div>' +
         '<div class="rc-dot" style="left:' + nx + '%;top:' + ny + '%"></div>' +
-        '<div class="rc-t dim" style="right:0;top:' + Y(0) + '%;transform:translateY(1%);color:#d32f2f">Rain</div>' +
+		'<div class="rc-t dim" style="right:0;top:' + Y(0) + '%;transform:translateY(1%);color:#d32f2f">Rain</div>' +
         '<div class="rc-t dim" style="right:0;top:' + Y(50) + '%;transform:translateY(-120%)">50%</div>' +
         '<div class="rc-t dim" style="right:0;top:' + Y(100) + '%;transform:translateY(-120%)">100%</div>' +
         '</div><div class="rc-hours">';
