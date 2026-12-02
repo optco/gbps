@@ -697,12 +697,28 @@ margin-bottom: 0;
   .toolbar .view-toggle { flex: 1 1 100%; width: 100%; display: flex; box-sizing: border-box; }
   .toolbar .view-toggle button { flex: 1 1 auto; text-align: center; }
 }
+
+/* Logo (left) links to /more; C/F switch fixed top right */
+.logo { text-decoration: none; }
+.corner-unit {
+  position: fixed; top: .7rem; right: 1rem; z-index: 30;
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.corner-unit button { background: transparent; color: var(--muted); border-radius: 999px; font-weight: 600; font-size: .8rem; padding: .3rem .7rem; }
+.corner-unit button:hover:not([aria-pressed="true"]) { background: rgba(43,108,255,.09); color: var(--ink); }
+.corner-unit button[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 16px -6px rgba(43,108,255,.75); }
 	</style>
 </head>
 <body>
 	
-  <div class="logo">
+  <a class="logo" href="/more" aria-label="gbps.me - more">
     <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">WEATHER</span>
+  </a>
+  <div class="corner-unit" role="group" aria-label="Temperature unit">
+    <button type="button" id="unitC" aria-pressed="true" aria-label="Celsius">°C</button>
+    <button type="button" id="unitF" aria-pressed="false" aria-label="Fahrenheit">°F</button>
   </div>
  <br>
 
@@ -785,10 +801,6 @@ margin-bottom: 0;
             <button type="button" id="viewPast" aria-pressed="false">Last 10 Days</button>
             <button type="button" id="viewHist" aria-pressed="false">Historical</button>
             <button type="button" id="viewMap" aria-pressed="false">Map</button>
-        </div>
-        <div class="view-toggle unit-toggle" role="group" aria-label="Temperature unit">
-            <button type="button" id="unitC" aria-pressed="true" aria-label="Celsius">°C</button>
-            <button type="button" id="unitF" aria-pressed="false" aria-label="Fahrenheit">°F</button>
         </div>
     </div>
     <div id="error" class="error"></div>
