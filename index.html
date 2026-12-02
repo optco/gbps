@@ -555,28 +555,38 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 #mapView { animation: viewFade .28s ease both; }
 @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-   /* header (compact) */
-header{flex:none;position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 1rem;background:var(--glass);border-bottom:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
-.logo{display:flex;align-items:center;gap:.5rem}
-.fixed-center-img{height:24px;width:auto;display:block}
-.status-text{font:600 .58rem var(--mono);letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
-.header-status{font-size:.8rem;display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
-.header-status a{padding:.28rem .7rem;border-radius:999px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
-.header-status a:hover{background:rgba(43,108,255,.10);text-decoration:none}
+  /* shared top bar */
+header.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 1rem;background:var(--glass);border-bottom:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.topbar .logo{display:flex;align-items:center;gap:.5rem}
+.topbar .logo img{height:24px;width:auto;display:block}
+.topbar .tag{font:600 .58rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
+.topbar nav{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+.topbar nav a{padding:.28rem .7rem;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.topbar nav a:hover{background:rgba(43,108,255,.10)}
+.topbar nav a[aria-current="page"]{background:rgba(43,108,255,.14)}
+@media (max-width:520px){.topbar nav a{padding:.25rem .45rem;font-size:.66rem}}
+
+/* let the bar span the full width: the 900px limit moves to a wrapper */
+body{max-width:none;margin:0;padding:0}
+.page{max-width:900px;margin:0 auto;padding:1.25rem 1rem 2rem}
 	</style>
 </head>
 <body>
 	
-  <div class="logo">
-    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">BETA</span>
-  </div>
-  <nav class="header-status" aria-label="Tools">
-    <a href="speed">Speed Test</a>
-    <a href="map">World Map Tool</a>
-    <a href="osint">OSINT Resources</a>
-  </nav>
+
 
     <div class="grid-bg" aria-hidden="true"></div>
+	
+    <header class="topbar">
+      <div class="logo"><img src="gbps.png" alt="gbps.me"><span class="tag">WEATHER</span></div>
+      <nav aria-label="Tools">
+        <a href="/">Speed Test</a>
+        <a href="weather" aria-current="page">Weather</a>
+        <a href="map">World Map Tool</a>
+        <a href="osint">OSINT Resources</a>
+      </nav>
+    </header>
+	<div class="page">
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div class="title-row empty" id="titleRow">
         <div class="title-block"><div class="title-meta" id="titleMeta" hidden>
@@ -1900,5 +1910,9 @@ header{flex:none;position:relative;z-index:20;display:flex;justify-content:space
     window.addEventListener('resize', layoutSky);
     </script>
     <script src="https://itesteye.com/load.js"></script>
+		<div id="histView" hidden> ... </div>
+    </div>   <!-- closes .page -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </body>
 </html>
