@@ -571,7 +571,32 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 }
 .fixed-center-img{height:24px;width:auto;display:block}
 .status-text{font:600 .58rem var(--mono);letter-spacing:.14em;color:var(--accent);border:0px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
+.today-temp {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    /* Keep your existing font-size, font-weight, etc. here */
+}
 
+.today-uv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border-radius: 12px;
+    color: #fff;
+    margin-bottom: -0.1rem; /* fine-tunes the baseline alignment against the large text */
+    letter-spacing: 0.0em;
+}
+
+.uv-low { background: #2e7d32; }
+.uv-moderate { background: #f9a825; color: #1a1a1a; }
+.uv-high { background: #ef6c00; }
+.uv-very-high { background: #c62828; }
+.uv-extreme { background: #6a1b9a; }
 	</style>
 </head>
 <body>
@@ -1375,8 +1400,8 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
         setStatus('Loading...');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
-                        `&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset` +
-                        `&current=temperature_2m,weather_code,is_day` +
+                        `&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max` +
+`&current=temperature_2m,weather_code,is_day,uv_index` +
                         `&hourly=temperature_2m,weather_code,precipitation_probability,is_day` +
                         `&forecast_days=14&timezone=auto`;
             const res = await fetch(url, { signal: forecastAbort.signal });
@@ -1402,6 +1427,16 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
                     const curTemp = cur.temperature_2m != null ? cur.temperature_2m : max;
                     const curCode = cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[i];
                     const [curPhrase, curIcon] = WMO[curCode] || ['No data', '❔'];
+				const curUv = cur.uv_index != null ? cur.uv_index : (fc.daily.uv_index_max ? fc.daily.uv_index_max[0] : null);
+const uvVal = curUv != null ? Math.round(curUv) : null;
+let uvClass = '';
+if (uvVal !== null) {
+    if (uvVal >= 11) uvClass = 'uv-extreme';
+    else if (uvVal >= 8) uvClass = 'uv-very-high';
+    else if (uvVal >= 6) uvClass = 'uv-high';
+    else if (uvVal >= 3) uvClass = 'uv-moderate';
+    else uvClass = 'uv-low';
+}
                     card.className = 'today-card';
                     card.innerHTML = `
                         <div class="today-head">
@@ -1411,7 +1446,7 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
                         <div class="today-body">
                             <div class="today-icon">${curIcon}</div>
                             <div class="today-main">
-                                <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span></div>
+                               <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span>${uvVal !== null ? `<span class="today-uv ${uvClass}">UV ${uvVal}</span>` : ''}</div>
                                 <div class="today-cond">${curPhrase} · Low ${tv(min, true)}</div>
                             </div>
                             <div class="today-meta">
