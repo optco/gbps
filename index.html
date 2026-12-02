@@ -572,8 +572,11 @@ body{max-width:none;margin:0;padding:0}
 .page{max-width:900px;margin:0 auto;padding:1.25rem 1rem 2rem}
 
 /* LAST RULES (must stay at the end so they win): less empty space above the sun arc */
-.title-row { margin: 24px 0 .5rem; }
-@media (max-width: 600px) { .title-row { margin-top: 0; } }
+/* The arc is 250px tall (170px on phones) plus a 20px gap above the search box.
+   Reserve that much room so the sticky top bar can never cover the sun. */
+.title-row { margin: 8px 0 .5rem; min-height: 275px; }
+@media (max-width: 600px) { .title-row { min-height: 195px; } }
+.title-row.empty { display: flex; visibility: hidden; }   /* keep the space before the first forecast loads */
 .page { padding-top: .5rem; }
     </style>
 </head>
