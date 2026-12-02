@@ -89,8 +89,8 @@
             margin: 0;
             font-family: "Bebas Neue", "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
             font-stretch: condensed;
-            font-size: clamp(0.9rem, 3.6vw, 1.35rem);
-            font-weight: 400;
+            font-size: clamp(0.9rem, 1.6vw, 1.35rem);
+            font-weight: 100;
             line-height: 1;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -122,7 +122,7 @@
             align-items: center;
             font-family: ui-monospace, Menlo, Consolas, monospace;
             font-size: 0.72rem;
-            font-weight: 600;
+            font-weight: 100;
             letter-spacing: -0.03em;
             text-transform: uppercase;
             color: rgba(0,0,0,.4);
@@ -573,30 +573,43 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 .status-text{font:600 .58rem var(--mono);letter-spacing:.14em;color:var(--accent);border:0px solid var(--accent);border-radius:999px;padding:.08rem .45rem}
 .today-temp {
     display: flex;
-    align-items: flex-end;
+    align-items: baseline;
     flex-wrap: wrap;
     gap: 0.5rem;
     /* Keep your existing font-size, font-weight, etc. here */
 }
 
-.today-uv {
+/* UV pill: glass chip tinted by level, matches prayer pills */
+.today-temp .today-uv {
+    --uv: #4ade80;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    font-weight: 700;
-    padding: 0.1rem 0.35rem;
-    border-radius: 12px;
+    gap: .45rem;
+   align-self: baseline;
+margin-bottom: 0;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     color: #fff;
-    margin-bottom: -0.1rem; /* fine-tunes the baseline alignment against the large text */
-    letter-spacing: 0.0em;
+    background: color-mix(in srgb, var(--uv) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--uv) 60%, transparent);
+    box-shadow: 0 0 16px -6px var(--uv), inset 0 1px 0 rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-variant-numeric: tabular-nums;
 }
 
-.uv-low { background: #2e7d32; }
-.uv-moderate { background: #f9a825; color: #1a1a1a; }
-.uv-high { background: #ef6c00; }
-.uv-very-high { background: #c62828; }
-.uv-extreme { background: #6a1b9a; }
+.today-temp .today-uv small { font-size: inherit; font-weight: 400; opacity: .75; }
+
+.today-temp .today-uv.uv-low       { --uv: #4ade80; }
+.today-temp .today-uv.uv-moderate  { --uv: #facc15; }
+.today-temp .today-uv.uv-high      { --uv: #fb923c; }
+.today-temp .today-uv.uv-very-high { --uv: #f87171; }
+.today-temp .today-uv.uv-extreme   { --uv: #c084fc; }
 	</style>
 </head>
 <body>
@@ -1429,13 +1442,13 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
                     const [curPhrase, curIcon] = WMO[curCode] || ['No data', '❔'];
 				const curUv = cur.uv_index != null ? cur.uv_index : (fc.daily.uv_index_max ? fc.daily.uv_index_max[0] : null);
 const uvVal = curUv != null ? Math.round(curUv) : null;
-let uvClass = '';
+let uvClass = '', uvName = '';
 if (uvVal !== null) {
-    if (uvVal >= 11) uvClass = 'uv-extreme';
-    else if (uvVal >= 8) uvClass = 'uv-very-high';
-    else if (uvVal >= 6) uvClass = 'uv-high';
-    else if (uvVal >= 3) uvClass = 'uv-moderate';
-    else uvClass = 'uv-low';
+    if (uvVal >= 11)     { uvClass = 'uv-extreme';   uvName = 'Extreme'; }
+    else if (uvVal >= 8) { uvClass = 'uv-very-high'; uvName = 'Very high'; }
+    else if (uvVal >= 6) { uvClass = 'uv-high';      uvName = 'High'; }
+    else if (uvVal >= 3) { uvClass = 'uv-moderate';  uvName = 'Moderate'; }
+    else                 { uvClass = 'uv-low';       uvName = 'Low'; }
 }
                     card.className = 'today-card';
                     card.innerHTML = `
@@ -1446,7 +1459,7 @@ if (uvVal !== null) {
                         <div class="today-body">
                             <div class="today-icon">${curIcon}</div>
                             <div class="today-main">
-                               <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span>${uvVal !== null ? `<span class="today-uv ${uvClass}">UV ${uvVal}</span>` : ''}</div>
+                               <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span>${uvVal !== null ? `<span class="today-uv ${uvClass}">UV ${uvVal} <small>· ${uvName}</small></span>` : ''}</div>
                                 <div class="today-cond">${curPhrase} · Low ${tv(min, true)}</div>
                             </div>
                             <div class="today-meta">
