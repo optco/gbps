@@ -615,17 +615,17 @@ margin-bottom: 0;
 /* =====================================================================
    NEXT 13 DAYS: low/high arrows, rain chance %, solid rain-coded cards
    ===================================================================== */
-.calendar .day-card { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; }
-.calendar .day-card .date { font-weight: 700; color: inherit; opacity: .85; }
-.calendar .day-card .temp {
+:is(.calendar, .past-grid) .day-card { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; }
+:is(.calendar, .past-grid) .day-card .date { font-weight: 700; color: inherit; opacity: .85; }
+:is(.calendar, .past-grid) .day-card .temp {
     display: grid; gap: .15rem; margin: .5rem 0;
     font-size: 1rem; font-weight: 700; color: inherit;
 }
-.calendar .day-card .temp .t-hi,
-.calendar .day-card .temp .t-lo { display: flex; align-items: center; justify-content: center; gap: .3rem; }
-.calendar .day-card .temp .arr { font-size: .85em; font-weight: 800; color: inherit; }
-.calendar .day-card .condition { color: inherit; opacity: .85; }
-.calendar .day-card .rain-pct {
+:is(.calendar, .past-grid) .day-card .temp .t-hi,
+:is(.calendar, .past-grid) .day-card .temp .t-lo { display: flex; align-items: center; justify-content: center; gap: .3rem; }
+:is(.calendar, .past-grid) .day-card .temp .arr { font-size: .85em; font-weight: 800; color: inherit; }
+:is(.calendar, .past-grid) .day-card .condition { color: inherit; opacity: .85; }
+:is(.calendar, .past-grid) .day-card .rain-pct {
     margin-top: .5rem; display: inline-block;
     padding: .2rem .55rem; border-radius: 999px;
     font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -634,14 +634,14 @@ margin-bottom: 0;
 }
 
 /* rain chance -> same palette as the sky background (:root[data-weather]) */
-.calendar .day-card.rain-0 { background: #BAE6FD; color: #0b1b33; }   /* 0-9%    sunny     */
-.calendar .day-card.rain-1 { background: #CBD5E1; color: #0b1b33; }   /* 10-29%  partly    */
-.calendar .day-card.rain-2 { background: #B6BFC9; color: #0b1b33; }   /* 30-49%  rain      */
-.calendar .day-card.rain-3 { background: #8C97A3; color: #0b1b33; }   /* 50-69%  rain-dark */
-.calendar .day-card.rain-4 { background: #6B7580; color: #fff; }      /* 70-89%  storm     */
-.calendar .day-card.rain-5 { background: #4B5563; color: #fff; }      /* 90-100% storm     */
-.calendar .day-card.rain-4 .rain-pct,
-.calendar .day-card.rain-5 .rain-pct { background: rgba(255,255,255,.2); color: #fff; }
+:is(.calendar, .past-grid) .day-card.rain-0 { background: #BAE6FD; color: #0b1b33; }   /* 0-9%    sunny     */
+:is(.calendar, .past-grid) .day-card.rain-1 { background: #CBD5E1; color: #0b1b33; }   /* 10-29%  partly    */
+:is(.calendar, .past-grid) .day-card.rain-2 { background: #B6BFC9; color: #0b1b33; }   /* 30-49%  rain      */
+:is(.calendar, .past-grid) .day-card.rain-3 { background: #8C97A3; color: #0b1b33; }   /* 50-69%  rain-dark */
+:is(.calendar, .past-grid) .day-card.rain-4 { background: #6B7580; color: #fff; }      /* 70-89%  storm     */
+:is(.calendar, .past-grid) .day-card.rain-5 { background: #4B5563; color: #fff; }      /* 90-100% storm     */
+:is(.calendar, .past-grid) .day-card.rain-4 .rain-pct,
+:is(.calendar, .past-grid) .day-card.rain-5 .rain-pct { background: rgba(255,255,255,.2); color: #fff; }
 	</style>
 </head>
 <body>
@@ -792,6 +792,9 @@ margin-bottom: 0;
 
     // Rain chance (%) -> colour level 0..5 for the day cards
     const rainLevel = p => p == null ? 0 : p >= 90 ? 5 : p >= 70 ? 4 : p >= 50 ? 3 : p >= 30 ? 2 : p >= 10 ? 1 : 0;
+
+    // Rainfall (mm) -> same colour levels 0..5 as the forecast cards
+    const rainLevelMm = mm => mm == null || mm < 0.1 ? 0 : mm < 1 ? 1 : mm < 5 ? 2 : mm < 10 ? 3 : mm < 20 ? 4 : 5;
 
     const input = document.getElementById('cityInput');
     const list = document.getElementById('suggestions');
@@ -1808,13 +1811,16 @@ if (uvVal !== null) {
         rows.slice().reverse().forEach(r => {
             const [phrase, icon] = WMO[r.code] || ['No data', '❔'];
             const card = document.createElement('div');
-            card.className = 'day-card';
+            card.className = 'day-card rain-' + rainLevelMm(r.rain);
             card.innerHTML = `
                 <div class="date">${fmtDay(r.date, { weekday: 'short' })}, ${fmtDay(r.date, { day: 'numeric', month: 'short' })}</div>
                 <div class="icon">${icon}</div>
-                <div class="temp">${tvOr(r.min)} to ${tvOr(r.max, true)}</div>
+                <div class="temp">
+                    <span class="t-hi"><span class="arr" aria-label="High">▲</span>${tvOr(r.max, true)}</span>
+                    <span class="t-lo"><span class="arr" aria-label="Low">▼</span>${tvOr(r.min, true)}</span>
+                </div>
                 <div class="condition">${phrase}</div>
-                <div class="rain">💧 ${mmFmt(r.rain)}</div>`;
+                <div class="rain-pct">💧 ${mmFmt(r.rain)}</div>`;
             grid.appendChild(card);
         });
         pastView.appendChild(grid);
