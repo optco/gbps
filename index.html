@@ -647,7 +647,7 @@ margin-bottom: 0;
    TOP HERO REDESIGN: search first, then one glass card holding
    date/time, country, city, temperature, sun & prayer arc, rain chart
    ===================================================================== */
-.search-wrapper { margin: 2.4rem 0 1rem; }
+.search-wrapper { position: relative; z-index: 20; margin: 2.4rem 0 1rem; }   /* keeps the suggestion list above the hero card */
 .search-box { padding-top: 0; }
 .hero {
   position: relative; z-index: 1; margin: 0 0 1rem; padding: 1.25rem 1.25rem 1rem;
@@ -661,7 +661,7 @@ margin-bottom: 0;
 .hero .title-meta .sep { opacity: .5; }
 .hero .city-country { text-align: left; font-size: .95rem; letter-spacing: .2em; }
 .hero .city-title { font-size: clamp(2.2rem, 7vw, 3.75rem); line-height: .95; padding-bottom: .08em; }
-.hero .head-temp { order: 0; flex: none; text-align: right; font-size: clamp(2.4rem, 9vw, 4.25rem); font-weight: 200; line-height: .9; }
+.hero .head-temp { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); order: 0; text-align: center; font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 200; line-height: 1; pointer-events: none; }   /* sits under the arch */
 .hero-panels { display: grid; gap: .75rem; margin-top: 1rem; }
 .hero .panel { border: 1px solid var(--glass-edge); border-radius: 18px; padding: .65rem .85rem .5rem; background: rgba(255,255,255,.28); }
 .panel-head {
@@ -719,7 +719,6 @@ margin-bottom: 0;
                 <div id="cityCountry" class="city-country"></div>
                 <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
             </div>
-            <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
         </div>
 
         <div class="hero-panels">
@@ -754,6 +753,7 @@ margin-bottom: 0;
 
                 <g id="skyLabels"></g>
             </svg>
+                    <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
                 </div>
             </div>
             <div class="panel">
