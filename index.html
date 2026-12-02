@@ -681,6 +681,13 @@ margin-bottom: 0;
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .hero .panel { background: rgba(255,255,255,.04); }
 }
+
+/* Today card: "24°C Overcast" / "▲ 35°C ▼ 21°C" / UV */
+.today-main .today-temp > .tv { font-size: 3.4rem; font-weight: 200; letter-spacing: -.05em; }
+.today-main .today-temp .today-cond-inline { font-size: 1.2rem; font-weight: 400; letter-spacing: 0; opacity: .9; }
+.today-range { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-top: .35rem; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.today-range .hi, .today-range .lo { display: inline-flex; align-items: center; gap: .3rem; }
+.today-range .arr { font-size: .8em; color: inherit; }
 	</style>
 </head>
 <body>
@@ -1551,8 +1558,8 @@ if (uvVal !== null) {
                         <div class="today-body">
                             <div class="today-icon">${curIcon}</div>
                             <div class="today-main">
-                               <div class="today-temp">${tv(curTemp)}<span> / ${tv(max, true)}</span></div>
-                                <div class="today-cond">${curPhrase} · Low ${tv(min, true)}</div>
+                               <div class="today-temp">${tv(curTemp)}<span class="today-cond-inline">${curPhrase}</span></div>
+                                <div class="today-range"><span class="hi"><span class="arr" aria-label="High">▲</span>${tv(max, true)}</span><span class="lo"><span class="arr" aria-label="Low">▼</span>${tv(min, true)}</span></div>
                                 ${uvVal !== null ? `<div class="today-uv-row"><span class="today-uv ${uvClass}">UV ${uvVal} <small>· ${uvName}</small></span></div>` : ''}
                             </div>
                             <div class="today-meta">
