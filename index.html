@@ -688,6 +688,15 @@ margin-bottom: 0;
 .today-range { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-top: .35rem; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .today-range .hi, .today-range .lo { display: inline-flex; align-items: center; gap: .3rem; }
 .today-range .arr { font-size: .8em; color: inherit; }
+
+/* Tab bar spans the full width of the hero card above it */
+.toolbar { gap: .6rem; }
+.toolbar .view-toggle:not(.unit-toggle) { flex: 1 1 auto; display: flex; box-sizing: border-box; }
+.toolbar .view-toggle:not(.unit-toggle) button { flex: 1 1 auto; text-align: center; }
+@media (max-width: 600px) {
+  .toolbar .view-toggle { flex: 1 1 100%; width: 100%; display: flex; box-sizing: border-box; }
+  .toolbar .view-toggle button { flex: 1 1 auto; text-align: center; }
+}
 	</style>
 </head>
 <body>
