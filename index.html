@@ -50,7 +50,8 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-        
+        .title-row { margin: 30px 0 0.5rem; }              /* was 140px */
+@media (max-width: 600px) { .title-row { margin-top: 0; } }  /* arc is shorter on phones */
         /* City name on the left, current temperature on the right, same line */
         .title-row {
             position: relative;
