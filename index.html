@@ -642,6 +642,45 @@ margin-bottom: 0;
 :is(.calendar, .past-grid) .day-card.rain-5 { background: #4B5563; color: #fff; }      /* 90-100% storm     */
 :is(.calendar, .past-grid) .day-card.rain-4 .rain-pct,
 :is(.calendar, .past-grid) .day-card.rain-5 .rain-pct { background: rgba(255,255,255,.2); color: #fff; }
+
+/* =====================================================================
+   TOP HERO REDESIGN: search first, then one glass card holding
+   date/time, country, city, temperature, sun & prayer arc, rain chart
+   ===================================================================== */
+.search-wrapper { margin: 2.4rem 0 1rem; }
+.search-box { padding-top: 0; }
+.hero {
+  position: relative; z-index: 1; margin: 0 0 1rem; padding: 1.25rem 1.25rem 1rem;
+  border-radius: 26px; border: 1px solid var(--glass-edge); background: var(--glass); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+}
+.hero.empty { display: none; }
+.hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.hero .title-block { width: auto; flex: 1 1 auto; min-width: 0; text-align: left; }
+.hero .title-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; width: auto; margin-bottom: .6rem; font-size: .72rem; font-weight: 400; letter-spacing: .02em; }
+.hero .title-meta .sep { opacity: .5; }
+.hero .city-country { text-align: left; font-size: .95rem; letter-spacing: .2em; }
+.hero .city-title { font-size: clamp(2.2rem, 7vw, 3.75rem); line-height: .95; padding-bottom: .08em; }
+.hero .head-temp { order: 0; flex: none; text-align: right; font-size: clamp(2.4rem, 9vw, 4.25rem); font-weight: 200; line-height: .9; }
+.hero-panels { display: grid; gap: .75rem; margin-top: 1rem; }
+.hero .panel { border: 1px solid var(--glass-edge); border-radius: 18px; padding: .65rem .85rem .5rem; background: rgba(255,255,255,.28); }
+.panel-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .35rem;
+  font: 600 .66rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.panel-note { color: var(--accent); letter-spacing: .04em; }
+.panel-note:empty { display: none; }
+.hero .sky-arc-wrap { position: relative; bottom: auto; left: auto; width: 100%; height: 130px; }
+.hero .rain-chart { position: relative; left: auto; right: auto; bottom: auto; height: 84px; z-index: auto; }
+@media (max-width: 600px) {
+  .hero { padding: 1rem .9rem .8rem; border-radius: 22px; }
+  .hero .sky-arc-wrap { height: 112px; }
+  .hero .rain-chart { height: 76px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero .panel { background: rgba(255,255,255,.04); }
+}
 	</style>
 </head>
 <body>
@@ -653,21 +692,41 @@ margin-bottom: 0;
 
     <div class="grid-bg" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <div class="title-row empty" id="titleRow">
-        <div class="title-block"><div class="title-meta" id="titleMeta" hidden>
-            <span id="metaDate"></span> <i class="fa-solid fa-clock"></i>
-            <span id="metaTime"></span>
-        </div>
-            <div id="cityCountry" class="city-country"></div>
-            <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
-        </div>
-        
-        <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
-    </div>
-    
     <div class="search-wrapper">
-        <div class="sky-arc-wrap">
-            <svg class="sky-arc" viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax meet">
+        <div class="search-box">
+            <div class="input-wrap">
+                <input type="text" id="cityInput" placeholder="Enter city name (e.g., Okara)"
+                       autocomplete="off" role="combobox" aria-expanded="false"
+                       aria-controls="suggestions" aria-autocomplete="list" aria-label="City name">
+                <button type="button" class="loc-btn" id="locBtn" title="Use my current location" aria-label="Use my current location">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/>
+                        <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+                    </svg>
+                </button>
+                <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+            </div>
+            <button type="button" id="goBtn">Get Forecast</button>
+        </div>
+    </div>
+
+    <section class="hero empty" id="titleRow">
+        <div class="hero-top">
+            <div class="title-block">
+                <div class="title-meta" id="titleMeta" hidden>
+                    <span id="metaDate"></span><span class="sep">·</span><span id="metaTime"></span>
+                </div>
+                <div id="cityCountry" class="city-country"></div>
+                <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
+            </div>
+            <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-panels">
+            <div class="panel">
+                <div class="panel-head"><span>Sun &amp; prayer</span><span class="panel-note" id="skyNext"></span></div>
+                <div class="sky-arc-wrap">
+                    <svg class="sky-arc" viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax meet">
                 <defs>
                     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                         <feGaussianBlur stdDeviation="6" result="blur" />
@@ -695,25 +754,14 @@ margin-bottom: 0;
 
                 <g id="skyLabels"></g>
             </svg>
-        </div>
-        
-        <div class="search-box">
-            <div class="rain-chart" id="rainChart" aria-hidden="true"></div>
-            <div class="input-wrap">
-                <input type="text" id="cityInput" placeholder="Enter city name (e.g., Okara)"
-                       autocomplete="off" role="combobox" aria-expanded="false"
-                       aria-controls="suggestions" aria-autocomplete="list" aria-label="City name">
-                <button type="button" class="loc-btn" id="locBtn" title="Use my current location" aria-label="Use my current location">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/>
-                        <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
-                    </svg>
-                </button>
-                <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+                </div>
             </div>
-            <button type="button" id="goBtn">Get Forecast</button>
+            <div class="panel">
+                <div class="panel-head"><span>Rain chance · today</span><span class="panel-note" id="rainNote"></span></div>
+                <div class="rain-chart" id="rainChart" aria-hidden="true"></div>
+            </div>
         </div>
-    </div>
+    </section>
 
     <div class="toolbar">
         <div class="view-toggle" role="group" aria-label="Choose view">
@@ -1187,6 +1235,8 @@ margin-bottom: 0;
 
         nowEl.textContent = current ? `Now: ${current}` : `Now: after sunrise (${String(t.Sunrise).slice(0, 5)})`;
         nextEl.textContent = `Next: ${next}${nextAt >= 1440 ? ' (tomorrow)' : ''} in ${fmtDur(nextAt - now)}`;
+        const skyNext = document.getElementById('skyNext');
+        if (skyNext) skyNext.textContent = nextEl.textContent;
         PRAYERS.forEach(n => {
             pills[n].classList.toggle('current', n === current);
             pills[n].classList.toggle('next', n === next);
@@ -1383,6 +1433,8 @@ margin-bottom: 0;
 
     const nowH = Math.min(n - 1, new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000).getUTCHours());
     const nx = X(nowH), ny = Y(v[nowH]);
+    const rn = document.getElementById('rainNote');
+    if (rn) rn.textContent = v[nowH] + '% now';
 
     let html = '<div class="rc-plot">' +
         '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
@@ -1443,6 +1495,8 @@ margin-bottom: 0;
         errorDiv.textContent = '';
         calendarDiv.replaceChildren();
         document.getElementById('rainChart').innerHTML = '';
+        document.getElementById('rainNote').textContent = '';
+        document.getElementById('skyNext').textContent = '';
         headTemp.textContent = '';
         delete headTemp.dataset.c;
         cityOffset = null;
@@ -1536,6 +1590,7 @@ if (uvVal !== null) {
             cityTitle.textContent = loc.name;
             cityCountry.textContent = loc.country || '';
             titleRow.classList.remove('empty');
+            layoutSky();   // arc needs its real size now that the card is visible
             cityOffset = fc.utc_offset_seconds || 0;
             renderMeta();
             renderRainChart(fc);
