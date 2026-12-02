@@ -555,9 +555,33 @@ body { font-family: "Sora", system-ui, -apple-system, sans-serif; color: var(--i
 #mapView { animation: viewFade .28s ease both; }
 @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-    </style>
+   header {
+	flex: none;
+	position: relative;
+	z-index: 20;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding: .4rem 1rem;
+	background: var(--glass);
+	border-bottom: 1px solid var(--glass-edge);
+	-webkit-backdrop-filter: blur(16px) saturate(1.4);
+	backdrop-filter: blur(16px) saturate(1.4);
+}
+	</style>
 </head>
 <body>
+	
+  <div class="logo">
+    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">BETA</span>
+  </div>
+  <nav class="header-status" aria-label="Tools">
+    <a href="speed">Speed Test</a>
+    <a href="map">World Map Tool</a>
+    <a href="osint">OSINT Resources</a>
+  </nav>
+
     <div class="grid-bg" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div class="title-row empty" id="titleRow">
