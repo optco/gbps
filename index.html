@@ -1278,7 +1278,7 @@ margin-bottom: 0;
         paintPrayerDots();
 
         nowEl.textContent = current ? `Now: ${current}` : `Now: after sunrise (${String(t.Sunrise).slice(0, 5)})`;
-        nextEl.textContent = `Next: ${next}${nextAt >= 1440 ? ' (tomorrow)' : ''} in ${fmtDur(nextAt - now)}`;
+        nextEl.textContent = `${next}${nextAt >= 1440 ? ' (tomorrow)' : ''} in ${fmtDur(nextAt - now)}`;
         const skyNext = document.getElementById('skyNext');
         if (skyNext) skyNext.textContent = nextEl.textContent;
         PRAYERS.forEach(n => {
