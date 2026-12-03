@@ -911,6 +911,30 @@ margin-bottom: 0;
     let currentPrayerTimes = null;
     let currentPrayer = null;
 
+    // ========== REMEMBER LOCATION (localStorage) ==========
+    const LOC_KEY = 'savedLoc';
+    function saveLoc(loc) {
+        if (!loc || loc.approx) return;            // never store the IP-based guess
+        try {
+            localStorage.setItem(LOC_KEY, JSON.stringify({
+                name: loc.name,
+                admin1: loc.admin1 || '',
+                country: loc.country || '',
+                latitude: loc.latitude,
+                longitude: loc.longitude
+            }));
+        } catch (_) {}
+    }
+    function readLoc() {
+        try {
+            const raw = localStorage.getItem(LOC_KEY);
+            if (!raw) return null;
+            const o = JSON.parse(raw);
+            if (o && o.name && o.latitude != null && o.longitude != null) return o;
+        } catch (_) {}
+        return null;
+    }
+
     const placeName = l => [l.name, l.admin1, l.country].filter(Boolean).join(', ');
     // The "14-day forecast for..." line belongs to the Forecast tab only. Other tabs hide it;
     // the Map tab still shows short progress messages such as "Finding place...".
@@ -1016,6 +1040,7 @@ margin-bottom: 0;
         hideSuggestions();
         selectedLoc = loc;
         input.value = placeName(loc);
+        saveLoc(loc);
         loadForecast(loc);
     }
 
@@ -1084,6 +1109,7 @@ margin-bottom: 0;
             setStatus('Loading forecast...');
             setMyLocation(loc, false);
             selectedLoc = loc;
+            saveLoc(loc);
             input.value = loc.name === 'Your location' ? '' : placeName(loc);
             loadForecast(loc);
         }, err => {
@@ -1110,6 +1136,7 @@ margin-bottom: 0;
             const geo = await res.json();
             if (!geo.results || !geo.results.length) throw new Error(`City not found: "${city}"`);
             selectedLoc = geo.results[0];
+            saveLoc(selectedLoc);
             await loadForecast(selectedLoc);
         } catch (err) {
             setStatus('');
@@ -1381,6 +1408,7 @@ margin-bottom: 0;
         } catch (e) { }
         if (token !== pickToken) return;
         selectedLoc = loc;
+        saveLoc(loc);
         input.value = placeName(loc);
         flyNext = false;
         loadForecast(loc).finally(() => { if (token === pickToken) hideToast(); });
@@ -2122,7 +2150,16 @@ if (uvVal !== null) {
             statusDiv.textContent += ' (approximate, based on your internet connection)';
         }
     }
-    autoLoadByIP();
+
+    // ---- Try saved location first, then IP guess ----
+    const saved = readLoc();
+    if (saved) {
+        selectedLoc = saved;
+        input.value = placeName(saved);
+        loadForecast(saved);
+    } else {
+        autoLoadByIP();
+    }
 
     layoutSky();
     window.addEventListener('resize', layoutSky);
