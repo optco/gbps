@@ -1590,7 +1590,7 @@
     const p = new Intl.DateTimeFormat('en-US', {
         weekday: 'short', month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC'
     }).formatToParts(local).reduce((o, x) => (o[x.type] = x.value, o), {});
-    metaDate.textContent = `${p.weekday} ${p.month} ${p.day} ${p.year}`;
+    metaDate.textContent = `${p.weekday} ${p.month} ${p.day} ${String(p.year).slice(-2)}`;
     metaTime.textContent = local.toLocaleTimeString('en-GB', {
         hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC'
     });
