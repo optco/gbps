@@ -1757,9 +1757,9 @@
         };
         const ab = Math.abs(pct).toFixed(2);
         let gTxt, gCls;
-        if (ab === '0.00') { gTxt = 'Standard'; gCls = ''; }
-        else if (pct < 0) { gTxt = ab + '% Weaker'; gCls = 'env-red'; }
-        else { gTxt = ab + '% Stronger'; gCls = 'env-green'; }
+        if (ab === '0.00') { gTxt = '0.00%'; gCls = ''; }
+        else if (pct < 0) { gTxt = '-' + ab + '%'; gCls = 'env-red'; }
+        else { gTxt = '+' + ab + '%'; gCls = 'env-green'; }
         box.append(
             mk('O₂', Math.round(o2) + '%', o2Cls, 'Oxygen availability vs sea level · elevation ' + Math.round(h) + ' m'),
             sep(), mk('Gravity', gTxt, gCls, g.toFixed(4) + ' m/s² vs 9.80 baseline', 'env-g')
