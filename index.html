@@ -748,6 +748,15 @@
         .hero .head-wrap .head-temp { position: static; transform: none; left: auto; bottom: auto; }
         .head-icon { font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1; }
         .head-icon:empty { display: none; }
+/* Pressure/humidity (left) and moon phase (right) in the sky area */
+        .sky-info { position: absolute; top: 0; z-index: 1; display: flex; align-items: baseline; gap: .4rem; font: 600 .62rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); pointer-events: none; white-space: nowrap; }
+        .sky-info-l { left: 0; } .sky-info-r { right: 0; }
+        .sky-info:empty { display: none; }
+        .sky-info .sep { opacity: .5; }
+        .moon-ico { display: inline-block; font-size: 1rem; line-height: 1; }
+        @media (max-width: 520px) { .moon-name { display: none; } }
+.sky-info-c { top: auto; left: 50%; transform: translateX(-50%); bottom: calc(clamp(2.2rem, 8vw, 3.4rem) + 6px); }
+        .wind-arrow { display: inline-block; line-height: 1; }
     </style>
 </head>
 <body>
@@ -821,6 +830,7 @@
 
                         <g id="skyLabels"></g>
                     </svg>
+                    <div class="sky-info sky-info-l" id="envInfo"></div><div class="sky-info sky-info-r" id="moonInfo"></div><div class="sky-info sky-info-c" id="windInfo"></div>
                     <div class="head-wrap"><span id="headIcon" class="head-icon" aria-hidden="true"></span><div id="headTemp" class="head-temp tv" aria-live="polite"></div></div>
                 </div>
                 <div class="today-uv-row" id="uvRow"></div>
@@ -1646,11 +1656,12 @@
         renderMeta();
         currentPrayerTimes = null;
         const envBox = document.getElementById('heroEnv'); if (envBox) envBox.replaceChildren();
+        ['envInfo', 'moonInfo', 'windInfo'].forEach(id => { const e = document.getElementById(id); if (e) e.replaceChildren(); });
         setStatus('Loading...');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
                         `&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max` +
-                        `&current=temperature_2m,weather_code,is_day,uv_index` +
+                        `&current=temperature_2m,weather_code,is_day,uv_index,relative_humidity_2m,surface_pressure,apparent_temperature,wind_speed_10m,wind_direction_10m` +
                         `&hourly=temperature_2m,weather_code,precipitation_probability,is_day` +
                         `&forecast_days=14&timezone=auto`;
             const res = await fetch(url, { signal: forecastAbort.signal });
@@ -1707,6 +1718,7 @@
                                 <div class="today-range"><span class="hi"><span class="arr" aria-label="High">▲</span>${tv(max, true)}</span><span class="lo"><span class="arr" aria-label="Low">▼</span>${tv(min, true)}</span></div>
                             </div>
                             <div class="today-meta">
+                                ${cur.apparent_temperature != null ? `<div>🌡️ Feels like: ${tv(cur.apparent_temperature, true)}</div>` : ''}
                                 ${rain != null ? `<div>💧 Rain chance: ${rain}%</div>` : ''}
                                 ${wind != null ? `<div>💨 Max wind: ${Math.round(wind)} km/h</div>` : ''}
                                 ${sunrise ? `<div>🌅 Sunrise: ${sunrise.slice(11, 16)}</div>` : ''}
@@ -1753,6 +1765,8 @@
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             document.getElementById('headIcon').textContent = iconFor(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             renderEnv(fc, loc);
+            renderSkyInfo(fc, loc);
+            renderWind(fc);
             loadPrayer(loc, fc);
             loadAqi(loc);
             onForecastLoaded(loc, fc);
@@ -1793,6 +1807,51 @@
             mk('O₂', Math.round(o2) + '%', o2Cls, 'Oxygen availability vs sea level · elevation ' + Math.round(h) + ' m'),
             sep(), mk('Gravity', gTxt, gCls, g.toFixed(4) + ' m/s² vs 9.80 baseline', 'env-g')
         );
+    }
+
+    function renderWind(fc) {
+        const box = document.getElementById('windInfo');
+        if (!box) return;
+        box.replaceChildren();
+        const cur = fc.current || {};
+        if (cur.wind_speed_10m == null) return;
+        const el = (cls, text) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; return e; };
+        const d = cur.wind_direction_10m;
+        if (d != null) {
+            const arrow = el('wind-arrow', '↑');
+            arrow.style.transform = 'rotate(' + (d + 180) + 'deg)';
+            box.append(arrow);
+        }
+        box.append(el('', Math.round(cur.wind_speed_10m) + ' km/h'));
+        if (d != null) {
+            const dirs = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+            box.append(el('sep', '·'), el('', dirs[Math.round(d / 22.5) % 16]));
+            box.title = 'Wind from ' + dirs[Math.round(d / 22.5) % 16] + ' (' + Math.round(d) + '°)';
+        }
+    }
+
+    function renderSkyInfo(fc, loc) {
+        const L = document.getElementById('envInfo'), R = document.getElementById('moonInfo');
+        if (!L || !R) return;
+        L.replaceChildren(); R.replaceChildren();
+        const cur = fc.current || {};
+        const el = (cls, text, tip) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; if (tip) e.title = tip; return e; };
+        if (cur.surface_pressure != null) L.append(el('', Math.round(cur.surface_pressure) + ' mb', 'Surface air pressure'));
+        if (cur.relative_humidity_2m != null) {
+            if (L.childNodes.length) L.append(el('sep', '·'));
+            L.append(el('', 'Hum ' + Math.round(cur.relative_humidity_2m) + '%', 'Relative humidity'));
+        }
+        const SYN = 29.530588853;
+        const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
+        const idx = Math.floor(age / SYN * 8 + 0.5) % 8;
+        const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
+        const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
+        const illum = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
+        const lat = fc.latitude != null ? fc.latitude : loc.latitude;
+        const ico = el('moon-ico', icons[idx]);
+        if (lat < 0) ico.style.transform = 'scaleX(-1)';
+        R.title = names[idx] + ' · ' + illum + '% lit';
+        R.append(ico, el('moon-name', names[idx]), el('', illum + '%'));
     }
 
     // ========== AIR QUALITY PILL (US AQI, Open-Meteo) ==========
