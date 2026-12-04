@@ -743,6 +743,11 @@
           opacity: calc(.85 * var(--blob-opacity));
         }
         .hero.exporting::before, .hero.exporting::after { display: none; }
+/* Weather icon beside the hero temperature */
+        .hero .head-wrap { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); display: flex; align-items: center; gap: .4rem; pointer-events: none; white-space: nowrap; }
+        .hero .head-wrap .head-temp { position: static; transform: none; left: auto; bottom: auto; }
+        .head-icon { font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1; }
+        .head-icon:empty { display: none; }
     </style>
 </head>
 <body>
@@ -816,7 +821,7 @@
 
                         <g id="skyLabels"></g>
                     </svg>
-                    <div id="headTemp" class="head-temp tv" aria-live="polite"></div>
+                    <div class="head-wrap"><span id="headIcon" class="head-icon" aria-hidden="true"></span><div id="headTemp" class="head-temp tv" aria-live="polite"></div></div>
                 </div>
                 <div class="today-uv-row" id="uvRow"></div>
             </div>
@@ -1636,6 +1641,7 @@
         }
         headTemp.textContent = '';
         delete headTemp.dataset.c;
+        document.getElementById('headIcon').textContent = '';
         cityOffset = null;
         renderMeta();
         currentPrayerTimes = null;
@@ -1745,6 +1751,7 @@
             headTemp.dataset.u = '1';
             headTemp.textContent = tvText(headC);
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
+            document.getElementById('headIcon').textContent = iconFor(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             renderEnv(fc, loc);
             loadPrayer(loc, fc);
             loadAqi(loc);
