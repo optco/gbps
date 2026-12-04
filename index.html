@@ -10,8 +10,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
     <link rel="manifest" href="/fav/site.webmanifest">
-    <meta name="description" content="Free 14-day weather forecast with hourly temperature graphs, interactive maps, UV, gravity and oxygen levels, and local Islamic prayer times. Mobile-friendly and accurate global weather data.">
-    <meta name="keywords" content="14-day weather forecast, hourly weather, gravity, oxygen levels, Islamic prayer times, weather map, UV, global weather, free weather app">
+    <meta name="description" content="Free 14-day weather forecast with hourly temperature graphs, interactive maps, and local Islamic prayer times. Mobile-friendly and accurate global weather data.">
+    <meta name="keywords" content="14-day weather forecast, hourly weather, Islamic prayer times, weather map, global weather, free weather app">
     <meta name="author" content="Tanvir">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="theme-color" content="#0056b3">
@@ -722,6 +722,27 @@
           :root:not([data-theme="light"]) .env-v.env-amber { color: #fbbf24; }
         }
         @media (max-width: 420px) { .panel-head { flex-wrap: wrap; letter-spacing: .04em; font-size: .6rem; } }
+/* Weather blobs live inside the hero panel */
+        html::before, body::before, body::after { display: none !important; }
+        .hero { overflow: hidden; isolation: isolate; }
+        .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(30px); pointer-events: none; }
+        .hero::before {
+          --b1: min(760px, 150vw);
+          width: var(--b1); height: var(--b1);
+          top: calc(var(--b1) / -2 + 30px);
+          left: 50%; margin-left: calc(var(--b1) / -2);
+          background: radial-gradient(circle, var(--d1) 0%, var(--d1) 30%, transparent 70%);
+          opacity: calc(.95 * var(--blob-opacity));
+        }
+        .hero::after {
+          --b2: min(460px, 95vw);
+          width: var(--b2); height: var(--b2);
+          top: calc(var(--b2) / -2 + 30px);
+          left: var(--d2-left); margin-left: calc(var(--b2) / -2);
+          background: radial-gradient(circle, var(--d2) 0%, var(--d2) 30%, transparent 70%);
+          opacity: calc(.85 * var(--blob-opacity));
+        }
+        .hero.exporting::before, .hero.exporting::after { display: none; }
     </style>
 </head>
 <body>
@@ -1010,6 +1031,7 @@
                 onclone: clonedDoc => {
                     const clonedHero = clonedDoc.getElementById('titleRow');
                     if (clonedHero) {
+                        clonedHero.classList.add('exporting');
                         clonedHero.style.background = solidBg;
                         clonedHero.style.backgroundImage = 'none';
                         clonedHero.style.boxShadow = 'none';
