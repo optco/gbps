@@ -709,6 +709,20 @@
         .corner-unit button { background: transparent; color: var(--muted); border-radius: 999px; font-weight: 600; font-size: .8rem; padding: .3rem .7rem; }
         .corner-unit button:hover:not([aria-pressed="true"]) { background: rgba(43,108,255,.09); color: var(--ink); }
         .corner-unit button[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 16px -6px rgba(43,108,255,.75); }
+
+        /* Oxygen + gravity chips (fill empty space in hero) */
+        .hero-env { flex: none; display: grid; gap: .22rem; justify-items: end; text-align: right; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .68rem; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+        .hero-env:empty { display: none; }
+        .env-row { display: inline-flex; gap: .4rem; align-items: baseline; }
+        .env-k { color: var(--muted); font-weight: 400; }
+        .env-v { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .env-v.env-red { color: #d32f2f; } .env-v.env-green { color: #1e8e4e; } .env-v.env-amber { color: #c77700; }
+        @media (prefers-color-scheme: dark) {
+          :root:not([data-theme="light"]) .env-v.env-red { color: #f87171; }
+          :root:not([data-theme="light"]) .env-v.env-green { color: #4ade80; }
+          :root:not([data-theme="light"]) .env-v.env-amber { color: #fbbf24; }
+        }
+        @media (max-width: 420px) { .hero-env { font-size: .6rem; } .env-row { gap: .25rem; } }
     </style>
 </head>
 <body>
@@ -752,6 +766,7 @@
                 <div id="cityCountry" class="city-country"></div>
                 <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
             </div>
+            <div class="hero-env" id="heroEnv" aria-live="polite"></div>
         </div>
 
         <div class="hero-panels">
@@ -1603,6 +1618,7 @@
         cityOffset = null;
         renderMeta();
         currentPrayerTimes = null;
+        const envBox = document.getElementById('heroEnv'); if (envBox) envBox.replaceChildren();
         setStatus('Loading...');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
@@ -1708,6 +1724,7 @@
             headTemp.dataset.u = '1';
             headTemp.textContent = tvText(headC);
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
+            renderEnv(fc, loc);
             loadPrayer(loc, fc);
             loadAqi(loc);
             onForecastLoaded(loc, fc);
@@ -1717,6 +1734,36 @@
             setStatus('');
             showError(err.message);
         }
+    }
+
+    // ========== OXYGEN + GRAVITY (from elevation) ==========
+    function renderEnv(fc, loc) {
+        const box = document.getElementById('heroEnv');
+        if (!box) return;
+        box.replaceChildren();
+        const h = fc.elevation;
+        const lat = fc.latitude != null ? fc.latitude : loc.latitude;
+        if (h == null || lat == null || isNaN(h)) return;
+        const o2 = Math.pow(1 - 2.25577e-5 * h, 5.25588) * 100;
+        const s1 = Math.sin(lat * Math.PI / 180), s2 = Math.sin(2 * lat * Math.PI / 180);
+        const g = 9.780327 * (1 + 0.0053024 * s1 * s1 - 0.0000058 * s2 * s2) - 3.086e-6 * h;
+        const pct = (g - 9.80) / 9.80 * 100;
+        const o2Cls = o2 >= 95 ? 'env-green' : o2 >= 80 ? 'env-amber' : 'env-red';
+        const mk = (k, v, cls, tip) => {
+            const r = document.createElement('div'); r.className = 'env-row'; r.title = tip;
+            const a = document.createElement('span'); a.className = 'env-k'; a.textContent = k;
+            const b = document.createElement('span'); b.className = 'env-v ' + cls; b.textContent = v;
+            r.append(a, b); return r;
+        };
+        const ab = Math.abs(pct).toFixed(2);
+        let gTxt, gCls;
+        if (ab === '0.00') { gTxt = 'Standard'; gCls = ''; }
+        else if (pct < 0) { gTxt = `${ab}% Weaker`; gCls = 'env-red'; }
+        else { gTxt = `${ab}% Stronger`; gCls = 'env-green'; }
+        box.append(
+            mk('O₂', `${Math.round(o2)}%`, o2Cls, `Oxygen availability vs sea level · elevation ${Math.round(h)} m`),
+            mk('Gravity', gTxt, gCls, `${g.toFixed(4)} m/s² vs 9.80 baseline`)
+        );
     }
 
     // ========== AIR QUALITY PILL (US AQI, Open-Meteo) ==========
