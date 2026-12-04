@@ -710,10 +710,8 @@
         .corner-unit button:hover:not([aria-pressed="true"]) { background: rgba(43,108,255,.09); color: var(--ink); }
         .corner-unit button[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 16px -6px rgba(43,108,255,.75); }
 
-        /* Oxygen + gravity chips (fill empty space in hero) */
-        .hero-env { flex: none; display: grid; gap: .22rem; justify-items: end; text-align: right; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .68rem; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
-        .hero-env:empty { display: none; }
-        .env-row { display: inline-flex; gap: .4rem; align-items: baseline; }
+        /* Oxygen + gravity inline in the date row */
+        .hero-env { display: contents; }
         .env-k { color: var(--muted); font-weight: 400; }
         .env-v { font-weight: 700; font-variant-numeric: tabular-nums; }
         .env-v.env-red { color: #d32f2f; } .env-v.env-green { color: #1e8e4e; } .env-v.env-amber { color: #c77700; }
@@ -722,7 +720,7 @@
           :root:not([data-theme="light"]) .env-v.env-green { color: #4ade80; }
           :root:not([data-theme="light"]) .env-v.env-amber { color: #fbbf24; }
         }
-        @media (max-width: 420px) { .hero-env { font-size: .6rem; } .env-row { gap: .25rem; } }
+        @media (max-width: 520px) { .env-g .env-k { display: none; } }
     </style>
 </head>
 <body>
@@ -761,12 +759,11 @@
         <div class="hero-top">
             <div class="title-block">
                 <div class="title-meta" id="titleMeta" hidden>
-                    <span id="metaDate"></span><span class="sep">·</span><span id="metaTime"></span>
+                    <span id="metaDate"></span><span class="sep">·</span><span id="metaTime"></span><span class="hero-env" id="heroEnv"></span>
                 </div>
                 <div id="cityCountry" class="city-country"></div>
                 <h1 id="cityTitle" class="city-title" aria-live="polite"></h1>
             </div>
-            <div class="hero-env" id="heroEnv" aria-live="polite"></div>
         </div>
 
         <div class="hero-panels">
@@ -1749,20 +1746,21 @@
         const g = 9.780327 * (1 + 0.0053024 * s1 * s1 - 0.0000058 * s2 * s2) - 3.086e-6 * h;
         const pct = (g - 9.80) / 9.80 * 100;
         const o2Cls = o2 >= 95 ? 'env-green' : o2 >= 80 ? 'env-amber' : 'env-red';
-        const mk = (k, v, cls, tip) => {
-            const r = document.createElement('div'); r.className = 'env-row'; r.title = tip;
-            const a = document.createElement('span'); a.className = 'env-k'; a.textContent = k;
+        const sep = () => { const e = document.createElement('span'); e.className = 'sep'; e.textContent = '·'; return e; };
+        const mk = (k, v, cls, tip, extra) => {
+            const r = document.createElement('span'); r.title = tip; if (extra) r.className = extra;
+            const a = document.createElement('span'); a.className = 'env-k'; a.textContent = k + ' ';
             const b = document.createElement('span'); b.className = 'env-v ' + cls; b.textContent = v;
             r.append(a, b); return r;
         };
         const ab = Math.abs(pct).toFixed(2);
         let gTxt, gCls;
         if (ab === '0.00') { gTxt = 'Standard'; gCls = ''; }
-        else if (pct < 0) { gTxt = `${ab}% Weaker`; gCls = 'env-red'; }
-        else { gTxt = `${ab}% Stronger`; gCls = 'env-green'; }
+        else if (pct < 0) { gTxt = ab + '% Weaker'; gCls = 'env-red'; }
+        else { gTxt = ab + '% Stronger'; gCls = 'env-green'; }
         box.append(
-            mk('O₂', `${Math.round(o2)}%`, o2Cls, `Oxygen availability vs sea level · elevation ${Math.round(h)} m`),
-            mk('Gravity', gTxt, gCls, `${g.toFixed(4)} m/s² vs 9.80 baseline`)
+            sep(), mk('O₂', Math.round(o2) + '%', o2Cls, 'Oxygen availability vs sea level · elevation ' + Math.round(h) + ' m'),
+            sep(), mk('Gravity', gTxt, gCls, g.toFixed(4) + ' m/s² vs 9.80 baseline', 'env-g')
         );
     }
 
