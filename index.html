@@ -786,6 +786,7 @@
           :root[data-theme="dark"] .env-v.env-green { color: #4ade80; }
           :root[data-theme="dark"] .env-v.env-amber { color: #fbbf24; }
         
+#goBtn { padding: .85rem 1.05rem; line-height: 1; }
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -804,7 +805,7 @@
     <div class="search-wrapper">
         <div class="search-box">
             <div class="input-wrap">
-                <input type="text" id="cityInput" placeholder="Enter city name (e.g., Okara)"
+                <input type="text" id="cityInput" enterkeyhint="search" placeholder="Enter city name (e.g., Okara)"
                        autocomplete="off" role="combobox" aria-expanded="false"
                        aria-controls="suggestions" aria-autocomplete="list" aria-label="City name">
                 <button type="button" class="loc-btn" id="locBtn" title="Use my current location" aria-label="Use my current location">
@@ -815,7 +816,7 @@
                 </button>
                 <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
             </div>
-            <button type="button" id="goBtn">Get Forecast</button>
+            <button type="button" id="goBtn" aria-label="Get forecast" title="Get forecast"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
         </div>
     </div>
 
