@@ -2351,13 +2351,13 @@
 
     // ========== THEME TOGGLE (auto / light / dark) ==========
     const themeBtn = document.getElementById('themeBtn');
-    const THEME_ICON = { auto: '🌓', light: '☀️', dark: '🌙' };
+    const THEME_ICON = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' };
     let themePref = 'auto';
     try { const t = localStorage.getItem('themePref'); if (t === 'light' || t === 'dark') themePref = t; } catch (_) {}
     function applyTheme() {
         if (themePref === 'auto') delete document.documentElement.dataset.theme;
         else document.documentElement.dataset.theme = themePref;
-        themeBtn.textContent = THEME_ICON[themePref];
+        themeBtn.innerHTML = '<i class="fas ' + THEME_ICON[themePref] + '" aria-hidden="true"></i>';
         themeBtn.title = 'Theme: ' + themePref + ' (click to change)';
         themeBtn.setAttribute('aria-label', 'Theme: ' + themePref);
     }
