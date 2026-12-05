@@ -757,7 +757,37 @@
         @media (max-width: 520px) { .moon-name { display: none; } }
 .sky-info-c { top: auto; left: 50%; transform: translateX(-50%); bottom: calc(clamp(2.2rem, 8vw, 3.4rem) + 6px); }
         .wind-arrow { display: inline-block; line-height: 1; }
+/* Grey "next prayer" note */
+        #skyNext { color: var(--muted); }
+        .corner-unit #themeBtn { padding: .3rem .55rem; font-size: .85rem; line-height: 1; }
+        /* Manual dark mode (mirror of the auto dark rules) */
+
+          :root[data-theme="dark"] { --bg-base: #0e151b; --blob-opacity: .35; }
+        
+          :root[data-theme="dark"] {
+            --ink: #e6eefc; --muted: #9fb0cc;
+            --glass: rgba(18,28,48,.58); --glass-edge: rgba(120,160,255,.20);
+            --sug-bg: #14203a;
+            --shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 32px -14px rgba(0,0,0,.6);
+          }
+          :root[data-theme="dark"] .city-title { background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.12) 100%); }
+          :root[data-theme="dark"] .city-country { color: rgba(230,238,252,.5); }
+          :root[data-theme="dark"] .title-meta { color: rgba(230,238,252,.5); }
+          :root[data-theme="dark"] .hist-table th { background: rgba(30,44,72,.95); }
+          :root[data-theme="dark"] .hist-table td { border-bottom-color: rgba(255,255,255,.08); }
+          :root[data-theme="dark"] .chip { background: transparent; }
+          :root[data-theme="dark"] .grid-bg { background-image: radial-gradient(rgba(120,160,255,.16) 1px, transparent 1.2px); }
+          :root[data-theme="dark"] .hero-cam-btn { background: rgba(255,255,255,.10); color: var(--ink); }
+          :root[data-theme="dark"] .hero-cam-btn:hover { background: rgba(255,255,255,.22); }
+        
+          :root[data-theme="dark"] .hero .panel { background: rgba(255,255,255,.04); }
+        
+          :root[data-theme="dark"] .env-v.env-red { color: #f87171; }
+          :root[data-theme="dark"] .env-v.env-green { color: #4ade80; }
+          :root[data-theme="dark"] .env-v.env-amber { color: #fbbf24; }
+        
     </style>
+<script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
   <a class="logo" href="/more" aria-label="gbps.me - more">
@@ -766,6 +796,7 @@
   <div class="corner-unit" role="group" aria-label="Temperature unit">
     <button type="button" id="unitC" aria-pressed="true" aria-label="Celsius">°C</button>
     <button type="button" id="unitF" aria-pressed="false" aria-label="Fahrenheit">°F</button>
+    <button type="button" id="themeBtn" aria-label="Theme" title="Theme: auto"></button>
   </div>
 
     <div class="grid-bg" aria-hidden="true"></div>
@@ -1031,8 +1062,7 @@
         heroCamBtn.disabled = true;
         showToast('Saving hero panel...', 0);
         try {
-            const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches &&
-                           document.documentElement.dataset.theme !== 'light';
+            const isDark = document.documentElement.dataset.theme === 'dark' || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light');
             const wx = document.documentElement.dataset.weather || 'sunny';
             const solidBg = isDark ? '#121c30' : (SOLID_WEATHER_BG[wx] || '#e3f3fe');
             const panelBg = isDark ? '#1a2742' : '#f6faff';
@@ -2318,6 +2348,25 @@
             statusDiv.textContent += ' (approximate, based on your internet connection)';
         }
     }
+
+    // ========== THEME TOGGLE (auto / light / dark) ==========
+    const themeBtn = document.getElementById('themeBtn');
+    const THEME_ICON = { auto: '🌓', light: '☀️', dark: '🌙' };
+    let themePref = 'auto';
+    try { const t = localStorage.getItem('themePref'); if (t === 'light' || t === 'dark') themePref = t; } catch (_) {}
+    function applyTheme() {
+        if (themePref === 'auto') delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = themePref;
+        themeBtn.textContent = THEME_ICON[themePref];
+        themeBtn.title = 'Theme: ' + themePref + ' (click to change)';
+        themeBtn.setAttribute('aria-label', 'Theme: ' + themePref);
+    }
+    themeBtn.addEventListener('click', () => {
+        themePref = themePref === 'auto' ? 'light' : themePref === 'light' ? 'dark' : 'auto';
+        try { localStorage.setItem('themePref', themePref); } catch (_) {}
+        applyTheme();
+    });
+    applyTheme();
 
     const saved = readLoc();
     if (saved) {
