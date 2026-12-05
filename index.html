@@ -1113,6 +1113,12 @@
                 logging: false,
                 onclone: clonedDoc => {
                     const clonedHero = clonedDoc.getElementById('titleRow');
+                    clonedDoc.querySelectorAll('.today-uv').forEach(el => {
+                        const r = '10px';
+                        const joined = el.parentElement && el.parentElement.classList.contains('joined');
+                        el.style.boxShadow = 'none';
+                        el.style.borderRadius = !joined ? r : (el.classList.contains('today-aqi') ? '0 ' + r + ' ' + r + ' 0' : r + ' 0 0 ' + r);
+                    });
                     if (clonedHero) {
                         clonedHero.classList.add('exporting');
                         clonedHero.style.background = solidBg;
@@ -1698,11 +1704,11 @@
     }).formatToParts(local).reduce((o, x) => (o[x.type] = x.value, o), {});
     metaDate.textContent = `${p.weekday} ${p.month} ${p.day} ${String(p.year).slice(-2)}`;
     metaTime.textContent = local.toLocaleTimeString('en-GB', {
-        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC'
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'UTC'
     });
     titleMeta.hidden = false;
 }
-    setInterval(renderMeta, 10000);
+    setInterval(renderMeta, 1000);
 
     async function loadForecast(loc) {
         if (forecastAbort) forecastAbort.abort();
