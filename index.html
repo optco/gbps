@@ -793,6 +793,23 @@
         .sky-info-r { top: 1.15rem; }
         .hol-short { display: none; }
         @media (max-width: 520px) { .hol-long { display: none; } .hol-short { display: inline; } }
+/* Rounded stat boxes above the sun arc */
+        .stat-strip { display: flex; gap: .4rem; margin: .1rem 0 .55rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .stat-strip::-webkit-scrollbar { display: none; }
+        .stat-strip:empty { display: none; }
+        .stat { flex: 1 0 auto; min-width: 0; display: grid; gap: .12rem; padding: .32rem .65rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgba(127,127,127,.12); white-space: nowrap; }
+        .stat-k { font: 600 .56rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+        .stat-k i, .stat-k .stat-emoji { margin-right: .3rem; }
+        .stat-emoji { display: inline-block; }
+        .stat-v { font-size: .82rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Stat boxes on phones: 3 on the first row, 2 wider ones below (no hidden scrolling) */
+        @media (max-width: 520px) {
+          .stat-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; overflow: visible; margin-bottom: .45rem; }
+          .stat { grid-column: span 2; padding: .3rem .5rem; overflow: hidden; }
+          .stat:nth-last-child(-n+2) { grid-column: span 3; }
+          .stat-k { font-size: .54rem; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
+          .stat-v { font-size: .76rem; overflow: hidden; text-overflow: ellipsis; }
+        }
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -843,6 +860,7 @@
         <div class="hero-panels">
             <div class="panel">
                 <div class="panel-head"><span class="hero-env" id="heroEnv"></span><span class="panel-note" id="skyNext"></span></div>
+                <div class="stat-strip" id="statStrip"></div>
                 <div class="sky-arc-wrap">
                     <svg class="sky-arc" viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax meet">
                         <defs>
@@ -868,7 +886,7 @@
 
                         <g id="skyLabels"></g>
                     </svg>
-                    <div class="sky-info sky-info-l" id="envInfo"></div><div class="sky-info sky-info-r" id="moonInfo"></div><div class="sky-info sky-info-c" id="windInfo"></div><div class="sky-info sky-info-l2" id="altInfo"></div><div class="sky-info sky-info-r2" id="holInfo"></div>
+                    <div class="sky-info sky-info-c" id="windInfo"></div>
                     <div class="head-wrap"><span id="headIcon" class="head-icon" aria-hidden="true"></span><div id="headTemp" class="head-temp tv" aria-live="polite"></div></div>
                 </div>
                 <div class="today-uv-row" id="uvRow"></div>
@@ -1693,7 +1711,7 @@
         renderMeta();
         currentPrayerTimes = null;
         const envBox = document.getElementById('heroEnv'); if (envBox) envBox.replaceChildren();
-        ['envInfo', 'moonInfo', 'windInfo', 'altInfo', 'holInfo'].forEach(id => { const e = document.getElementById(id); if (e) e.replaceChildren(); });
+        ['statStrip', 'windInfo'].forEach(id => { const e = document.getElementById(id); if (e) e.replaceChildren(); });
         setStatus('Loading...');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
@@ -1802,10 +1820,8 @@
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             document.getElementById('headIcon').textContent = iconFor(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             renderEnv(fc, loc);
-            renderSkyInfo(fc, loc);
             renderWind(fc);
-            renderAlt(fc);
-            renderHoliday(fc);
+            renderStats(fc, loc);
             loadPrayer(loc, fc);
             loadAqi(loc);
             onForecastLoaded(loc, fc);
@@ -1856,10 +1872,35 @@
         return node;
     }
 
-    function renderHoliday(fc) {
-        const box = document.getElementById('holInfo');
+            function renderStats(fc, loc) {
+        const box = document.getElementById('statStrip');
         if (!box) return;
         box.replaceChildren();
+        const cur = fc.current || {};
+        const fa = c => { const i = document.createElement('i'); i.className = 'fas ' + c; i.setAttribute('aria-hidden', 'true'); return i; };
+        const emo = (t, flip) => { const e = document.createElement('span'); e.className = 'stat-emoji'; e.textContent = t; if (flip) e.style.transform = 'scaleX(-1)'; return e; };
+        const add = (icon, label, value, tip) => {
+            const b = document.createElement('div'); b.className = 'stat'; if (tip) b.title = tip;
+            const k = document.createElement('div'); k.className = 'stat-k'; k.append(icon, label);
+            const v = document.createElement('div'); v.className = 'stat-v'; v.textContent = value;
+            b.append(k, v); box.append(b);
+        };
+
+        if (cur.surface_pressure != null) add(fa('fa-gauge'), 'Pressure', Math.round(cur.surface_pressure) + ' mb', 'Surface air pressure');
+        if (cur.relative_humidity_2m != null) add(fa('fa-droplet'), 'Humidity', Math.round(cur.relative_humidity_2m) + '%', 'Relative humidity');
+        if (fc.elevation != null && !isNaN(fc.elevation)) add(fa('fa-mountain'), 'Altitude', Math.round(fc.elevation).toLocaleString('en-US') + ' m', 'Elevation above sea level');
+
+        // Moon phase
+        const SYN = 29.530588853;
+        const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
+        const idx = Math.floor(age / SYN * 8 + 0.5) % 8;
+        const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
+        const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
+        const illum = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
+        const lat = fc.latitude != null ? fc.latitude : loc.latitude;
+        add(emo(icons[idx], lat < 0), 'Moon', names[idx] + ' · ' + illum + '%', names[idx] + ', ' + illum + '% lit');
+
+        // Next Islamic holiday
         let f;
         try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return; }
         if (!/islamic/.test(f.resolvedOptions().calendar)) return;
@@ -1879,26 +1920,10 @@
             const d = +parts.find(x => x.type === 'day').value;
             const h = HOL.find(x => x.m === m && x.d === d);
             if (!h) continue;
-            const mk = (cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; };
-            const when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : null;
-            const t = document.createElement('span');
-            t.title = 'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.';
-            t.append(h.n + ' ', mk('hol-long', when || 'in ' + i + ' days'), mk('hol-short', when || i + 'd'));
-            box.append(withIcon('fa-mosque', t));
+            add(fa('fa-mosque'), h.n, i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days',
+                'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.');
             return;
         }
-    }
-
-    function renderAlt(fc) {
-        const box = document.getElementById('altInfo');
-        if (!box) return;
-        box.replaceChildren();
-        const h = fc.elevation;
-        if (h == null || isNaN(h)) return;
-        const t = document.createElement('span');
-        t.textContent = Math.round(h).toLocaleString('en-US') + ' m';
-        t.title = 'Elevation above sea level';
-        box.append(withIcon('fa-mountain', t));
     }
 
     function renderWind(fc) {
@@ -1922,31 +1947,7 @@
         }
     }
 
-    function renderSkyInfo(fc, loc) {
-        const L = document.getElementById('envInfo'), R = document.getElementById('moonInfo');
-        if (!L || !R) return;
-        L.replaceChildren(); R.replaceChildren();
-        const cur = fc.current || {};
-        const el = (cls, text, tip) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; if (tip) e.title = tip; return e; };
-        if (cur.surface_pressure != null) L.append(withIcon('fa-gauge', el('', Math.round(cur.surface_pressure) + ' mb', 'Surface air pressure')));
-        if (cur.relative_humidity_2m != null) {
-            if (L.childNodes.length) L.append(el('sep', '·'));
-            L.append(withIcon('fa-droplet', el('', Math.round(cur.relative_humidity_2m) + '%', 'Relative humidity')));
-        }
-        const SYN = 29.530588853;
-        const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
-        const idx = Math.floor(age / SYN * 8 + 0.5) % 8;
-        const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-        const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
-        const illum = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
-        const lat = fc.latitude != null ? fc.latitude : loc.latitude;
-        const ico = el('moon-ico', icons[idx]);
-        if (lat < 0) ico.style.transform = 'scaleX(-1)';
-        R.title = names[idx] + ' · ' + illum + '% lit';
-        R.append(ico, el('moon-name', names[idx]), el('', illum + '%'));
-    }
-
-    // ========== AIR QUALITY PILL (US AQI, Open-Meteo) ==========
+        // ========== AIR QUALITY PILL (US AQI, Open-Meteo) ==========
     let aqiToken = 0;
     const aqiLevel = v =>
         v > 300 ? ['aqi-hazardous', 'Hazardous', 'Hazardous'] :
