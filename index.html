@@ -787,6 +787,7 @@
           :root[data-theme="dark"] .env-v.env-amber { color: #fbbf24; }
         
 #goBtn { padding: .85rem 1.05rem; line-height: 1; }
+.sky-info i { margin-right: .3rem; }
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -1840,6 +1841,14 @@
         );
     }
 
+    function withIcon(cls, node) {
+        const i = document.createElement('i');
+        i.className = 'fas ' + cls;
+        i.setAttribute('aria-hidden', 'true');
+        node.prepend(i);
+        return node;
+    }
+
     function renderWind(fc) {
         const box = document.getElementById('windInfo');
         if (!box) return;
@@ -1867,10 +1876,10 @@
         L.replaceChildren(); R.replaceChildren();
         const cur = fc.current || {};
         const el = (cls, text, tip) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; if (tip) e.title = tip; return e; };
-        if (cur.surface_pressure != null) L.append(el('', Math.round(cur.surface_pressure) + ' mb', 'Surface air pressure'));
+        if (cur.surface_pressure != null) L.append(withIcon('fa-gauge', el('', Math.round(cur.surface_pressure) + ' mb', 'Surface air pressure')));
         if (cur.relative_humidity_2m != null) {
             if (L.childNodes.length) L.append(el('sep', '·'));
-            L.append(el('', 'Hum ' + Math.round(cur.relative_humidity_2m) + '%', 'Relative humidity'));
+            L.append(withIcon('fa-droplet', el('', Math.round(cur.relative_humidity_2m) + '%', 'Relative humidity')));
         }
         const SYN = 29.530588853;
         const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
