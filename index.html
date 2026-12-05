@@ -788,6 +788,11 @@
         
 #goBtn { padding: .85rem 1.05rem; line-height: 1; }
 .sky-info i { margin-right: .3rem; }
+.sky-info-l2 { left: 0; top: 1.15rem; }
+.sky-info-r2 { right: 0; top: 0; }
+        .sky-info-r { top: 1.15rem; }
+        .hol-short { display: none; }
+        @media (max-width: 520px) { .hol-long { display: none; } .hol-short { display: inline; } }
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -863,7 +868,7 @@
 
                         <g id="skyLabels"></g>
                     </svg>
-                    <div class="sky-info sky-info-l" id="envInfo"></div><div class="sky-info sky-info-r" id="moonInfo"></div><div class="sky-info sky-info-c" id="windInfo"></div>
+                    <div class="sky-info sky-info-l" id="envInfo"></div><div class="sky-info sky-info-r" id="moonInfo"></div><div class="sky-info sky-info-c" id="windInfo"></div><div class="sky-info sky-info-l2" id="altInfo"></div><div class="sky-info sky-info-r2" id="holInfo"></div>
                     <div class="head-wrap"><span id="headIcon" class="head-icon" aria-hidden="true"></span><div id="headTemp" class="head-temp tv" aria-live="polite"></div></div>
                 </div>
                 <div class="today-uv-row" id="uvRow"></div>
@@ -1688,7 +1693,7 @@
         renderMeta();
         currentPrayerTimes = null;
         const envBox = document.getElementById('heroEnv'); if (envBox) envBox.replaceChildren();
-        ['envInfo', 'moonInfo', 'windInfo'].forEach(id => { const e = document.getElementById(id); if (e) e.replaceChildren(); });
+        ['envInfo', 'moonInfo', 'windInfo', 'altInfo', 'holInfo'].forEach(id => { const e = document.getElementById(id); if (e) e.replaceChildren(); });
         setStatus('Loading...');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
@@ -1799,6 +1804,8 @@
             renderEnv(fc, loc);
             renderSkyInfo(fc, loc);
             renderWind(fc);
+            renderAlt(fc);
+            renderHoliday(fc);
             loadPrayer(loc, fc);
             loadAqi(loc);
             onForecastLoaded(loc, fc);
@@ -1847,6 +1854,51 @@
         i.setAttribute('aria-hidden', 'true');
         node.prepend(i);
         return node;
+    }
+
+    function renderHoliday(fc) {
+        const box = document.getElementById('holInfo');
+        if (!box) return;
+        box.replaceChildren();
+        let f;
+        try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return; }
+        if (!/islamic/.test(f.resolvedOptions().calendar)) return;
+        // Edit this list to add/remove holidays: m = Hijri month, d = Hijri day
+        const HOL = [
+            { m: 1,  d: 1,  n: 'Islamic New Year' },
+            { m: 1,  d: 10, n: 'Ashura' },
+            { m: 9,  d: 1,  n: 'Ramadan' },
+            { m: 10, d: 1,  n: 'Eid ul-Fitr' },
+            { m: 12, d: 10, n: 'Eid ul-Adha' }
+        ];
+        const local = new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000);
+        const base = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
+        for (let i = 0; i <= 400; i++) {
+            const parts = f.formatToParts(new Date(base + i * 86400000 + 43200000));
+            const m = +parts.find(x => x.type === 'month').value;
+            const d = +parts.find(x => x.type === 'day').value;
+            const h = HOL.find(x => x.m === m && x.d === d);
+            if (!h) continue;
+            const mk = (cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; };
+            const when = i === 0 ? 'today' : i === 1 ? 'tomorrow' : null;
+            const t = document.createElement('span');
+            t.title = 'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.';
+            t.append(h.n + ' ', mk('hol-long', when || 'in ' + i + ' days'), mk('hol-short', when || i + 'd'));
+            box.append(withIcon('fa-mosque', t));
+            return;
+        }
+    }
+
+    function renderAlt(fc) {
+        const box = document.getElementById('altInfo');
+        if (!box) return;
+        box.replaceChildren();
+        const h = fc.elevation;
+        if (h == null || isNaN(h)) return;
+        const t = document.createElement('span');
+        t.textContent = Math.round(h).toLocaleString('en-US') + ' m';
+        t.title = 'Elevation above sea level';
+        box.append(withIcon('fa-mountain', t));
     }
 
     function renderWind(fc) {
