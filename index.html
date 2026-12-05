@@ -810,6 +810,19 @@
           .stat-k { font-size: .54rem; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
           .stat-v { font-size: .76rem; overflow: hidden; text-overflow: ellipsis; }
         }
+/* Today card: info boxes */
+        .today-meta { flex: 1 1 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; margin-top: .3rem; font-size: inherit; }
+        .tm { display: grid; gap: .12rem; min-width: 0; padding: .4rem .7rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); white-space: nowrap; overflow: hidden; }
+        .tm-k { font: 600 .6rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .75; overflow: hidden; text-overflow: ellipsis; }
+        .tm-k i { margin-right: .35rem; }
+        .tm-v { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+        @media (max-width: 520px) {
+          .today-meta { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); grid-auto-columns: auto; gap: .35rem; }
+          .tm { grid-column: span 2; padding: .35rem .5rem; }
+          .tm:nth-last-child(-n+2) { grid-column: span 3; }
+          .tm-k { font-size: .54rem; letter-spacing: .08em; }
+          .tm-v { font-size: .9rem; }
+        }
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -1773,11 +1786,11 @@
                                 <div class="today-range"><span class="hi"><span class="arr" aria-label="High">▲</span>${tv(max, true)}</span><span class="lo"><span class="arr" aria-label="Low">▼</span>${tv(min, true)}</span></div>
                             </div>
                             <div class="today-meta">
-                                ${cur.apparent_temperature != null ? `<div>🌡️ Feels like: ${tv(cur.apparent_temperature, true)}</div>` : ''}
-                                ${rain != null ? `<div>💧 Rain chance: ${rain}%</div>` : ''}
-                                ${wind != null ? `<div>💨 Max wind: ${Math.round(wind)} km/h</div>` : ''}
-                                ${sunrise ? `<div>🌅 Sunrise: ${sunrise.slice(11, 16)}</div>` : ''}
-                                ${sunset ? `<div>🌇 Sunset: ${sunset.slice(11, 16)}</div>` : ''}
+                                ${cur.apparent_temperature != null ? `<div class="tm"><div class="tm-k"><i class="fas fa-temperature-half" aria-hidden="true"></i>Feels like</div><div class="tm-v">${tv(cur.apparent_temperature, true)}</div></div>` : ''}
+                                ${rain != null ? `<div class="tm"><div class="tm-k"><i class="fas fa-cloud-rain" aria-hidden="true"></i>Rain chance</div><div class="tm-v">${rain}%</div></div>` : ''}
+                                ${wind != null ? `<div class="tm"><div class="tm-k"><i class="fas fa-wind" aria-hidden="true"></i>Max wind</div><div class="tm-v">${Math.round(wind)} km/h</div></div>` : ''}
+                                ${sunrise ? `<div class="tm"><div class="tm-k"><i class="fas fa-sun" aria-hidden="true"></i>Sunrise</div><div class="tm-v">${sunrise.slice(11, 16)}</div></div>` : ''}
+                                ${sunset ? `<div class="tm"><div class="tm-k"><i class="fas fa-moon" aria-hidden="true"></i>Sunset</div><div class="tm-v">${sunset.slice(11, 16)}</div></div>` : ''}
                             </div>
                         </div>
                         <div class="prayer" id="prayerBox"></div>`;
