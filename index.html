@@ -2378,6 +2378,12 @@
         autoLoadByIP();
     }
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
     layoutSky();
     window.addEventListener('resize', layoutSky);
     </script>
