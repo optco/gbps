@@ -1,6 +1,6 @@
 {
   "name": "Weather & Prayer",
-  "short_name": "14-Day Weather",
+  "short_name": "Weather",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
