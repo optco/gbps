@@ -1,65 +1,76 @@
+```markdown
 # 14-Day Weather Forecast & Prayer Times
 
-A high-performance, mobile-responsive web application that delivers 14-day weather forecasts, interactive map views, historical weather data, and localized Islamic prayer times. Built with vanilla JavaScript, modern CSS, and free, keyless APIs.
+A high-performance, mobile-responsive web application that delivers 14-day weather forecasts, interactive map views, historical weather data, and localized Islamic prayer times. It is built with HTML, CSS, and vanilla JavaScript and runs as a static site.
 
-Live Demo: [https://gbps.me/](https://gbps.me/)
+**Live demo:** [https://gbps.me/](https://gbps.me/)
 
 ## Features
 
-* **14-Day Forecast**: Daily high/low temperatures, weather conditions, wind speed, and precipitation probability.
-* **Hourly Graphs**: Visual temperature trends with precipitation overlays for the current day.
-* **Islamic Prayer Times**: Accurate daily prayer schedules (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with Hijri date support and Asr calculation method toggle (Standard/Hanafi), powered by the Aladhan API.
-* **Dynamic Sky Arc**: Visual representation of the sun's path and prayer time markers that update in real time.
-* **Interactive Map**: Leaflet.js integration allowing users to click anywhere on the globe to retrieve localized weather data.
-* **Historical Data**: View the last 10 days of weather or query historical archives (up to 30 years) with aggregated charts and data tables.
-* **Smart Geolocation**: Auto-detects user location via IP address on load, with an option to use precise browser GPS.
-* **Theming**: Dynamic background gradients that react to current weather conditions (sunny, cloudy, rain, storm, night) with full dark mode support.
-* **Unit Toggle**: Seamless switching between Celsius and Fahrenheit, persisted in local storage.
+- **14-day forecast:** Daily high and low temperatures, conditions, wind speed, and precipitation probability.
+- **Hourly charts:** Temperature trends and precipitation overlays for the selected day.
+- **Prayer times:** Daily Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times, Hijri date support, and Standard/Hanafi Asr calculation options.
+- **Dynamic sky arc:** A visual sun path with markers for relevant prayer times.
+- **Interactive map:** Click or search locations using Leaflet and OpenStreetMap to retrieve local weather data.
+- **Historical weather:** View recent observations and archive data from Open-Meteo.
+- **Location detection:** Use IP-based geolocation or precise browser GPS.
+- **Weather themes:** Background gradients that adapt to sunny, cloudy, rainy, stormy, and nighttime conditions.
+- **Unit preferences:** Switch between Celsius and Fahrenheit; preferences are saved in local storage.
 
 ## Tech Stack
 
-* **Frontend**: HTML5, CSS3 (Custom Properties, Glassmorphism, CSS Grid/Flexbox), Vanilla JavaScript (ES6+).
-* **Mapping**: Leaflet.js + OpenStreetMap tiles.
-* **Data Sources**:
-  * [Open-Meteo API](https://open-meteo.com/) (Weather forecast and historical data).
-  * [Aladhan API](https://aladhan.com/prayer-times-api) (Prayer times and Hijri calendar).
-  * [BigDataCloud / IpWho](https://www.bigdatacloud.com/) (Reverse geocoding and IP-based location detection).
-* **Icons**: FontAwesome (via Kit) and native Unicode emoji.
+- **Frontend:** HTML5, CSS3, and vanilla JavaScript (ES6+)
+- **Mapping:** [Leaflet.js](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/) tiles
+- **Weather data:** [Open-Meteo API](https://open-meteo.com/)
+- **Prayer times:** [Aladhan API](https://aladhan.com/prayer-times-api)
+- **Location data:** BigDataCloud and IpWho
+- **Icons:** Font Awesome and Unicode emoji
 
 ## Local Development
 
-This is a static application. No build step or backend server is required.
+The application is static and does not require a build step or backend server.
 
 1. Clone the repository:
-```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   cd your-repo-name
-```
-2. Open `index.html` directly in your browser, or serve it locally to avoid CORS restrictions with certain browser APIs:
-```bash
-   # Using Python 3
-   python -m http.server 8000
-   
-   # Using Node.js (npx)
+
+   ```bash
+   git clone https://github.com/optco/test.git
+   cd test
+   ```
+
+2. Start a local HTTP server:
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+   Alternatively, with Node.js:
+
+   ```bash
    npx serve
-```
-3. Navigate to `http://localhost:8000` (or the port specified).
+   ```
 
-## Architecture & Blind Spots to Consider
+3. Open `http://localhost:8000` in your browser, or use the URL printed by `npx serve`.
 
-If you plan to maintain or scale this project, be aware of the following technical realities:
+Serving over HTTP or HTTPS is recommended for location and browser API features. Opening `index.html` directly may prevent some APIs or browser features from working due to security restrictions.
 
-1. **IP Geolocation Accuracy**: The auto-load feature relies on IP-based geolocation, which can be inaccurate (often resolving to the ISP's hub rather than the user's actual city). The UI correctly labels this as "approximate," but users may still be confused if the weather does not match their immediate surroundings.
-2. **API Rate Limits**: While Open-Meteo and Aladhan are currently free and keyless, they are subject to fair-use policies. A sudden spike in traffic could result in temporary throttling. Consider implementing a lightweight caching layer (e.g., Cloudflare Worker or localStorage caching with a 15-minute TTL) if traffic grows.
-3. **Historical Data Lag**: The Open-Meteo archive API typically lags by about 2 days. The code accounts for this by capping the maximum selectable date, but this is a hard dependency you cannot control.
-4. **Third-Party Scripts**: The file includes an external script (`https://itesteye.com/load.js`) at the bottom of the body that loads the footer, you should add your own or remove it entirely.
+## Data and Privacy
+
+- Weather and prayer-time requests are sent to third-party APIs.
+- IP-based location detection estimates location and may not be accurate.
+- Browser GPS requires location permission and is optional.
+- No API keys are stored in this repository.
+- Preferences such as temperature units are stored in the browser's local storage.
+
+## Operational Considerations
+
+- IP geolocation may resolve to an ISP hub rather than the user's exact city. If available, the interface allows switching to browser GPS.
+- Open-Meteo and Aladhan are external services that may apply fair-use limits or become temporarily unavailable.
+- Historical weather availability and archive data may lag behind the current date.
+- Third-party scripts and font assets require an internet connection.
 
 ## Author
 
 **Muhammad Tanvir Akhtar (Tanvir)**  
 Registered Optometrist & Developer  
-South Africa  
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+South Africa
+```
