@@ -1,7 +1,7 @@
 (function() {
   // 1. Load external scripts
   const scriptsToLoad = [
-    'https://itesteye.com/footer.js'
+    '/footer.js'
   ];
 
   scriptsToLoad.forEach(function(url) {
