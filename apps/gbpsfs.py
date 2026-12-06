@@ -1,5 +1,5 @@
 """
-File Sorter
+gbps File Sorter
 -----------
 Save this file in any folder (e.g. your Desktop) and run it.
 It sorts the files sitting next to it into category folders
