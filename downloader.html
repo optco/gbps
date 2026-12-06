@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="icon" type="image/x-icon" href="https://akhtar.co.za/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://akhtar.co.za/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://akhtar.co.za/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://akhtar.co.za/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="https://akhtar.co.za/favicons/site.webmanifest">
+<!-- Primary SEO -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Basic SEO -->
+<title>ITE Image Downloader - Free Windows Tool to Download All Images From a Web Page</title>
+<meta name="description" content="Free Windows app that saves every image from any web page. Paste a page address, click Download, and get all the photos in full size. Works on Windows 10 and 11.">
+<meta name="keywords" content="image downloader, download all images from website, bulk image downloader, photo downloader for Windows, save images from web page">
+<meta name="author" content="iTestEye.com">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://itesteye.com/downloader.html">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn previews) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iTestEye.com">
+<meta property="og:title" content="iTestEye.com Image Downloader - Free for Windows">
+<meta property="og:description" content="Paste any web page address and save every image on it in one click.">
+<meta property="og:url" content="https://itesteye.com/download.html">
+<meta property="og:image" content="https://itesteye.com/image-downloader-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_ZA">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iTestEye.com Image Downloader - Free for Windows">
+<meta name="twitter:description" content="Paste any web page address and save every image on it in one click.">
+<meta name="twitter:image" content="https://itesteye.com/image-downloader-preview.png">
+
+<!-- Structured data: the app, read by Google and AI assistants -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iTestEye.com Image Downloader",
+  "description": "A free Windows app that downloads every image from a web page. Paste the page address, click Download, and the images are saved in full size to your Downloads folder.",
+  "url": "https://itesteye.com/downloader.html",
+  "downloadUrl": "https://itesteye.com/iteid.zip",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ZAR" },
+  "featureList": [
+    "Download all images from any web page",
+    "Saves full-size photos from gallery pages",
+    "Skips logos, icons and thumbnails",
+    "Simple window: paste a URL and click Download"
+  ],
+  "publisher": { "@type": "Organization", "name": "iTestEye.com", "url": "https://itesteye.com/" }
+}
+</script>
+
+<!-- Structured data: the FAQ on the page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the installer a .bat and not an .exe?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Windows Smart App Control blocks unsigned .exe programs with no way to override it. A script installer is not blocked." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the ITE Image Downloader installer change on my PC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It installs Python 3.12 only if you do not already have it, copies the app to C:\\Program Files\\ITE Image Downloader, and adds shortcuts to your Desktop and Start menu." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall ITE Image Downloader?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Delete the Desktop shortcut and the ITE Image Downloader folder in C:\\Program Files." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ITE Image Downloader work on Mac or phones?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is for Windows PCs only." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ <link rel="stylesheet" href="bg.css">
+<style>
+:root{
+  --ink:#071a2b; --deep:#0c3b4a; --lagoon:#14524f;
+  --text:#14212b; --muted:#4a5a66; --amber:#f5a02e; --amber-hi:#ffc56b; --aqua:#2fb6b0;
+  --glass:rgba(12,59,74,.05); --edge:rgba(12,59,74,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:#fff;
+}
+main{max-width:720px; margin:0 auto; padding:48px 20px 64px; display:flex; flex-direction:column; gap:22px; text-align:center}
+.glass{
+  background:var(--glass); border:1px solid var(--edge); border-radius:22px;
+  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(12,59,74,.10);
+  padding:28px 26px;
+}
+.hero{border-radius:32px; padding:40px 26px 34px}
+h1{margin:0 0 10px; font-size:clamp(1.9rem,5.5vw,2.6rem); line-height:1.15; font-weight:700; letter-spacing:-.02em}
+h2{margin:0 0 18px; font-size:1.35rem; font-weight:650}
+p{margin:0}
+.lead{color:var(--muted); max-width:46ch; margin:0 auto 26px; font-size:1.05rem}
+
+/* the one memorable thing: an iris that comes into focus */
+.iris{
+  width:132px; height:132px; border-radius:50%; margin:0 auto 24px; position:relative;
+  background:
+    radial-gradient(circle at 50% 50%, #04101a 0 17%, transparent 18%),
+    radial-gradient(circle at 50% 50%, rgba(255,190,90,.9) 0 24%, transparent 42%),
+    repeating-conic-gradient(from 0deg,#1f8a96 0 6deg,#2fb6b0 6deg 12deg,#145f7a 12deg 18deg);
+  box-shadow:0 0 0 6px rgba(12,59,74,.07),0 0 0 7px rgba(12,59,74,.16),0 18px 50px rgba(47,182,176,.38);
+  animation:focus 1s ease-out both;
+}
+.iris::after{content:"";position:absolute;top:24px;left:30px;width:30px;height:18px;border-radius:50%;
+  background:rgba(255,255,255,.55);filter:blur(2px);transform:rotate(-25deg)}
+@keyframes focus{from{transform:scale(.86);filter:blur(7px);opacity:.4}to{transform:none;filter:none;opacity:1}}
+
+.btn{
+  display:inline-flex; align-items:center; gap:12px; padding:16px 34px; border-radius:999px;
+  background:linear-gradient(180deg,var(--amber-hi),var(--amber)); color:#2a1800;
+  font-weight:650; font-size:1.08rem; text-decoration:none;
+  box-shadow:0 10px 28px rgba(245,160,46,.38), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .15s, box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 14px 34px rgba(245,160,46,.5), inset 0 1px 0 rgba(255,255,255,.6)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #0c3b4a; outline-offset:3px; border-radius:12px}
+.meta{margin-top:16px; color:var(--muted); font-size:.92rem}
+
+ol{list-style:none; counter-reset:s; margin:0; padding:0; display:flex; flex-direction:column; gap:20px; text-align:left}
+ol>li{counter-increment:s; display:grid; grid-template-columns:42px 1fr; gap:16px; align-items:start}
+ol>li::before{
+  content:counter(s); width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
+  font-weight:700; background:rgba(12,59,74,.08); border:1px solid var(--edge);
+}
+li strong{display:block; font-size:1.05rem; margin-bottom:2px}
+li span.d{color:var(--muted)}
+code{background:rgba(12,59,74,.09); padding:2px 8px; border-radius:8px; font:.9em Consolas,"Cascadia Mono",monospace; color:#7a3e00; word-break:break-all}
+
+.menu{margin-top:12px; max-width:280px; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--edge); font-size:.95rem}
+.menu div{padding:9px 14px; display:flex; align-items:center; gap:10px; color:var(--muted)}
+.menu .hit{background:rgba(245,160,46,.22); color:var(--text); font-weight:600; box-shadow:inset 3px 0 0 var(--amber)}
+.menu .hit i{color:#b36b00}
+
+.warn{text-align:left; border-color:rgba(245,160,46,.4)}
+.warn h2 i{color:#b36b00; margin-right:8px}
+.warn p+p{margin-top:10px}
+.warn .d, .faq .d{color:var(--muted)}
+
+.faq{text-align:left; padding:10px 26px}
+details{border-bottom:1px solid var(--edge); padding:14px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\f078"; font-family:"Font Awesome 6 Free"; font-weight:900; font-size:.8rem; color:var(--muted); transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{margin-top:8px; color:var(--muted)}
+footer{color:var(--muted); font-size:.88rem}
+
+.topbar{display:flex; justify-content:flex-end}
+.about-btn{font:inherit; font-weight:600; color:var(--text); background:var(--glass); border:1px solid var(--edge); border-radius:999px; padding:8px 18px; cursor:pointer; display:inline-flex; align-items:center; gap:8px}
+.about-btn:hover{background:rgba(12,59,74,.1)}
+dialog{border:1px solid var(--edge); border-radius:22px; padding:30px 34px; width:min(380px,calc(100vw - 32px)); background:#fff; color:var(--text); text-align:center; box-shadow:0 24px 60px rgba(12,59,74,.28)}
+dialog::backdrop{background:rgba(12,59,74,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+dialog img{width:180px; max-width:100%; height:auto; margin-bottom:14px}
+dialog h2{margin:0 0 4px; font-size:1.2rem}
+dialog .meta{margin:0}
+dialog .links{display:flex; flex-direction:column; gap:6px; margin:16px 0 22px}
+dialog .links a{color:#0a66c2; font-weight:600; text-decoration:none}
+dialog .links a:hover{text-decoration:underline}
+dialog .btn{border:0; cursor:pointer; font-family:inherit; padding:11px 30px; font-size:1rem}
+
+@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} }
+@media (prefers-reduced-motion:reduce){ .iris{animation:none} .btn{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar"><button class="about-btn" type="button" id="aboutBtn"><i class="fa-solid fa-circle-info"></i> About</button></div>
+
+  <section class="glass hero">
+    <div class="iris" role="img" aria-label="Stylised eye"></div>
+    <h1>ITE Image Downloader</h1>
+    <p class="lead">Paste any web page address and save every image on it to your computer in one click.</p>
+    <a class="btn" href="apps/iteid.zip" download><i class="fa-solid fa-download"></i> Download for Windows</a>
+    <p class="meta"><i class="fa-brands fa-windows"></i> Windows 10 and 11 &nbsp;|&nbsp; Free &nbsp;|&nbsp; Needs a Windows PC</p>
+  </section>
+
+  <section class="glass" id="install">
+    <h2>Install in 5 steps</h2>
+    <ol>
+      <li><div><strong>Download the ZIP</strong><span class="d">Click the button above and save <code>iteid.zip</code>.</span></div></li>
+      <li><div><strong>Unzip it</strong><span class="d">Right-click the ZIP, choose <b>Extract All</b>, then <b>Extract</b>. Don't run the installer from inside the ZIP.</span></div></li>
+      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>iteid setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first. Click <b>Yes</b> when Windows asks for permission.</span>
+        <div class="menu" aria-hidden="true">
+          <div><i class="fa-regular fa-folder-open"></i> Open</div>
+          <div><i class="fa-regular fa-pen-to-square"></i> Edit</div>
+          <div class="hit"><i class="fa-solid fa-shield-halved"></i> Run as administrator</div>
+          <div><i class="fa-regular fa-clipboard"></i> Properties</div>
+        </div></div></li>
+      <li><div><strong>Wait for the installer</strong><span class="d">If your PC doesn't have Python, the installer adds it. This can take a few minutes. It's finished when the window says <b>All done</b>.</span></div></li>
+      <li><div><strong>Open the app</strong><span class="d">Double-click <b>ITE Image Downloader</b> on your Desktop, paste a page address, and click <b>Download</b>. Images are saved in <code>Downloads\iTestEye Images</code>.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="glass warn">
+    <h2><i class="fa-solid fa-triangle-exclamation"></i>If Windows shows a warning</h2>
+    <p class="d">Because the installer isn't digitally signed, Windows or your browser may ask you to confirm.</p>
+    <p><b>Browser:</b> choose <b>Keep</b> when it says the file isn't commonly downloaded.</p>
+    <p><b>Windows protected your PC:</b> click <b>More info</b>, then <b>Run anyway</b>.</p>
+  </section>
+
+  <section class="glass faq">
+    <details>
+      <summary>Why a .bat installer and not an .exe?</summary>
+      <p>Windows Smart App Control blocks unsigned .exe programs with no way to override it. A script installer isn't blocked.</p>
+    </details>
+    <details>
+      <summary>What does the installer change on my PC?</summary>
+      <p>It installs Python 3.12 only if you don't already have it, copies the app to <code>C:\Program Files\ITE Image Downloader</code>, and adds shortcuts to your Desktop and Start menu.</p>
+    </details>
+    <details>
+      <summary>How do I uninstall it?</summary>
+      <p>Delete the Desktop shortcut and the <code>ITE Image Downloader</code> folder in <code>C:\Program Files</code>.</p>
+    </details>
+    <details>
+      <summary>Does it work on Mac or phones?</summary>
+      <p>No. It's for Windows PCs only.</p>
+    </details>
+    <details>
+      <summary>Bonus app: Sort Files</summary>
+      <p>Once you have installed ITE Image Downloader you can save this file <a href="apps/sort_files.py"><code>sort_files.py</code></a> and save it in the folder you want to Sort files into folders according to category.</p>
+    </details>
+  </section>
+
+  <footer>Only download images you have the right to use. Photos on websites belong to their owners.</footer>
+</main>
+
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB8CAYAAABE1SrsAABVxElEQVR42u29eZgcV3X+/zn3VlV3z2gky7tl4w1sjGUWYwVrsUECB/JzgC/bDBAIgQcihTVgNmNL6mlpZJwQIAmrnQQSHAiZYXEwmM2J5EWbkcEJljEGDBgs79Y2M91dVfee3x9VM1qme2a0S6be52nL0vR0VVfdeu+57z3nPcKRB6G733DJmYZN25XagnTMO6rf6oAZHQTNTrAGdUcB4ESwqghdBjMT1QRDgQIFDld4QCT0+I0o20efYQCxW8B50tIQbBqm9vLhsVywMmBGl3DTfZ6BHg/okUV2RwpUhZ4BQ3+3R2THRa6um0oYPM369FS1epp6Tgc9HThJhBmoBJSnnDTmvnh3JH37AgX+cKGAsWOpqzH4IKKpKpuAB0F+I4bfiJPfOhPcT5L+ktrsbRNySEHQe0nIvb1CreZ3/1FQWzPPBzJbVZ8jKmeAPo2wdALlKeBS8Ck4l/2JgvfpmM+Wgp0LFDiCAjTGkKoxAQiYAKzN/wygMQhJ82GQX6ror0XkTpPqurQ6d/XYCLtq6O3Vw5WwDz+WqqqBVWYX6aK6skxQnmVF36TKPEROxAZHE3VkhJzG4BMPkoIKGftmr4yMCzYuUODJR9ojxJq/VEEUNMCEhiDKCDseBpc+gepDIqx2Kl8ibWygtqCxixTCfE9NfEHQLYm5apjxMsuiWUn29xunUp72VHHSI/AGjD0ZsQZrIU3BJYqIywg4J+MiLC5QoACaEbaSEbiqxYZCEGQra3Ue7x5Q+LJa7aex9VfULs2kkGs2hGy6wbVauf/hEnR3v2WgxwHQd/NJRsOXq8hrJAgvwYSQNAEP6kcu/IhEURBygQIFJmTsLLhGAUGMgIGwBD5B0+QmUf2al+RbLH7Bg2M46Q+SoHfowJn2U113igT+XWLMiyl1no93ENfdbpJFgQIFCuwf0h6RRKKKxVhoDv1Evf+BpubT1Gb/fpQjW+nfT2KCFqor7ajGvGLtCeJ5v4i8jrD0FASI6wmKQcTuh4kg16kUVDSfRbNlkBajtECBwx7ZYllyWhVEBYT9tr+k6hA8USVEgaT5O1X9qho+zpVzHs4CyJUBtQWOg5ymd3AJuqqGuweEgR5HdeWxJup8Az5dQlg6BoA0dvkiZG+IeWRG9KA+l0EEsBgrGJPt8hoLYrL7XQTmBQocGYGuKqjP0mN9nqHlnYK47AeQPdhqsj/36lAOAYIo45+k+TgmWO7joS9TW/AY3f2Wc7v1YG4kHjx2qqoZ/WLLVr/C2PBKSpVZNIdHrq+HPS0bGdkMEAU1BJEQliEIsx+lMTQGFZHNwGaUx1V1C4ZB0DpInBF6gQIFDlN+FkQjlAqqnSLmaESPQeVohOmUOyEoZe9NE0jq4FKf7VTp3iYPZFwkBkod0Kxv8C5ZwdJ514/hsiOeoHfSmsvLV5/WFKmKCd5CEEFcT4Fgz+WK/OKJydJojIW4gaq7B+9vFdiIyBaQhgjbHLIZbzbjhh5n5vzN9IgrRn6BAkcaWavQu+oYbHgMytE2tNPV+WmIKeH9NIVnIuZisfZsonKWguvyAHskCNxzWSQlqgSkMerTL5ZUa40l837LQdKmDyxB9/dbevKd0BXrXmO8/xiVKafTHPJ41T3QmDPtxwQBQZhFxi5NEO5XuF5Fvwv2QbS5eXQXdqJo/sE7LCeVC32jQIHDHQ82lM33+YmzKlSo/vgkouQovDtRxLxU4BWonkIQhJgQXALepTn3TY5/VB1GhFKnoT74G2/MB7ly9tfGcNwRRdCZqJ5y1fpjRLlKjF0ICmnqQM0kZzGHqicqh9gQ6ts3Az9X5abIuS82Se9v7cWxMuDBLuGkCxRWwcz5ysAAnLtRs6ohyBLaCxQocISEz9n2fm+vcPdMobsbNq4SmA8z7pC2vjwLN4TRKcnpieUt4vlj0LOpdE0lTSBtJmSy6sRErfn+VhBYENS7a1W4gisufHyU644Ygs5nlXDxqvPTjsrnJao8j8bQiEQhk7oYIp4gsgQR1Ad/qvDfFj+QLpm3ZiwhVw30Qi8F+RYo8AdP4gj00qrYxK5Y/SLveYWIvIjK1GeQxJA0HaJmUlr1CIeVO9G4fnswXP+rpG/+Tw5UJL2fCbpqkJpHwaxY82fY8t+BnkTa8GDMpL+8DcBGaHP4dsH9sw+D73J5npc4WpKJFkRcoECBSRF3Nee6kc295evOMPgXKrxNKlNmEzezzJDJBpF4T1A2IA/iGh/wV879CgJo1cD+q0LcfwRdrZqRGcv0rb0SY6uICUljN6HWrJrlJ9vIoAo++YlP9WNEwQ+44sLHs8/vj7gbdzhU9xQoUOAIRX+/ZfOZZoelxJqjsVxijFyOsecjBly8c5rueLzlCCKL+gTvan7xnBW7c+HhQdAjJ1Td0CFRulTC8oeJG6DeIxPkJKo6rLXYCOL6fQif9BX+hffPre8aMRfpcAUKFNhfAeVupmwfX1MxDftmvL+MqPw0XDzighlMwF8eMYaojCaNv9E4WEZt1vD+ImnZL1+0Jp7qmqMl0GulPOXVNIZ0l+qf9nCEZUva3K5Ov6QldxUfvmhT/sWz35VCxihQoMCBUj9245m/XX+iNN0HxNhFhKUpNOtu4sK5vCq53CnaGPy6prKQ2twn9ke+9L71E+nut9TE89Fbp0vIv0lpyquJh9O8Qk/GlzQEShWrSfNmSfl/unTOu/jwRZvo77ejF6wg5wIFChxI7Mwz/f2WD134kC6Z+wFJk5dr0vwfShWLSJ7F0f5DEIF4OJXSlFdLyL/x0VunUxNPd/8+2VXs/S9Xq4bPvstTXTdVjL1OosrLssITtRNEzo4gMninaFrVuHGZ9l58D939lu5zhXe9q5AyChQocPAxMKBZRD0/0N4X3MfFb7teNBkGXoANDWg6TlAroIJLnUQd5+D0XC5+23f47EsaVKuGm2/eq2BzbyUOAZSqGgnWXS+lysuIh/NS7XE/MiGqhMTD93gv72fpnBuzmUttUd1XoECBwwY7c1Lf+pcYTT9NqfNpxPUECMeROwA8UYfRZv0GTWe/Ipc5hL0wWtoLiUOzpq3VuyIJ1lwtYellJHWfOxAxbuRc6Qq12fxaKfQvYumcG6lWTdYnrCDnAgUKHEboyZuBVNWw+MLvh9gXa3P4eipdIVll8zixqxiSupew9DIJ1lxN9a6I7n6TWScf0AhaJU8/8aZ222VUuj5O0nB4N05loGb+dFEnGtf/QY8LPsiiWcnBNBwpUKBAgb3GCFddsyGUR5tXS7nrMuqDeQOANrynqhjrCcuW+vb3++pFn0DV5L8z6Uh6zyLoKhYRb2u3vpLKlBUkjWQCcvYgYEOIB5fq4tnv5ab7fJaCUpBzgQIFjgDUxFNVw033eV087/00h5YQRiOqRWseExG8MySNhMqUFbZ26ysR8VT3bN9v8hF05gKlrLj9PIOuRsxUXDJOnrMqGDBG8en7/eK5f09/v6X7yGl5XqBAgQK7cGAvlpqkZsX6dyPmk3hnMnfStpG0x4YG9ds8Mo8rn3fXKJfuV4KuVg0df9wpsdwkYeV5Wfn2OORsjKJG8f6dfsnsa/bkpMaRVybxjXY7huqR4VhXeIgcGQ/oYTNeirFy6CSPrAjF9K1biDWfw3vwXsZVEoKy0aR+u0Z6CcM/HJpsEcvkBlyuwdjlqz+l5SnvojnUnpwz1ycII/HNxjupzvtskaVRoECBJxVyTjPLb30nQeXTuDgrVhmPpEudRhqDn3ZL5r17sntwExN0bqVnlq1+HUH4ZVQV9abN7yoijrAc0Kwv8Uvm9FG9K6I2M9mn6PCaDWH4WPIMJehCmr5tlosak8bJz6jNfSI/93JQip6JCUO8Hp4RR5JAEARWwgebV1zwy/1Zx19gf0ZNK8tBUJ6FNYc+0FBj0u1b7uHqP368uDGH7CYI1Y0htfNi07f2SkodfTRH6kDacaPxiAhp8ga/dN5XJ2NTGkwick65esOpeL8MY4UkVqQdsYsj6gi0MfT3umROHwuvCamdF+/rUoJHOdbBPxOaC4iNQ5xt8fWVMBAb+lc5+C+AyJafkjq9EeHorH/ZYdiA0JqEjqmh2771OuDN0B1ALS4egMNI1hBRSqVTfFi5mebwXrRm26/ahicMjO2a0u3gG3nX+0LuOPj3QamRUF0Z+MVzVkjf2hOk1PlumsMpaNAyGPYewkgIWMbVG9Zw+az7J4qkJx5o1ZWBJPFllDrOIm22r0tXVcJSQH3wO/r02R9AVbhm4f4zsRYsYrJO32LM2Ff+7373JYZM8HuH+pWf1yF96J8kRDrRa18n6Ow+BYd0vJA/B1p0Oz4cRh298x2qoknjMhqD3yEsBW3LwgVL2nSUOs6SJL4sM4IbH2bcEL4mPgiC2RKW3kl90NG+NNxjQ9F4+De+I3j7qN68PzcyVDXr7Ivu6PK7yyv791YXceefH36v7LyEIgraJ/LMPRXGe7GP11jzKrFDOV5GxnOBw2fcAdQWpD71CzWp30cQCVlqR8s1M/VBJ2HpnUEQzM6i5/abz8E4cwMIeOwns6hBPdpKAM86J6Ie9WYhH3je76iqQYo85wIHCR+8rSuYHp437nucSJrGv6F20aZ9zygqUGA3kq5WDbWLNmnf6veIT27IDJZ8i0IWkbzbuM259Y8YR3xtHUFXqwYRNX2r30EQzSKJFW0XbYuj1KGo9lKd80Oq1YBaMfgLHCRZAwimRs/03t/i1d/mvWv1utVbbjVG/gyARXcExcUrsF9Rqyn9alk87zvqdAVhSaDNhrJiSGIliGaZvtXvGCX4SRG0atbP6/L1x+Dlstxiow3hqicsBzSG7vBJ8JnMBBu/z0vJAgX2HHZinV8Knb/AAQsX2NirVNWoa/4DjeHbCUtB+0pDFDHg5TIuX38M9LbMsx87YLNKGW86/NuIKqeTxq4NkStiBRcPi0iV2qzHmDkgh12KWCbYexCfTx57+pr0gfbu8/Pz0mJS2+cH5HDR+XVvx8IejBexxXg5/KJon3Hggse8+MtJ40HESptNQ0MaO6LK6abDv42aeHrH7vHtutSrqqEXR3D7UxD3hixjw7s2AolgQzSuX+eXzvsu3Qemq+1OSFESwKEtZyXNdrbNjp8FRnC+TBCZvInAnopL4GImtSljAsEEsseLB5+WCEpgiIoR/iRBEMnkGo/uFfkbgghtNgqZ5nBET4+ju9+y5OJV2rfm3yQovRPfjhZ9ltlheAPLb/8Ki/k97Jp2t+tNnpk71fWt+VPKU59JY1sKErQkQxsqSX2TWlMFYKDnAEbO1gDHMWV6SHM4xNiWagthBX38gcoovbpGAuGvSJpHZQ0C9qBUVwRQB3IKIuGEJO3cZpzbjGi4h9FwStIIUR4CYEajiIyO7EDek8YPA01EzH7PuBDjSWMjRrYX1/owxUCPBxVNVvWJyiuwwUl41yJCFEtSTylPfaZpbPtTL/J5+tW0iaCrhh5xfOzOTm0MvVnSmPadUbwSlQyNZAVXznn4gO2K9/YqtRoEbpBU/1WHnjiNZtNjWmiJihLUJTBy78hM0Uz97zo67Us0Ti1JSaE++ccsiGxodXjIudsJS2cSN9q1Y1eMFePcJzqD9DPN1EyVVJM9eqS3PhCUjjp221aARbPSYoQfibysijGC1+1izBsqxHc5G5Wou/0buHSUYHirqW97NK8iLDbkD8fRkNkyL3iI5WtrhOVraQ46ENsyEkxjVPXNfOzO6+iRIagayKTinQi6lsWq9fqLtNJ1Ic1B3/oDcQQVS337Hb5D+rNj9O5Vt4BJRLHZZ14+a6uH5ZP5lV2YsbYgHSaPTPcCDcAsX5OCjJyLjLkR+df2+M1bP3LxZtAte/PQNHb5zAJHHETylCrxNg4eHKzNfrS4KH/I4yH3Ig06v2Yag28nKp1PEreqJbGkDS/lrgtNfehFDr41wsW7SxwewIt/q/jUt9Frs2R/ayHlC7x/7hOHvRGSqtDbu+d64IMzLNcsTOlbO7n3e2NRFd7z3Yijq8keH6+3t2iS+2QJnyIfZONulYVVB0b6q9X2vfCmwIFkaJ9z42b61v4zmM+M8udYqQN86r34twLfYqfkhJyg83r+ZavOEuRS0sS0iRIcQTmgMXynT/V6qmrYeBAGSX+/5d4TjkcpQ9B+wDdSQ7D1YWovH94tCt/zc+zuz2Sb5Wsm936jGcEu3OD3KpOlVpv4PdWqYeZMgW7YuEp4sEu45AIPA7CxW/P884P70I6c08bjhBldwh35v5+0XZn5qObn9YdVtOTysVBVT21BUbC1b9Od0D1g6M7H/IwuYVM+tgaA/sPYX34jiqr4K9f+l6nUFxJ1PJuk3iqKNqQJglyqy1adxdL5vxjh5Iyg+wcMPTgj4WuxQdB211FVQD3CN6hdtIlrNGSRJAfu3uTa9i+ecqxB/xVjLsBrI3eMGqv6dJRDn5o3Ad990pjIqAoDA6Yt0V075r2WjRv1gKY7qgo9A4ZzJ0m+oyS+F+dVrRrobf2zAYSqKqybXH6zIFSrhiemmjxnv91yhiPDUVCF6iRTkw7EJDnuNdz52HvW5mkHKZP1BhzAMdD2nmbWnxvRPT/OAUZWxh1w1dwHtG/1f4n6Z9IulUw92CAwTl/roW+EkwMQ6O7Obp6Yl2NDyCQOs9tDqQQlS7O+yRu+AMBCUhYdwC/Ym2vbGho0Pp5S5RiadVpncSiEZay68hFvPF2tGmq92WDLogMHULl63SlJ0z9VDRVVTsEwRbz+EmHYqDyaiPyU3Rta7i/70pEMGBl7TnEzPQsbHqWqT0VI8xXeJvH6mLXu9/EVz7+39XecxDK9VvM7a3Itn9G+DcO77T60kaGI889rPkmW0TkpHUoC2o+TjY6seEVHSfnj/ZVg22kzNXDHYqRDHWchcr/Aw+J9s9M3N27tkS1jA7v8+hxq9OKoqais+6wk9bcRlmeQxi0cEfPOK969HOjLOFkI6P5Pi4gLl60+38EZeAetDEVHkkRE1rN4zgOHwG8jxaWKataktlUE7VJz2Po+70lkWutxUIN331iyJ0z9E7CvVWOe2UzdVKxMzaQp7cQEoqTDqCROtG6uun0LLt0I/ps+Tb5PbcFj1Go+z2/fe427v98i+T5DdWVgg8rzPfpKgQubTk/E2i7wZYKgPJpW5n2smHrqzZBZvvYJEf7XiX6LLf67fOyi7aOTRne/ZWD3/Pl89dOv1t5z2/9T7GkYacJuEZt6gTBNSZ8mqLT3nMm8YjDyArN87RBiKtAiu0KMkqrFuIf90+d9jR5xo0HC4TZORJSrbjnbuOAViA5OUCWZ+qT579QWDO63leUHr+8yR53wRrwG7QuAxOO15J1+l9q8e9paa/b3Z/tYeQgQXr3+3DRO3yRGLqJhjvOBn45IGSUgDMukcaJCXY2k24OOLWb5mgdU9Fb18lV++vu7R8fq4bA/lkldhivnPEzf2jXAq/N7sDt/Sa5cnBEuW31+IvITuvttwCVnGgZwqZFXSVg+lqTRps+gEdIY8f4zeTSl1A7mF2Uk+V9o6SGiesCKAw5W1JxNeI7lNz8FKb3aoO9VY09DDNggqxkakZ+y/1fEdmAExEzD2hMx9hxc8moT2O2y4kf/4uL4GmpyDzXYq07qI4P88h8ew5SpLzPqrlArTxWsweaVrN5lK5g02WGCKSbCmCg/rxnq3XnGpW9gqmzWvrX/qgn/Sm3O/zHQ47hmQ8iiWclOgzW7yxtXhRqW3kt56sXUtynG7np/8yQjQXJDsHF4JyPoVwCvyP6hzSqsVIKkeScP/uL6MauRwwU9AwZwoZQ7nfHLYaTISVp/71IHwONUq1/PJup9HKeACY59Iyb47I59rxbXMgghiR8htCuBrM5izOetDOhZkPLuG0uccPQlovp253mJBGGAzRtz+HRHVWgaK8aEiAmzhtT2aIjOFJ9cLEY/xLNPucOft3o5j229iR5pTsYU/yBE0QpVY0T/3qfNV4MZW9AmIrjEE5aPTZP6q4CfcMmZxrDpBke1PwKZRRBmC8FWMAaUTc7PWL3TMrfA/tLyajVPdWVg+ta8TUzpVlOe8kmMPQ3vs0EZD3vS2ONSxaWj3pN4l/09jZW47kmaWZmMMV0aRe81ob3d9K3+MNds6KAmnu5+u0cPY484arfMk65p3zHlji9ig7NQNfhUSRo7zkldPkHmc6j63c4rbwlkzXQpVd5nQn4kV//o01RvOZdFs5L8wZeWUVhWOJr92e41ucgzf7X9HB091uGMr73WUa2apPGbjeLd16hMBe+T1tdFFZciyJuo1fbPhlqt5hH7WkwIPtXW11IdYQkV/W8WX3gn3f2W1+4Uzapm+wG1BWlQXTlLTjz2OlPq+LZEpT9FNdsHSxo+G2OJ7jLGRsaWS5Skmb3HOVANsNGFpqPr23LSsf9O35rnUluQHvJekiJKrebTs+asQ2UTxrQX4YIQkFlU+yM23eAyYohOPlPUn0PcoE106glCVOSr9J7ehMIsfP+Ss3iqt55qgtJXCcr/JMaeRn2by7rAaN7nTDJTf5F8JZGvJkb+PvIekWx2Vg/NIYfQRWXa1eaR5BssW/UMBvJS1ElOGmbZ6teZqHKDBOGF1Le7vCKTnVYyZqfz2UkMa3Ne3pN3JQkkmvJOUyp/xyy/7e255KFHTJPfQytxZGmgtZ7Yqf/+6Kq3peeDgHeI6gtKy9edsct+wp6iu99Sq/mw77bngH8mPgXTgvBVFSOG5lBDUr0BVDj3uJ2EkFyiqdW8qa15l69M/Y5E5W6aQylxY2e/61Zjnl3HFjuaXYxE2M2hVKLKawzBjWb5LW8ZnZQO6dhSYWOvquh/EES0saswxA1E/TlEJ59JreYDACvmbA2jU0lih7QyRhJFLKp6w6imUliK7j9yvuqWs40PvkHUMZPmsENUELH7fgCxeK8Mb0spdbzExHzX1FZ3p9V5P6JbLQNt9LmRhpjL1vwZgf0iqhFJPUVkP/k/5BLa0BMJYfl0pPRZ27durpPoMkQe5ZoNIZPa9TtMYb3NumVsNFRX7r9ofOZ8pQcPopy0yQGCk5uIh39OqfMZxI1WKVyZtmmDrkTTbuBvGcgkkj0+/rlYwKUEr5aodHSb42URo40MceMBP/24b2SS1c4yQ8Yd0rfm77DR+1GFxmCCSMi+qpQZaQc0tqeIPYGo61qzYu3J/so5ffnSjkOyeVhFqNW8rnjJ9SLygTbnIKSJIyyfan18toN7gjw+fjaVTkMax2MuuKpirKUx9ChBen/BqvtxRq2JZ/ntTzG4/yIqn0MynCJqGXeUaib6KVn3dNmxfTvOgA2J6ylh6TQv8TdZtvaPWSo/a7lhVNVM1rh6/Uw8f4eYiDRx7clZFc2d1nbdLBqJ+u04PB2SND0CWu56o4nr5/jq6rewaNZdk2kHdLjeWOujrUltzoHVPWs1n2v3m3T52u+L13Nabj6NrIBtaEj8y6iu/AQb5+/5pJFtTMZU75oiuvUF+RzbjugM6lAjX+avz27yhJrsvSpUV1l65zvpW/0xCcvvJ2lm5ycSTnB8zZz8NBvzygSGVBKgzpM0DWFluVm+OvUiV2dB0SHc9PVmE82hh7DBibh0930zQXCUOiMdip8NfCvgfWsqij5X0jbyhoij1BFoY/BGnjr996BC70HeIHzyLVGzbI25P+mSwaEvEnSeQ1z3mTGVjDNA8YhYbCjZBp2CS8EnCuKyLIe2gzYgaXiiysni6p/Xv7ntpQz3DlHbLaKooVTVSLzmg3ROO4nh7e0jZ803ZksVS1iymGCUD3ApJE1IG36XqHns+Mr+vbHdEXXMEvie1lb/BdV5/031WxGUNP/uOk6vN5hc6DVRu6jclnQvMoFUBVEQopjmH9sVq3+NtzbTdPYHjBHvm2kpupPLZ20FFTZlUXAgep2L64sIoko+FsZWqrkE1D+LoHwRS2TVuCuoVuhdZYGUcOs8bPkC4rpHsS2HqwikiYtK0ZeasIMvqgi1BamRW99KueM9uMTnxD9e673s+hlrCCKLSLZp6NJM51Y17YlaDN4rSQNsWOWqNXdyhXzvkNRI9KLUVEgHHtDolO9JVHkzjUHH2K5WhrSBos/lfWsqAVP9dFFzDmnamqBVFRsi6AbtOS9m4TUhsigpWHav12DZfwZ6nDxrzeVSnvoimkNtjFR2IsEgEqKKpb411rT5K9LkftBIhNNROYNypyVpZIO37RaBGJKmk3Ll+cT1K7RW+wjdMy0DI8vdfODatedIEL6O+jYdl5zDkpDGqTaHfkBc3yCq9+cPaKcqZ4HOkrA0G2PJzs1rzh3SUo5pDnsJo5MlDL4qy9b+hXPf+x76kjJBJCSNoGX+e86ruEkErMbKuNloqkIQQZzuufWriOTkPwX4nKpx4PdTgwDxGAkUeZhm8ipgfVbI0ONQlUTkx9K3do0YeWG7LX58mlLpmir1bS9XWMW5q0ZWXZMgKhXo9VSrRpSXEFU6qDeTNlGvx0ZGfeOG5odm/WqUsPNUunDZumc7az6WbwT6tuSsqlgrhBWDSyBpPqpJ46eoNET0ZNAzKHVOxTlIY6BVe6mR++IVG5ZN4j5V7rv5+cOLeShPJT54JC2iLLwmpLYolr7VP8GGb86f7bH3Kk0R5Ryd6qcHWJ2OsWfhklbJ04pgaQyB8AgAJ51daM/7gn5vEXFBbc08L+a9JA3fdmmqXjOfaQGX3OLr6Scw9mcMNrYTHrOdyoNW084pKFOJBy8x3lxGVDmdpJ7fy5afKbjUC/JX2vejb7L4j27fPRVJrL4eG5SyJVjLoMYTdRiSxk+84+10dN7FB58zNGZgVNccrZKcLZq8XkTfSlTuzLJMvCJGWhJBEns6ph2ruu09RBet1oQfS317GdVB0qSF3omiOg2RmRM8IOD9b8HdjxK2JCZBabpAjd5Neds+RL4SgAT7cSvdY4zB+xBcq018EV3/Hygvaj85G/BeBebpiluO48rnP0ZVZVJ7SdXerBHHirUnoPonxEPKeA2kw8ioa16XSRq9Qm9vtvqrbuhITXyVROXpNIYc0rLiLLNUDUqGtPEQzcY/+ki/SypbqISbsUGqg0OdBNpF0jhLnHu7GPNysIJ63zLIRIS06Sl1PK3edJeD/DWrVgZwkNPvRrhT5KGcU+1oT9edb5RLPMaehXXTA6LwdGzZ0hh2Le5tJva7+Hfe87Nso+LRgqD3RXfuEUf1rsiZbZdLqVKiOdTac1t9FqF6vw3vr/DJ9z7XpiJwK/AA8DN/9Q+/ZBNdrkH0blzqULUto+g0SeicdpQMbflLXak/5tEB3TVek7kZibZ7AMuGtP5r7/3rqV7081HtesYd2fE2bVdqC1Jqc58A1ims0xUrP2di/QRh+f/DxXkO904kreqwkQVEhrd9yYXhe6hfsl3pfbfePVM4t3vsuJuJsBENgnVzPdzc3n9ZFQkEn3zWp3P+jid+EXL0Wa1XgXcPCOduVBbl13rE8nbP5A7dv7UtskPmaTXxgPp03YCh+XcYe1Tra+AtzSFP1PFHttmc5+B6WGWZdEqhCm7NHOmY+gzq213rTWz12Mjq8LZ7KDXXZDJCdUcF6rLbLpFS16U0h1PEtPaZxyg2MKTNb/tE30rteY+0eN8Q8AjwK1X9vq5Y+wqjcg1BcFyWi99G8vCpFxO8Rlfc/k/M/6ONB72QJedOr/Zek8YPEEQn54Gx7C60USpbnJ4emIRnIG2apihKEEEa34ub+nMg81MosHeo9go1FLPlQok6XkpzyLdpiOAJSoqYLZLU3+KqF98wugTvHY1Icm0rd+qr9SqXy1YH75G+NU0JKx8gHm4dqQoB9UEvNnyNrln3Ka7s+b+som/0YT2r/fJXwVg0ZhVLL/o5/XdF9MxM8gIYv2s8qoyer8g9Hi41y1dfjo2WYqSCurwjvDrCkgW2ETeWuqXz/mGPrmttvcNOhmfUUxPPC1Y6bj77wOU67/+CqZ2LtFrcEITeC7frinXXSnnKhxje1oJARRD1BKH18fCLqK78Nr0L3KT2kvJyezG3vRaX0KLOeITDPaWOgDQe4EMLHhrNUsonODHBUtIEVG3LLQP1EJaNpo0v6/2lt3DtaH48o5PlzuN+5O+L537TLF//uHfp1zD22NZ58WJI4pTOaTNkeMvrVeRK+g8ylW3cmG3sV9zPGeIXBNHJuxR37ayCeodJeIZR9afvlNc6VjexAaryELXzYhZuCI4ME5nDFPm1E2Pe3HaTQhlZ9Viawytc9eIbWLghHC3vHSk2GHnVarl7nmQ5xFU1unjuBzWuf4tyl4x6Y+z+sPpUKXUcZRx/DMBAtx+lYxmn/ZYiWf6rbs5yO++mzXfRXc4XFVTFL5l3taSNNwL1rEUYnlLFou6Xkmx7rV867x9QNZPKWR15j5kkIWr+vqd3PblyravZ2FBjv0bcbGa6a8sQPqAxqCL29cCxCG27Se+qPwN9N58kmJfiEtps+HqMsTQGn1Av38n+adXofQyW3zxXRC/IOuhJq7W6I+oQjRsbNLHv4KQL3GgB18hr93E/8v/d/TZdcuEt3vt3YANpv5ksQhIjKi9mxS3HZatZNQf1+V/4+ZD3z62rkQcxQbs+mYIqqv50g5Gz8L59EndGFkOZhlIuigj2+WG6KxLk1bhYWg90dZQ6DUnzDl/in6mq4aQL3KQqwESUmQMCYD1/S9JooGpbDlgRIWmqGl6cV5Lu9B4dGucYHhsA8keZWU9PDGpYuCGkXy3d/ZZqtQXBSrYhcs2G0C29+BvexW/EuwZRh9G4+W2f1l/sliz4Xu77UVSq7gl684fcxveQNG6m1GGQVnnO+YZZqeMYY0svBCQz5RpvvGaBm5GoBxNMGScpxVPuEPXpOh4If5wVtcx3DGSasGr4Z5ggqwZsKUGJIW0mIubvqM3eBqsmb0sw0OPp77ec88A3NW3+gFJF0FbfXw1J3WPD8wMfPn1UJjuoOvS8kaBisK0Mpip4D0bOCsRzFEbbZtFmSxrdkgt0xcOw1/JzFuVYs3WBipnWNt1LsqBS4SaGkzrcUObBGQkLN0yucOXWRwzvvjFII3e3SfQ2OqZeQmMwAcKx9zYVgQuVs48CHtnhHih3gTy1zREMjbqKMRdz1bq/V+c+yRL5Ldfid7E+rdVg4YaQk+4THjxTueQ+z8aNyqJZaZ6/+w2W37JQ4qHn+OT7H6ZWS+k+zJs/7IkGvV8nGPGj/jftJubqyoAPX7SdZWtvBHlxPt5ar4DSWFX0jcBXJiwK7gVYGaC8CmsVl7aRcNTSbDjBfFevnZWwcEMI4tioSrVq1Mo8bCRtNFcIQyFu/N67ad+helfE3XfDNRvCUX/xCcf9VMPRsUo4+GVs9GKotyA1EVRTyp2hr299JnDbQfGz3wU5h3rdik/aKBf5jfIcFYCe0JYsVC1pjCgPK8CMM4uoZu+jHAFUjVyIsbT23FbFhpbm8BNh6r4QZ5kVe7vT3GTF2m9j7CVtZwJ1SlCaBumZwCM78cEdIP+vVe8HRhRI71UqXX9Nc7CHq9Z/VdT/2Hh+kxp5gtg9xswHHqdnJwOka0eX44abBjxVNX6JXAdct9ME5p4U99rY/dvVW9XkZlkBvs3njmxABY3vmLq+j6h0Wl4ZbMesnNQhyIv1oz85nY+c/xva7Td0Zy6GwVUb/si75nPwvt0kkWddNDeVEv+NeuaemHJS1VATH1XXn52qP7ZtCuhIAbe1/Sw9b3BHZLznl8r/7fofmKEtDxCObMDttkrNTIlQ1fPzMXdwJducQ0X9w6TxOHq8AnpCQBieluWQ7v6ukSaYaQo8DGS78wX2EqsMWZ/1uZnntmuREiS5J67BW/NKU1ubYKCtptYOVgzOp6I6T+vbaBE973qbNZ7pYV0WLtXwXq43Lq3SMmVpp4Fe3+7F2pMod70PFD+8dZvx+gSBeYx7n/KYXrX+Mbz7vSAPispdQWB+0/yI3LfrEnpUA32yjC2Pd48j0sSr3S8LaBWPJgHII1jbbElePT2O6sqAKxb8UpevWSk2eDNJ3OYMvRIEEqSNN6bQR39/llO9O6afaQDnfPIaKU2ZSjzUJnsj10zRH9RrF22iXy0inupKCzWfBv58VE/I9OtWKaUZaaL+VNO37r35HsSejYfMm8Nr7Kdj7Q5HRG2xAsyKXM7m2jsqwPBBLVyZfkFeeCObcGmKMQG6ew53bo8bhqcFbdNSMkc08H5YvN+URedFit1+eNpOyCb11uFpFmVwtLfm6h3v2wsEufQ8Oae3k0e1zBqwdO5PtW/1v0tl6l/Q2B6DRG0eCoNzytCWNI8cp2LtVKw9HbFIEGZFBEkD9W5bkrLdLF/7iKq/3Rj5vkuaK6kt2DIqiRwO1pD7QsxiDN5vF4I/c0nzXggMlXDfI7Q6IE0htY6jn3g0111dOynNLF/zdW0Ovx5rS/hUWwZfNjI+HX4FIn30dPsxJJWVRKdctf4YcW7+uAb4IkKaqKr8Q26Wn33nB0c2Y+VYrA3zc2kbKCjyeox5/T6JQdkEBJrSco9HVbKmUHKSbrJRRtAHEQMD+SzBbz0MIvYofJsWsGmiwbhLMTGADAWh+Z0DOLdIsdsH/Tnlo9+ejqMLdUyo/amn9YbKHg3VycVvZqdlXm7uH/7tT1akzcEXEpaeQtxsX+494vWRnXNm+5iKIigN1czJDosJpmLsVIw5WVx6vrp0kQnKde1b819qwutoPnobtQXbDvsmxBNHci4w9jduycUH37emtiClpuKY922zfM2vMPbcTDNuoUMnTTDmbLts9Z+4xXyf3lWW2s5y2ioDC1LL2nlqgmfTyItTxtCFKiYATTeQztm4i/aeJxUo/gwpdUF9W6vS5t0DlH3kmMmO+0NEZTmHWiMPeMcwIkeNtyoIJhhsoJo2m7oti7D2Imm/wGjrrsr2ozuaHRIwudWbHhRXVwFVPXXHQy4e1MS15/4iqK1/rSf9KqXOU0mG06zwZVxt1eQGTjvGz8h3cbl/wkjKHUYwUhEbvk6C8HXKsf9tVty2wvXIyp0mtSMvIFAVr66cSTfzzX7t6j2Zzu8jufbW/wuqH2/jlSGoT6l0dfn6tj9B5HtUV+4uyXlUxa9Y+wLpnBoytDmGlumXnqBkceln86yLscKC0oGxtCltbkWw+8zQ408CDmxwPOXh6BBwgVKr0ZRws9E0Hr8RznizWTYQBCOerkpcsOx+QOh1PHO3A0EXE0zAmdm0yoxd3lgTT1VNWpW1LLv1UkH+TsLyn2TGTG6kUk53tEabxFO34y0y+gyrQtr0pA0vpY4XaSrzpG/t32ryvRoj3tBHIkk7zfJ0q73s167ekwmO8lx73wz6TZSsyFtFtRoaWYck1Rdq35qTWTz3gR3e5Pmf4StOFtXXUt+moC2MvFQxxmiz/rBqfHM2QVQl7zW5893Xw2jMC957oo6jGNRo9DcOdgKxNDxiRvze256BGXdZPvKe9BDMNE9CSOh2dEKZ9Fg74C9FdazuW5Mst3TpxRs1Hur2cf0vSJONqPfYIDOxCcIRE/Us20TVkfkM+z3Y5DEgAc3hFO/LUupYauyffKTIg95XMp/9e3X+Pwkr0NL7WSxJI6U85TwLz9sha5DnVatA/Xl0TDsZ16KJdDY8U8pTBXVf5ekP39+2QfHkCVoPyngXyeS40B+6MZb68qhB2jhFWWaC5RoopWjQHZvfuKJQZe8iH09VzfDi5z+EMpy5sun40pKxkhklHcCXWJP92WYl1ZN3X6ktGGTx3C/5dM5zjJj56tLPkDR/jksfA5RyV0BlakCpwxJEFmNN7u6WgMY5gU+gK0uAT5VmXbEssyvWv2i0OUSBPUPePkyNHUCMbx8TCIgRr3ppfp/T0W4niAq8iaTZxttClcwYPzai382yQObveq9mNLKUMi+/oznMhE0oDsaYN4EgxmCsIWkefD7LOTR0peNRyhPFa0ELN6Wd7oEHoeLK5RnA3dw9UBD0XiPbdIE1j4/DzYoNBRc/hLICr6XJN9zbCxijNBuBWLm3rXo30OOyCkE8ImkKtwK3ane/Dc47+bnemOfo8NZnIuYUQU8CjgY5CjiGzmkhJgQX59kcTc9IHmFLvjAC3hNWjDYbS6iuvJm7B9onTBVoywJQUwa3r0PdnYSV55I2x3Y/UbU0hpQgeiXPOrmPAX47qmFfefNTRHkpLmnjASKOypSA+uCPXFhal28u7+rtsaPI5GFckubHb7OcFyRNPqXG3pfZ1h/A9GRjlMZQyHFsaTvuDxRyDvXKKRjtGP/xVg0wgbQsmsjsGQHtVE2zNKxzjysIeq9vTJaiqIafiXcXt5kUs9xzJ4N+8exPHwIRRnfRKJVMH+sRl6Un5UuxngHDQI9LB/gR8KPR36iuOZoSR5PKNCtynNa3HYvYY9WnZ4M8W4ydS1iC5vB4i1zJvMn1WYGxF6QDPeszL+EeVwyiya7YxOfZMI/Tt+ZrhNFzSRpjN+iyzUIn0ZRjJHVzPfyWu2dmpd2V0qsxJmhbUCUY0lgR+Q6Xz9rKwg0hMmtXh8DN93kAI/4+73Q7QTA97yLSijRB+B9/5ezrD+24P8DIOVSNnwF0ZCl2bWjVBBLg0ruxwbkt8iWzuv0gNLhkRrZk6SoIeq9vTHe+3PM/h7RNFKGSJ/OfZKu3XepmlH9ItN2ytmvvyOkCYNMFLtv4WVmG4zwPNnTMe6Zf4HdJbRtJdRPgU+uPsVt1OcvX/MAtnXd95nrX40CF7gGTDbjjDMxMqckTwBMtRc+P/t90TQZPEe/eJPBeRIJcp5axgUGiGHOUJ3wusJ6bzty7Hnp/yNi4KovUsN819e3vwYYn4FtV1mGI64r4dwD/wUBPHtL5N2KjdgVVec/B+sOhBF9tosJJvWPvT55SFor8qilmKzaYnjVCpkVRnBVS/1q6+2/gxOcENPfBj/sCYFFebn7SdsuDLZ6f7D3pQV+ZjXCo6InY0LSuQ9HMB96ldwdk3qrttFBPEFl16XEAbLqvIOi9X3UqNbAa/Lfz3mPEjtWfRPDOE1U6vTTms2jWjaxcqbxl1p4Xb6hKpnetOp4rvxdSW/C7TJ8crxhEhYV3BPRIQnVlGVt+hdniPq6dR83Q4a3PobrhB3BDY3SXf2Bn0lTJtM9emDkgbDxOeLBLOCn3hv7IszYDmxU+KMvW/i+B/BvaUl8WkJRKV6DD284ECpOuvYqi5zteUA1YfOGd2rdmnUTlV1BP/NiwIK9aUy5k2a0zcRf9LIjWX+S9np1X3EmbxZ4iwW3NJbN/nU3otbEkWKt5qiuD+uK5D5i+tfcj5vSWhJhTtno3j9mnRKy7M25biDOZcS+iLFv1DH56371c25MR9bUXpIekWezuyDlUVY+XICLbgG2b2jVkFNmU7Wq200QDUOnKp8Ri4O/1KiobHMnS2f8L+qu2TTdHNpqdvoq+m09iwYKU/v49z80bGDDUxIsNqqbruJvNVWvfwj/cWKK2IM0asu62c6x5Jdm1sxKW3XqBlKZ82VQ6/gNjZzC8JZVSxxwJGp+kVvPMuMO2dKur1TK/5Z4eR21ByrWzknwyyOSRvKzb//R3/4Hz92Ftm2ugmre3qhQDZx+W7fN7R4LkG4iHU0ybnmHeKUEUig3+ipp4p/oGKp1dOOfaFLIZvBcJ/OezaH0cR7yRBh/e30japCUZCRDHShjNMHX9SwZ6HNdcE+7xV65Wg8yKdO2Fxnaukmee8jmqtzyLa2clcLhsOI9wqJmSuUK2m7AERTYZ8L9GzASpMDo1+/NRP+bBLrBnszvg0X8iqpB3w96dyA1xw1HueKoQfCB7ALonP7hUherKgJ4eZ/vW/n8Sdvw5Ys7Alr8gg8fcaJfddmlGmnk0MaItiyj/cG/JLFtTNTa6UaLyq2gOuXwTwxIPewlKb5O+1StYNCvZkWGhk2vWOuLhW60aTpwyccfuLGiwB+QebL5v507o43dFP6KjaJNSrRofBF/Hpb/Hhm18XUSxFvF6cbjilmeJ6oWZNtqyX4NiA1WX3usiVo9Gyu3Qk0kmvqTX4dJ6lvu7O9dkFXGItXh5L8vXncGiRckedXavrgyo1VIuv3W6sXyCIDheyp1/acodN5rlqy/nL1aWR+1L9ZBxmDB/Zn6tdMo479IsgPO/NiLyq5G0mlaPFWmKiJ7C1T+clkVfvQVB77XMkV+7oONrNIcfwdrMW3TsDTKkcSphxzvNsjXvy7pSiKe6MqC7f2z0qir091uqK/MIYkFql6+dr6pfQX0nzWFH0kilVHmh2qDf9q3999JVdzxtNLIXsMvXzjfbHl9HVO5FzPHUt6c7GtlKRuLeidjoCulb+49Uv5gP+LwZZjaBtB8b3f2WlSsDajUfHD3tAkSeinPQuhDZUt+OqP8lwBjdfO9WMIDmzQPOZWx+7P5b/sqIaXJNDnFzi/wrXT5rq4p8Iy+KaB0RJ00QZjoNfojIecR1WjYyFjxBSQT+hffPrU9iYstO4sMXbVI1XyGIWmfkiBjSuicqnWFEr6O6/kRqC9LMX3xlkK2+VHYNRNSMrgZrC1KqGzqky/4TYWkucd0RD8eInExQ+qg5q/Rjs2JNzyEtfqpWhQWS8rE7O0X1FNK0zWSR+aGLyK8Cb7nHiJWWyS+CkDZA5Rk0O88DVjNzZkHQex3R1LIOFh85/zfat/afpdR1BfWtCWLGutq5NEA1IAw/YfrWTPWD9tPULnx8dElYXRlkm3OPekR25BlX100l5DWq+o8EQWfWgDJf2jaGUsR0alh6QxI3X87y264mTb5ETX6PWRsSlp9DmsS41I713hDBe0XVS1h+t/D0F/jla/+a48PVLJqVwKJsc3HjRrsLoZ5UFnjUU1uQMgAsX32aF/NZbCB5FsDukw1Zjmo8KNb/X/YZ++iiqOIJQqtJfCkrfvwlrjzv0QNAhpJX53ck6FJZvuZhIET3NxkoBIER9Rv9lbM/M/GY61W0V3T52n+VNHlfW0JVBUyADY7P3C3b9HZELM2hQU/09VHS2b1ysKUuDMq6j0savwEkzA+427kYQ5o4wvI8Ie7XZevex9LZO5L1qhi4K8yfgQR2arO2bP1MI/HnsOWLSZs+z7m2pE2PIkSlZ+Dcf5oVa97i+26tkaR3wqr4oHaIGuHO4eazMPIM0iZtjerEirfcE6Dp/cT1BkKJMTmKKjjnKHdNN/XtT/WwuthR38en6+6ZBiBS94VkeOtbiSonkDTG2jiKZGZJzgthpdd0NS+lb80/edF1xA/cS23BjvL7962pMF3PMQHPUc8bpFR5EXED0lR3a2sf4J2S1AGmmKknrtDBR6coXOGunPND07fmCkqdV6GaZhaIYzIsMikgrith6VnGuZX6qPsPs2zdNxz6v/TIL9qOjRXrzjXevwi4grB0IknD73ZuO7T6IITY/WaKmbZha7Vq6J0/fu88a7V1OthooGFpDCFB+EJ88/ssX3vzbu0THeXOSBqDP/JL5l23d656Ivmmb0nC0usm8ljYB4kGwgjqgzcDn5nEeWU976q6EVn3P4TRC0ljpWWRmtJy0txBBykdU0Md3vIN0vLvQCXb/K5NtKTImKVn9r36rHX/LB1T38XQFtdaE1dLPKwSVS6WpHGL9q3+tKr5Lml4F7VZj0Ftx7hfvvo0VGdKUHqx+HQRYalM3NhtzItBgCTOqlunHP0nZmjz0z3RXGq1HX0TDwY2Z9xpjDuTcucxWWfz3L9m1xWkIa43MOn9ARpuVfRnEoTnkya7JbNnNZEEgUU0S7XbfEHRk3BfMJBV5zWXXPQrs2zNYtDPYa3gXIsHI/973HBE5edh7PNMc+h+glN+rn1rHgMZBp0icBwq51KadqK4hOzGi235oEnepLVUsQxt/j+Nw2yjZ+GG0JeCf5Th7edJuePPSBrtEzTzdlkAUul6vbr09Sap3yt96+706APi/QOoUYwmipyBtSeLS55H5/TTaQySpXWZcW0G1OsNWz/yrM2j3sLjIUmCCdVqEXCJSlg6n7B8/i4/8yl0HYs2h74FXJetTPYBaewPWPaWouAE1cYe6e4i3vetv8YE0YtImr5t7m1bcgZQQxoj6I1aOy/OJLXJTGSi9KphQJyee9tHaQwtkErnTJr1lFZ+QGIkK2oyHVKZ8iGpb3sXQfxTXb7mYUQezd7gT0A5FWPOozIFhrYocXOcyUUFY6AxmKL+Y9TmHlxyhp389P0JhCVoDPkWMlK22kuTn6Hh1oCHNm/hhKPuIYjOJ020pT6VxihyMR+87TN8TLYfsSY2hw9Je6orA+/mfEGSNRdKqfNt+PrYSq+dI8C44RAUG55KGJ0qJshSWtVnLnFJE+pbExQzbkmt4rBWSJOt3icfojbv/jzdLUUk0erKRRI3n0a583k0h7LlYTuih3zAI4SlszWqnC3ek+mXueRb6gBjs+KUoS1JNnG0I2fvCcqGtPlbHS79DaiMaz2aj8HU+vuMjmysjFtCL5k5U3O3z9QUEwYgW/fTHTYHbs8xr/yVPTjASCuzJF4P/j5seEbLnOjxkU3qzeGf+qhyaxYX74FTX018Vk5+0SZdvvo9kvANbDCNNGm9kgIDXqlvSxHTQVS+UGwAJsjusUvBJZA0lMHNKcJE1skJYTnSxtB1es6ma6muDMZUPh7QtXNuOfz+73cqcpEkzXaToRJEkMb38NCWLYZPXdoUIxuwES03rMDQHFYxdj4dMmLsXujQ+xoH1Rak1MRrufO9JPXvUeqwCGn7jsRYIMDFnsZQyvCWhMEnEoa3pDSH0vyBC8f3O1CPNRbE4OJ3snje91l4TYiIH83KqC0Y9KKvIh5aR1g2GOMmKDcPsk3Npmd4S0pje4pPFJ8o6jMCH96S4mKPSEg7/xf1HgkETNO79K38zaytkw5Cz/79Q8Cvskh7IpMmMZkGuttLCDnIVoMHde+ju99Su/h+xX+NypQ2TVUn0L7FqIp8nw9fsInqXeEe67cDedeXJfP+hyS+HNUUaw3abnyJgIR4rzTrjvr2lMEnEgY3JzQGU5Kmy1PSwgkcFVMqXRHx8LfUxW8bTQM9mEHmCGce33mKmPASmsOa2feOjVKwEWJkA5+6tGmyZ1/uor4tAQnGhCDZkthT6uwgNGfkByui5/01q37wOUPeDr6OxtCNRJ0Bgo7vBCcmWxZKmA/MIP/7RMZXDhsaYBiXfNAvuejLAFy7KNklyqlWDYvnPuCNu1TT5hcIKwFizAQPdN6hfPRcGO18mf19/PPLzk2wYUw6/A6qz/9vqlUzyTBA6OlxiPkcUcc4D/sfeEBwbndWwm3sf9MYGsRYO9r5ZOIr7AkiS2NoSyCS9ZC8++6924fKDZl89aLP45N3IqZOWDK5E2L7lc9IgCIj456ArIGAjDOuspZCUUdAfesPPLxj1BDqUCE2Z1Dq6ELVtzh3BQmob0sEuYuRaMZJ/V58+kvCyLTJzc28Y738BVU1hbyxnyCSZXVcfsk2n5rXa3PoU4Qlgw0lJ2m/Z/akrQZobv1ZnmJR/6hP0zf4JfP+ju42xS8jucofuXizxo1FNAY/ADJEVLF521udhJXoxLnFo98PCMsWZIjG4F/6xfO+kEXyNZ1c6ls1yy23Hf+mjaGfUu6yqLpRz+oC+X01KVU1rnnCLeriDZQ6Wz/r7fRnY8CYdcmVc/6PatXsdaXfCPr7rV8871rv4z/Dp/dT7rC5R7jucT/CsWebjXkbCGHZaHPoC75ry8tZPPeB0YKsg379s87sIuYNpHG77A1PGBl8+ksn9Xszgu7vtzTm36/IzwlK7QpWDC5BRC+FVR2HaIilKAmQoDr2BUn2c+MPyHGV1sccOZ+9dZ2r1TxVhNrsbbp4znskTbrx6f0EkRCUDBgBTfMI1k+sT6pnxJ/ZBkJYMhiLJo1v+uHBi1k673qu2RDu8Fxoc06a5Zb6pfM+7l38Ao3r3wRxhCUhiPIJRLP0vkk9UKOThQNSjBWCyGACSJJ1vjk4x/c+/7q8F54y6V22kQnlWZs1SXtI6v9HudNiA8kzK1zL8TLmRQLjRHGB17bj4GC+Rse5pHvOWxhqZzQE+Sbx0EiJ8cTXWcSQxoD8+05NfvclMlF6ejwvWBlw5bzrvWvMJ25+HbGesCx5gJKNk6wOXSck5Cx7KKtaDSNDWBJc+qAkSY+mzUX89aXxIQwuMzK++rajRP3LMr+dFlKfoAQlFPk5jfn3099vAzafaahJIstXryZuvGwcjRCM6TKl6JW+Wv3y6IN8UGANcBxTpoc0h0NaZud4CCvo4w/s7/Lg45kyPSQebrNK92BC2PZo5z7NrtWqodar7kr5GtUNNxpx70GTt4KeSce0gCS37FSf7jQZjOSvZ91NICAIDWEp26RqDG7Du7tE5GP+iguvzwJONSySZFLRvarQ2yssvfgOhVdp362zTeIXY+0sgvAEoo6ApJFt1qhm56W7b19JbsJOgLGGsJRdx8ZwnaS5EeWT3jX7s0KD6t7tqo9E/bV59/jq9xZYf9SVauQNwHFUujKPavXtA3qfhHQdDfWt08ehgYCp00OCoGX9xsETKzyEJdj66DF7IYR6VKX8sdv7G430w0TlGbnf88SyvUsf8umWb+/HZ165eUFKVQ1L5NceXmNXbFigSfPDGHshpc6jMJJtfmd+FUnu5z8yvvJKWCw2sNgAghI0tkEa/0qV/9S0+UlqCx4blRPlEBUOVatCby9mxfqXYWTaOLGcIW44Ub9aa+K5ZkMYsOgCBxCSfj1Jm+8nKJ2Ia7ba4fUEoSFJF1KrXbd/ZtKJxlPeAzFwg6T6rzr0xGk0mx7TsruDEtQlMHLvfrkLuROXql7L0OMnEMdjqCfvrwdixHjNEupzi8W9IhlqI2XXwx6unvbJlZ/fPhi9Uoe2XSKizwA5k1LntKxM3GfEKAaCEJyD4a2Qpvfj/X3q3Eaj+k1Xnfffu2jeezJIs2hjR+upxRev8/DScMXq85w3f6qN+lzxyZkIT6M8pUxUySeRnYIUY7PX8FZI44dR/yv1/k6j+sNX/fSBGwZGlsrtunHsyfXLzvMJB+8Pl635V4e/UBvbz8EER2VpjG2LNBxirQjrszN/dOx5GNms2zf/C81BzXyrD5marAShiLBxr67R3TPt8EDPQ7Zvzc2Kvm4Sx3MEJavefYnapdsO1NIfEXVXzloJrAyWr36+ayYvFbHng56LCWbQ0RUhdiQYAJtvazSHIK4/gUt/r0nzXhH+x8fyZWqzt+0Y86Nj+dDKmX1r3oot0boJgnpsyZA2HwpJv94EWHSBk9Goqibe9K39H8LyfJK6trAl9JjAkCZbbGAuST4y+44d1pMF9v+su1uO5t+uPzFI3FO911PBdmCYqs4/FSNbRfgNXmMRnnCe3+CiX1GbNTz6OfTun9XOiEPezudVXXu6DeRMhRMwMkXVn47qFMSkKIGofwjhEVF93GF/h6v/itqCLTtFF2a/r8SKcTneTcx6Qq64/fnGmFX5cnv8fYwgcj5JZ7F09v8ekPu1y/jqldHPr/ZHhKeda40/VT1HI1JS788A6RThF6gOgQx6kd+C/x2L5z7Q9vk5xM9xuGzdBU78TdjwKHzSokmKesKKkDRW+cVzXjjye8EuF2fF2n7SeEGue+4+kxrSxFPqPCptDC0CFh5EA3/hmg0BmyZjOzkz3a835poN4aSOe/fdbr+Swkhk0bsqW09/6MKHUngIcoOa3dXFVuc9/T4/bh7x3kQBkKXjzbjDsukGR23Obxz8Zlzls+U13a7U5rsD8hAN9LhsYlplJl10MhPYmJektyO26sbwsOHZBxuZ8+De6L8ADx21To9/dL2EpQtJ2lYPppSnBNoY/DbTjr0nG5e9yoFKHh4ZX939lnOx1Hpi4E4Hd05qXHX3W87tFnpxh0zO2B0z7rCAT8W9WcpTjqIx7Fqnwppc59f+PBDaSbwm39msrj/RBO5ejO1qrZOox0aCi3/rvVzK0jn30N1vimjlIM3EMxE2rhJmdElGcLluO+NlljvIPCvuflTp7/YHZ0mnQhWBVYYHuyRrEHCDyzIwcgOi/n7L5jMNm7YrMx9VNm7Ug+p/UKA1+vut3HvKDyWIFpAmLUz5AdWEjmkBw1v/0i+Z+y97VwK/jxH1wIBh43HZmL8DuOaCLH+5ujIYfQ5mzlc2otRkDzaXDwK61TIgno/eeobx4Xex4VlZlWkry1UD3m33qT2b2oUPjXDyWPvu5Wv+RaLKW0garer1FVVHx7SAoW2L/dI5K4rl5KFVtjg8e/XJRMFOgUN5bxT6bn+2seYnmTFSSzjCyNJs3Otd6Y+pzcoqTg+PyPTI6FGZEbQzy9cspWNajeGtSZ7DvTs8YVk0rn9Rl8x96y5x9Y4IrZo7yMsXs1xBbX1hRAzxsMeat/Pxn5y8YzlZ4BBAD+PzUgpyPgxJo9+AqNX0fXmmjra9h1nK183UZt2fW9n6YtxPdsVbNQyIY/ltT0Xk7TQGtX2Vr2b+M8gXd+biXQm6lndFSLtu12T420SdmT9DC7GENIaocrI0mm/Pfrd4EAsUOPxJQw3nbtTSR28/U5GX0N56VDE2oD641Yh+tWjSsRfozfhUjCyi1HFi1vO1ZQpzStRpNBn+NmnX7btw8a6/IEq/WmrnxeLkKwhp27xRMYa47kX1MpateWZ+V4ubWKDAYY1VhlrNJ067seEJubVoq3VyZvmq7uduybz/yQqpDqL2fOQvbLO01I+uu0DUvou44dsbhAkIqTj5CrXzYvrV7lzpuOsvdeOpVo0vdX2P+tA6Sh1BmygavDOEUUVEa9kGY9FppUCBw3rJzSpPdeVRqulrCEuAuNZRtAhpApj/LC7cHiPbOK+uDCT1K7BhBe/acWNKqSOgPrTOl7q+R7Vq6N61Wni3XGdR6DVZB2b9ImkcI2Ja6lSZv66XoPxSs+zWN1GreVZqUNyfAgUOQ8x4maVW8zYqv1BKHc+mOeSglZuaKsYIzm32W7b9e7bkliLrZtIT4UpLTbwxpbdJWHoRPvGtfTdU8xL6GPSLGef2jilFHxt21ySlu9/6acd9maRxFzZqX7+etV4LMWGNq9c+gwUUG4YFChx2K24VFl6QUr0rwvlXYcMwK0WV1v3wgggVvsHHX/JIcfH2AP39ltoCx4rV52DlIygB7Z1UFRsZksZdftpxX87sYMf6q7Qm03M3Kn99dlOM9uaVRm3FaFycEpVPN4lfnuXE5hpMgQIFDg/0kmmi0fZzNAhfzfB2RWm/2lVJVOTfRju+F5jMLCgMZAsQUV1KqeNUXJyOY7MruAQx2stfn90csZaYHEHXah5U3OKLb8D76ylVpL1bmwbEw56o49UE6y/LjH8KPbpAgcOIoEf6S76cUqWM4NpUDjqCyGhz6A6C9M7CVnhPpA2EgR7H8rXvlWjK67N2Vu0kX/WUKoL317vFF9+QdSVvXbw1jol6tjTyxn9Ek3grxtI6Z1JGImlvRGvB8vXPH3UXK1CgwKFGFj1/7M4O4/VdNIZHqgb9Lq8R+9ioAxEzwIcv2k53vy1IejLknLkw2uWrX2is6cu7irdue5alMKJJvNUb/5FsldL+o9uTqIgygOGKuT+XNFlO1GGQcTxonRNs2OGNXlu54qaTqdV8W1P4AgUKHKSVd/b0m3j4dVS6TsAGhiBq8QqFUmeJxrZHvLE/AOCRjcVKeCJ091tqNV+5Ys3JKvZz2LAD58bpjSgpUYeRNFnOFXN/zgDjelSPfwNGnNBKl043zn2bqDKbuO7aVsQojlKHVRffpI3Bl9E7vznG/axAgQIHMbrLNu1NuH4AG1yQ23W2NkaqdEU6vO2bunTee+jvt/T0eIpq0PGvbS/KJ9aWpRF+S8LoEprDLm/P1WqydEQVS1xf5619Kc0bN2dOk+35ceIZ8gUrA25ekAa1NfO8Nd/HmgrOjRN9a0plaqBD2wb0hOgNbNqu9M53xVKpQIFDhGs2hJVH4+NJmkLHVM9wvU18VQ866NryRG32tlEP8ALtViaZ0+SMLpFHmv8plamvpLE9zftytoLHWnC+bpx/SVqdu3qEW8c7zOSWMCN+0bW1l1Epf5y44ceVR9R7yl1GG9v/VZfMe0t2GH9oeoEVKFCgwP5lZwGTtXdZtuYLUul8C81BnzVubAtPVDbUG+/31TmfmKxf9eQ1plxPlmef8h8SdXRnofy4vX9SokogSeNad+XsRTsTfXGDCxQ4FBHfJLKrar1aBFLjBas7GhbYvrWf16iyiLiRts/YyKWNUofVeHhA//f3rweYrAOo7NENFlFWrD3BKLcRVp5GPCFJO6KK1aR5ncbDC6ktaBT2pAUKFDgi0d1v6e/29A6EEp16jYTlNxPXHWDHJeeow5LUf+mFi7hyzsN7Ih9NPhVOcjOlK+c8bHHdiD5IEMoE3awN8bCXqPLnUur4dz75k6MKe9ICBQockZHzQI+jd2OnRKd9SaKOEXIeh8vUE4SC6IMW182Vcx6mX/codXHP02hGZIraza82UedXUW/wbnyyV3VUplqtb7u1FLo3Ni6/+P7RZo7FcqpAgQKHLUYyXkT5m9tmSGz+XTqmLmB420TqgcdYEON9PPQ6qi/4+t5IvHseydbEU10ZUJ3/dVzj7YBBRMYx/gYRS2NbKqXOi+PU3mRXrP3jzCxcKHKlCxQocNhKGoiCaNC3braJzQ+lPGUB9W3JuOScGSEJYHCNt1Od//WsXdie77/tSyK6ACrL135CwtL7SGOPemlTQjqCFBsFpHHdI0tJp/wjtfNiFl4Tcu2ipBgRBQoUODwkjbz/YnVlmaj0dqNSI4i6SOMUxvMxUUWMEkRGk+Yndcmcy9iHFl17rwWrQrVqdMmcyzRtfpIwMhjrx42kIcDFHpGKKZU/JtHgl6jecjbXLkqoqimMWQoUKHBoFY3cIKq2IGXFunMlKn/FhJVPgHTlDV/HJ2djPWFkNM3JuVo16N6ruHtP0CNCd79aPft3H9S4/vfY0GYR9AQbhyjZ5mHHa01U/o7pW72QmmSdqEUofDwKFChwcCPmqkGEnIPU9K1baJAbJex4JXHd5wHw+BuCIoINrcb1v9ezf/fBrDvKTly5lzLFvs84vQisMhKEy8SGH8mMlpwfx2pvV8lDU/B6o3eml+rzfjT6uQMDhp4iJa9AgQIHCP39lu5uP0qiy9ZdYIxfhthLMRZcMr6kMUrO1iCgLvmopslSmO/pRfe1GnP/SAo75fWZq9a+BQk/h2oJFzvETLQJmOURBiVIG7F6uUbhUyyd84tRLWjmo1oQdYECBfYbuvst5x63o9fiR28/U1L3bhF9B0Epylp++YmDTPUOG1lEmmjydn/FnC/uzomHnqCzMxot5bZ9t71aTfRZgtLxNIcmSkcBVDPHWiNEZYiHt6nKZ1T9AEvn/WTHBd2o7XxTCxQoUGBSUsbMmTIa8PWtea6ovkYwf0WpMp24Aeo1TwGWCWjLUeq0pM1HxMfvcIsv+vruXHgYEXR+YtXcva7vtlnGlD9HYGcR13MClkkcT7Oa9o6pMLT1QVV/oxH5qlsy96YxFxqK0tQCBQq0X9n39gq9vWOkhmDFmnlO5S2i+lI6pp1AY3CysmyeqQFEFSF1G7xvvJ3FF23I8pzZr3x0YLImRlJULvvWsXLs8f8gNvoznAOXTCKaHo2oU2wYEpWgPrQVuAv4Nx+G/Vw+a+uY4z3YJVxygWdjbxFlFyjwhwehWhVm9go33WG45D4/Rhat/rpsggf/AuTPgXOpdGYRs08TlGBSAaSqw4YWa1EXf0Ufe+Sv+cTLHxvlvP3+pQ4UMj/ZrMRw2br3EdqPYILjSBopqnby0bR4jA2wISQxqN+u+JuM5xoXBr+mObyJ2oLBMYTNcQbuhhlnKpu2KzPnKxvRTLiHIuouUOAII2DVrL/izAFh43HCjC5hUznjkZkzHT2yKyH/zc+6aD4+w5rgaR59m6guwJhpBCVwKfg0BTWTj5rFEZYDfPooifuoXzr7k7tz3ZFD0CNLjBEyXLb6fGPM31LuvIRmffLLiR0XRwGDMWACsBE0t8cq8n0RbsLJo57kdwyxkasv3jzxbKsCq4p0vgIFDnfc/ajSv1OmRTusuOU40ugcYzgF0qeo2heJ4YWUOgNcAt6R21L4fBNvkvyXZ2mUKtAYusl7/6FsbyxvV3UAfbMPTmHIyAxT/VaHscf8pRqzTKKOqcTD2cXKRPU9cdZTwCNiiSoQVSCNoTG4FdW7FfNb0C3AdvH6GMY9LBI9ZAK3KQmiB9l+wROF7WmBAkcYrt4wLXLNk5zXUxU5GZUT1XAMShfIUSKcgXIOlSld2ACSJsT1rNNTFiruQUCmI1qyIepA4+Ft4v1S7x7/J2ovHz6QUfPBJ2hgF5vRZbc93Zqwpla6kcDgYlBNyWz7ZI8uouIRHIhBTEBYAhtmfO/SjLhd7FAZBh1GGAYa2fGMKzr6FChw2MMAAUoJkQ5gCqKdBCVDEJE3tAaXZKSsPs2CODGImj0K/jJCcIgE2Ag09eJ0wPmkytKLfj6Gy540BD0iefQMmJEvZ/tWv0RVaoidRbliqQ85skVDsJdH8DvJISO91wxiBJNLTSI7/ixQoMCRAdX85bOX95n0kGVUeBBBkT2PlHdBiiJUOi2NukPdBhGtusXzvj9KzJORWo5Ygh7BTl0JAMzy9X+h4t8kNnwhYQka2/Ofidlvd3fkko5e3CJyLlDgyIGwU9DFpPKUJ88PGd+UuwxJE3XJ/4iaL/klF/5bO856chP0zhF1b69Qq3nefWPJHD/9FSryKrG2Bxtk8oT3WWS843yL0LdAgQJ7zTo7RWdZ0kEQgUtR5/pF9Rv+kc3X86lLm1SrplUO9R8OQY/OTjvlEFbviggHnyvev0mMvBYxR2PD7JqmsYKmIAZVM/ld2AIFCvwByyOKSK6NSEAQCUimWat/Qr3+pxrzJZIpP6Z2XjyGkw79uuGwuIhZG/OdL0p15RQTll4F+ueIfTrwFCpTIWnkmwGa5O55JvsuBWEXKFBA8yhZRvakQsIShGWobwP4Hep+DnKdT5rf2KWOoroyoHe+O5RR8+FJ0DsurlDNZY+dcfW6U0zqXqXIbEHOA55B5/Qgy9RoQppkVT6Sf4bm2wXZ1yyIu0CBJycRZ4KF5CXWWV6yJQghKIENYGhzCvxM0bsEXecD+w0un/37XVfxVXM42kYc/sS1u7kJwPLbn4Jx5xjlGao6E5HzRXUm5c4OfL6SGdnxhZHk9AIFCjyZMGKUuXN2ljHQGBpWkY2o/kRENnrhZ3h7D0ue97vR3+3vt2w8/M3XjpzIslo1PPgyy0nbdTdtSKiuPo5ScBSqJxv82ap6NiqnCnIaQgTy7CJro0CBJxME0P9FiRX9LaL3i8i9HnMvIg/QTLdQm/coOz/4I549J93gjhS/nv8fZwVbbbrrwAoAAAAASUVORK5CYII=" alt="iTestEye logo" width="180" height="62">
+  <h2 id="aboutTitle">ITE Image Downloader</h2>
+  <p class="meta">Version 1.0</p>
+  <div class="links">
+    <a href="https://itesteye.com"><i class="fa-solid fa-globe"></i> itesteye.com</a>
+    <a href="mailto:info@itesteye.com"><i class="fa-regular fa-envelope"></i> info@itesteye.com</a>
+  </div>
+  <button class="btn" type="button" id="aboutClose">Close</button>
+</dialog>
+
+<script>
+(function(){
+  var d=document.getElementById('aboutDialog');
+  document.getElementById('aboutBtn').addEventListener('click',function(){d.showModal();});
+  document.getElementById('aboutClose').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){
+    var r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+})();
+</script>
+ <script src="/load.js"></script>
+</body>
+</html>
