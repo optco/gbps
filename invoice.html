@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<link rel="stylesheet" href="bg.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Professional Invoice Maker</title>
@@ -14,6 +14,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://theattn.com/favicons/apple-touch-icon.png">
     <link rel="manifest" href="https://theattn.com/favicons/site.webmanifest">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
     * {
         margin: 0;
@@ -984,6 +987,224 @@
     @page {
         size: auto;
         margin: 0;
+    }
+
+    /* ============================================================
+       SIDEBAR THEME  (weather.html instrument-panel treatment)
+       Scope: .controls only. The invoice area is untouched.
+       ============================================================ */
+
+    .controls {
+        font-family: "Sora", system-ui, -apple-system, sans-serif;
+        letter-spacing: -.01em;
+        width: 320px;
+        position: sticky;
+        top: 20px;
+        padding: 20px;
+        border-radius: 26px;
+        color: #eaf3ff;
+        border: 1px solid rgba(130,195,255,.38);
+        background:
+            radial-gradient(120% 90% at 100% 0%, rgba(25,181,230,.38), transparent 55%),
+            linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+            linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+            linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+        box-shadow: 0 22px 44px -20px rgba(20,70,200,.65), inset 0 1px 0 rgba(255,255,255,.35);
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,.4) transparent;
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .controls::-webkit-scrollbar { width: 8px; }
+    .controls::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,.35);
+        border-radius: 4px;
+    }
+    .controls::-webkit-scrollbar-track { background: transparent; }
+
+    .controls .sidebar-logo {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 16px;
+        box-shadow: 0 8px 20px -12px rgba(0,0,0,.4);
+    }
+
+    .controls .controls-header h3 {
+        font-family: "Sora", system-ui, sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: .02em;
+        color: #ffffff;
+    }
+
+    .controls .toggle-controls-btn {
+        color: #eaf3ff;
+        border-radius: 12px;
+    }
+    .controls .toggle-controls-btn:hover {
+        background: rgba(25,181,230,.24);
+    }
+
+    .controls .control-group {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 16px;
+        box-shadow: 0 8px 22px -14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .controls .control-group label {
+        font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: rgba(234,243,255,.78);
+        margin-bottom: 6px;
+    }
+
+    .controls select,
+    .controls input[type="text"],
+    .controls input[type="number"],
+    .controls input[type="date"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 12px;
+        background: rgba(255,255,255,.08);
+        color: #f8fafc;
+        font-family: "Sora", system-ui, sans-serif;
+        font-size: .9rem;
+        outline: none;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .controls select option { color: #0b1b33; background: #ffffff; }
+    .controls select:focus,
+    .controls input:focus {
+        border-color: rgba(25,181,230,.85);
+        box-shadow: 0 0 0 4px rgba(25,181,230,.22);
+        background: rgba(255,255,255,.12);
+    }
+    .controls input::placeholder { color: rgba(234,243,255,.5); }
+
+    .controls .btn {
+        border-radius: 14px;
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: .01em;
+        box-shadow: 0 10px 24px -10px rgba(43,108,255,.75);
+        transition: transform .15s, box-shadow .2s, filter .2s;
+    }
+    .controls .btn-primary {
+        background: linear-gradient(135deg, #2b6cff, #19b5e6);
+    }
+    .controls .btn-primary:hover { filter: brightness(1.08); }
+    .controls .btn-success {
+        background: linear-gradient(135deg, #10b981, #19b5e6);
+        box-shadow: 0 10px 24px -10px rgba(16,185,129,.7);
+    }
+    .controls .btn-success:hover { filter: brightness(1.08); }
+    .controls .btn-warning {
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        box-shadow: 0 10px 24px -10px rgba(245,158,11,.7);
+    }
+    .controls .btn-warning:hover { filter: brightness(1.08); }
+    .controls .btn:active { transform: scale(.97); }
+
+    .controls .color-swatch {
+        border: 2px solid rgba(255,255,255,.3);
+        box-shadow: 0 4px 10px -4px rgba(0,0,0,.4);
+        transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .controls .color-swatch:hover { transform: scale(1.12); }
+    .controls .color-swatch.active {
+        border-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(25,181,230,.55);
+    }
+
+    .controls #colorPickerWrapper { margin-top: 10px; }
+
+    .controls input[type="color"] {
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 12px;
+        background: rgba(255,255,255,.08);
+        height: 40px;
+    }
+    .controls input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+    .controls input[type="color"]::-webkit-color-swatch {
+        border: none;
+        border-radius: 9px;
+    }
+
+    .controls .hex-input {
+        border-radius: 12px;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.18);
+        color: #f8fafc;
+        font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+        font-size: .85rem;
+    }
+    .controls .hex-input:focus {
+        border-color: rgba(25,181,230,.85);
+        box-shadow: 0 0 0 4px rgba(25,181,230,.22);
+    }
+
+    .controls .reset-wrapper {
+        border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .controls .btn-reset {
+        border: 1px solid rgba(252,165,165,.55);
+        color: #fecaca;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: .02em;
+        transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .controls .btn-reset:hover {
+        background: rgba(239,68,68,.28);
+        color: #ffffff;
+        box-shadow: 0 8px 20px -10px rgba(239,68,68,.7);
+    }
+
+    /* Collapsed orb */
+    .controls.collapsed {
+        width: 54px;
+        height: 54px;
+        min-height: 54px;
+        border-radius: 50%;
+        padding: 0;
+        overflow: hidden;
+        background:
+            radial-gradient(120% 90% at 100% 0%, rgba(25,181,230,.5), transparent 60%),
+            linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
+        box-shadow: 0 14px 30px -12px rgba(43,108,255,.8), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .controls.collapsed .toggle-controls-btn {
+        color: #ffffff;
+        font-size: 22px;
+    }
+    .controls.collapsed .toggle-controls-btn:hover {
+        background: rgba(255,255,255,.12);
+        border-radius: 50%;
+    }
+
+    @media (max-width: 768px) {
+        .controls { border-radius: 22px; }
+        .controls.collapsed {
+            width: 54px;
+            height: 54px;
+            max-height: 54px;
+            border-radius: 50%;
+        }
     }
 </style>
 </head>
