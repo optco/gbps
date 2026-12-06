@@ -1,29 +1,37 @@
-```markdown
 # 14-Day Weather Forecast & Prayer Times
 
-A high-performance, mobile-responsive web application that delivers 14-day weather forecasts, interactive map views, historical weather data, and localized Islamic prayer times. It is built with HTML, CSS, and vanilla JavaScript and runs as a static site.
+A high-performance, mobile-responsive web application that delivers 14-day weather forecasts, interactive map views, historical weather data, and localized Islamic prayer times. Built with HTML, CSS, and vanilla JavaScript, it runs entirely as a static site.
 
-**Live demo:** [https://gbps.me/](https://gbps.me/)
+**Live Demo:** [https://gbps.me/](https://gbps.me/)
+
+## Table of Contents
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Local Development](#local-development)
+- [Data and Privacy](#data-and-privacy)
+- [Operational Considerations](#operational-considerations)
+- [License](#license)
+- [Author](#author)
 
 ## Features
 
-- **14-day forecast:** Daily high and low temperatures, conditions, wind speed, and precipitation probability.
-- **Hourly charts:** Temperature trends and precipitation overlays for the selected day.
-- **Prayer times:** Daily Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times, Hijri date support, and Standard/Hanafi Asr calculation options.
-- **Dynamic sky arc:** A visual sun path with markers for relevant prayer times.
-- **Interactive map:** Click or search locations using Leaflet and OpenStreetMap to retrieve local weather data.
-- **Historical weather:** View recent observations and archive data from Open-Meteo.
-- **Location detection:** Use IP-based geolocation or precise browser GPS.
-- **Weather themes:** Background gradients that adapt to sunny, cloudy, rainy, stormy, and nighttime conditions.
-- **Unit preferences:** Switch between Celsius and Fahrenheit; preferences are saved in local storage.
+- **14-Day Forecast:** Daily high and low temperatures, conditions, wind speed, and precipitation probability.
+- **Hourly Charts:** Temperature trends and precipitation overlays for the selected day.
+- **Prayer Times:** Daily Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times, Hijri date support, and Standard/Hanafi Asr calculation options.
+- **Dynamic Sky Arc:** A visual sun path with markers for relevant prayer times.
+- **Interactive Map:** Click or search locations using Leaflet and OpenStreetMap to retrieve local weather data.
+- **Historical Weather:** View recent observations and archive data from Open-Meteo.
+- **Location Detection:** Use IP-based geolocation or precise browser GPS.
+- **Weather Themes:** Background gradients that adapt to sunny, cloudy, rainy, stormy, and nighttime conditions.
+- **Unit Preferences:** Switch between Celsius and Fahrenheit. Preferences are saved in local storage.
 
 ## Tech Stack
 
-- **Frontend:** HTML5, CSS3, and vanilla JavaScript (ES6+)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
 - **Mapping:** [Leaflet.js](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/) tiles
-- **Weather data:** [Open-Meteo API](https://open-meteo.com/)
-- **Prayer times:** [Aladhan API](https://aladhan.com/prayer-times-api)
-- **Location data:** BigDataCloud and IpWho
+- **Weather Data:** [Open-Meteo API](https://open-meteo.com/)
+- **Prayer Times:** [Aladhan API](https://aladhan.com/prayer-times-api)
+- **Location Data:** BigDataCloud and IpWho
 - **Icons:** Font Awesome and Unicode emoji
 
 ## Local Development
@@ -31,46 +39,47 @@ A high-performance, mobile-responsive web application that delivers 14-day weath
 The application is static and does not require a build step or backend server.
 
 1. Clone the repository:
-
-   ```bash
+```bash
    git clone https://github.com/optco/test.git
    cd test
-   ```
+```
+   *Note: Update this URL to match your actual repository.*
 
 2. Start a local HTTP server:
-
-   ```bash
+```bash
    python3 -m http.server 8000
-   ```
-
+```
    Alternatively, with Node.js:
-
-   ```bash
+```bash
    npx serve
-   ```
+```
 
 3. Open `http://localhost:8000` in your browser, or use the URL printed by `npx serve`.
 
-Serving over HTTP or HTTPS is recommended for location and browser API features. Opening `index.html` directly may prevent some APIs or browser features from working due to security restrictions.
+*Serving over HTTP or HTTPS is required for location and browser API features. Opening `index.html` directly via the `file://` protocol will block geolocation and fetch requests due to browser security restrictions.*
 
 ## Data and Privacy
 
-- Weather and prayer-time requests are sent to third-party APIs.
+- Weather and prayer time requests are sent to third-party APIs.
 - IP-based location detection estimates location and may not be accurate.
-- Browser GPS requires location permission and is optional.
+- Browser GPS requires explicit user permission and is strictly optional.
 - No API keys are stored in this repository.
-- Preferences such as temperature units are stored in the browser's local storage.
+- User preferences, such as temperature units, are stored locally in the browser.
 
 ## Operational Considerations
 
-- IP geolocation may resolve to an ISP hub rather than the user's exact city. If available, the interface allows switching to browser GPS.
-- Open-Meteo and Aladhan are external services that may apply fair-use limits or become temporarily unavailable.
+- IP geolocation may resolve to an ISP hub rather than the user's exact city. The interface allows switching to browser GPS for precision.
+- Open-Meteo and Aladhan are external services subject to fair-use limits and potential temporary unavailability.
 - Historical weather availability and archive data may lag behind the current date.
-- Third-party scripts and font assets require an internet connection.
+- Third-party scripts and font assets require an active internet connection.
+
+## License
+
+This project is currently unlicensed. All rights are reserved by the author. 
+*(If you intend for others to use, modify, or distribute this code, replace this text with an appropriate open-source license, such as MIT or Apache 2.0).*
 
 ## Author
 
-**Muhammad Tanvir Akhtar (Tanvir)**  
+**Muhammad Tanvir Akhtar**  
 Registered Optometrist & Developer  
 South Africa
-```
