@@ -1032,6 +1032,18 @@
         return null;
     }
 
+    function nameFromGeo(g) {
+        const name = g.locality || g.city || g.principalSubdivision || g.countryName;
+        if (!name) return null;
+        // show the bigger city as the second part, e.g. "Midrand, Johannesburg"
+        const parent = g.city && g.city !== name ? g.city : g.principalSubdivision;
+        return {
+            name,
+            admin1: parent && parent !== name ? parent : '',
+            country: g.countryName && g.countryName !== name ? g.countryName : ''
+        };
+    }
+
     const placeName = l => [l.name, l.admin1, l.country].filter(Boolean).join(', ');
     function syncStatus() {
         statusDiv.hidden = currentView === 'past' || currentView === 'hist' ||
@@ -1290,12 +1302,8 @@
                 const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
                 if (r.ok) {
                     const g = await r.json();
-                    const city = g.city || g.locality || g.principalSubdivision;
-                    if (city) {
-                        loc.name = city;
-                        loc.admin1 = g.principalSubdivision && g.principalSubdivision !== city ? g.principalSubdivision : '';
-                        loc.country = g.countryName || '';
-                    }
+                    const n = nameFromGeo(g);
+                    if (n) Object.assign(loc, n);
                 }
             } catch (e) { }
             locBtn.classList.remove('busy');
@@ -1313,7 +1321,7 @@
             showError(err.code === 1
                 ? 'Location permission was denied. Allow it in your browser settings, or type a city.'
                 : 'Could not get your location. Try typing a city instead.');
-        }, { timeout: 10000, maximumAge: 300000 });
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     });
 
     async function getWeather() {
@@ -1591,12 +1599,8 @@
             const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);
             if (r.ok) {
                 const g = await r.json();
-                const name = g.city || g.locality || g.principalSubdivision || g.countryName;
-                if (name) {
-                    loc.name = name;
-                    loc.admin1 = g.principalSubdivision && g.principalSubdivision !== name ? g.principalSubdivision : '';
-                    loc.country = g.countryName && g.countryName !== name ? g.countryName : '';
-                }
+                const n = nameFromGeo(g);
+                if (n) Object.assign(loc, n);
             }
         } catch (e) { }
         if (token !== pickToken) return;
