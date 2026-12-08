@@ -1,3 +1,4 @@
+// this is load.js file
 (function() {
   // 1. Load external scripts
   const scriptsToLoad = [
