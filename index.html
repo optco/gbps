@@ -907,7 +907,52 @@
   .calendar { gap: .6rem; }
   .day-card { padding: .75rem .35rem; }
 }
-    </style>
+    
+
+/* >>> HEIGHT-TWEAKS-START (apply_height_tweaks.py) */
+@media (min-width: 601px) {
+  /* ---------- HERO: ~15% shorter, width unchanged ---------- */
+  .hero { padding: 1rem 1.25rem .8rem; }
+  .hero .title-meta { margin-bottom: .4rem; }
+  .hero .city-title { font-size: clamp(2rem, 6.2vw, 3.2rem); }
+  .hero .head-temp { font-size: clamp(2rem, 7vw, 3rem); }
+  .head-icon { font-size: clamp(1.7rem, 6vw, 2.5rem); }
+  .sky-info-c { bottom: calc(clamp(2rem, 7vw, 3rem) + 6px); }
+  .hero-panels { gap: .55rem; margin-top: .75rem; }
+  .hero .panel { padding: .5rem .85rem .4rem; }
+  .hero .sky-arc-wrap { height: 104px; }
+  .hero .rain-chart { height: 66px; }
+  .stat { padding: .24rem .65rem; }
+
+  /* ---------- TODAY CARD: ~25% shorter, width unchanged ---------- */
+  .today-card { padding: 1rem 1.75rem; }
+  .today-head { margin-bottom: .5rem; }
+  .today-body { gap: .5rem 1rem; }
+  .today-icon { font-size: 3.2rem; }
+  .today-temp { font-size: 2.8rem; }
+  .today-main .today-temp > .tv { font-size: 2.6rem; }
+  .today-main .today-temp .today-cond-inline { font-size: 1.05rem; }
+  .today-range { font-size: 1rem; margin-top: .2rem; }
+  .today-meta { margin-top: .1rem; }
+  .tm { padding: .28rem .7rem; }
+  .tm-v { font-size: .92rem; }
+
+  .prayer { margin-top: .75rem; padding-top: .6rem; }
+  .prayer-now { margin-top: .25rem; font-size: 1rem; }
+  .prayer-row { margin-top: .45rem; }
+  .prayer-pill { padding: .3rem .2rem; }
+  .prayer-foot { margin-top: .3rem; }
+
+  .hourly-title { margin: .8rem 0 .25rem; }
+  .hourly-graph { height: 36px; }
+  .hour { padding: .25rem 0; }
+  .hour .h-icon { font-size: 1.15rem; margin: .1rem 0; }
+
+  /* ---------- MAP: same height as the Today card (set by the small script below) ---------- */
+  #map { height: var(--today-h, 345px); }
+}
+/* <<< HEIGHT-TWEAKS-END */
+</style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -1006,7 +1051,7 @@
     <div id="error" class="error"></div>
     <div id="status" class="status"></div>
     <div id="mapView" hidden>
-        <p class="map-hint">Click anywhere on the map to see the weather there. Use the target icon in the search box to jump to your location.</p>
+        <p class="map-hint">Click anywhere on the map to see the weather there.</p>
         <div id="map"></div>
     </div>
     <div id="calendar" class="calendar"></div>
@@ -2556,6 +2601,30 @@ if ("serviceWorker" in navigator) {
     layoutSky();
     window.addEventListener('resize', layoutSky);
     </script>
-    <script src="/load.js"></script>
+    <!-- HEIGHT-TWEAKS-JS-START -->
+<script>
+/* keep the map exactly as tall as the Today card */
+(function () {
+  var cal = document.getElementById('calendar');
+  if (!cal) return;
+  var raf = 0;
+  function sync() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var c = document.querySelector('.today-card');
+      if (c && c.offsetHeight > 0) {
+        document.documentElement.style.setProperty('--today-h', c.offsetHeight + 'px');
+        if (window.map && typeof window.map.invalidateSize === 'function') window.map.invalidateSize();
+      }
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(cal);
+  new MutationObserver(sync).observe(cal, { childList: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+<!-- HEIGHT-TWEAKS-JS-END -->
+<script src="/load.js"></script>
 </body>
 </html>
