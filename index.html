@@ -823,6 +823,90 @@
           .tm-k { font-size: .54rem; letter-spacing: .08em; }
           .tm-v { font-size: .9rem; }
         }
+        /* =====================================================================
+   DESKTOP TWO-COLUMN LAYOUT  (hero left · today + 13 days right)
+   ===================================================================== */
+@media (min-width: 1100px) {
+  body {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: 450px minmax(0, 1fr);
+    column-gap: 1.25rem;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  /* search bar spans the top */
+  .search-wrapper { grid-column: 1 / -1; }
+
+  /* hero: left column, stays in view while you scroll the right side */
+  .hero {
+    grid-column: 1;
+    grid-row: 2 / span 20;
+    position: sticky;
+    top: 1rem;
+    margin: 0;
+    align-self: start;
+  }
+
+  /* everything else lives in the right column */
+  .toolbar, #error, #status, #mapView, #calendar, #pastView, #histView {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .toolbar { margin-top: 0; }
+  #map { height: 560px; }
+
+  /* if there is no hero yet (first load), use the full width */
+  body:has(#titleRow.empty) .toolbar,
+  body:has(#titleRow.empty) #error,
+  body:has(#titleRow.empty) #status,
+  body:has(#titleRow.empty) #mapView,
+  body:has(#titleRow.empty) #calendar,
+  body:has(#titleRow.empty) #pastView,
+  body:has(#titleRow.empty) #histView { grid-column: 1 / -1; }
+
+  /* hero is narrower now: use the phone-style stat grid instead of a scroll strip */
+  .stat-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; overflow: visible; margin-bottom: .45rem; }
+  .stat { grid-column: span 2; padding: .3rem .5rem; overflow: hidden; }
+  .stat:nth-last-child(-n+2) { grid-column: span 3; }
+  .stat-k { font-size: .54rem; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
+  .stat-v { font-size: .76rem; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- compact Today card ---------- */
+  .today-card { padding: .9rem 1.1rem; border-radius: 20px; }
+  .today-head { margin-bottom: .45rem; gap: .25rem .8rem; }
+  .today-label { font-size: 1rem; }
+  .today-date { font-size: .82rem; }
+  .today-body { gap: .6rem 1rem; justify-content: flex-start; }
+  .today-icon { font-size: 2.6rem; }
+  .today-main { min-width: 0; flex: 1; }
+  .today-main .today-temp > .tv { font-size: 2.3rem; }
+  .today-main .today-temp .today-cond-inline { font-size: .95rem; }
+  .today-range { font-size: .95rem; margin-top: .15rem; }
+
+  .today-meta { gap: .3rem; margin-top: 0; }
+  .tm { padding: .3rem .5rem; border-radius: 10px; }
+  .tm-k { font-size: .52rem; letter-spacing: .06em; }
+  .tm-k i { margin-right: .25rem; }
+  .tm-v { font-size: .82rem; }
+
+  .prayer { margin-top: .7rem; padding-top: .6rem; }
+  .prayer-title { font-size: .9rem; }
+  .prayer-now { margin-top: .3rem; font-size: 1rem; }
+  .prayer-next { font-size: .8rem; }
+  .prayer-row { margin-top: .45rem; gap: .3rem; }
+  .prayer-pill { padding: .3rem .1rem; font-size: .7rem; }
+  .prayer-pill b { font-size: .82rem; }
+  .prayer-foot { margin-top: .35rem; font-size: .66rem; }
+
+  .hourly-title { margin: .8rem 0 .25rem; font-size: .85rem; }
+  .hour .h-icon { font-size: 1.15rem; margin: .1rem 0; }
+
+  /* ---------- next 13 days ---------- */
+  .calendar { gap: .6rem; }
+  .day-card { padding: .75rem .35rem; }
+}
     </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
