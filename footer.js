@@ -241,8 +241,8 @@
                 <a class="menu-item" href="https://gbps.me/downloader" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Image Downloader</a>
                 <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> Weather & Prayer</a>
                  <a class="menu-item" href="https://gbps.me/poster" target="_self" rel="noopener noreferrer"><i class="fas fa-image" aria-hidden="true"></i> Poster Maker</a>
-                <a class="menu-item" href="https://gbps.me/ad" target="_self" rel="noopener noreferrer"><i class="fas fa-rectangle-ad" aria-hidden="true"></i> Create Ad</a>
-                <a class="menu-item" href="https://gbps.me" target="_self" rel="noopener noreferrer"><i class="fa fa-random" aria-hidden="true"></i> Optometry</a>
+                <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer"><i class="fas fa-rectangle-ad" aria-hidden="true"></i> Create Ad</a>
+                <a class="menu-item" href="https://itesteye.com" target="_self" rel="noopener noreferrer"><i class="fa fa-random" aria-hidden="true"></i> Optometry</a>
                 <a class="menu-item" href="https://gbps.me/chromia.html" target="_self" rel="noopener noreferrer"><i class="fas fa-swatchbook" aria-hidden="true"></i> Color Match</a>
                 <a class="menu-item" href="https://gbps.me/invoice" target="_self" rel="noopener noreferrer"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> Invoice Maker</a>
                 <a class="menu-item" href="https://itesteye.com/letter" target="_self" rel="noopener noreferrer" title="A valid sick note must be issued and signed by a medical practitioner registered with the HPCSA"><i class="fas fa-file-pen" aria-hidden="true"></i> Letter Maker</a>
