@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chromia Golden Ratio Palette Generator</title>
+  <title>gbps Golden Ratio Palette Generator</title>
   <style>
     :root {
       --bg: #0b0b0c;
       --surface: #141417;
       --surface-elevated: #1c1c21;
+      --surface-input: #17171c;
       --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f4f4f6;
       --muted: #9a9aa6;
       --gold: #d4af37;
@@ -68,97 +70,296 @@
       border-radius: 999px;
     }
 
-    /* Controls Bar */
-    .controls {
+    /* Controls Layout */
+    .controls-wrapper {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      background: rgba(20, 20, 23, 0.8);
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .controls-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .base-card,
+    .options-card {
+      background: rgba(20, 20, 23, 0.85);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.25rem;
-      margin-bottom: 1.75rem;
+      border-radius: 20px;
+      padding: 1.35rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Reference-Style Base Color Widget */
+    .base-picker-body {
+      display: flex;
+      align-items: stretch;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .base-picker-body {
+        flex-direction: column;
+      }
+    }
+
+    .swatch-trigger {
+      position: relative;
+      width: 112px;
+      min-height: 112px;
+      flex-shrink: 0;
+      border-radius: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .swatch-trigger:hover {
+      transform: scale(1.02);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .swatch-trigger input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    @media (max-width: 520px) {
+      .swatch-trigger {
+        width: 100%;
+        min-height: 76px;
+      }
+    }
+
+    .format-editor {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .format-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-left: 0.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 1.05rem 0.55rem;
+      border-radius: 12px 12px 0 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .input-bar {
+      display: flex;
+      align-items: stretch;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 62px;
+      margin-top: -1px;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-bar.invalid {
+      border-color: #f87171;
+    }
+
+    .input-fields {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      gap: 0.65rem;
+    }
+
+    .hex-prefix {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .hex-field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .multi-fields {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .channel-box {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 0.35rem 0.5rem;
+    }
+
+    .channel-box span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .channel-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .channel-box input::-webkit-outer-spin-button,
+    .channel-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .apply-btn {
+      background: #25252d;
+      color: var(--text);
+      border: none;
+      border-left: 1px solid var(--border);
+      padding: 0 1.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .apply-btn:hover {
+      background: #f4f4f6;
+      color: #0b0b0c;
+    }
+
+    .random-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .random-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Secondary Options Card */
+    .options-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
-    label {
-      font-size: 0.75rem;
+    .control-group label {
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .color-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.35rem 0.6rem;
-    }
-
-    input[type="color"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
-    input[type="color"]::-webkit-color-swatch {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 7px;
-    }
-
-    input[type="text"] {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.95rem;
-      width: 100%;
-      outline: none;
-      text-transform: uppercase;
-    }
-
     .btn-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
     }
 
-    button {
+    .toggle-btn {
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.85rem;
+      padding: 0.58rem 0.7rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    button:hover {
+    .toggle-btn:hover {
       border-color: rgba(255, 255, 255, 0.28);
       background: #24242b;
     }
 
-    button.active {
+    .toggle-btn.active {
       background: var(--text);
       color: #0b0b0c;
       border-color: var(--text);
@@ -193,7 +394,6 @@
       align-items: flex-end;
       justify-content: space-between;
       padding: 0.75rem;
-      position: relative;
     }
 
     .copy-pill {
@@ -263,7 +463,6 @@
       align-items: center;
     }
 
-    /* Live UI Mockup */
     .mockup-card {
       border-radius: 14px;
       padding: 1.5rem;
@@ -300,10 +499,8 @@
       padding: 0.65rem 1.15rem;
       border-radius: 10px;
       border: none;
-      cursor: default;
     }
 
-    /* Contrast Table & Code Block */
     .contrast-list {
       display: flex;
       flex-direction: column;
@@ -389,29 +586,50 @@
       <div class="badge-phi">&phi; = 1.618034 &bull; 360&deg;/&phi;&sup2; = 137.508&deg;</div>
     </header>
 
-    <section class="controls">
-      <div class="control-group">
-        <label for="hexInput">Base Color</label>
-        <div class="color-input-wrap">
-          <input type="color" id="colorPicker" value="#00B2A9" />
-          <input type="text" id="hexInput" value="#00B2A9" maxlength="7" spellcheck="false" />
-          <button type="button" id="randomBtn" title="Random base color">Random</button>
+    <section class="controls-wrapper">
+      <!-- Base Color Card matching reference UI -->
+      <div class="base-card">
+        <div class="section-kicker">
+          <span>Your Base Color</span>
+          <button type="button" class="random-link" id="randomBtn">Randomize</button>
+        </div>
+
+        <div class="base-picker-body">
+          <div class="swatch-trigger" id="swatchTrigger" title="Click to open color picker">
+            <input type="color" id="nativePicker" value="#00B2A9" aria-label="Pick base color" />
+          </div>
+
+          <div class="format-editor">
+            <div class="format-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-format="hex" role="tab" aria-selected="true">HEX</button>
+              <button type="button" class="tab-btn" data-format="rgb" role="tab" aria-selected="false">RGB</button>
+              <button type="button" class="tab-btn" data-format="hsl" role="tab" aria-selected="false">HSL</button>
+            </div>
+
+            <div class="input-bar" id="inputBar">
+              <div class="input-fields" id="inputFieldsContainer"></div>
+              <button type="button" class="apply-btn" id="applyBtn">APPLY</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="control-group">
-        <label>Accent Hue Rotation</label>
-        <div class="btn-row">
-          <button type="button" id="dirNeg" class="active">&minus;137.5&deg; (CCW)</button>
-          <button type="button" id="dirPos">+137.5&deg; (CW)</button>
+      <!-- Ratio & Guardrail Settings -->
+      <div class="options-card">
+        <div class="control-group">
+          <label>Accent Hue Rotation</label>
+          <div class="btn-row">
+            <button type="button" id="dirNeg" class="toggle-btn active">&minus;137.5&deg; (CCW)</button>
+            <button type="button" id="dirPos" class="toggle-btn">+137.5&deg; (CW)</button>
+          </div>
         </div>
-      </div>
 
-      <div class="control-group">
-        <label>Calculation Mode</label>
-        <div class="btn-row">
-          <button type="button" id="modeGuard" class="active">UI Guardrails</button>
-          <button type="button" id="modeRaw">Pure Math</button>
+        <div class="control-group">
+          <label>Calculation Mode</label>
+          <div class="btn-row">
+            <button type="button" id="modeGuard" class="toggle-btn active">UI Guardrails</button>
+            <button type="button" id="modeRaw" class="toggle-btn">Pure Math</button>
+          </div>
         </div>
       </div>
     </section>
@@ -422,12 +640,12 @@
       <div class="panel">
         <div class="panel-title">
           <span>Live Role Preview</span>
-          <span id="previewNote" style="font-weight:400; text-transform:none;">Surface + Dark Contrast + Primary + Accent</span>
+          <span style="font-weight:400; text-transform:none;">Surface + Dark Contrast + Primary + Accent</span>
         </div>
         <div class="mockup-card" id="mockupCard">
           <span class="mockup-tag" id="mockupTag">Primary Badge</span>
-          <h2 id="mockupHeading">Proportional Color Hierarchy</h2>
-          <p id="mockupBody">
+          <h2>Proportional Color Hierarchy</h2>
+          <p>
             Your soft surface acts as a calm canvas, dark contrast keeps typography legible, and the golden-angle accent draws the eye to primary actions.
           </p>
           <span class="mockup-btn" id="mockupBtn">Accent Action</span>
@@ -440,7 +658,7 @@
         </div>
         <div class="contrast-list" id="contrastList"></div>
         <pre id="cssOutput"></pre>
-        <button type="button" id="copyCssBtn" style="width: 100%;">Copy CSS Variables</button>
+        <button type="button" class="toggle-btn" id="copyCssBtn" style="width: 100%;">Copy CSS Variables</button>
       </div>
     </section>
   </div>
@@ -455,9 +673,12 @@
 
     const state = {
       baseHex: '#00B2A9',
+      inputFormat: 'hex', // 'hex' | 'rgb' | 'hsl'
       direction: -1,
       enforceGuardrails: true
     };
+
+    // --- Color Space Conversions ---
 
     function hexToRgb(hex) {
       const clean = hex.replace(/^#/, '').trim();
@@ -479,6 +700,57 @@
         .padStart(2, '0')
         .toUpperCase();
       return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function rgbToHsl({ r, g, b }) {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const delta = max - min;
+      let h = 0;
+      let s = 0;
+      const l = (max + min) / 2;
+
+      if (delta !== 0) {
+        s = delta / (1 - Math.abs(2 * l - 1));
+        if (max === rn) h = ((gn - bn) / delta) % 6;
+        else if (max === gn) h = (bn - rn) / delta + 2;
+        else h = (rn - gn) / delta + 4;
+        h = Math.round(h * 60);
+        if (h < 0) h += 360;
+      }
+
+      return {
+        h: Math.round(h),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+      };
+    }
+
+    function hslToRgb({ h, s, l }) {
+      const hue = ((h % 360) + 360) % 360;
+      const sat = Math.max(0, Math.min(100, s)) / 100;
+      const lig = Math.max(0, Math.min(100, l)) / 100;
+
+      const c = (1 - Math.abs(2 * lig - 1)) * sat;
+      const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+      const m = lig - c / 2;
+
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (hue < 60) { r1 = c; g1 = x; b1 = 0; }
+      else if (hue < 120) { r1 = x; g1 = c; b1 = 0; }
+      else if (hue < 180) { r1 = 0; g1 = c; b1 = x; }
+      else if (hue < 240) { r1 = 0; g1 = x; b1 = c; }
+      else if (hue < 300) { r1 = x; g1 = 0; b1 = c; }
+      else { r1 = c; g1 = 0; b1 = x; }
+
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
     }
 
     function rgbToHsv({ r, g, b }) {
@@ -525,6 +797,8 @@
       };
     }
 
+    // --- WCAG Contrast ---
+
     function relativeLuminance({ r, g, b }) {
       const channel = c => {
         const s = c / 255;
@@ -544,6 +818,8 @@
     function bestTextOn(bgRgb) {
       return relativeLuminance(bgRgb) > 0.35 ? '#111114' : '#FFFFFF';
     }
+
+    // --- Golden Ratio Generator ---
 
     function generateGoldenPalette(baseHex, { direction, enforceGuardrails }) {
       const baseRgb = hexToRgb(baseHex);
@@ -587,6 +863,94 @@
       };
     }
 
+    // --- Base Input UI Logic ---
+
+    function renderBaseInputFields() {
+      const container = document.getElementById('inputFieldsContainer');
+      const inputBar = document.getElementById('inputBar');
+      inputBar.classList.remove('invalid');
+
+      const rgb = hexToRgb(state.baseHex);
+      const hsl = rgbToHsl(rgb);
+
+      if (state.inputFormat === 'hex') {
+        container.innerHTML = `
+          <span class="hex-prefix">#</span>
+          <input type="text" id="hexField" class="hex-field" value="${state.baseHex.replace('#', '')}" maxlength="6" spellcheck="false" aria-label="Hex value" />
+        `;
+      } else if (state.inputFormat === 'rgb') {
+        container.innerHTML = `
+          <div class="multi-fields">
+            <label class="channel-box"><span>R</span><input type="number" id="rgbR" min="0" max="255" value="${rgb.r}" /></label>
+            <label class="channel-box"><span>G</span><input type="number" id="rgbG" min="0" max="255" value="${rgb.g}" /></label>
+            <label class="channel-box"><span>B</span><input type="number" id="rgbB" min="0" max="255" value="${rgb.b}" /></label>
+          </div>
+        `;
+      } else if (state.inputFormat === 'hsl') {
+        container.innerHTML = `
+          <div class="multi-fields">
+            <label class="channel-box"><span>H</span><input type="number" id="hslH" min="0" max="360" value="${hsl.h}" /></label>
+            <label class="channel-box"><span>S%</span><input type="number" id="hslS" min="0" max="100" value="${hsl.s}" /></label>
+            <label class="channel-box"><span>L%</span><input type="number" id="hslL" min="0" max="100" value="${hsl.l}" /></label>
+          </div>
+        `;
+      }
+
+      container.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') applyBaseInput();
+        });
+      });
+    }
+
+    function applyBaseInput() {
+      const inputBar = document.getElementById('inputBar');
+      let newHex = null;
+
+      if (state.inputFormat === 'hex') {
+        const raw = document.getElementById('hexField').value.trim();
+        const parsed = hexToRgb(raw);
+        if (parsed) newHex = rgbToHex(parsed);
+      } else if (state.inputFormat === 'rgb') {
+        const r = Number(document.getElementById('rgbR').value);
+        const g = Number(document.getElementById('rgbG').value);
+        const b = Number(document.getElementById('rgbB').value);
+        if ([r, g, b].every(n => Number.isFinite(n) && n >= 0 && n <= 255)) {
+          newHex = rgbToHex({ r, g, b });
+        }
+      } else if (state.inputFormat === 'hsl') {
+        const h = Number(document.getElementById('hslH').value);
+        const s = Number(document.getElementById('hslS').value);
+        const l = Number(document.getElementById('hslL').value);
+        if (
+          Number.isFinite(h) && h >= 0 && h <= 360 &&
+          Number.isFinite(s) && s >= 0 && s <= 100 &&
+          Number.isFinite(l) && l >= 0 && l <= 100
+        ) {
+          newHex = rgbToHex(hslToRgb({ h, s, l }));
+        }
+      }
+
+      if (!newHex) {
+        inputBar.classList.add('invalid');
+        showToast('Invalid color value');
+        return;
+      }
+
+      inputBar.classList.remove('invalid');
+      setBaseColor(newHex);
+    }
+
+    function setBaseColor(hex) {
+      state.baseHex = hex.toUpperCase();
+      document.getElementById('swatchTrigger').style.backgroundColor = state.baseHex;
+      document.getElementById('nativePicker').value = state.baseHex;
+      renderBaseInputFields();
+      render();
+    }
+
+    // --- Main Render ---
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -610,7 +974,6 @@
       const data = generateGoldenPalette(state.baseHex, state);
       const [primary, accent, surface, dark] = data.palette;
 
-      // Render Swatches
       const grid = document.getElementById('swatchesGrid');
       grid.innerHTML = data.palette.map(item => `
         <div class="swatch-card" data-hex="${item.hex}">
@@ -629,7 +992,6 @@
         card.addEventListener('click', () => copyText(card.dataset.hex));
       });
 
-      // Render Mockup Card
       const mockupCard = document.getElementById('mockupCard');
       const mockupTag = document.getElementById('mockupTag');
       const mockupBtn = document.getElementById('mockupBtn');
@@ -643,7 +1005,6 @@
       mockupBtn.style.backgroundColor = accent.hex;
       mockupBtn.style.color = bestTextOn(accent.rgb);
 
-      // Render WCAG Contrast List
       document.getElementById('contrastList').innerHTML = `
         <div class="contrast-item">
           <span>Dark Contrast on Soft Surface</span>
@@ -659,38 +1020,35 @@
         </div>
       `;
 
-      // Render CSS Variables
       const cssBlock = `:root {\n  --color-primary: ${primary.hex};\n  --color-accent: ${accent.hex};\n  --color-surface: ${surface.hex};\n  --color-contrast: ${dark.hex};\n}`;
       document.getElementById('cssOutput').textContent = cssBlock;
     }
 
-    // Event Listeners
-    const colorPicker = document.getElementById('colorPicker');
-    const hexInput = document.getElementById('hexInput');
+    // --- Event Wiring ---
 
-    colorPicker.addEventListener('input', e => {
-      state.baseHex = e.target.value.toUpperCase();
-      hexInput.value = state.baseHex;
-      render();
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        state.inputFormat = btn.dataset.format;
+        renderBaseInputFields();
+      });
     });
 
-    hexInput.addEventListener('input', e => {
-      let val = e.target.value.trim();
-      if (!val.startsWith('#')) val = '#' + val;
-      if (hexToRgb(val)) {
-        state.baseHex = rgbToHex(hexToRgb(val));
-        colorPicker.value = state.baseHex;
-        render();
-      }
+    document.getElementById('applyBtn').addEventListener('click', applyBaseInput);
+
+    document.getElementById('nativePicker').addEventListener('input', e => {
+      setBaseColor(e.target.value);
     });
 
     document.getElementById('randomBtn').addEventListener('click', () => {
       const randomHue = Math.floor(Math.random() * 360);
       const randomHex = rgbToHex(hsvToRgb({ h: randomHue, s: 82, v: 78 }));
-      state.baseHex = randomHex;
-      colorPicker.value = randomHex;
-      hexInput.value = randomHex;
-      render();
+      setBaseColor(randomHex);
     });
 
     const dirNeg = document.getElementById('dirNeg');
@@ -728,7 +1086,8 @@
       copyText(css, 'Copied CSS variables');
     });
 
-    render();
+    // Init
+    setBaseColor(state.baseHex);
   </script>
 </body>
 </html>
