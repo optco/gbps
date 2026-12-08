@@ -1,3 +1,4 @@
+// this is footer.js file
 (function() {
     function initUnifiedBar() {
         if (document.getElementById('pl-unified-bar')) return;
@@ -30,7 +31,7 @@
         style.id = 'pl-unified-bar-styles';
         style.textContent = `
             :root {
-                --pl-bar-height: 56px;
+                --pl-bar-height: 40px;
                 --pl-glass-bg: rgba(255, 255, 255, 0.58);
                 --pl-glass-border: rgba(255, 255, 255, 0.78);
                 --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
@@ -62,12 +63,12 @@
                 left: 0;
                 right: 0;
                 height: calc(var(--pl-bar-height) + env(safe-area-inset-bottom, 0px));
-                padding: 0 16px env(safe-area-inset-bottom, 0px);
+                padding: 0 12px env(safe-area-inset-bottom, 0px);
                 box-sizing: border-box;
                 z-index: 99999;
                 display: flex;
                 align-items: center;
-                gap: 12px;
+                gap: 10px;
                 background: var(--pl-glass-bg);
                 -webkit-backdrop-filter: blur(16px) saturate(1.4);
                 backdrop-filter: blur(16px) saturate(1.4);
@@ -80,8 +81,8 @@
 
             /* --- Menu Button (Instrument Panel Gradient Style) --- */
             #pl-menu-btn {
-                width: 44px;
-                height: 44px;
+                width: 30px;
+                height: 30px;
                 padding: 0;                      /* Neutralizes global button padding */
                 box-sizing: border-box;          /* Locks dimensions */
                 line-height: 1;                  /* Prevents icon from stretching height */
@@ -98,7 +99,7 @@
                 cursor: pointer;
                 transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
                 flex-shrink: 0;
-                font-size: 1.1rem;
+                font-size: 0.85rem;
             }
             #pl-menu-btn:active {
                 transform: scale(0.97);
@@ -123,7 +124,7 @@
                 align-items: center;
             }
             #pl-page-title {
-                font-size: 15px;
+                font-size: 13px;
                 font-weight: 600;
                 font-family: "Sora", system-ui, -apple-system, sans-serif;
                 white-space: nowrap;
@@ -134,8 +135,8 @@
             #pl-bar-right {
                 display: flex;
                 align-items: center;
-                gap: 10px;
-                font: 600 13px "Sora", system-ui, -apple-system, sans-serif;
+                gap: 8px;
+                font: 600 11px "Sora", system-ui, -apple-system, sans-serif;
                 color: var(--pl-text);
                 opacity: 0.85;
                 white-space: nowrap;
@@ -207,7 +208,7 @@
         const cleanTitle = rawTitle.trim();
         const pageTitle = cleanTitle || window.location.pathname.split('/').pop().replace('.html', '') || 'Home';
 
-        document.body.style.paddingBottom = 'calc(56px + env(safe-area-inset-bottom, 0px))';
+        document.body.style.paddingBottom = 'calc(var(--pl-bar-height) + env(safe-area-inset-bottom, 0px))';
 
         const bar = document.createElement('div');
         bar.id = 'pl-unified-bar';
