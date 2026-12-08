@@ -31,7 +31,7 @@
         style.id = 'pl-unified-bar-styles';
         style.textContent = `
             :root {
-                --pl-bar-height: 40px;
+                --pl-bar-height: 36px;
                 --pl-glass-bg: rgba(255, 255, 255, 0.58);
                 --pl-glass-border: rgba(255, 255, 255, 0.78);
                 --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
@@ -81,8 +81,8 @@
 
             /* --- Menu Button (Instrument Panel Gradient Style) --- */
             #pl-menu-btn {
-                width: 30px;
-                height: 30px;
+                width: 26px;
+                height: 26px;
                 padding: 0;                      /* Neutralizes global button padding */
                 box-sizing: border-box;          /* Locks dimensions */
                 line-height: 1;                  /* Prevents icon from stretching height */
