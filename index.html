@@ -2181,7 +2181,7 @@
         const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
         const illum = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
         const lat = fc.latitude != null ? fc.latitude : loc.latitude;
-        add(emo(icons[idx], lat < 0), 'Moon', names[idx] + ' · ' + illum + '%', names[idx] + ', ' + illum + '% lit');
+        add(emo(icons[idx], lat < 0), 'Moon', illum + '%', names[idx] + ', ' + illum + '% lit');
 
         // Next Islamic holiday
         let f;
