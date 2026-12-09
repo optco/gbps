@@ -793,22 +793,28 @@
         .sky-info-r { top: 1.15rem; }
         .hol-short { display: none; }
         @media (max-width: 520px) { .hol-long { display: none; } .hol-short { display: inline; } }
-/* Rounded stat boxes above the sun arc */
-        .stat-strip { display: flex; gap: .4rem; margin: .1rem 0 .55rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-        .stat-strip::-webkit-scrollbar { display: none; }
+/* Rounded stat boxes above the sun arc: 4 compact metrics on row 1, 2 wider holiday cards on row 2 */
+        .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: .1rem 0 .48rem; }
         .stat-strip:empty { display: none; }
-        .stat { flex: 1 0 auto; min-width: 0; display: grid; gap: .12rem; padding: .32rem .65rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgba(127,127,127,.12); white-space: nowrap; }
-        .stat-k { font: 600 .56rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-        .stat-k i, .stat-k .stat-emoji { margin-right: .3rem; }
+        .stat { min-width: 0; display: grid; gap: .08rem; padding: .24rem .38rem; border: 1px solid var(--glass-edge); border-radius: 11px; background: rgba(127,127,127,.12); white-space: nowrap; overflow: hidden; }
+        .stat-k { display: flex; align-items: center; font: 600 .48rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+        .stat-k i, .stat-k .stat-emoji { margin-right: .22rem; flex: none; }
+        .stat-flag { width: 13px; height: 9px; object-fit: cover; border-radius: 1.5px; margin-right: .28rem; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
         .stat-emoji { display: inline-block; }
-        .stat-v { font-size: .82rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-/* Stat boxes on phones: 3 on the first row, 2 wider ones below (no hidden scrolling) */
+        .stat-v { font-size: .68rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+        .stat.stat-hol { grid-column: span 2; padding: .26rem .5rem; }
+        .stat.stat-hol .stat-k { font-size: .52rem; letter-spacing: .06em; }
+        .stat.stat-hol .stat-v { font-size: .74rem; }
+        .stat.stat-hol:only-of-type { grid-column: 1 / -1; }
+/* Stat boxes on phones */
         @media (max-width: 520px) {
-          .stat-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; overflow: visible; margin-bottom: .45rem; }
-          .stat { grid-column: span 2; padding: .3rem .5rem; overflow: hidden; }
-          .stat:nth-last-child(-n+2) { grid-column: span 3; }
-          .stat-k { font-size: .54rem; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
-          .stat-v { font-size: .76rem; overflow: hidden; text-overflow: ellipsis; }
+          .stat-strip { gap: .26rem; margin-bottom: .42rem; }
+          .stat { padding: .22rem .3rem; }
+          .stat-k { font-size: .44rem; letter-spacing: .02em; }
+          .stat-v { font-size: .62rem; }
+          .stat.stat-hol { padding: .24rem .42rem; }
+          .stat.stat-hol .stat-k { font-size: .48rem; letter-spacing: .04em; }
+          .stat.stat-hol .stat-v { font-size: .68rem; }
         }
 /* Today card: info boxes */
         .today-meta { flex: 1 1 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; margin-top: .3rem; font-size: inherit; }
@@ -866,12 +872,14 @@
   body:has(#titleRow.empty) #pastView,
   body:has(#titleRow.empty) #histView { grid-column: 1 / -1; }
 
-  /* hero is narrower now: use the phone-style stat grid instead of a scroll strip */
-  .stat-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; overflow: visible; margin-bottom: .45rem; }
-  .stat { grid-column: span 2; padding: .3rem .5rem; overflow: hidden; }
-  .stat:nth-last-child(-n+2) { grid-column: span 3; }
-  .stat-k { font-size: .54rem; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
-  .stat-v { font-size: .76rem; overflow: hidden; text-overflow: ellipsis; }
+  /* hero is narrower now: 4 compact metrics on row 1, 2 wider holiday cards on row 2 */
+  .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .26rem; margin-bottom: .42rem; }
+  .stat { padding: .22rem .32rem; overflow: hidden; }
+  .stat-k { font-size: .45rem; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; }
+  .stat-v { font-size: .63rem; overflow: hidden; text-overflow: ellipsis; }
+  .stat.stat-hol { grid-column: span 2; padding: .24rem .45rem; }
+  .stat.stat-hol .stat-k { font-size: .5rem; letter-spacing: .05em; }
+  .stat.stat-hol .stat-v { font-size: .7rem; }
 
   /* ---------- compact Today card ---------- */
   .today-card { padding: .9rem 1.1rem; border-radius: 20px; }
@@ -922,7 +930,7 @@
   .hero .panel { padding: .5rem .85rem .4rem; }
   .hero .sky-arc-wrap { height: 104px; }
   .hero .rain-chart { height: 66px; }
-  .stat { padding: .24rem .65rem; }
+  .stat { padding-top: .22rem; padding-bottom: .22rem; }
 
   /* ---------- TODAY CARD: ~25% shorter, width unchanged ---------- */
   .today-card { padding: 1rem 1.75rem; }
@@ -1146,6 +1154,7 @@
                 name: loc.name,
                 admin1: loc.admin1 || '',
                 country: loc.country || '',
+                country_code: loc.country_code || '',
                 latitude: loc.latitude,
                 longitude: loc.longitude
             }));
@@ -1169,7 +1178,8 @@
         return {
             name,
             admin1: parent && parent !== name ? parent : '',
-            country: g.countryName && g.countryName !== name ? g.countryName : ''
+            country: g.countryName && g.countryName !== name ? g.countryName : '',
+            country_code: g.countryCode || ''
         };
     }
 
@@ -2024,15 +2034,136 @@
         return node;
     }
 
-            function renderStats(fc, loc) {
+    const holidayCache = new Map();
+    let holidayToken = 0;
+
+    function countryCodeToFlag(code) {
+        if (!code || code.length !== 2) return '🏳️';
+        return code.toUpperCase().replace(/./g, ch =>
+            String.fromCodePoint(127397 + ch.charCodeAt(0))
+        );
+    }
+
+    function createFlagIcon(code) {
+        const lower = code.toLowerCase();
+        const img = document.createElement('img');
+        img.className = 'stat-flag';
+        img.src = `https://flagcdn.com/w40/${lower}.png`;
+        img.alt = code.toUpperCase();
+        img.loading = 'lazy';
+        img.onerror = () => {
+            const span = document.createElement('span');
+            span.className = 'stat-emoji';
+            span.textContent = countryCodeToFlag(code);
+            img.replaceWith(span);
+        };
+        return img;
+    }
+
+    async function resolveCountryCode(loc) {
+        if (loc.country_code && loc.country_code.length === 2) {
+            return loc.country_code.toUpperCase();
+        }
+        if (loc.latitude != null && loc.longitude != null) {
+            try {
+                const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${loc.latitude}&longitude=${loc.longitude}&localityLanguage=en`);
+                if (r.ok) {
+                    const g = await r.json();
+                    if (g.countryCode && g.countryCode.length === 2) {
+                        loc.country_code = g.countryCode.toUpperCase();
+                        saveLoc(loc);
+                        return loc.country_code;
+                    }
+                }
+            } catch (_) {}
+        }
+        if (loc.country) {
+            try {
+                const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(loc.country)}&count=1&language=en`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const code = data.results && data.results[0] && data.results[0].country_code;
+                    if (code && code.length === 2) {
+                        loc.country_code = code.toUpperCase();
+                        saveLoc(loc);
+                        return loc.country_code;
+                    }
+                }
+            } catch (_) {}
+        }
+        return null;
+    }
+
+    async function fetchYearHolidays(code, year) {
+        const key = `${code}-${year}`;
+        if (holidayCache.has(key)) return holidayCache.get(key);
+        try {
+            const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/${code}`);
+            if (!res.ok || res.status === 204) {
+                holidayCache.set(key, []);
+                return [];
+            }
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : [];
+            holidayCache.set(key, list);
+            return list;
+        } catch (_) {
+            return [];
+        }
+    }
+
+    async function appendCountryHolidayStat(box, fc, loc, addFn) {
+        const token = ++holidayToken;
+        const code = await resolveCountryCode(loc);
+        if (!code || token !== holidayToken || !document.body.contains(box)) return;
+
+        const local = new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000);
+        const y = local.getUTCFullYear();
+        const m = String(local.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(local.getUTCDate()).padStart(2, '0');
+        const todayStr = `${y}-${m}-${d}`;
+
+        let holidays = await fetchYearHolidays(code, y);
+        if (local.getUTCMonth() === 11) {
+            const nextYearHolidays = await fetchYearHolidays(code, y + 1);
+            holidays = holidays.concat(nextYearHolidays);
+        }
+        if (token !== holidayToken || !document.body.contains(box)) return;
+
+        const upcoming = holidays
+            .filter(h => (h.global !== false) && h.date >= todayStr)
+            .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+        if (!upcoming) return;
+
+        const todayUtc = Date.UTC(y, local.getUTCMonth(), local.getUTCDate());
+        const [hy, hm, hd] = upcoming.date.split('-').map(Number);
+        const holUtc = Date.UTC(hy, hm - 1, hd);
+        const diffDays = Math.round((holUtc - todayUtc) / 86400000);
+
+        const topLabel = diffDays === 0 ? 'today' : `in ${diffDays} day${diffDays === 1 ? '' : 's'}`;
+        const holidayTitle = upcoming.name || upcoming.localName;
+
+        addFn(
+            createFlagIcon(code),
+            topLabel,
+            holidayTitle,
+            `${holidayTitle} (${upcoming.date}) in ${loc.country || code}`,
+            'stat-hol'
+        );
+    }
+
+    function renderStats(fc, loc) {
         const box = document.getElementById('statStrip');
         if (!box) return;
         box.replaceChildren();
         const cur = fc.current || {};
         const fa = c => { const i = document.createElement('i'); i.className = 'fas ' + c; i.setAttribute('aria-hidden', 'true'); return i; };
         const emo = (t, flip) => { const e = document.createElement('span'); e.className = 'stat-emoji'; e.textContent = t; if (flip) e.style.transform = 'scaleX(-1)'; return e; };
-        const add = (icon, label, value, tip) => {
-            const b = document.createElement('div'); b.className = 'stat'; if (tip) b.title = tip;
+        const add = (icon, label, value, tip, extraCls) => {
+            const b = document.createElement('div');
+            b.className = extraCls ? 'stat ' + extraCls : 'stat';
+            if (tip) b.title = tip;
             const k = document.createElement('div'); k.className = 'stat-k'; k.append(icon, label);
             const v = document.createElement('div'); v.className = 'stat-v'; v.textContent = value;
             b.append(k, v); box.append(b);
@@ -2054,28 +2185,32 @@
 
         // Next Islamic holiday
         let f;
-        try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return; }
-        if (!/islamic/.test(f.resolvedOptions().calendar)) return;
-        // Edit this list to add/remove holidays: m = Hijri month, d = Hijri day
-        const HOL = [
-            { m: 1,  d: 1,  n: 'Islamic New Year' },
-            { m: 1,  d: 10, n: 'Ashura' },
-            { m: 9,  d: 1,  n: 'Ramadan' },
-            { m: 10, d: 1,  n: 'Eid ul-Fitr' },
-            { m: 12, d: 10, n: 'Eid ul-Adha' }
-        ];
-        const local = new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000);
-        const base = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
-        for (let i = 0; i <= 400; i++) {
-            const parts = f.formatToParts(new Date(base + i * 86400000 + 43200000));
-            const m = +parts.find(x => x.type === 'month').value;
-            const d = +parts.find(x => x.type === 'day').value;
-            const h = HOL.find(x => x.m === m && x.d === d);
-            if (!h) continue;
-            add(fa('fa-mosque'), h.n, i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days',
-                'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.');
-            return;
+        try { f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { f = null; }
+        if (f && /islamic/.test(f.resolvedOptions().calendar)) {
+            // Edit this list to add/remove holidays: m = Hijri month, d = Hijri day
+            const HOL = [
+                { m: 1,  d: 1,  n: 'Islamic New Year' },
+                { m: 1,  d: 10, n: 'Ashura' },
+                { m: 9,  d: 1,  n: 'Ramadan' },
+                { m: 10, d: 1,  n: 'Eid ul-Fitr' },
+                { m: 12, d: 10, n: 'Eid ul-Adha' }
+            ];
+            const local = new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000);
+            const base = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
+            for (let i = 0; i <= 400; i++) {
+                const parts = f.formatToParts(new Date(base + i * 86400000 + 43200000));
+                const m = +parts.find(x => x.type === 'month').value;
+                const d = +parts.find(x => x.type === 'day').value;
+                const h = HOL.find(x => x.m === m && x.d === d);
+                if (!h) continue;
+                add(fa('fa-mosque'), h.n, i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days',
+                    'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.', 'stat-hol');
+                break;
+            }
         }
+
+        // Next country public holiday
+        appendCountryHolidayStat(box, fc, loc, add);
     }
 
     function renderWind(fc) {
@@ -2531,17 +2666,17 @@
                 const r = await fetch(GEO_URL);
                 if (!r.ok) throw new Error('geo worker failed');
                 const d = await r.json();
-                return { name: d.city, admin1: d.region, country: d.country, latitude: d.latitude, longitude: d.longitude };
+                return { name: d.city, admin1: d.region, country: d.country, country_code: d.country_code || d.countryCode || '', latitude: d.latitude, longitude: d.longitude };
             },
             async () => {
                 const d = await (await fetch('https://ipwho.is/')).json();
                 if (!d.success) throw new Error('ipwho failed');
-                return { name: d.city, admin1: d.region, country: d.country, latitude: d.latitude, longitude: d.longitude };
+                return { name: d.city, admin1: d.region, country: d.country, country_code: d.country_code || '', latitude: d.latitude, longitude: d.longitude };
             },
             async () => {
                 const d = await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en')).json();
                 if (d.latitude == null) throw new Error('bigdatacloud failed');
-                return { name: d.city || d.locality, admin1: d.principalSubdivision, country: d.countryName, latitude: d.latitude, longitude: d.longitude };
+                return { name: d.city || d.locality, admin1: d.principalSubdivision, country: d.countryName, country_code: d.countryCode || '', latitude: d.latitude, longitude: d.longitude };
             }
         ];
         let loc = null;
