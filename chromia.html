@@ -595,7 +595,7 @@
 <meta name="twitter:image" content="https://gbps.me/gbps.png" />
 <script>
 (function () {
-  var t = 'dark';
+  var t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   try {
     var saved = localStorage.getItem('gbps-theme');
     if (saved === 'light' || saved === 'dark') t = saved;
