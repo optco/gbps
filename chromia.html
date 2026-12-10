@@ -704,12 +704,26 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
 }
 </script>
 <!-- gbps-theme-seo:end -->
+<!-- gbps-v2:start -->
+<style>
+/* ===== gbps v2: export tabs, contrast rows, focus ring ===== */
+.export-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.export-tabs .toggle-btn { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
+.swatch-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.contrast-item > span:first-child { display: flex; align-items: center; gap: 0.55rem; }
+.contrast-chip {
+  display: inline-block; min-width: 2.2rem; text-align: center;
+  padding: 0.05rem 0.4rem; border-radius: 6px; font-weight: 700;
+  border: 1px solid var(--border);
+}
+</style>
+<!-- gbps-v2:end -->
 </head>
 <body>
   <div class="logo">
     <img src="gbps.png" class="fixed-center-img" alt="gbps.me" />
   </div>
- <script src="https://gbps.me/load.js"></script>
+ <script src="https://gbps.me/load.js" defer></script>
   <div class="container">
     <header>
       <div>
@@ -795,11 +809,19 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
 
       <div class="panel">
         <div class="panel-title">
-          <span>WCAG Contrast &amp; CSS Tokens</span>
+          <span>WCAG Contrast &amp; Export</span>
         </div>
         <div class="contrast-list" id="contrastList"></div>
+        <div class="export-tabs" role="group" aria-label="Export format">
+          <button type="button" class="toggle-btn active" data-export="css" aria-pressed="true">CSS</button>
+          <button type="button" class="toggle-btn" data-export="tailwind" aria-pressed="false">Tailwind</button>
+          <button type="button" class="toggle-btn" data-export="scss" aria-pressed="false">SCSS</button>
+          <button type="button" class="toggle-btn" data-export="json" aria-pressed="false">JSON</button>
+          <button type="button" class="toggle-btn" data-export="hex" aria-pressed="false">HEX list</button>
+        </div>
         <pre id="cssOutput"></pre>
         <button type="button" class="toggle-btn" id="copyCssBtn" style="width: 100%;">Copy CSS Variables</button>
+        <button type="button" class="toggle-btn" id="copyLinkBtn" style="width: 100%; margin-top: 0.5rem;">Copy Share Link</button>
       </div>
     </section>
   </div>
@@ -820,7 +842,7 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
     </ul>
   </section>
 
-  <div class="toast" id="toast">Copied to clipboard</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
 
   <script>
     const PHI = 1.61803398875;
@@ -1133,7 +1155,7 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
 
       const grid = document.getElementById('swatchesGrid');
       grid.innerHTML = data.palette.map(item => `
-        <div class="swatch-card" data-hex="${item.hex}">
+        <div class="swatch-card" data-hex="${item.hex}" role="button" tabindex="0" aria-label="Copy ${item.role} ${item.hex}">
           <div class="swatch-color" style="background-color: ${item.hex};">
             <span class="copy-pill">Click to copy</span>
           </div>
@@ -1162,20 +1184,26 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
       mockupBtn.style.backgroundColor = accent.hex;
       mockupBtn.style.color = bestTextOn(accent.rgb);
 
-      document.getElementById('contrastList').innerHTML = `
+      document.getElementById('contrastList').innerHTML = (() => {
+        const chip = (fg, bg) => `<span class="contrast-chip" style="background:${bg};color:${fg}">Aa</span>`;
+        const uiBadge = ratio => ratio >= 3
+          ? `<span class="wcag-pill pass">${ratio}:1 UI</span>`
+          : `<span class="wcag-pill fail">${ratio}:1 Low</span>`;
+        const badgeTxt = bestTextOn(primary.rgb);
+        const btnTxt = bestTextOn(accent.rgb);
+        const rows = [
+          { label: 'Text on Soft Surface',   chip: chip(dark.hex, surface.hex),  badge: badgeForRatio(getContrastRatio(dark.rgb, surface.rgb)) },
+          { label: 'Badge text on Primary',  chip: chip(badgeTxt, primary.hex),  badge: badgeForRatio(getContrastRatio(hexToRgb(badgeTxt), primary.rgb)) },
+          { label: 'Button text on Accent',  chip: chip(btnTxt, accent.hex),     badge: badgeForRatio(getContrastRatio(hexToRgb(btnTxt), accent.rgb)) },
+          { label: 'Accent vs Soft Surface', chip: chip(accent.hex, surface.hex), badge: uiBadge(getContrastRatio(accent.rgb, surface.rgb)) },
+          { label: 'Primary vs Soft Surface', chip: chip(primary.hex, surface.hex), badge: uiBadge(getContrastRatio(primary.rgb, surface.rgb)) }
+        ];
+        return rows.map(r => `
         <div class="contrast-item">
-          <span>Dark Contrast on Soft Surface</span>
-          ${badgeForRatio(data.contrast.darkOnSurface)}
-        </div>
-        <div class="contrast-item">
-          <span>Dark Contrast on Primary</span>
-          ${badgeForRatio(data.contrast.darkOnPrimary)}
-        </div>
-        <div class="contrast-item">
-          <span>Dark Contrast on Accent</span>
-          ${badgeForRatio(data.contrast.darkOnAccent)}
-        </div>
-      `;
+          <span>${r.chip}${r.label}</span>
+          ${r.badge}
+        </div>`).join('');
+      })();
 
       const cssBlock = `:root {\n  --color-primary: ${primary.hex};\n  --color-accent: ${accent.hex};\n  --color-surface: ${surface.hex};\n  --color-contrast: ${dark.hex};\n}`;
       document.getElementById('cssOutput').textContent = cssBlock;
@@ -1240,7 +1268,7 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
 
     document.getElementById('copyCssBtn').addEventListener('click', () => {
       const css = document.getElementById('cssOutput').textContent;
-      copyText(css, 'Copied CSS variables');
+      copyText(css, 'Copied to clipboard');
     });
 
     // Init
@@ -1269,5 +1297,173 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
     }
   })();
   </script>
+<!-- gbps-v2:script -->
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NAMES = ['primary', 'accent', 'surface', 'contrast'];
+
+  // ---------- Export formats ----------
+  var BUTTON_LABELS = {
+    css: 'Copy CSS Variables',
+    tailwind: 'Copy Tailwind Config',
+    scss: 'Copy SCSS Variables',
+    json: 'Copy JSON',
+    hex: 'Copy HEX List'
+  };
+  var exportFormat = 'css';
+
+  function currentColors() {
+    var p = generateGoldenPalette(state.baseHex, state).palette;
+    return { primary: p[0].hex, accent: p[1].hex, surface: p[2].hex, contrast: p[3].hex };
+  }
+
+  function buildExport(fmt, c) {
+    if (fmt === 'tailwind') {
+      return ['// tailwind.config.js', 'module.exports = {', '  theme: {', '    extend: {', '      colors: {']
+        .concat(NAMES.map(function (n) { return "        " + n + ": '" + c[n] + "',"; }))
+        .concat(['      }', '    }', '  }', '};']).join('\n');
+    }
+    if (fmt === 'scss') {
+      return NAMES.map(function (n) { return '$color-' + n + ': ' + c[n] + ';'; }).join('\n');
+    }
+    if (fmt === 'json') {
+      return JSON.stringify(c, null, 2);
+    }
+    if (fmt === 'hex') {
+      return NAMES.map(function (n) { return c[n]; }).join('\n');
+    }
+    return ':root {\n' + NAMES.map(function (n) { return '  --color-' + n + ': ' + c[n] + ';'; }).join('\n') + '\n}';
+  }
+
+  function refreshExport() {
+    var out = $('cssOutput');
+    var btn = $('copyCssBtn');
+    if (!out) return;
+    out.textContent = buildExport(exportFormat, currentColors());
+    if (btn) btn.textContent = BUTTON_LABELS[exportFormat];
+    document.querySelectorAll('.export-tabs [data-export]').forEach(function (b) {
+      var on = b.getAttribute('data-export') === exportFormat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.export-tabs [data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      exportFormat = b.getAttribute('data-export');
+      refreshExport();
+    });
+  });
+
+  // ---------- Shareable URL ----------
+  function buildHash() {
+    return '#base=' + state.baseHex.replace('#', '') +
+      '&dir=' + state.direction +
+      '&mode=' + (state.enforceGuardrails ? 'guard' : 'raw');
+  }
+
+  function syncHash() {
+    try { history.replaceState(null, '', buildHash()); } catch (e) {}
+  }
+
+  function applyFromHash() {
+    var h = location.hash.replace(/^#/, '');
+    if (!h) return;
+    var p = {};
+    h.split('&').forEach(function (pair) {
+      var kv = pair.split('=');
+      if (kv[0]) p[kv[0]] = kv[1];
+    });
+    if (p.dir === '1') $('dirPos').click();
+    else if (p.dir === '-1') $('dirNeg').click();
+    if (p.mode === 'raw') $('modeRaw').click();
+    else if (p.mode === 'guard') $('modeGuard').click();
+    if (p.base && /^[0-9a-fA-F]{6}$/.test(p.base)) setBaseColor('#' + p.base);
+  }
+
+  var linkBtn = $('copyLinkBtn');
+  if (linkBtn) {
+    linkBtn.addEventListener('click', function () {
+      syncHash();
+      copyText(location.href, 'Share link copied');
+    });
+  }
+
+  // Keep export + URL in step with every render
+  var origRender = render;
+  render = function () {
+    origRender();
+    refreshExport();
+    syncHash();
+  };
+
+  // ---------- Live input ----------
+  function num(id) {
+    var el = $(id);
+    if (!el || el.value.trim() === '') return NaN;
+    return Number(el.value);
+  }
+
+  function readLiveHex() {
+    var fmt = state.inputFormat;
+    if (fmt === 'hex') {
+      var f = $('hexField');
+      if (!f) return null;
+      var v = f.value.trim().replace(/^#/, '');
+      return /^[0-9a-fA-F]{6}$/.test(v) ? '#' + v : null;
+    }
+    if (fmt === 'rgb') {
+      var r = num('rgbR'), g = num('rgbG'), b = num('rgbB');
+      if ([r, g, b].every(function (n) { return isFinite(n) && n >= 0 && n <= 255; })) {
+        return rgbToHex({ r: r, g: g, b: b });
+      }
+      return null;
+    }
+    if (fmt === 'hsl') {
+      var h = num('hslH'), s = num('hslS'), l = num('hslL');
+      if (isFinite(h) && h >= 0 && h <= 360 && isFinite(s) && s >= 0 && s <= 100 && isFinite(l) && l >= 0 && l <= 100) {
+        return rgbToHex(hslToRgb({ h: h, s: s, l: l }));
+      }
+      return null;
+    }
+    return null;
+  }
+
+  // Applies the color WITHOUT rebuilding the input fields, so typing isn't interrupted
+  function liveApply(hex) {
+    hex = hex.toUpperCase();
+    if (hex === state.baseHex) return;
+    state.baseHex = hex;
+    $('swatchTrigger').style.backgroundColor = hex;
+    $('nativePicker').value = hex;
+    $('inputBar').classList.remove('invalid');
+    render();
+  }
+
+  var fields = $('inputFieldsContainer');
+  if (fields) {
+    fields.addEventListener('input', function () {
+      var hex = readLiveHex();
+      if (hex) liveApply(hex);
+    });
+  }
+
+  // ---------- Keyboard access for swatches ----------
+  var grid = $('swatchesGrid');
+  if (grid) {
+    grid.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest ? e.target.closest('.swatch-card') : null;
+      if (card) { e.preventDefault(); card.click(); }
+    });
+  }
+
+  // ---------- Init ----------
+  window.addEventListener('hashchange', applyFromHash);
+  applyFromHash();
+  refreshExport();
+})();
+</script>
 </body>
 </html>
