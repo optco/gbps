@@ -2203,7 +2203,7 @@
                 const d = +parts.find(x => x.type === 'day').value;
                 const h = HOL.find(x => x.m === m && x.d === d);
                 if (!h) continue;
-                add(fa('fa-mosque'), h.n, i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days',
+                add(fa('fa-mosque'), i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days', h.n,
                     'Approximate (Umm al-Qura calendar). The actual date depends on moon sighting.', 'stat-hol');
                 break;
             }
