@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gbps Golden Ratio Palette Generator</title>
+  <title>Golden Ratio Color Palette Generator – Free UI Palette Tool | gbps</title>
   <style>
     :root {
       --bg: #0b0b0c;
@@ -19,7 +19,7 @@
 
     * {
       box-sizing: border-box;
-      margin: 0;
+      margin: -2px;
       padding: 0;
     }
 
@@ -576,6 +576,134 @@
       transform: translateY(0);
     }
   </style>
+<!-- gbps-theme-seo:start -->
+<meta name="description" content="Free golden ratio color palette generator. Turn one color into a harmonious UI palette using the 137.5° golden angle, with WCAG contrast checks and CSS variables." />
+<meta name="keywords" content="golden ratio color palette, color palette generator, golden angle colors, phi color scheme, UI color palette, WCAG contrast checker, CSS color variables, harmonious colors, web design tools" />
+<meta name="author" content="gbps" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://gbps.me/chromia.html" />
+<meta name="theme-color" content="#0b0b0c" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="gbps" />
+<meta property="og:title" content="Golden Ratio Color Palette Generator – Free UI Palette Tool | gbps" />
+<meta property="og:description" content="Free golden ratio color palette generator. Turn one color into a harmonious UI palette using the 137.5° golden angle, with WCAG contrast checks and CSS variables." />
+<meta property="og:url" content="https://gbps.me/chromia.html" />
+<meta property="og:image" content="https://gbps.me/gbps.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Golden Ratio Color Palette Generator – Free UI Palette Tool | gbps" />
+<meta name="twitter:description" content="Free golden ratio color palette generator. Turn one color into a harmonious UI palette using the 137.5° golden angle, with WCAG contrast checks and CSS variables." />
+<meta name="twitter:image" content="https://gbps.me/gbps.png" />
+<script>
+(function () {
+  var t = 'dark';
+  try {
+    var saved = localStorage.getItem('gbps-theme');
+    if (saved === 'light' || saved === 'dark') t = saved;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+/* ===== gbps: theme switch, light theme, about section ===== */
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+body { transition: background-color 0.2s ease, color 0.2s ease; }
+
+.header-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+.theme-switch {
+  position: relative; width: 55px; height: 27px; padding: 0; flex-shrink: 0;
+  border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface-elevated); cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.2s ease;
+}
+.theme-switch:hover { border-color: var(--muted); }
+.theme-switch:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.theme-switch .thumb {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--text); color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.22s ease;
+}
+html[data-theme="light"] .theme-switch .thumb { transform: translateX(28px); }
+.theme-switch svg { width: 14px; height: 14px; display: block; }
+.theme-switch .icon-sun { display: none; }
+html[data-theme="light"] .theme-switch .icon-sun { display: block; }
+html[data-theme="light"] .theme-switch .icon-moon { display: none; }
+
+.mockup-card { border: 1px solid var(--border); }
+
+/* ---- Light theme (white background) ---- */
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f6f8;
+  --surface-elevated: #ececf0;
+  --surface-input: #f1f1f4;
+  --border: rgba(0, 0, 0, 0.12);
+  --border-strong: rgba(0, 0, 0, 0.22);
+  --text: #0b0b0c;
+  --muted: #5b5b67;
+  --gold: #8a6a00;
+}
+html[data-theme="light"] body { background: var(--bg); }
+html[data-theme="light"] .base-card,
+html[data-theme="light"] .options-card { background: rgba(246, 246, 248, 0.9); }
+html[data-theme="light"] .swatch-trigger {
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+html[data-theme="light"] .swatch-trigger:hover { border-color: rgba(0, 0, 0, 0.35); }
+html[data-theme="light"] .apply-btn { background: #e2e2e8; }
+html[data-theme="light"] .apply-btn:hover { background: #0b0b0c; color: #ffffff; }
+html[data-theme="light"] .toggle-btn:hover { border-color: rgba(0, 0, 0, 0.3); background: #e2e2e8; }
+html[data-theme="light"] .toggle-btn.active { background: #0b0b0c; color: #ffffff; border-color: #0b0b0c; }
+html[data-theme="light"] .channel-box { background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.08); }
+html[data-theme="light"] .swatch-card:hover { border-color: rgba(0, 0, 0, 0.3); }
+html[data-theme="light"] pre { background: #f1f1f4; color: #2a2a33; }
+html[data-theme="light"] .toast { background: #0b0b0c; color: #f4f4f6; }
+html[data-theme="light"] .pass { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+html[data-theme="light"] .warn { background: rgba(202, 138, 4, 0.14); color: #a16207; }
+html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+
+/* ---- About section ---- */
+.about { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.92rem; }
+.about h2 { color: var(--text); font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+.about h3 { color: var(--text); font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.about p { margin-bottom: 0.75rem; max-width: 72ch; }
+.about ul { margin: 0 0 0.75rem 1.2rem; }
+.about li { margin-bottom: 0.3rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "gbps Golden Ratio Palette Generator",
+  "url": "https://gbps.me/chromia.html",
+  "description": "Free golden ratio color palette generator. Turn one color into a harmonious UI palette using the 137.5° golden angle, with WCAG contrast checks and CSS variables.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "image": "https://gbps.me/gbps.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Golden ratio and golden angle (137.5°) color palette",
+    "HEX, RGB and HSL base color input",
+    "WCAG contrast ratio checks",
+    "Copy palette as CSS variables",
+    "Dark and light mode"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "gbps",
+    "url": "https://gbps.me"
+  }
+}
+</script>
+<!-- gbps-theme-seo:end -->
 </head>
 <body>
   <div class="logo">
@@ -585,10 +713,18 @@
   <div class="container">
     <header>
       <div>
-        <h1>gbps Golden Ratio Palette Engine</h1>
+        <h1>Golden Ratio Palette Engine</h1>
         <p class="subtitle">1 base color &rarr; 3 harmonic UI roles derived from &phi; (1.618) and the golden angle (137.508&deg;)</p>
       </div>
-      <div class="badge-phi">&phi; = 1.618034 &bull; 360&deg;/&phi;&sup2; = 137.508&deg;</div>
+      <div class="header-actions">
+        <div class="badge-phi">&phi; = 1.618034 &bull; 360&deg;/&phi;&sup2; = 137.508&deg;</div>
+        <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="true" aria-label="Dark mode" title="Toggle dark / light mode">
+          <span class="thumb">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          </span>
+        </button>
+      </div>
     </header>
 
     <section class="controls-wrapper">
@@ -667,6 +803,22 @@
       </div>
     </section>
   </div>
+
+  <section class="container about" aria-labelledby="about-title">
+    <h2 id="about-title">Golden ratio color palette generator</h2>
+    <p>The gbps Golden Ratio Palette Generator turns a single base color into a balanced four-color UI palette: a primary color, an accent, a soft surface and a dark contrast color. It is free, runs in your browser and needs no sign-up.</p>
+
+    <h3>How the palette is calculated</h3>
+    <p>The accent color is found by rotating the base hue by the golden angle, about 137.5&deg; (360&deg; &divide; &phi;&sup2;), clockwise or counter-clockwise. The soft surface keeps the base hue and scales its saturation by roughly 0.382 (1 &minus; 1/&phi;), and the dark contrast color scales brightness by the same proportion. UI Guardrails mode keeps saturation and brightness in ranges that stay usable for interfaces; Pure Math mode applies the ratios without those limits.</p>
+
+    <h3>What you can do with it</h3>
+    <ul>
+      <li>Enter your base color as HEX, RGB or HSL, or pick it with the color picker.</li>
+      <li>Check WCAG contrast ratios (AA and AAA) for dark text on the primary, accent and surface colors.</li>
+      <li>Click any swatch to copy its HEX code.</li>
+      <li>Copy the whole palette as CSS custom properties, ready to paste into your stylesheet.</li>
+    </ul>
+  </section>
 
   <div class="toast" id="toast">Copied to clipboard</div>
 
@@ -1093,6 +1245,29 @@
 
     // Init
     setBaseColor(state.baseHex);
+  </script>
+<script>
+  (function () {
+    var KEY = 'gbps-theme';
+    var root = document.documentElement;
+    var sw = document.getElementById('themeSwitch');
+    var meta = document.querySelector('meta[name="theme-color"]');
+
+    function apply(theme, save) {
+      root.setAttribute('data-theme', theme);
+      if (sw) sw.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0b0c' : '#ffffff');
+      if (save) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+    }
+
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+    if (sw) {
+      sw.addEventListener('click', function () {
+        apply(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+      });
+    }
+  })();
   </script>
 </body>
 </html>
