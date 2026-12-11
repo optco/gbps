@@ -724,6 +724,48 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
 </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <!-- gbps-v2:end -->
+<!-- gbps-glass:start -->
+<style>
+/* ===== gbps: glass palette mode ===== */
+.control-group[hidden] { display: none; }
+html[data-style="glass"] .export-tabs { display: none; }
+
+/* Live preview: aurora stage + frosted glass card */
+.mockup-card.gpv-stage {
+  position: relative; overflow: hidden; padding: 2rem 1.5rem; min-height: 260px;
+  display: flex; align-items: center; justify-content: center;
+}
+.gpv-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.gpv-orb-1 { width: 144px; height: 144px; left: 7%; top: 9%; background: linear-gradient(135deg, var(--g-o1), var(--g-o2)); }
+.gpv-orb-2 { width: 89px; height: 89px; right: 9%; bottom: 8%; background: linear-gradient(135deg, var(--g-o3), var(--g-o2)); }
+.gpv-card {
+  position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 1.4rem;
+  border-radius: 21px; background: var(--g-fill); border: 1px solid var(--g-border);
+  -webkit-backdrop-filter: blur(21px) saturate(162%); backdrop-filter: blur(21px) saturate(162%);
+  box-shadow: var(--g-shadow), inset 0 1px 0 var(--g-hl); color: var(--g-text);
+}
+.gpv-card .mockup-tag { background: var(--g-tint); color: var(--g-text); border: 1px solid var(--g-border); }
+.gpv-card .mockup-btn { background: var(--g-fill-strong); color: var(--g-text); border: 1px solid var(--g-border); box-shadow: inset 0 1px 0 var(--g-hl); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gpv-card { background: var(--g-fill-strong); }
+}
+
+/* Glass swatches */
+.gpv-sw { position: relative; }
+.gpv-sw .copy-pill { position: relative; z-index: 1; }
+.gpv-sample {
+  position: absolute; inset: 14px 14px 46px; border-radius: 14px; pointer-events: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.swatch-hex.gpv-small { font-size: 0.8rem; line-height: 1.5; word-break: break-word; }
+
+/* Contrast rows */
+.gpv-chip {
+  display: inline-block; min-width: 2.2rem; text-align: center; margin-right: 0.55rem;
+  padding: 0.05rem 0.4rem; border-radius: 6px; font-weight: 700; border: 1px solid var(--border);
+}
+</style>
+<!-- gbps-glass:end -->
 </head>
 <body>
   <div class="logo">
@@ -790,6 +832,22 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
           <div class="btn-row">
             <button type="button" id="modeGuard" class="toggle-btn active">UI Guardrails</button>
             <button type="button" id="modeRaw" class="toggle-btn">Pure Math</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Palette Style</label>
+          <div class="btn-row">
+            <button type="button" id="styleSolid" class="toggle-btn active" aria-pressed="true">Solid</button>
+            <button type="button" id="styleGlass" class="toggle-btn" aria-pressed="false">Glass</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="glassBackdropGroup" hidden>
+          <label>Glass Backdrop</label>
+          <div class="btn-row">
+            <button type="button" id="bdDark" class="toggle-btn active" aria-pressed="true">Dark</button>
+            <button type="button" id="bdLight" class="toggle-btn" aria-pressed="false">Light</button>
           </div>
         </div>
       </div>
@@ -1469,6 +1527,349 @@ html[data-theme="light"] .fail { background: rgba(220, 38, 38, 0.12); color: #b9
   window.addEventListener('hashchange', applyFromHash);
   applyFromHash();
   refreshExport();
+})();
+</script>
+<!-- gbps-glass:script -->
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var glass = { on: false, backdrop: 'dark' };
+  var saved = null;
+  var pending = false;
+
+  // Golden-ratio powers: 0.618, 0.382, 0.236, 0.146
+  var P1 = INV_PHI, P2 = Math.pow(INV_PHI, 2), P3 = Math.pow(INV_PHI, 3), P4 = Math.pow(INV_PHI, 4);
+  var WHITE = { r: 255, g: 255, b: 255 };
+  var SUP = ['', '\u00B9', '\u00B2', '\u00B3', '\u2074'];
+
+  function phiPow(n) { return '\u03C6\u207B' + SUP[n]; }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function a3(a) { return Number(a.toFixed(3)); }
+
+  function hsvItem(h, s, v) {
+    h = ((h % 360) + 360) % 360;
+    var hsv = { h: Number(h.toFixed(1)), s: Number(s.toFixed(1)), v: Number(v.toFixed(1)) };
+    var rgb = hsvToRgb(hsv);
+    return { hex: rgbToHex(rgb), rgb: rgb, hsv: hsv };
+  }
+
+  function mixOver(c, over, a) {
+    return {
+      r: Math.round(c.r * (1 - a) + over.r * a),
+      g: Math.round(c.g * (1 - a) + over.g * a),
+      b: Math.round(c.b * (1 - a) + over.b * a)
+    };
+  }
+
+  function rgba(c, a) { return 'rgba(' + c.r + ', ' + c.g + ', ' + c.b + ', ' + a3(a) + ')'; }
+  function hsvMeta(h) { return 'H ' + h.h + '\u00B0 \u2022 S ' + h.s + '% \u2022 V ' + h.v + '%'; }
+
+  // ---------- Glass palette from the golden ratio ----------
+  function generateGlassPalette(baseHex, o) {
+    var baseRgb = hexToRgb(baseHex);
+    var base = rgbToHsv(baseRgb);
+    var dir = o.direction, guard = o.enforceGuardrails, dark = o.backdrop !== 'light';
+
+    // Three hues one golden angle apart: base, +137.5, +275
+    var hues = [base.h, base.h + dir * GOLDEN_ANGLE, base.h + dir * 2 * GOLDEN_ANGLE];
+
+    var s, v;
+    if (dark) {
+      s = guard ? clamp(base.s, 55, 100) : base.s;
+      v = guard ? clamp(base.v, 60, 78) : base.v;
+    } else {
+      s = (guard ? clamp(base.s, 55, 100) : base.s) * INV_PHI;
+      v = guard ? Math.max(Math.min(100, base.v * PHI), 90) : Math.min(100, base.v * PHI);
+    }
+
+    var orbs = hues.map(function (h, i) {
+      if (i === 0 && Math.abs(s - base.s) < 0.05 && Math.abs(v - base.v) < 0.05) {
+        return { hex: rgbToHex(baseRgb), rgb: baseRgb, hsv: base };
+      }
+      return hsvItem(h, s, v);
+    });
+
+    var backdrop = dark
+      ? hsvItem(base.h, guard ? clamp(base.s, 40, 100) : base.s, guard ? 100 * P4 : base.v * P3)
+      : hsvItem(base.h, base.s * P3, guard ? 97 : Math.min(100, base.v * PHI));
+
+    var alphas = dark
+      ? { fill: P4, fillStrong: P3, border: P3, highlight: P2, tint: P3 }
+      : { fill: P2, fillStrong: P1, border: P1, highlight: 1 - P3, tint: P4 };
+    var labels = dark
+      ? { fill: phiPow(4), fillStrong: phiPow(3), border: phiPow(3), highlight: phiPow(2), tint: phiPow(3) }
+      : { fill: phiPow(2), fillStrong: phiPow(1), border: phiPow(1), highlight: '1 \u2212 ' + phiPow(3), tint: phiPow(4) };
+
+    // What the glass layer looks like sitting over each orb and over the bare backdrop
+    var surfaces = orbs.map(function (x) { return x.rgb; }).concat([backdrop.rgb]);
+    var comps = surfaces.map(function (c) { return mixOver(c, WHITE, alphas.fill); });
+
+    // Text: white or a dark tone of the base hue, whichever reads best everywhere
+    var darkText = hsvItem(base.h, Math.min(100, base.s * 1.1), 100 * P4);
+    var cands = [{ hex: '#FFFFFF', rgb: WHITE }, { hex: darkText.hex, rgb: darkText.rgb }];
+    function minRatio(t) {
+      return Math.min.apply(null, comps.map(function (c) { return getContrastRatio(t.rgb, c); }));
+    }
+    var m0 = minRatio(cands[0]), m1 = minRatio(cands[1]);
+    var text = m0 >= m1 ? cands[0] : cands[1];
+    text = { hex: text.hex, rgb: text.rgb, min: Math.max(m0, m1) };
+
+    var shadow = { rgb: dark ? { r: 0, g: 0, b: 0 } : darkText.rgb, alpha: dark ? P2 : P3 };
+
+    return { dark: dark, backdrop: backdrop, orbs: orbs, alphas: alphas, labels: labels,
+             comps: comps, text: text, shadow: shadow };
+  }
+
+  function aurora(g) {
+    var o = g.orbs;
+    return 'radial-gradient(circle at 15% 20%, ' + o[0].hex + ' 0, transparent 45%), ' +
+           'radial-gradient(circle at 85% 15%, ' + o[1].hex + ' 0, transparent 42%), ' +
+           'radial-gradient(circle at 70% 90%, ' + o[2].hex + ' 0, transparent 48%), ' +
+           g.backdrop.hex;
+  }
+
+  // ---------- Rendering ----------
+  function swatchHtml(o) {
+    return '<div class="swatch-card" data-copy="' + o.copy + '" role="button" tabindex="0" aria-label="Copy ' + o.role + '">' +
+      '<div class="swatch-color gpv-sw" style="background: ' + o.bg + ';">' +
+      (o.sample ? '<span class="gpv-sample" style="' + o.sample + '"></span>' : '') +
+      '<span class="copy-pill">Click to copy</span></div>' +
+      '<div class="swatch-meta"><div class="swatch-role">' + o.role + '</div>' +
+      '<div class="swatch-hex' + (o.small ? ' gpv-small' : '') + '">' + o.display + '</div>' +
+      '<div class="swatch-hsv">' + o.meta + '</div></div></div>';
+  }
+
+  function renderSwatches(g) {
+    var A = g.alphas, L = g.labels, bg = aurora(g);
+    var sg = state.direction < 0 ? '\u2212' : '+';
+    var fill = rgba(WHITE, A.fill), border = rgba(WHITE, A.border);
+    var tint = rgba(g.orbs[0].rgb, A.tint);
+    var items = [
+      { role: 'Backdrop Base', copy: g.backdrop.hex, display: g.backdrop.hex, meta: hsvMeta(g.backdrop.hsv), bg: g.backdrop.hex },
+      { role: 'Orb \u00B7 Primary', copy: g.orbs[0].hex, display: g.orbs[0].hex, meta: hsvMeta(g.orbs[0].hsv), bg: g.orbs[0].hex },
+      { role: 'Orb \u00B7 Accent (' + sg + '137.5\u00B0)', copy: g.orbs[1].hex, display: g.orbs[1].hex, meta: hsvMeta(g.orbs[1].hsv), bg: g.orbs[1].hex },
+      { role: 'Orb \u00B7 Golden ' + sg + '275\u00B0', copy: g.orbs[2].hex, display: g.orbs[2].hex, meta: hsvMeta(g.orbs[2].hsv), bg: g.orbs[2].hex },
+      { role: 'Glass Fill', copy: fill, display: fill, small: true, meta: 'white @ ' + L.fill + ' = ' + a3(A.fill),
+        bg: bg, sample: 'background: ' + fill + '; box-shadow: inset 0 1px 0 ' + rgba(WHITE, A.highlight) },
+      { role: 'Glass Border', copy: border, display: border, small: true, meta: 'white @ ' + L.border + ' = ' + a3(A.border),
+        bg: bg, sample: 'border: 2px solid ' + border },
+      { role: 'Glass Tint', copy: tint, display: tint, small: true, meta: 'primary @ ' + L.tint + ' = ' + a3(A.tint),
+        bg: bg, sample: 'background: ' + tint },
+      { role: 'Text on Glass', copy: g.text.hex, display: g.text.hex, meta: 'worst-case contrast ' + g.text.min + ':1', bg: g.text.hex }
+    ];
+
+    var grid = $('swatchesGrid');
+    grid.innerHTML = items.map(swatchHtml).join('');
+    grid.querySelectorAll('.swatch-card').forEach(function (card) {
+      card.addEventListener('click', function () { copyText(card.getAttribute('data-copy')); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); card.click(); }
+      });
+    });
+  }
+
+  function renderContrast(g) {
+    var rows = [
+      ['Text on Glass \u00B7 Backdrop', g.comps[3]],
+      ['Text on Glass \u00B7 Primary orb', g.comps[0]],
+      ['Text on Glass \u00B7 Accent orb', g.comps[1]],
+      ['Text on Glass \u00B7 Third orb', g.comps[2]]
+    ];
+    $('contrastList').innerHTML = rows.map(function (r) {
+      var ratio = getContrastRatio(g.text.rgb, r[1]);
+      return '<div class="contrast-item"><span><span class="gpv-chip" style="background:' + rgbToHex(r[1]) +
+        ';color:' + g.text.hex + '">Aa</span>' + r[0] + '</span>' + badgeForRatio(ratio) + '</div>';
+    }).join('');
+  }
+
+  function renderPreview(g) {
+    var card = $('mockupCard');
+    if (!card) return;
+    var A = g.alphas;
+    var tag = $('mockupTag'), btn = $('mockupBtn');
+    card.removeAttribute('style');
+    if (tag) tag.removeAttribute('style');
+    if (btn) btn.removeAttribute('style');
+    var st = card.style;
+    st.background = aurora(g);
+    st.color = g.text.hex;
+    st.setProperty('--g-fill', rgba(WHITE, A.fill));
+    st.setProperty('--g-fill-strong', rgba(WHITE, A.fillStrong));
+    st.setProperty('--g-border', rgba(WHITE, A.border));
+    st.setProperty('--g-hl', rgba(WHITE, A.highlight));
+    st.setProperty('--g-tint', rgba(g.orbs[0].rgb, A.tint));
+    st.setProperty('--g-shadow', '0 13px 34px ' + rgba(g.shadow.rgb, g.shadow.alpha));
+    st.setProperty('--g-text', g.text.hex);
+    st.setProperty('--g-o1', g.orbs[0].hex);
+    st.setProperty('--g-o2', g.orbs[1].hex);
+    st.setProperty('--g-o3', g.orbs[2].hex);
+  }
+
+  function glassCss(g) {
+    var A = g.alphas;
+    var hue = state.direction < 0 ? '\u2212' : '+';
+    return [
+      '/* Golden-ratio glass: opacities are powers of 1/\u03C6, blur 21px is a Fibonacci number */',
+      ':root {',
+      '  --glass-backdrop: ' + g.backdrop.hex + ';',
+      '  --glass-orb-1: ' + g.orbs[0].hex + ';',
+      '  --glass-orb-2: ' + g.orbs[1].hex + ';  /* ' + hue + '137.5\u00B0 */',
+      '  --glass-orb-3: ' + g.orbs[2].hex + ';  /* ' + hue + '275\u00B0 */',
+      '  --glass-fill: ' + rgba(WHITE, A.fill) + ';',
+      '  --glass-fill-strong: ' + rgba(WHITE, A.fillStrong) + ';',
+      '  --glass-border: ' + rgba(WHITE, A.border) + ';',
+      '  --glass-highlight: ' + rgba(WHITE, A.highlight) + ';',
+      '  --glass-tint: ' + rgba(g.orbs[0].rgb, A.tint) + ';',
+      '  --glass-shadow: 0 13px 34px ' + rgba(g.shadow.rgb, g.shadow.alpha) + ';',
+      '  --glass-text: ' + g.text.hex + ';',
+      '}',
+      '',
+      'body {',
+      '  background:',
+      '    radial-gradient(circle at 15% 20%, var(--glass-orb-1) 0, transparent 45%),',
+      '    radial-gradient(circle at 85% 15%, var(--glass-orb-2) 0, transparent 42%),',
+      '    radial-gradient(circle at 70% 90%, var(--glass-orb-3) 0, transparent 48%),',
+      '    var(--glass-backdrop);',
+      '}',
+      '',
+      '.glass {',
+      '  background: var(--glass-fill);',
+      '  -webkit-backdrop-filter: blur(21px) saturate(162%);',
+      '  backdrop-filter: blur(21px) saturate(162%);',
+      '  border: 1px solid var(--glass-border);',
+      '  border-radius: 21px;',
+      '  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);',
+      '  color: var(--glass-text);',
+      '}'
+    ].join('\n');
+  }
+
+  function applyGlass() {
+    pending = false;
+    if (!glass.on) return;
+    var g;
+    try {
+      g = generateGlassPalette(state.baseHex, {
+        direction: state.direction,
+        enforceGuardrails: state.enforceGuardrails,
+        backdrop: glass.backdrop
+      });
+    } catch (e) { return; }
+    renderSwatches(g);
+    renderPreview(g);
+    renderContrast(g);
+    var out = $('cssOutput');
+    if (out) out.textContent = glassCss(g);
+    var copyBtn = $('copyCssBtn');
+    if (copyBtn) copyBtn.textContent = 'Copy Glass CSS';
+  }
+
+  // ---------- Preview structure: swap in / out ----------
+  function enterPreview() {
+    var card = $('mockupCard');
+    if (!card || card.getAttribute('data-gpv')) return;
+    var h2 = card.querySelector('h2'), p = card.querySelector('p');
+    var tag = $('mockupTag'), btn = $('mockupBtn');
+    var panel = card.closest ? card.closest('.panel') : null;
+    var sub = panel ? panel.querySelectorAll('.panel-title span')[1] : null;
+
+    saved = {
+      h2: h2 ? h2.textContent : null, p: p ? p.textContent : null,
+      tag: tag ? tag.textContent : null, btn: btn ? btn.textContent : null,
+      sub: sub ? sub.textContent : null, subEl: sub
+    };
+
+    var inner = document.createElement('div');
+    inner.className = 'gpv-card';
+    while (card.firstChild) inner.appendChild(card.firstChild);
+    var o1 = document.createElement('div'); o1.className = 'gpv-orb gpv-orb-1';
+    var o2 = document.createElement('div'); o2.className = 'gpv-orb gpv-orb-2';
+    card.appendChild(o1); card.appendChild(o2); card.appendChild(inner);
+    card.classList.add('gpv-stage');
+    card.setAttribute('data-gpv', '1');
+
+    if (h2) h2.textContent = 'Depth Through Golden Proportions';
+    if (p) p.textContent = 'Frosted glass floats above an aurora built from three golden-angle hues, so the colors glow through while the text stays readable.';
+    if (tag) tag.textContent = 'Glass Badge';
+    if (btn) btn.textContent = 'Glass Action';
+    if (sub) sub.textContent = 'Aurora backdrop + glass layer + text';
+  }
+
+  function leavePreview() {
+    var card = $('mockupCard');
+    if (!card) return;
+    var inner = card.querySelector('.gpv-card');
+    if (inner) {
+      while (inner.firstChild) card.appendChild(inner.firstChild);
+      card.removeChild(inner);
+    }
+    card.querySelectorAll('.gpv-orb').forEach(function (n) { n.parentNode.removeChild(n); });
+    card.classList.remove('gpv-stage');
+    card.removeAttribute('data-gpv');
+    card.removeAttribute('style');
+    var tag = $('mockupTag'), btn = $('mockupBtn');
+    if (tag) tag.removeAttribute('style');
+    if (btn) btn.removeAttribute('style');
+    if (saved) {
+      var h2 = card.querySelector('h2'), p = card.querySelector('p');
+      if (h2 && saved.h2 !== null) h2.textContent = saved.h2;
+      if (p && saved.p !== null) p.textContent = saved.p;
+      if (tag && saved.tag !== null) tag.textContent = saved.tag;
+      if (btn && saved.btn !== null) btn.textContent = saved.btn;
+      if (saved.subEl && saved.sub !== null) saved.subEl.textContent = saved.sub;
+    }
+  }
+
+  // ---------- Hook into the page's render ----------
+  var prevRender = render;
+  render = function () {
+    prevRender();
+    if (glass.on && !pending) {
+      pending = true;
+      // Run after the whole render chain (including any other wrappers) has finished
+      Promise.resolve().then(applyGlass);
+    }
+  };
+
+  // ---------- Controls ----------
+  function setPressed(onBtn, offBtn) {
+    onBtn.classList.add('active'); onBtn.setAttribute('aria-pressed', 'true');
+    offBtn.classList.remove('active'); offBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  var bSolid = $('styleSolid'), bGlass = $('styleGlass');
+  var bDark = $('bdDark'), bLight = $('bdLight'), bdGroup = $('glassBackdropGroup');
+
+  function setStyle(on) {
+    if (glass.on === on) return;
+    glass.on = on;
+    if (on) { setPressed(bGlass, bSolid); } else { setPressed(bSolid, bGlass); }
+    if (bdGroup) bdGroup.hidden = !on;
+    root.setAttribute('data-style', on ? 'glass' : 'solid');
+    if (on) {
+      enterPreview();
+    } else {
+      leavePreview();
+      // Without the v2 export tabs nothing else resets the button label
+      if (!document.querySelector('.export-tabs')) {
+        var copyBtn = $('copyCssBtn');
+        if (copyBtn) copyBtn.textContent = 'Copy CSS Variables';
+      }
+    }
+    render();
+  }
+
+  function setBackdrop(mode) {
+    glass.backdrop = mode;
+    if (mode === 'dark') { setPressed(bDark, bLight); } else { setPressed(bLight, bDark); }
+    if (glass.on) render();
+  }
+
+  if (bSolid) bSolid.addEventListener('click', function () { setStyle(false); });
+  if (bGlass) bGlass.addEventListener('click', function () { setStyle(true); });
+  if (bDark) bDark.addEventListener('click', function () { setBackdrop('dark'); });
+  if (bLight) bLight.addEventListener('click', function () { setBackdrop('light'); });
 })();
 </script>
 </body>
