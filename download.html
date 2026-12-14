@@ -6,11 +6,6 @@
 <title>gbps Image Downloader - Download for Windows</title>
 <meta name="description" content="Paste a web page address and save every image on it. Free download for Windows 10 and 11.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="icon" type="image/x-icon" href="/fav/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
-    <link rel="manifest" href="/fav/site.webmanifest">
 <style>
 :root{
   --ink:#071a2b; --deep:#0c3b4a; --lagoon:#14524f;
@@ -94,6 +89,9 @@ dialog .links a:hover{text-decoration:underline}
 dialog .btn{border:0; cursor:pointer; font-family:inherit; padding:11px 30px; font-size:1rem}
 
 a.about-btn{text-decoration:none}
+.dl-row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px}
+.dl-item{display:flex; flex-direction:column; align-items:center; gap:8px}
+.dl-item .meta{margin:0}
 .btn.alt{background:#fff; color:var(--text); border:1px solid var(--edge); box-shadow:0 6px 18px rgba(12,59,74,.12)}
 .btn.alt:hover{box-shadow:0 10px 24px rgba(12,59,74,.2)}
 .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 0 26px}
@@ -108,7 +106,6 @@ a.about-btn{text-decoration:none}
 </style>
 </head>
 <body>
- <script src="/load.js"></script>
 <main>
 
   <div class="topbar"><a class="about-btn" href="#file-sorter"><i class="fa-solid fa-folder-tree"></i> File Sorter</a><button class="about-btn" type="button" id="aboutBtn"><i class="fa-solid fa-circle-info"></i> About</button></div>
@@ -166,9 +163,17 @@ a.about-btn{text-decoration:none}
 
   <section class="glass" id="file-sorter">
     <h2>gbps File Sorter</h2>
-    <p class="lead">Tidy a messy folder in one go. It sorts the files sitting next to it into category folders such as Images, Documents and Videos.</p>
-    <a class="btn alt" href="apps/sortfiles.py" download><i class="fa-solid fa-download"></i> Download sortfiles.py</a>
-    <p class="meta"><i class="fa-brands fa-python"></i> Needs Python 3 &nbsp;|&nbsp; Free</p>
+    <p class="lead">Tidy a messy folder in one go. It sorts the files sitting next to it into category folders such as Images, Documents and Videos. Pick the version that suits you. Both do the same job.</p>
+    <div class="dl-row">
+      <div class="dl-item">
+        <a class="btn" href="apps/sortfiles.bat" download><i class="fa-solid fa-download"></i> Download sortfiles.bat</a>
+        <p class="meta">Batch file. Nothing to install.</p>
+      </div>
+      <div class="dl-item">
+        <a class="btn alt" href="apps/sortfiles.py" download><i class="fa-solid fa-download"></i> Download sortfiles.py</a>
+        <p class="meta"><i class="fa-brands fa-python"></i> Python script. Needs Python 3.</p>
+      </div>
+    </div>
 
     <div class="chips" aria-label="Folders it sorts into">
       <span class="chip">Images</span><span class="chip">Videos</span><span class="chip">Audio</span><span class="chip">Documents</span>
@@ -177,9 +182,9 @@ a.about-btn{text-decoration:none}
     </div>
 
     <ol>
-      <li><div><strong>Download the file</strong><span class="d">Click the button above and save <code>sortfiles.py</code>.</span></div></li>
+      <li><div><strong>Download a version</strong><span class="d">Choose <code>sortfiles.bat</code> if you want nothing to install, or <code>sortfiles.py</code> if you already use Python.</span></div></li>
       <li><div><strong>Put it in the folder you want to tidy</strong><span class="d">Save it in any folder, for example your Desktop. It only sorts the files next to it.</span></div></li>
-      <li><div><strong>Run it</strong><span class="d">Double-click <code>sortfiles.py</code>. A window opens and shows how many files it found in each category. If you installed gbps Image Downloader, Python is already on your PC.</span></div></li>
+      <li><div><strong>Run it</strong><span class="d">Double-click the file. A window opens and shows how many files it found in each category. If Windows warns about <code>sortfiles.bat</code>, click <b>More info</b>, then <b>Run anyway</b>. The Python version needs Python 3, which gbps Image Downloader installs for you.</span></div></li>
       <li><div><strong>Confirm</strong><span class="d">Type <code>y</code> and press Enter to move the files, or <code>n</code> to cancel. Nothing moves until you confirm.</span></div></li>
     </ol>
 
