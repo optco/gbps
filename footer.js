@@ -238,7 +238,7 @@
         dropdown.innerHTML = `
             <div class="menu-links">
                 <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer"><i class="fa fa-user" aria-hidden="true"></i> About Me</a>
-                <a class="menu-item" href="https://gbps.me/downloader" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Image Downloader</a>
+                <a class="menu-item" href="https://gbps.me/download" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Apps</a>
                 <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> Weather & Prayer</a>
                  <a class="menu-item" href="https://gbps.me/poster" target="_self" rel="noopener noreferrer"><i class="fas fa-image" aria-hidden="true"></i> Poster Maker</a>
                 <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer"><i class="fas fa-rectangle-ad" aria-hidden="true"></i> Create Ad</a>
