@@ -2760,6 +2760,288 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <!-- HEIGHT-TWEAKS-JS-END -->
+<!-- MAP-LAYERS-START (apply_map_layers.py) -->
+<style>
+#layerChips { margin: .1rem 0 .55rem; }
+.wx-legend { background: var(--glass, rgba(255,255,255,.8)); border: 1px solid var(--glass-edge, rgba(0,0,0,.1)); border-radius: 12px; padding: .4rem .65rem .45rem; font: 600 .62rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ink, #0b1b33); box-shadow: var(--shadow, 0 4px 14px rgba(0,0,0,.15)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); min-width: 170px; max-width: 230px; }
+.wx-title { display: flex; justify-content: space-between; gap: .6rem; letter-spacing: .04em; text-transform: uppercase; }
+.wx-busy { color: var(--accent, #2b6cff); }
+.wx-bar { height: 8px; border-radius: 4px; margin: .35rem 0 .1rem; }
+.wx-ticks { position: relative; height: .85rem; font-weight: 400; font-size: .58rem; color: var(--muted, #5b6b84); }
+.wx-ticks span { position: absolute; top: 0; white-space: nowrap; }
+.wx-note { margin-top: .15rem; font-weight: 400; font-size: .58rem; line-height: 1.3; color: var(--muted, #5b6b84); }
+.wx-legend a { color: inherit; }
+</style>
+<script>
+/* map layers: temperature / rain / radar */
+(function () {
+  if (window.__wxLayers) return;
+  window.__wxLayers = true;
+
+  var COLS = 9, ROWS = 7;
+  var OM_ATTR = '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>';
+  var RV_ATTR = '<a href="https://www.rainviewer.com/" target="_blank" rel="noopener">Weather data by RainViewer</a>';
+
+  var TEMP = [
+    [-30, [75, 29, 145, 165]], [-15, [58, 86, 212, 165]], [-5, [47, 155, 234, 165]],
+    [5, [53, 208, 208, 165]], [12, [79, 210, 95, 165]], [18, [197, 224, 67, 165]],
+    [24, [251, 192, 45, 165]], [30, [251, 140, 0, 165]], [36, [229, 57, 53, 165]], [45, [142, 14, 54, 165]]
+  ];
+  var RAIN = [
+    [0, [167, 216, 245, 0]], [0.1, [167, 216, 245, 90]], [0.5, [95, 176, 236, 150]],
+    [2, [46, 123, 214, 185]], [5, [42, 63, 192, 205]], [10, [123, 44, 191, 220]], [20, [216, 27, 96, 230]]
+  ];
+
+  var layer = 'off', data = null, overlay = null, radar = null, radarTime = null;
+  var legendEl = null, chipBar = null, busy = false, note = '', omAttr = false;
+  var gridAbort = null, gridToken = 0, radarToken = 0, moveTimer = 0, ready = false;
+
+  function ramp(stops, v) {
+    var n = stops.length;
+    if (v <= stops[0][0]) return stops[0][1];
+    if (v >= stops[n - 1][0]) return stops[n - 1][1];
+    for (var i = 1; i < n; i++) {
+      if (v <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i], t = (v - a[0]) / (b[0] - a[0]);
+        return a[1].map(function (x, k) { return x + (b[1][k] - x) * t; });
+      }
+    }
+    return stops[n - 1][1];
+  }
+  function rgb(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+
+  function sample(arr, gx, gy) {
+    var x0 = Math.min(Math.floor(gx), COLS - 2), y0 = Math.min(Math.floor(gy), ROWS - 2);
+    var fx = gx - x0, fy = gy - y0, i = y0 * COLS + x0;
+    var a = arr[i], b = arr[i + 1], c = arr[i + COLS], d = arr[i + COLS + 1];
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+  }
+
+  function fillGaps(arr) {
+    var ok = arr.filter(function (v) { return typeof v === 'number' && isFinite(v); });
+    if (!ok.length) return null;
+    var mean = ok.reduce(function (s, v) { return s + v; }, 0) / ok.length;
+    return arr.map(function (v) { return (typeof v === 'number' && isFinite(v)) ? v : mean; });
+  }
+
+  /* ---------- legend ---------- */
+  function gradCss(stops, min, max, pos) {
+    var parts = [rgb(ramp(stops, min)) + ' 0%'];
+    stops.forEach(function (s) {
+      if (s[0] > min && s[0] < max) parts.push(rgb(s[1]) + ' ' + (pos(s[0]) * 100).toFixed(1) + '%');
+    });
+    parts.push(rgb(ramp(stops, max)) + ' 100%');
+    return 'linear-gradient(90deg,' + parts.join(',') + ')';
+  }
+  function ticksHtml(list) {
+    return list.map(function (t) {
+      var p = t[0] * 100, tr = p <= 2 ? '' : p >= 98 ? 'transform:translateX(-100%);' : 'transform:translateX(-50%);';
+      return '<span style="left:' + p.toFixed(1) + '%;' + tr + '">' + t[1] + '</span>';
+    }).join('');
+  }
+  function drawLegend() {
+    if (!legendEl) return;
+    if (layer === 'off') { legendEl.style.display = 'none'; return; }
+    legendEl.style.display = '';
+    var title = '', bar = '', ticks = '', n = note;
+    if (layer === 'temp') {
+      title = 'Temperature now';
+      bar = gradCss(TEMP, -20, 45, function (v) { return (v + 20) / 65; });
+      ticks = ticksHtml([-20, 0, 20, 40].map(function (t) { return [(t + 20) / 65, fmtT(t) + '°']; }));
+      n = n || 'Interpolated from a grid of model values';
+    } else if (layer === 'rain') {
+      title = 'Rain now';
+      bar = gradCss(RAIN.map(function (s) { return [s[0], [s[1][0], s[1][1], s[1][2], 255]]; }), 0, 20, function (v) { return Math.sqrt(v / 20); });
+      ticks = ticksHtml([[0, '0'], [Math.sqrt(0.5 / 20), '0.5'], [Math.sqrt(2 / 20), '2'], [Math.sqrt(5 / 20), '5'], [Math.sqrt(10 / 20), '10'], [1, '20+']]);
+      n = n || 'mm per hour · model grid, not radar';
+    } else {
+      title = 'Rain radar';
+      if (radarTime && !n) {
+        n = 'Latest frame ' + radarTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · detail is low when zoomed in';
+      }
+    }
+    legendEl.innerHTML =
+      '<div class="wx-title"><span>' + title + '</span><span class="wx-busy">' + (busy ? 'loading…' : '') + '</span></div>' +
+      (bar ? '<div class="wx-bar" style="background:' + bar + '"></div><div class="wx-ticks">' + ticks + '</div>' : '') +
+      (n ? '<div class="wx-note">' + n + '</div>' : '');
+  }
+  function setBusy(b) { busy = b; drawLegend(); }
+
+  /* ---------- grid layers (Open-Meteo) ---------- */
+  function paint(kind) {
+    if (!data || !map) return;
+    var arr = kind === 'temp' ? data.t : data.p, stops = kind === 'temp' ? TEMP : RAIN;
+    var W = 160, H = Math.max(40, Math.min(260, Math.round(W * data.pxH / data.pxW)));
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), px = img.data;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var v = sample(arr, x / (W - 1) * (COLS - 1), y / (H - 1) * (ROWS - 1));
+        var c = ramp(stops, v), o = (y * W + x) * 4;
+        px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = c[3];
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    var url = cv.toDataURL('image/png');
+    if (overlay) { overlay.setUrl(url); overlay.setBounds(data.bounds); }
+    else overlay = L.imageOverlay(url, data.bounds, { pane: 'wxPane', interactive: false }).addTo(map);
+  }
+
+  function loadGrid(force) {
+    if (layer !== 'temp' && layer !== 'rain') return;
+    var size = map.getSize();
+    if (size.x < 50 || size.y < 50) return;
+    var z = map.getZoom();
+    if (!force && data && Date.now() - data.ts < 600000 && Math.abs(z - data.z) < 1 && data.bounds.contains(map.getBounds())) {
+      paint(layer); return;
+    }
+    var pb = map.getPixelBounds(), world = 256 * Math.pow(2, z);
+    var minX = pb.min.x - size.x * 0.25, maxX = pb.max.x + size.x * 0.25;
+    var minY = Math.max(0, pb.min.y - size.y * 0.25), maxY = Math.min(world, pb.max.y + size.y * 0.25);
+    if (maxY - minY < 10) return;
+    var lats = [], lngs = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var ll = map.unproject([minX + (maxX - minX) * c / (COLS - 1), minY + (maxY - minY) * r / (ROWS - 1)], z);
+        lats.push(Math.max(-85, Math.min(85, ll.lat)).toFixed(2));
+        lngs.push((((ll.lng + 180) % 360 + 360) % 360 - 180).toFixed(2));
+      }
+    }
+    var bounds = L.latLngBounds(map.unproject([minX, maxY], z), map.unproject([maxX, minY], z));
+    var tok = ++gridToken;
+    if (gridAbort) gridAbort.abort();
+    gridAbort = new AbortController();
+    note = ''; setBusy(true);
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lats.join(',') + '&longitude=' + lngs.join(',') +
+              '&current=temperature_2m,precipitation&timezone=GMT';
+    fetch(url, { signal: gridAbort.signal }).then(function (res) {
+      if (!res.ok) throw new Error(res.status === 429 ? 'Rate limit reached, try again in a moment' : 'Data request failed (' + res.status + ')');
+      return res.json();
+    }).then(function (j) {
+      if (tok !== gridToken) return;
+      var arr = Array.isArray(j) ? j : [j];
+      if (arr.length !== COLS * ROWS) throw new Error('Unexpected data from the weather service');
+      var t = fillGaps(arr.map(function (o) { return o && o.current ? o.current.temperature_2m : null; }));
+      var p = fillGaps(arr.map(function (o) { return o && o.current ? o.current.precipitation : null; }));
+      if (!t || !p) throw new Error('No data for this area');
+      data = { t: t, p: p, bounds: bounds, z: z, ts: Date.now(), pxW: maxX - minX, pxH: maxY - minY };
+      note = '';
+      busy = false;
+      if (layer === 'temp' || layer === 'rain') paint(layer);
+      drawLegend();
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return;
+      if (tok !== gridToken) return;
+      note = (e && e.message) || 'Could not load data';
+      busy = false; drawLegend();
+    });
+  }
+
+  /* ---------- radar (RainViewer) ---------- */
+  function loadRadar() {
+    var tok = ++radarToken;
+    note = ''; setBusy(true);
+    fetch('https://api.rainviewer.com/public/weather-maps.json').then(function (res) {
+      if (!res.ok) throw new Error('Radar service unavailable (' + res.status + ')');
+      return res.json();
+    }).then(function (j) {
+      if (tok !== radarToken || layer !== 'radar') return;
+      var fr = j.radar && j.radar.past;
+      if (!fr || !fr.length) throw new Error('No radar frames available');
+      var f = fr[fr.length - 1];
+      var tiles = j.host + f.path + '/256/{z}/{x}/{y}/2/1_1.png';
+      if (radar) map.removeLayer(radar);
+      radar = L.tileLayer(tiles, { pane: 'wxPane', opacity: 0.8, maxNativeZoom: 7, maxZoom: 19, attribution: RV_ATTR }).addTo(map);
+      var errs = 0;
+      radar.on('tileerror', function () { if (++errs === 3) { note = 'Some radar tiles failed to load'; drawLegend(); } });
+      radarTime = new Date(f.time * 1000);
+      busy = false; drawLegend();
+    }).catch(function (e) {
+      if (tok !== radarToken) return;
+      note = (e && e.message) || 'Could not load radar';
+      busy = false; drawLegend();
+    });
+  }
+
+  /* ---------- switching ---------- */
+  function setLayer(name) {
+    layer = name;
+    gridToken++; radarToken++;
+    if (gridAbort) gridAbort.abort();
+    busy = false; note = '';
+    if (chipBar) chipBar.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.layer === name)); });
+    if (name !== 'radar' && radar) { map.removeLayer(radar); radar = null; }
+    if ((name === 'off' || name === 'radar') && overlay) { map.removeLayer(overlay); overlay = null; }
+    var wantOm = name === 'temp' || name === 'rain';
+    if (omAttr && !wantOm) { map.attributionControl.removeAttribution(OM_ATTR); omAttr = false; }
+    if (!omAttr && wantOm) { map.attributionControl.addAttribution(OM_ATTR); omAttr = true; }
+    drawLegend();
+    if (wantOm) loadGrid(false);
+    else if (name === 'radar') loadRadar();
+  }
+
+  function setup() {
+    if (ready || !map || typeof L === 'undefined') return;
+    ready = true;
+    map.createPane('wxPane');
+    var pane = map.getPane('wxPane');
+    pane.style.zIndex = 350;
+    pane.style.pointerEvents = 'none';
+
+    chipBar = document.createElement('div');
+    chipBar.className = 'chips';
+    chipBar.id = 'layerChips';
+    [['off', 'Off'], ['temp', 'Temperature'], ['rain', 'Rain now'], ['radar', 'Radar']].forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset.layer = d[0];
+      b.textContent = d[1];
+      b.setAttribute('aria-pressed', String(d[0] === 'off'));
+      b.addEventListener('click', function () { setLayer(d[0]); });
+      chipBar.appendChild(b);
+    });
+    var mapEl = document.getElementById('map');
+    mapEl.parentNode.insertBefore(chipBar, mapEl);
+
+    var ctl = L.control({ position: 'bottomleft' });
+    ctl.onAdd = function () {
+      legendEl = L.DomUtil.create('div', 'wx-legend');
+      legendEl.style.display = 'none';
+      L.DomEvent.disableClickPropagation(legendEl);
+      return legendEl;
+    };
+    ctl.addTo(map);
+
+    map.on('moveend', function () {
+      if (layer === 'temp' || layer === 'rain') {
+        clearTimeout(moveTimer);
+        moveTimer = setTimeout(function () { loadGrid(false); }, 800);
+      }
+    });
+    ['unitC', 'unitF'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', drawLegend);
+    });
+    setInterval(function () {
+      if (layer === 'radar' && !document.getElementById('mapView').hidden) loadRadar();
+    }, 300000);
+  }
+
+  if (typeof initMap === 'function') {
+    var origInit = initMap;
+    initMap = function () {
+      var had = !!map;
+      var out = origInit.apply(this, arguments);
+      if (!had && map) setup();
+      return out;
+    };
+  }
+  if (typeof map !== 'undefined' && map) setup();
+})();
+</script>
+<!-- MAP-LAYERS-END -->
 <script src="/load.js"></script>
 </body>
 </html>
