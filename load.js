@@ -3,7 +3,6 @@
   // 1. Load external scripts
   const scriptsToLoad = [
     'https://gbps.me/footer.js'
-    'https://gbps.me/install.js'
   ];
 
   scriptsToLoad.forEach(function(url) {
