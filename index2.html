@@ -400,7 +400,7 @@
            HIGH-TECH THEME LAYER
            ===================================================================== */
         :root {
-          --ink: #0b1b33; --muted: #5b6b84;
+          --ink: #071C4D; --muted: #5b6b84;
           --accent: #2b6cff; --accent-2: #19b5e6;
           --glass: rgba(255,255,255,.58); --glass-edge: rgba(255,255,255,.78);
           --sug-bg: #ffffff;
@@ -436,7 +436,7 @@
         }
 
         .head-temp { font-weight: 200; font-size: clamp(1.2rem, 7.5vw, 3.5rem); line-height: .95; letter-spacing: -.06em; color: var(--ink); font-variant-numeric: tabular-nums; }
-        .city-title { font-weight: 700; letter-spacing: -.055em; background-image: linear-gradient(180deg, #0b1b33 0%, rgba(11,27,51,.12) 100%); }
+        .city-title { font-weight: 700; letter-spacing: -.055em; background-image: linear-gradient(180deg, #071C4D 0%, rgba(11,27,51,.12) 100%); }
         .city-country { color: rgba(11,27,51,.45); letter-spacing: .2em; }
         .title-meta { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: rgba(11,27,51,.5); letter-spacing: 0; }
 
@@ -623,13 +623,13 @@
             padding: .2rem .55rem; border-radius: 999px;
             font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
             font-size: .78rem; font-weight: 700;
-            background: rgba(255,255,255,.55); color: #0b1b33;
+            background: rgba(255,255,255,.55); color: #071C4D;
         }
 
-        :is(.calendar, .past-grid) .day-card.rain-0 { background: #BAE6FD; color: #0b1b33; }
-        :is(.calendar, .past-grid) .day-card.rain-1 { background: #CBD5E1; color: #0b1b33; }
-        :is(.calendar, .past-grid) .day-card.rain-2 { background: #B6BFC9; color: #0b1b33; }
-        :is(.calendar, .past-grid) .day-card.rain-3 { background: #8C97A3; color: #0b1b33; }
+        :is(.calendar, .past-grid) .day-card.rain-0 { background: #BAE6FD; color: #071C4D; }
+        :is(.calendar, .past-grid) .day-card.rain-1 { background: #CBD5E1; color: #071C4D; }
+        :is(.calendar, .past-grid) .day-card.rain-2 { background: #B6BFC9; color: #071C4D; }
+        :is(.calendar, .past-grid) .day-card.rain-3 { background: #8C97A3; color: #071C4D; }
         :is(.calendar, .past-grid) .day-card.rain-4 { background: #6B7580; color: #fff; }
         :is(.calendar, .past-grid) .day-card.rain-5 { background: #4B5563; color: #fff; }
         :is(.calendar, .past-grid) .day-card.rain-4 .rain-pct,
@@ -1294,7 +1294,7 @@
                         ct.style.webkitBackgroundClip = 'border-box';
                         ct.style.backgroundClip = 'border-box';
                         ct.style.webkitTextFillColor = 'initial';
-                        ct.style.color = isDark ? '#ffffff' : '#0b1b33';
+                        ct.style.color = isDark ? '#ffffff' : '#071C4D';
                     }
                 }
             });
@@ -2763,7 +2763,7 @@ if ("serviceWorker" in navigator) {
 <!-- MAP-LAYERS-START (apply_map_layers.py) -->
 <style>
 #layerChips { margin: .1rem 0 .55rem; }
-.wx-legend { background: var(--glass, rgba(255,255,255,.8)); border: 1px solid var(--glass-edge, rgba(0,0,0,.1)); border-radius: 12px; padding: .4rem .65rem .45rem; font: 600 .62rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ink, #0b1b33); box-shadow: var(--shadow, 0 4px 14px rgba(0,0,0,.15)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); min-width: 170px; max-width: 230px; }
+.wx-legend { background: var(--glass, rgba(255,255,255,.8)); border: 1px solid var(--glass-edge, rgba(0,0,0,.1)); border-radius: 12px; padding: .4rem .65rem .45rem; font: 600 .62rem "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ink, #071C4D); box-shadow: var(--shadow, 0 4px 14px rgba(0,0,0,.15)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); min-width: 170px; max-width: 230px; }
 .wx-title { display: flex; justify-content: space-between; gap: .6rem; letter-spacing: .04em; text-transform: uppercase; }
 .wx-busy { color: var(--accent, #2b6cff); }
 .wx-bar { height: 8px; border-radius: 4px; margin: .35rem 0 .1rem; }
