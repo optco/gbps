@@ -3006,7 +3006,7 @@ if ("serviceWorker" in navigator) {
     var mapEl = document.getElementById('map');
     mapEl.parentNode.insertBefore(chipBar, mapEl);
 
-    var ctl = L.control({ position: 'bottomleft' });
+    var ctl = L.control({ position: 'topright' });
     ctl.onAdd = function () {
       legendEl = L.DomUtil.create('div', 'wx-legend');
       legendEl.style.display = 'none';
