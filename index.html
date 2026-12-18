@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 3.8rem auto; padding: 0 1rem; }
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 1rem auto 3.8rem; padding: 0 1rem; }
         
         .title-row {
             position: relative;
@@ -239,7 +239,8 @@
             .calendar .day-card:last-child { grid-column: span 2; }
         }
         .error { color: #FF2B2E; margin-top: 1rem; font-weight: bold; }
-        .status {color: #666; margin: 0.5rem 0 0.75rem 0; }
+        .status { color: #666; margin: 0.5rem 0 0.75rem 0; }
+        .error:empty, .status:empty { display: none; }
 
         [hidden] { display: none !important; }
 
@@ -270,9 +271,9 @@
         .hist-controls label { display: grid; gap: 0.2rem; font-size: 0.8rem; color: #666; }
         .hist-controls input { width: auto; padding: 0.55rem 0.6rem; }
         .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
-        .chip, .chip:hover { background: #fff; color: #0056b3; border: 1px solid #0056b3; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
-        .chip:hover { background: #e8f0fa; }
-        .chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover { background: #0056b3; color: #fff; }
+        .chip { background: var(--glass); color: var(--ink); border: 1px solid var(--glass-edge); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+        .chip:hover { background: rgba(43,108,255,.10); color: var(--ink); border-color: var(--accent); }
+        .chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px -6px rgba(43,108,255,.75); }
         .table-scroll { max-height: 360px; overflow: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; }
         .hist-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         .hist-table th { position: sticky; top: 0; background: #f0f3f7; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; color: #666; }
@@ -403,6 +404,7 @@
         :root {
           --ink: #071C4D; --muted: #5b6b84;
           --accent: #2b6cff; --accent-2: #19b5e6;
+          --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
           --glass: rgba(255,255,255,.58); --glass-edge: rgba(255,255,255,.78);
           --sug-bg: #ffffff;
           --shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 12px 32px -14px rgba(20,60,140,.30);
@@ -419,7 +421,7 @@
           :root:not([data-theme="light"]) .title-meta { color: rgba(230,238,252,.5); }
           :root:not([data-theme="light"]) .hist-table th { background: rgba(30,44,72,.95); }
           :root:not([data-theme="light"]) .hist-table td { border-bottom-color: rgba(255,255,255,.08); }
-          :root:not([data-theme="light"]) .chip { background: transparent; }
+          :root:not([data-theme="light"]) .chip:hover:not([aria-pressed="true"]) { background: rgba(43,108,255,.18); }
           :root:not([data-theme="light"]) .grid-bg { background-image: radial-gradient(rgba(120,160,255,.16) 1px, transparent 1.2px); }
           :root:not([data-theme="light"]) .hero-cam-btn { background: rgba(255,255,255,.10); color: var(--ink); }
           :root:not([data-theme="light"]) .hero-cam-btn:hover { background: rgba(255,255,255,.22); }
@@ -541,14 +543,18 @@
         @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            margin-bottom: .9rem;
+        }
         .logo {
             display: flex;
             align-items: center;
             gap: .5rem;
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 10;
+            min-width: 0;
             text-decoration: none;
         }
         .fixed-center-img{height:24px;width:auto;display:block}
@@ -579,14 +585,14 @@
             font-weight: 700;
             letter-spacing: .06em;
             text-transform: uppercase;
-            color: #000000;
+            color: var(--ink);
             background: var(--uv-bg);
             border: 1px solid var(--uv-bd);
             box-shadow: 0 2px 10px -4px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255,255,255,.35);
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
         }
-        .today-uv small { font-size: inherit; font-weight: 500; color: #000000; opacity: .88; }
+        .today-uv small { font-size: inherit; font-weight: 500; color: var(--ink); opacity: .88; }
 
         .today-uv.uv-low,
         .today-uv.aqi-good           { --uv: #4ade80; --uv-bg: rgba(74, 222, 128, 0.36);  --uv-bd: rgba(34, 197, 94, 0.72); }
@@ -639,7 +645,7 @@
         /* =====================================================================
            TOP HERO REDESIGN
            ===================================================================== */
-        .search-wrapper { position: relative; z-index: 20; margin: 2.4rem 0 1rem; }
+        .search-wrapper { position: relative; z-index: 20; margin: 0 0 1rem; }
         .search-box { padding-top: 0; }
         .hero {
           position: relative; z-index: 1; margin: 0 0 1rem; padding: 1.25rem 1.25rem 1rem;
@@ -702,7 +708,7 @@
         }
 
         .corner-unit {
-          position: fixed; top: .7rem; right: 1rem; z-index: 30;
+          flex: none;
           display: inline-flex; gap: 2px; padding: 3px;
           border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); box-shadow: var(--shadow);
           -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
@@ -776,7 +782,7 @@
           :root[data-theme="dark"] .title-meta { color: rgba(230,238,252,.5); }
           :root[data-theme="dark"] .hist-table th { background: rgba(30,44,72,.95); }
           :root[data-theme="dark"] .hist-table td { border-bottom-color: rgba(255,255,255,.08); }
-          :root[data-theme="dark"] .chip { background: transparent; }
+          :root[data-theme="dark"] .chip:hover:not([aria-pressed="true"]) { background: rgba(43,108,255,.18); }
           :root[data-theme="dark"] .grid-bg { background-image: radial-gradient(rgba(120,160,255,.16) 1px, transparent 1.2px); }
           :root[data-theme="dark"] .hero-cam-btn { background: rgba(255,255,255,.10); color: var(--ink); }
           :root[data-theme="dark"] .hero-cam-btn:hover { background: rgba(255,255,255,.22); }
@@ -843,13 +849,13 @@
     align-items: start;
   }
 
-  /* search bar spans the top */
-  .search-wrapper { grid-column: 1 / -1; }
+  /* top bar & search bar span the top */
+  .top-bar, .search-wrapper { grid-column: 1 / -1; }
 
   /* hero: left column, stays in view while you scroll the right side */
   .hero {
     grid-column: 1;
-    grid-row: 2 / span 20;
+    grid-row: 3 / span 20;
     position: sticky;
     top: 1rem;
     margin: 0;
@@ -862,7 +868,6 @@
     min-width: 0;
   }
   .toolbar { margin-top: 0; }
-  #map { height: 560px; }
 
   /* if there is no hero yet (first load), use the full width */
   body:has(#titleRow.empty) .toolbar,
@@ -957,15 +962,16 @@
   .hour { padding: .25rem 0; }
   .hour .h-icon { font-size: 1.15rem; margin: .1rem 0; }
 
-  /* ---------- MAP: same height as the Today card (set by the small script below) ---------- */
-  #map { height: var(--today-h, 345px); }
+  /* ---------- MAP: matches the Today card height with sensible bounds ---------- */
+  #map { height: clamp(360px, var(--today-h, 480px), 640px); }
 }
 /* <<< HEIGHT-TWEAKS-END */
 </style>
 <script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
- <a class="logo" href="/speed" aria-label="gbps.me - more">
+ <header class="top-bar">
+  <a class="logo" href="/speed" aria-label="gbps.me - more">
    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"> <span class="status-text">v2.1</span>
   </a>
   <div class="corner-unit" role="group" aria-label="Temperature unit">
@@ -973,6 +979,7 @@
     <button type="button" id="unitF" aria-pressed="false" aria-label="Fahrenheit">°F</button>
     <button type="button" id="themeBtn" aria-label="Theme" title="Theme: auto"></button>
   </div>
+ </header>
 
     <div class="grid-bg" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1722,6 +1729,7 @@
         if (map) return;
         if (typeof L === 'undefined') { showError('The map could not load. Check your connection and try again.'); return; }
         map = L.map('map', { doubleClickZoom: false }).setView([20, 0], 2);
+        window.map = map;
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
