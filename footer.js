@@ -38,7 +38,7 @@
                 --pl-text: #0b1b33;
                 --pl-tint: rgba(43, 108, 255, 0.10);
                 --pl-tint-strong: rgba(43, 108, 255, 0.14);
-                --pl-accent: #2b6cff;
+                --pl-accent: #071C4D;
                 --pl-accent-2: #19b5e6;
             }
             @media (prefers-color-scheme: dark) {
