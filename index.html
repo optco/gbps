@@ -2792,6 +2792,10 @@ if ("serviceWorker" in navigator) {
     [0, [167, 216, 245, 0]], [0.1, [167, 216, 245, 90]], [0.5, [95, 176, 236, 150]],
     [2, [46, 123, 214, 185]], [5, [42, 63, 192, 205]], [10, [123, 44, 191, 220]], [20, [216, 27, 96, 230]]
   ];
+  var UV = [
+    [0, [74, 222, 128, 255]], [3, [250, 204, 21, 255]], [6, [251, 146, 60, 255]],
+    [8, [248, 113, 113, 255]], [11, [192, 132, 252, 255]]
+  ];
 
   var layer = 'off', data = null, overlay = null, radar = null, radarTime = null;
   var legendEl = null, chipBar = null, busy = false, note = '', omAttr = false;
@@ -2855,6 +2859,11 @@ if ("serviceWorker" in navigator) {
       bar = gradCss(RAIN.map(function (s) { return [s[0], [s[1][0], s[1][1], s[1][2], 255]]; }), 0, 20, function (v) { return Math.sqrt(v / 20); });
       ticks = ticksHtml([[0, '0'], [Math.sqrt(0.5 / 20), '0.5'], [Math.sqrt(2 / 20), '2'], [Math.sqrt(5 / 20), '5'], [Math.sqrt(10 / 20), '10'], [1, '20+']]);
       n = n || 'mm per hour · model grid, not radar';
+    } else if (layer === 'uv') {
+      title = 'UV index';
+      bar = gradCss(UV, 0, 11, function (v) { return v / 11; });
+      ticks = ticksHtml([[0, '0'], [3 / 11, '3'], [6 / 11, '6'], [8 / 11, '8'], [1, '11+']]);
+      n = n || '0–2 Low · 3–5 Mod · 6–7 High · 8–10 V.High · 11+ Ext';
     } else {
       title = 'Rain radar';
       if (radarTime && !n) {
@@ -2967,19 +2976,22 @@ if ("serviceWorker" in navigator) {
 
   /* ---------- switching ---------- */
   function setLayer(name) {
+    if (name === layer && name !== 'off') name = 'off';
     layer = name;
     gridToken++; radarToken++;
     if (gridAbort) gridAbort.abort();
     busy = false; note = '';
     if (chipBar) chipBar.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.layer === name)); });
     if (name !== 'radar' && radar) { map.removeLayer(radar); radar = null; }
-    if ((name === 'off' || name === 'radar') && overlay) { map.removeLayer(overlay); overlay = null; }
-    var wantOm = name === 'temp' || name === 'rain';
+    if ((name === 'off' || name === 'radar' || name === 'uv') && overlay) { map.removeLayer(overlay); overlay = null; }
+    if (window.__uvLayer && name !== 'uv') window.__uvLayer.setEnabled(false);
+    var wantOm = name === 'temp' || name === 'rain' || name === 'uv';
     if (omAttr && !wantOm) { map.attributionControl.removeAttribution(OM_ATTR); omAttr = false; }
     if (!omAttr && wantOm) { map.attributionControl.addAttribution(OM_ATTR); omAttr = true; }
     drawLegend();
-    if (wantOm) loadGrid(false);
+    if (name === 'temp' || name === 'rain') loadGrid(false);
     else if (name === 'radar') loadRadar();
+    else if (name === 'uv' && window.__uvLayer) window.__uvLayer.setEnabled(true);
   }
 
   function setup() {
@@ -2990,10 +3002,19 @@ if ("serviceWorker" in navigator) {
     pane.style.zIndex = 350;
     pane.style.pointerEvents = 'none';
 
+    if (window.__uvLayer) {
+      window.__uvLayer.onStatus(function (b, errNote) {
+        if (layer !== 'uv') return;
+        busy = b;
+        note = errNote || '';
+        drawLegend();
+      });
+    }
+
     chipBar = document.createElement('div');
     chipBar.className = 'chips';
     chipBar.id = 'layerChips';
-    [['off', 'Off'], ['temp', 'Temperature'], ['rain', 'Rain now'], ['radar', 'Radar']].forEach(function (d) {
+    [['off', 'Off'], ['temp', 'Temperature'], ['rain', 'Rain now'], ['radar', 'Radar'], ['uv', 'UV']].forEach(function (d) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
