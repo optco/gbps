@@ -747,7 +747,7 @@
     }
 
     .btn:active {
-        transform: scale(0.97);
+        background-image: none;
     }
 
     .btn-reset {
@@ -1234,30 +1234,34 @@
         font-weight: 700;
         letter-spacing: .01em;
         box-shadow: 0 10px 24px -10px rgba(43,108,255,.75);
-        transition: transform .15s, box-shadow .2s, filter .2s;
+        transition: border-radius 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
     }
+    .controls .btn:hover { border-radius: 18px; }
     .controls .btn-primary {
-        background: linear-gradient(135deg, #2b6cff, #19b5e6);
+        background: #2b6cff;
+        background-image: none;
     }
-    .controls .btn-primary:hover { filter: brightness(1.08); }
+    .controls .btn-primary:hover, .controls .btn-primary:active { background: #2b6cff; background-image: none; }
     .controls .btn-success {
-        background: linear-gradient(135deg, #10b981, #19b5e6);
+        background: #10b981;
+        background-image: none;
         box-shadow: 0 10px 24px -10px rgba(16,185,129,.7);
     }
-    .controls .btn-success:hover { filter: brightness(1.08); }
+    .controls .btn-success:hover, .controls .btn-success:active { background: #10b981; background-image: none; }
     .controls .btn-warning {
-        background: linear-gradient(135deg, #f59e0b, #f97316);
+        background: #f59e0b;
+        background-image: none;
         box-shadow: 0 10px 24px -10px rgba(245,158,11,.7);
     }
-    .controls .btn-warning:hover { filter: brightness(1.08); }
-    .controls .btn:active { transform: scale(.97); }
+    .controls .btn-warning:hover, .controls .btn-warning:active { background: #f59e0b; background-image: none; }
+    .controls .btn:active { background-image: none; }
 
     .controls .color-swatch {
         border: 2px solid rgba(255,255,255,.3);
         box-shadow: 0 4px 10px -4px rgba(0,0,0,.4);
-        transition: transform .2s, border-color .2s, box-shadow .2s;
+        transition: border-radius 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
     }
-    .controls .color-swatch:hover { transform: scale(1.12); }
+    .controls .color-swatch:hover { border-radius: 50%; }
     .controls .color-swatch.active {
         border-color: #ffffff;
         box-shadow: 0 0 0 3px rgba(25,181,230,.55);

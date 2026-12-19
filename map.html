@@ -152,10 +152,6 @@
   from{opacity:0;transform:translate3d(0,12px,0) scale(0.97)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
-@keyframes m3Ripple{
-  from{transform:scale(0);opacity:.26}
-  to{transform:scale(1);opacity:0}
-}
 
 html,body{
   height:100%;
@@ -276,7 +272,7 @@ html,body{
   color:var(--md-on-secondary-container);
 }
 .glass-btn:active{
-  filter:brightness(.95);
+  background-image:none;
 }
 .glass-btn.is-primary{
   background:var(--md-primary);
@@ -396,11 +392,10 @@ html,body{
   border-radius:var(--md-shape-lg);
   padding:13px 16px;
   box-shadow:var(--md-elevation-1);
-  transition:transform 240ms var(--md-spring-fast),box-shadow 220ms var(--md-spring-effects),border-color 220ms var(--md-spring-effects),background-color 220ms var(--md-spring-effects);
+  transition:box-shadow 220ms var(--md-spring-effects),border-color 220ms var(--md-spring-effects),background-color 220ms var(--md-spring-effects);
   animation:m3CardPop 460ms 140ms var(--md-spring-spatial) both;
 }
 .icard:hover{
-  transform:translateY(-2px);
   box-shadow:var(--md-elevation-2);
   border-color:color-mix(in srgb,var(--md-primary) 40%,var(--md-outline-variant));
 }
@@ -510,17 +505,6 @@ html,body{
 }
 .empty i{color:var(--md-primary);font-size:17px;}
 
-/* Ripple */
-.m3-ripple{
-  position:absolute;
-  border-radius:50%;
-  background:currentColor;
-  opacity:.2;
-  transform:scale(0);
-  pointer-events:none;
-  animation:m3Ripple 540ms var(--md-spring-effects) forwards;
-}
-
 /* Map tweaks */
 .leaflet-container{
   background:var(--md-surface-container)!important;
@@ -574,6 +558,7 @@ html,body{
   border:1px solid color-mix(in srgb,var(--md-outline-variant) 70%,transparent) !important;
   color:var(--md-on-surface) !important;
   box-shadow:var(--md-elevation-1) !important;
+  -webkit-tap-highlight-color:transparent;
   transition:border-radius 180ms var(--md-spring-effects),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects) !important;
 }
 .leaflet-control-zoom a:hover{
@@ -595,7 +580,6 @@ html,body{
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:0.01ms!important;}
-  .m3-ripple{display:none;}
 }
 </style>
 </head>
@@ -1135,20 +1119,6 @@ window.__m3RedrawGlobe = updateGlobe;
     });
   }
 
-  document.addEventListener('pointerdown', (e) => {
-    if (reduceMotion() || e.button !== 0) return;
-    const host = e.target.closest('.glass-btn');
-    if (!host) return;
-    const rect = host.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 2;
-    const ripple = document.createElement('span');
-    ripple.className = 'm3-ripple';
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-    host.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 560);
-  });
 })();
 </script>
 </body>

@@ -23,33 +23,6 @@
         (document.head || document.documentElement).appendChild(link);
     }
 
-    function gbpsm3SpawnRipple(host, event) {
-        if (!host || gbpsm3ReducedMotion()) return;
-        if (event && typeof event.button === 'number' && event.button !== 0) return;
-
-        var rect = host.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-
-        var size = Math.max(rect.width, rect.height) * 2.1;
-        var x = event && typeof event.clientX === 'number' && event.clientX > 0
-            ? event.clientX - rect.left
-            : rect.width / 2;
-        var y = event && typeof event.clientY === 'number' && event.clientY > 0
-            ? event.clientY - rect.top
-            : rect.height / 2;
-
-        var ripple = document.createElement('span');
-        ripple.className = 'gbpsm3-ripple';
-        ripple.style.width = size + 'px';
-        ripple.style.height = size + 'px';
-        ripple.style.left = (x - size / 2) + 'px';
-        ripple.style.top = (y - size / 2) + 'px';
-        host.appendChild(ripple);
-
-        window.setTimeout(function () {
-            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
-        }, 560);
-    }
 
     function gbpsm3BuildCss() {
         return [
@@ -176,7 +149,7 @@
             '    }',
             '}',
             '#gbpsm3-toggle:active {',
-            '    opacity: 0.9;',
+            '    background-image: none;',
             '}',
             '#gbpsm3-toggle[aria-expanded="true"] {',
             '    border-radius: 16px;',
@@ -235,6 +208,7 @@
             '    color: var(--gbpsm3-on-surface);',
             '    text-decoration: none;',
             '    border-radius: 8px;',
+            '    -webkit-tap-highlight-color: transparent;',
             '    transition: color 180ms var(--gbpsm3-ease-fx);',
             '}',
             '@media (hover: hover) {',
@@ -274,6 +248,7 @@
             '    font-family: var(--gbpsm3-font-body);',
             '    font-weight: 600;',
             '    letter-spacing: -0.01em;',
+            '    -webkit-tap-highlight-color: transparent;',
             '    transition: color 180ms var(--gbpsm3-ease-fx);',
             '}',
             '@media (hover: hover) {',
@@ -404,29 +379,12 @@
             '    }',
             '}',
             '.gbpsm3-item:active {',
-            '    background: color-mix(in srgb, var(--gbpsm3-primary-container) 82%, var(--gbpsm3-primary));',
-            '    color: var(--gbpsm3-on-primary-container);',
+            '    background-image: none;',
             '}',
             '.gbpsm3-item:focus-visible {',
             '    outline: 2.5px solid var(--gbpsm3-primary);',
             '    outline-offset: -2px;',
             '    background: var(--gbpsm3-surface-highest);',
-            '}',
-
-            /* --- Scoped M3 Ripple --- */
-            '.gbpsm3-ripple {',
-            '    position: absolute;',
-            '    border-radius: 50%;',
-            '    background: currentColor;',
-            '    opacity: 0.16;',
-            '    transform: scale(0);',
-            '    pointer-events: none;',
-            '    z-index: 0;',
-            '    animation: gbpsm3RippleFx 540ms cubic-bezier(0.2, 0, 0, 1) forwards;',
-            '}',
-            '@keyframes gbpsm3RippleFx {',
-            '    from { transform: scale(0); opacity: 0.22; }',
-            '    to { transform: scale(1); opacity: 0; }',
             '}',
 
             /* --- Reduced Motion --- */
@@ -436,7 +394,6 @@
             '        animation-duration: 0.01ms !important;',
             '    }',
             '    .gbpsm3-item { opacity: 1; transform: none; }',
-            '    .gbpsm3-ripple { display: none; }',
             '}'
         ].join('\n');
     }
@@ -620,9 +577,6 @@
             toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
-        toggleBtn.addEventListener('pointerdown', function (e) {
-            gbpsm3SpawnRipple(toggleBtn, e);
-        });
         toggleBtn.addEventListener('click', toggleMenu);
 
         document.addEventListener('click', function (e) {
@@ -639,9 +593,6 @@
 
         for (var j = 0; j < itemEls.length; j++) {
             (function (el) {
-                el.addEventListener('pointerdown', function (e) {
-                    gbpsm3SpawnRipple(el, e);
-                });
                 el.addEventListener('click', function () {
                     if (el.getAttribute('target') !== '_blank') closeMenu(false);
                 });

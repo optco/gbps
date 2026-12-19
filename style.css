@@ -159,11 +159,12 @@ body {
   width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; color: var(--text-primary); background: var(--social-bg); backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px); border: 1px solid var(--social-border); text-decoration: none;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; animation: popIn 0.5s ease-out forwards;
 }
 .social-btn:nth-child(1){animation-delay:0.45s}.social-btn:nth-child(2){animation-delay:0.5s}.social-btn:nth-child(3){animation-delay:0.55s}.social-btn:nth-child(4){animation-delay:0.6s}.social-btn:nth-child(5){animation-delay:0.65s}
-.social-btn:hover { background: var(--social-bg-hover); transform: scale(1.15) translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.35); }
+.social-btn:hover { background: var(--social-bg-hover); box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
 .social-btn.whatsapp:hover { background: #25d366; border-color: #25d366; color: #fff; box-shadow: 0 16px 36px rgba(37,211,102,0.9); }
 .social-btn.phone:hover { background: #34b7f1; border-color: #34b7f1; color: #fff; box-shadow: 0 16px 36px rgba(52,183,241,0.9); }
 .social-btn.email:hover { background: #d14836; border-color: #d14836; color: #fff; box-shadow: 0 16px 36px rgba(209,72,54,0.9); }
@@ -178,13 +179,12 @@ body {
 .link-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 14px;
   background: var(--link-bg); color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 0.95rem;
-  border: 1px solid var(--link-border); transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  border: 1px solid var(--link-border); -webkit-tap-highlight-color: transparent; transition: border-radius 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
   opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
 }
 .link-btn:nth-child(2){animation-delay:0.4s}.link-btn:nth-child(3){animation-delay:0.5s}.link-btn:nth-child(4){animation-delay:0.6s}.link-btn:nth-child(5){animation-delay:0.7s}.link-btn:nth-child(6){animation-delay:0.8s}.link-btn:nth-child(7){animation-delay:0.9s}
-.link-btn:hover { background: var(--link-bg-hover); transform: translateX(8px); }
-.link-btn i { font-size: 1.1rem; transition: transform 0.3s ease; }
-.link-btn:hover i { transform: translateX(4px); }
+.link-btn:hover { background: var(--link-bg-hover); border-radius: 20px; }
+.link-btn i { font-size: 1.1rem; }
 
 /* CONTACT TRIGGER - MOBILE */
 .contact-trigger {
@@ -193,13 +193,13 @@ body {
   background: var(--link-bg); color: var(--text-primary);
   border: 1px solid var(--link-border); cursor: pointer;
   font-weight: 500; font-size: 0.95rem; text-decoration: none;
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-radius 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1);
   opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
   width: 100%; text-align: center; animation-delay: 0.9s;
 }
-.contact-trigger:hover { background: var(--link-bg-hover); transform: translateX(8px); }
-.contact-trigger i { font-size: 1.1rem; transition: transform 0.3s ease; }
-.contact-trigger:hover i { transform: translateX(4px); }
+.contact-trigger:hover { background: var(--link-bg-hover); border-radius: 20px; }
+.contact-trigger i { font-size: 1.1rem; }
 
 /* MOBILE INLINE FORM EXPANSION */
 .contact-form-wrapper {
@@ -236,10 +236,10 @@ body {
   width: 28px; height: 28px; border-radius: 50%;
   background: var(--link-bg); border: 1px solid var(--link-border);
   color: var(--text-primary); display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 180ms cubic-bezier(0.2, 0, 0, 1);
   padding: 0; font-size: 0.8rem;
 }
-.contact-close:hover { background: var(--link-bg-hover); transform: rotate(90deg); }
+.contact-close:hover { background: var(--link-bg-hover); }
 
 /* CONTACT FORM FIELDS */
 .contact-form { display: flex; flex-direction: column; gap: 14px; width: 100%; }
@@ -261,11 +261,11 @@ body {
 .form-submit {
   width: 100%; padding: 14px; border-radius: 14px; border: none;
   background: var(--btn-primary-bg); color: #fff; font-weight: 600; font-size: 0.95rem;
-  cursor: pointer; transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-radius 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 4px 16px rgba(37,117,252,0.35);
 }
-.form-submit:hover { background: var(--btn-primary-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,117,252,0.55); }
-.form-submit:active { transform: translateY(0); }
+.form-submit:hover { background: var(--btn-primary-hover); border-radius: 20px; box-shadow: 0 8px 24px rgba(37,117,252,0.55); }
+.form-submit:active { background-image: none; }
 .form-note { font-size: 0.75rem; color: var(--text-dim); text-align: center; margin-top: 4px; }
 
 /* MODAL POPUP STYLES (DESKTOP) */
@@ -346,9 +346,9 @@ body {
 .company-logo-wrap { display: flex; align-items: center; justify-content: center; margin-bottom: 8px; min-height: 60px; }
 .company-logo-img { width: 180px; height: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25)); transition: transform 0.3s ease; }
 .company-logo-img:hover { transform: scale(1.05); }
-.company-logo-wrap a { display: inline-block; transition: transform 0.2s ease, filter 0.2s ease; border-radius: 12px; padding: 8px; margin: -8px; }
-.company-logo-wrap a:hover { transform: scale(1.03); filter: brightness(1.1); }
-@media (hover:none){.company-logo-wrap a:active{transform:scale(0.98);filter:brightness(0.95)}}
+.company-logo-wrap a { display: inline-block; -webkit-tap-highlight-color: transparent; border-radius: 12px; padding: 8px; margin: -8px; }
+.company-logo-wrap a:hover { opacity: 0.9; }
+@media (hover:none){.company-logo-wrap a:active{background-image:none}}
 .company-info { color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; margin: 0; }
 .company-tag { margin-top: 12px; font-size: 0.75rem; color: var(--text-dim); }
 .company-tag a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
@@ -359,11 +359,11 @@ body {
   position: fixed; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%;
   background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center;
-  cursor: pointer; z-index: 100; transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 100; transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 0 4px 20px var(--glass-shadow); padding: 0;
 }
-.theme-toggle:hover { background: var(--glass-bg-hover); transform: scale(1.1) rotate(8deg); box-shadow: 0 6px 28px var(--glass-shadow); }
-.theme-toggle:active { transform: scale(0.95); }
+.theme-toggle:hover { background: var(--glass-bg-hover); box-shadow: 0 6px 28px var(--glass-shadow); }
+.theme-toggle:active { background-image: none; }
 .theme-icon { font-size: 1.4rem; transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease; position: absolute; }
 .theme-icon.moon { opacity: 0; transform: rotate(-30deg) scale(0.8); }
 .theme-icon.sun { opacity: 1; transform: rotate(0) scale(1); }

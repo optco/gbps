@@ -251,15 +251,15 @@
     padding: 16px 52px;
     cursor: pointer;
     clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   #startBtn:hover:not(:disabled) {
     background: #00ffb3;
     box-shadow: 0 0 30px rgba(0, 229, 160, 0.4);
-    transform: translateY(-1px);
   }
-  #startBtn:active:not(:disabled) { transform: translateY(0); }
+  #startBtn:active:not(:disabled) { background-image: none; }
   #startBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* ── PHASE BAR ── */
