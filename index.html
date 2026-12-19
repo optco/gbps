@@ -1841,18 +1841,27 @@ body {
 }
 
 /* Hourly Scroller */
+.hourly-scroll { padding: 2px 2px 0.45rem; }
+.hourly-row { margin-top: 8px; }
 .hour {
-  border-radius: 16px;
+  padding: 0.28rem 2px;
+  border-radius: 14px;
+  line-height: 1.2;
   transition:
     background-color var(--md-dur-fast) var(--md-spring-effects),
     transform var(--md-dur-fast) var(--md-spring-fast);
 }
-.hour:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+.hour .h-time { font-size: 0.68rem; }
+.hour .h-icon { font-size: 1.15rem; margin: 0.08rem 0; line-height: 1.1; }
+.hour .h-temp { font-size: 0.82rem; }
+.hour .h-rain { font-size: 0.66rem; min-height: 1em; margin-top: 0.08rem; }
+.hour .h-rain.is-dry { opacity: 0.62; }
+.hour:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
 .hour.now {
   background: rgba(255, 255, 255, 0.26);
   outline: 1.5px solid rgba(255, 255, 255, 0.72);
-  outline-offset: -1px;
-  border-radius: 20px;
+  outline-offset: -1.5px;
+  border-radius: 16px;
 }
 .hour .h-time, .hour .h-rain { font-family: var(--md-font-mono); }
 
@@ -2620,13 +2629,13 @@ body {
                 if (code === 0 || code === 1) icon = '🌙';
                 else if (code === 2) icon = '☁️';
             }
-            const rain = h.precipitation_probability ? h.precipitation_probability[i] : null;
+            const rain = h.precipitation_probability && h.precipitation_probability[i] != null ? h.precipitation_probability[i] : 0;
             const isNow = h.time[i].slice(0, 13) === nowKey;
             return `<div class="hour${isNow ? ' now' : ''}">
                         <div class="h-time">${h.time[i].slice(11, 16)}</div>
                         <div class="h-icon">${icon}</div>
                         <div class="h-temp">${tv(h.temperature_2m[i])}</div>
-                        <div class="h-rain">${rain ? '💧' + rain + '%' : ''}</div>
+                        <div class="h-rain${rain === 0 ? ' is-dry' : ''}">💧${rain}%</div>
                     </div>`;
         }).join('');
 
