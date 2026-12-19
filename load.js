@@ -1,36 +1,50 @@
 // this is load.js file
-(function() {
-  // 1. Load external scripts
-  const scriptsToLoad = [
-    'https://gbps.me/footer.js'
-  ];
+(function () {
+    'use strict';
+    if (window.__gbpsM3LoaderInit) return;
+    window.__gbpsM3LoaderInit = true;
 
-  scriptsToLoad.forEach(function(url) {
-    if (!document.querySelector('script[src="' + url + '"]')) {
-      const script = document.createElement('script');
-      script.src = url;
-      script.async = true; 
-      document.head.appendChild(script);
+    // 1. Resolve footer.js relative to this script's own URL so preview/local
+    //    and every external host load the matching footer.js without hardcoding.
+    var fallbackFooterUrl = 'https://gbps.me/footer.js';
+    var footerUrl = fallbackFooterUrl;
+    var currentScript = document.currentScript;
+
+    if (currentScript && currentScript.src) {
+        try {
+            footerUrl = new URL('footer.js', currentScript.src).href;
+        } catch (err) {
+            footerUrl = fallbackFooterUrl;
+        }
     }
-  });
 
-  // 2. Randomize blob positions on page load
-  const root = document.documentElement;
+    var alreadyLoaded =
+        !!document.querySelector('script[data-gbpsm3-role="footer"]') ||
+        !!document.querySelector('script[src="' + footerUrl + '"]') ||
+        !!document.querySelector('script[src$="/footer.js"]') ||
+        !!document.querySelector('script[src="footer.js"]');
 
-  // Helper to generate a random percentage between a min and max value
-  function getRandomPosition(min, max) {
-    return (Math.random() * (max - min) + min) + '%';
-  }
+    if (!alreadyLoaded && !document.getElementById('gbpsm3-bar')) {
+        var script = document.createElement('script');
+        script.src = footerUrl;
+        script.async = true;
+        script.setAttribute('data-gbpsm3-role', 'footer');
+        (document.head || document.documentElement).appendChild(script);
+    }
 
-  // Apply random positions. 
-  // Capped between 0% and 60% to prevent them from going completely off-screen 
-  // given their large pixel widths (300px to 500px).
-  root.style.setProperty('--b1-top', getRandomPosition(0, 60));
-  root.style.setProperty('--b1-left', getRandomPosition(0, 60));
-
-  root.style.setProperty('--b2-top', getRandomPosition(0, 60));
-  root.style.setProperty('--b2-left', getRandomPosition(0, 60));
-
-  root.style.setProperty('--b3-top', getRandomPosition(0, 60));
-  root.style.setProperty('--b3-left', getRandomPosition(0, 60));
+    // 2. Preserve legacy ambient blob coordinates for external pages that reference them.
+    try {
+        var root = document.documentElement;
+        if (root && root.style && typeof root.style.setProperty === 'function') {
+            var randomPercent = function (min, max) {
+                return (Math.random() * (max - min) + min).toFixed(2) + '%';
+            };
+            root.style.setProperty('--b1-top', randomPercent(0, 60));
+            root.style.setProperty('--b1-left', randomPercent(0, 60));
+            root.style.setProperty('--b2-top', randomPercent(0, 60));
+            root.style.setProperty('--b2-left', randomPercent(0, 60));
+            root.style.setProperty('--b3-top', randomPercent(0, 60));
+            root.style.setProperty('--b3-left', randomPercent(0, 60));
+        }
+    } catch (err) {}
 })();

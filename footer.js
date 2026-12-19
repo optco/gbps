@@ -1,312 +1,692 @@
 // this is footer.js file
-(function() {
-    function initUnifiedBar() {
-        if (document.getElementById('pl-unified-bar')) return;
-        if (!document.body) {
-            console.error("Unified Bar: document.body is null.");
-            return;
+(function () {
+    'use strict';
+
+    var BAR_ID = 'gbpsm3-bar';
+    var MENU_ID = 'gbpsm3-menu';
+    var STYLE_ID = 'gbpsm3-styles';
+
+    function gbpsm3ReducedMotion() {
+        try {
+            return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function gbpsm3EnsureLink(selector, href, tagAttr) {
+        if (document.querySelector(selector)) return;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        if (tagAttr) link.setAttribute('data-gbpsm3-asset', tagAttr);
+        (document.head || document.documentElement).appendChild(link);
+    }
+
+    function gbpsm3SpawnRipple(host, event) {
+        if (!host || gbpsm3ReducedMotion()) return;
+        if (event && typeof event.button === 'number' && event.button !== 0) return;
+
+        var rect = host.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        var size = Math.max(rect.width, rect.height) * 2.1;
+        var x = event && typeof event.clientX === 'number' && event.clientX > 0
+            ? event.clientX - rect.left
+            : rect.width / 2;
+        var y = event && typeof event.clientY === 'number' && event.clientY > 0
+            ? event.clientY - rect.top
+            : rect.height / 2;
+
+        var ripple = document.createElement('span');
+        ripple.className = 'gbpsm3-ripple';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = (x - size / 2) + 'px';
+        ripple.style.top = (y - size / 2) + 'px';
+        host.appendChild(ripple);
+
+        window.setTimeout(function () {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        }, 560);
+    }
+
+    function gbpsm3BuildCss() {
+        return [
+            /* --- Scoped M3 Expressive tokens (bridges host --md-* when present) --- */
+            '#' + BAR_ID + ', #' + MENU_ID + ' {',
+            '    --gbpsm3-bar-h: 44px;',
+            '    --gbpsm3-font-body: var(--md-font-body, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);',
+            '    --gbpsm3-font-mono: var(--md-font-mono, "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace);',
+            '    --gbpsm3-spring-spatial: var(--md-spring-spatial, cubic-bezier(0.34, 1.48, 0.48, 1));',
+            '    --gbpsm3-spring-fast: var(--md-spring-fast, cubic-bezier(0.24, 1.36, 0.42, 1));',
+            '    --gbpsm3-ease-fx: var(--md-spring-effects, cubic-bezier(0.2, 0, 0, 1));',
+            '    --gbpsm3-primary: var(--md-primary, #1B5EBD);',
+            '    --gbpsm3-on-primary: var(--md-on-primary, #FFFFFF);',
+            '    --gbpsm3-primary-container: var(--md-primary-container, #D6E4FF);',
+            '    --gbpsm3-on-primary-container: var(--md-on-primary-container, #001B46);',
+            '    --gbpsm3-secondary-container: var(--md-secondary-container, #D8E4F8);',
+            '    --gbpsm3-on-secondary-container: var(--md-on-secondary-container, #11223B);',
+            '    --gbpsm3-surface: var(--md-surface-container-low, #F0F4FC);',
+            '    --gbpsm3-surface-high: var(--md-surface-container-high, #E2E8F4);',
+            '    --gbpsm3-surface-highest: var(--md-surface-container-highest, #DAE1EF);',
+            '    --gbpsm3-on-surface: var(--md-on-surface, #121826);',
+            '    --gbpsm3-on-surface-var: var(--md-on-surface-variant, #445066);',
+            '    --gbpsm3-outline-var: var(--md-outline-variant, #C2CCDD);',
+            '    --gbpsm3-bar-shadow: 0 -6px 24px -14px rgba(18, 24, 38, 0.22);',
+            '    --gbpsm3-menu-shadow: 0 22px 48px -18px rgba(18, 24, 38, 0.30), 0 6px 16px -6px rgba(18, 24, 38, 0.12);',
+            '    box-sizing: border-box;',
+            '    font-family: var(--gbpsm3-font-body);',
+            '    -webkit-font-smoothing: antialiased;',
+            '}',
+            '@media (prefers-color-scheme: dark) {',
+            '    :root:not([data-theme="light"]) #' + BAR_ID + ',',
+            '    :root:not([data-theme="light"]) #' + MENU_ID + ' {',
+            '        --gbpsm3-primary: var(--md-primary, #9EC5FF);',
+            '        --gbpsm3-on-primary: var(--md-on-primary, #002E69);',
+            '        --gbpsm3-primary-container: var(--md-primary-container, #12448F);',
+            '        --gbpsm3-on-primary-container: var(--md-on-primary-container, #D6E4FF);',
+            '        --gbpsm3-secondary-container: var(--md-secondary-container, #2A3C58);',
+            '        --gbpsm3-on-secondary-container: var(--md-on-secondary-container, #D4E3FA);',
+            '        --gbpsm3-surface: var(--md-surface-container-low, #131B2A);',
+            '        --gbpsm3-surface-high: var(--md-surface-container-high, #1E293D);',
+            '        --gbpsm3-surface-highest: var(--md-surface-container-highest, #26334B);',
+            '        --gbpsm3-on-surface: var(--md-on-surface, #E6ECF7);',
+            '        --gbpsm3-on-surface-var: var(--md-on-surface-variant, #A8B6CE);',
+            '        --gbpsm3-outline-var: var(--md-outline-variant, #34445F);',
+            '        --gbpsm3-bar-shadow: 0 -8px 28px -12px rgba(0, 0, 0, 0.65);',
+            '        --gbpsm3-menu-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.72), 0 8px 18px -6px rgba(0, 0, 0, 0.45);',
+            '    }',
+            '}',
+            ':root[data-theme="dark"] #' + BAR_ID + ',',
+            ':root[data-theme="dark"] #' + MENU_ID + ' {',
+            '    --gbpsm3-primary: var(--md-primary, #9EC5FF);',
+            '    --gbpsm3-on-primary: var(--md-on-primary, #002E69);',
+            '    --gbpsm3-primary-container: var(--md-primary-container, #12448F);',
+            '    --gbpsm3-on-primary-container: var(--md-on-primary-container, #D6E4FF);',
+            '    --gbpsm3-secondary-container: var(--md-secondary-container, #2A3C58);',
+            '    --gbpsm3-on-secondary-container: var(--md-on-secondary-container, #D4E3FA);',
+            '    --gbpsm3-surface: var(--md-surface-container-low, #131B2A);',
+            '    --gbpsm3-surface-high: var(--md-surface-container-high, #1E293D);',
+            '    --gbpsm3-surface-highest: var(--md-surface-container-highest, #26334B);',
+            '    --gbpsm3-on-surface: var(--md-on-surface, #E6ECF7);',
+            '    --gbpsm3-on-surface-var: var(--md-on-surface-variant, #A8B6CE);',
+            '    --gbpsm3-outline-var: var(--md-outline-variant, #34445F);',
+            '    --gbpsm3-bar-shadow: 0 -8px 28px -12px rgba(0, 0, 0, 0.65);',
+            '    --gbpsm3-menu-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.72), 0 8px 18px -6px rgba(0, 0, 0, 0.45);',
+            '}',
+            '#' + BAR_ID + ' *, #' + BAR_ID + ' *::before, #' + BAR_ID + ' *::after,',
+            '#' + MENU_ID + ' *, #' + MENU_ID + ' *::before, #' + MENU_ID + ' *::after {',
+            '    box-sizing: border-box;',
+            '}',
+
+            /* --- Bottom Navigation Bar --- */
+            '#' + BAR_ID + ' {',
+            '    position: fixed;',
+            '    bottom: 0;',
+            '    left: 0;',
+            '    right: 0;',
+            '    z-index: 99999;',
+            '    height: calc(var(--gbpsm3-bar-h) + env(safe-area-inset-bottom, 0px));',
+            '    padding: 0 12px env(safe-area-inset-bottom, 0px);',
+            '    display: flex;',
+            '    align-items: center;',
+            '    gap: 10px;',
+            '    margin: 0;',
+            '    background: var(--gbpsm3-surface);',
+            '    background: color-mix(in srgb, var(--gbpsm3-surface) 92%, transparent);',
+            '    -webkit-backdrop-filter: blur(18px) saturate(1.25);',
+            '    backdrop-filter: blur(18px) saturate(1.25);',
+            '    border: 0;',
+            '    border-top: 1px solid color-mix(in srgb, var(--gbpsm3-outline-var) 72%, transparent);',
+            '    box-shadow: var(--gbpsm3-bar-shadow);',
+            '    color: var(--gbpsm3-on-surface);',
+            '    transform: translateY(105%);',
+            '    transition: transform 440ms var(--gbpsm3-spring-spatial), background-color 280ms var(--gbpsm3-ease-fx), border-color 280ms var(--gbpsm3-ease-fx);',
+            '}',
+            '#' + BAR_ID + '.gbpsm3-show {',
+            '    transform: translateY(0);',
+            '}',
+
+            /* --- Morphing Squircle Toggle Button --- */
+            '#gbpsm3-toggle {',
+            '    position: relative;',
+            '    overflow: hidden;',
+            '    flex: 0 0 32px;',
+            '    width: 32px;',
+            '    height: 32px;',
+            '    margin: 0;',
+            '    padding: 0;',
+            '    border: 0;',
+            '    border-radius: 11px;',
+            '    background: var(--gbpsm3-primary);',
+            '    color: var(--gbpsm3-on-primary);',
+            '    display: inline-flex;',
+            '    align-items: center;',
+            '    justify-content: center;',
+            '    cursor: pointer;',
+            '    line-height: 1;',
+            '    box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--gbpsm3-primary) 70%, transparent);',
+            '    -webkit-tap-highlight-color: transparent;',
+            '    transition: border-radius 280ms var(--gbpsm3-spring-spatial), transform 220ms var(--gbpsm3-spring-fast), background-color 200ms var(--gbpsm3-ease-fx), color 200ms var(--gbpsm3-ease-fx), box-shadow 220ms var(--gbpsm3-ease-fx);',
+            '}',
+            '@media (hover: hover) {',
+            '    #gbpsm3-toggle:hover {',
+            '        border-radius: 50%;',
+            '        transform: scale(1.06);',
+            '    }',
+            '}',
+            '#gbpsm3-toggle:active {',
+            '    transform: scale(0.90);',
+            '    border-radius: 14px;',
+            '}',
+            '#gbpsm3-toggle[aria-expanded="true"] {',
+            '    border-radius: 50%;',
+            '    background: var(--gbpsm3-on-surface);',
+            '    color: var(--gbpsm3-surface);',
+            '    box-shadow: 0 8px 18px -8px rgba(18, 24, 38, 0.36);',
+            '}',
+            '#gbpsm3-toggle:focus-visible {',
+            '    outline: 2.5px solid var(--gbpsm3-primary);',
+            '    outline-offset: 2px;',
+            '}',
+
+            /* Pure CSS 3-line -> X morph icon (instant render, zero FOIT) */
+            '.gbpsm3-burger {',
+            '    position: relative;',
+            '    z-index: 1;',
+            '    width: 15px;',
+            '    height: 11px;',
+            '    display: block;',
+            '    pointer-events: none;',
+            '}',
+            '.gbpsm3-burger-line {',
+            '    position: absolute;',
+            '    left: 0;',
+            '    right: 0;',
+            '    height: 1.8px;',
+            '    border-radius: 999px;',
+            '    background: currentColor;',
+            '    transform-origin: center;',
+            '    transition: transform 280ms var(--gbpsm3-spring-spatial), opacity 160ms ease, width 220ms var(--gbpsm3-spring-fast), top 220ms var(--gbpsm3-spring-fast);',
+            '}',
+            '.gbpsm3-burger-line:nth-child(1) { top: 0; }',
+            '.gbpsm3-burger-line:nth-child(2) { top: 4.6px; width: 11px; }',
+            '.gbpsm3-burger-line:nth-child(3) { top: 9.2px; }',
+            '#gbpsm3-toggle[aria-expanded="true"] .gbpsm3-burger-line:nth-child(1) {',
+            '    top: 4.6px;',
+            '    transform: rotate(45deg);',
+            '}',
+            '#gbpsm3-toggle[aria-expanded="true"] .gbpsm3-burger-line:nth-child(2) {',
+            '    opacity: 0;',
+            '    transform: scaleX(0.2);',
+            '}',
+            '#gbpsm3-toggle[aria-expanded="true"] .gbpsm3-burger-line:nth-child(3) {',
+            '    top: 4.6px;',
+            '    transform: rotate(-45deg);',
+            '}',
+
+            /* --- Page Title & Right Metadata --- */
+            '#gbpsm3-title-link {',
+            '    flex: 1 1 auto;',
+            '    min-width: 0;',
+            '    display: flex;',
+            '    align-items: center;',
+            '    margin: 0;',
+            '    padding: 4px 2px;',
+            '    color: var(--gbpsm3-on-surface);',
+            '    text-decoration: none;',
+            '    border-radius: 8px;',
+            '    transition: color 180ms var(--gbpsm3-ease-fx);',
+            '}',
+            '@media (hover: hover) {',
+            '    #gbpsm3-title-link:hover {',
+            '        color: var(--gbpsm3-primary);',
+            '    }',
+            '}',
+            '#gbpsm3-title-link:focus-visible,',
+            '#gbpsm3-copyright:focus-visible {',
+            '    outline: 2px solid var(--gbpsm3-primary);',
+            '    outline-offset: 2px;',
+            '    border-radius: 6px;',
+            '}',
+            '#gbpsm3-page-title {',
+            '    font-family: var(--gbpsm3-font-body);',
+            '    font-size: 13px;',
+            '    font-weight: 700;',
+            '    line-height: 1.2;',
+            '    letter-spacing: -0.015em;',
+            '    white-space: nowrap;',
+            '    overflow: hidden;',
+            '    text-overflow: ellipsis;',
+            '}',
+            '#gbpsm3-right {',
+            '    flex: 0 0 auto;',
+            '    display: flex;',
+            '    align-items: center;',
+            '    gap: 8px;',
+            '    white-space: nowrap;',
+            '    color: var(--gbpsm3-on-surface-var);',
+            '    font-size: 11px;',
+            '    line-height: 1;',
+            '}',
+            '#gbpsm3-copyright {',
+            '    color: inherit;',
+            '    text-decoration: none;',
+            '    font-family: var(--gbpsm3-font-body);',
+            '    font-weight: 600;',
+            '    letter-spacing: -0.01em;',
+            '    transition: color 180ms var(--gbpsm3-ease-fx);',
+            '}',
+            '@media (hover: hover) {',
+            '    #gbpsm3-copyright:hover {',
+            '        color: var(--gbpsm3-primary);',
+            '    }',
+            '}',
+            '#gbpsm3-visits {',
+            '    font-family: var(--gbpsm3-font-mono);',
+            '    font-size: 10.5px;',
+            '    font-weight: 500;',
+            '    font-variant-numeric: tabular-nums;',
+            '    opacity: 0.85;',
+            '}',
+            '#gbpsm3-visits:not(:empty)::before {',
+            '    content: "\\00B7";',
+            '    margin-right: 8px;',
+            '    opacity: 0.55;',
+            '}',
+            '@media (max-width: 440px) {',
+            '    #gbpsm3-copyright { display: none; }',
+            '    #gbpsm3-visits:not(:empty)::before { display: none; }',
+            '}',
+
+            /* --- Slide-up Expressive Menu Sheet --- */
+            '#' + MENU_ID + ' {',
+            '    position: fixed;',
+            '    bottom: calc(var(--gbpsm3-bar-h) + 12px + env(safe-area-inset-bottom, 0px));',
+            '    left: 12px;',
+            '    z-index: 99998;',
+            '    width: min(312px, calc(100vw - 24px));',
+            '    max-height: calc(100vh - var(--gbpsm3-bar-h) - 40px - env(safe-area-inset-bottom, 0px));',
+            '    max-height: calc(100dvh - var(--gbpsm3-bar-h) - 40px - env(safe-area-inset-bottom, 0px));',
+            '    overflow-y: auto;',
+            '    overscroll-behavior: contain;',
+            '    scrollbar-width: thin;',
+            '    scrollbar-color: var(--gbpsm3-outline-var) transparent;',
+            '    margin: 0;',
+            '    padding: 8px;',
+            '    background: var(--gbpsm3-surface-high);',
+            '    border: 1px solid color-mix(in srgb, var(--gbpsm3-outline-var) 75%, transparent);',
+            '    border-radius: 26px;',
+            '    box-shadow: var(--gbpsm3-menu-shadow);',
+            '    transform-origin: bottom left;',
+            '    opacity: 0;',
+            '    visibility: hidden;',
+            '    pointer-events: none;',
+            '    transform: translateY(14px) scale(0.92);',
+            '    transition: opacity 180ms var(--gbpsm3-ease-fx), transform 340ms var(--gbpsm3-spring-spatial), visibility 0s linear 200ms;',
+            '}',
+            '#' + MENU_ID + '.gbpsm3-open {',
+            '    opacity: 1;',
+            '    visibility: visible;',
+            '    pointer-events: auto;',
+            '    transform: translateY(0) scale(1);',
+            '    transition: opacity 180ms var(--gbpsm3-ease-fx), transform 380ms var(--gbpsm3-spring-spatial), visibility 0s linear 0s;',
+            '}',
+            '#gbpsm3-list {',
+            '    display: flex;',
+            '    flex-direction: column;',
+            '    gap: 2px;',
+            '    margin: 0;',
+            '    padding: 0;',
+            '    list-style: none;',
+            '}',
+            '.gbpsm3-item {',
+            '    position: relative;',
+            '    overflow: hidden;',
+            '    display: flex;',
+            '    align-items: center;',
+            '    gap: 12px;',
+            '    min-height: 44px;',
+            '    margin: 0;',
+            '    padding: 5px 12px 5px 5px;',
+            '    border: 0;',
+            '    border-radius: 16px;',
+            '    color: var(--gbpsm3-on-surface);',
+            '    background: transparent;',
+            '    text-decoration: none;',
+            '    font-family: var(--gbpsm3-font-body);',
+            '    font-size: 13.5px;',
+            '    font-weight: 600;',
+            '    line-height: 1.25;',
+            '    letter-spacing: -0.01em;',
+            '    -webkit-tap-highlight-color: transparent;',
+            '    opacity: 0;',
+            '    transform: translateY(8px);',
+            '    transition: background-color 180ms var(--gbpsm3-ease-fx), color 180ms var(--gbpsm3-ease-fx), border-radius 240ms var(--gbpsm3-spring-fast), transform 260ms var(--gbpsm3-spring-fast), opacity 220ms var(--gbpsm3-ease-fx);',
+            '}',
+            '#' + MENU_ID + '.gbpsm3-open .gbpsm3-item {',
+            '    opacity: 1;',
+            '    transform: translateY(0);',
+            '}',
+            '.gbpsm3-ico {',
+            '    position: relative;',
+            '    z-index: 1;',
+            '    flex: 0 0 34px;',
+            '    width: 34px;',
+            '    height: 34px;',
+            '    border-radius: 11px;',
+            '    display: inline-flex;',
+            '    align-items: center;',
+            '    justify-content: center;',
+            '    background: var(--gbpsm3-secondary-container);',
+            '    color: var(--gbpsm3-on-secondary-container);',
+            '    font-size: 13.5px;',
+            '    transition: background-color 200ms var(--gbpsm3-ease-fx), color 200ms var(--gbpsm3-ease-fx), border-radius 260ms var(--gbpsm3-spring-spatial), transform 240ms var(--gbpsm3-spring-fast);',
+            '}',
+            '.gbpsm3-label {',
+            '    position: relative;',
+            '    z-index: 1;',
+            '    flex: 1 1 auto;',
+            '    min-width: 0;',
+            '    overflow: hidden;',
+            '    text-overflow: ellipsis;',
+            '    white-space: nowrap;',
+            '}',
+            '@media (hover: hover) {',
+            '    .gbpsm3-item:hover {',
+            '        background: var(--gbpsm3-primary-container);',
+            '        color: var(--gbpsm3-on-primary-container);',
+            '        border-radius: 999px;',
+            '        transform: translateX(3px);',
+            '    }',
+            '    .gbpsm3-item:hover .gbpsm3-ico {',
+            '        background: var(--gbpsm3-primary);',
+            '        color: var(--gbpsm3-on-primary);',
+            '        border-radius: 50%;',
+            '        transform: scale(1.04);',
+            '    }',
+            '}',
+            '.gbpsm3-item:active {',
+            '    background: color-mix(in srgb, var(--gbpsm3-primary-container) 82%, var(--gbpsm3-primary));',
+            '    color: var(--gbpsm3-on-primary-container);',
+            '    border-radius: 12px;',
+            '    transform: scale(0.975);',
+            '}',
+            '.gbpsm3-item:focus-visible {',
+            '    outline: 2.5px solid var(--gbpsm3-primary);',
+            '    outline-offset: -2px;',
+            '    background: var(--gbpsm3-surface-highest);',
+            '}',
+
+            /* --- Scoped M3 Ripple --- */
+            '.gbpsm3-ripple {',
+            '    position: absolute;',
+            '    border-radius: 50%;',
+            '    background: currentColor;',
+            '    opacity: 0.16;',
+            '    transform: scale(0);',
+            '    pointer-events: none;',
+            '    z-index: 0;',
+            '    animation: gbpsm3RippleFx 540ms cubic-bezier(0.2, 0, 0, 1) forwards;',
+            '}',
+            '@keyframes gbpsm3RippleFx {',
+            '    from { transform: scale(0); opacity: 0.22; }',
+            '    to { transform: scale(1); opacity: 0; }',
+            '}',
+
+            /* --- Reduced Motion --- */
+            '@media (prefers-reduced-motion: reduce) {',
+            '    #' + BAR_ID + ', #' + MENU_ID + ', #gbpsm3-toggle, .gbpsm3-burger-line, .gbpsm3-item, .gbpsm3-ico {',
+            '        transition-duration: 0.01ms !important;',
+            '        animation-duration: 0.01ms !important;',
+            '    }',
+            '    .gbpsm3-item { opacity: 1; transform: none; }',
+            '    .gbpsm3-ripple { display: none; }',
+            '}'
+        ].join('\n');
+    }
+
+    var gbpsm3Items = [
+        { href: 'https://itesteye.com/about', icon: 'fa fa-user', label: 'About Me' },
+        { href: 'https://gbps.me/download', icon: 'fa-solid fa-download', label: 'Download Apps' },
+        { href: 'https://gbps.me/', icon: 'fa-solid fa-cloud-moon', label: 'Weather & Prayer' },
+        { href: 'https://gbps.me/poster', icon: 'fas fa-image', label: 'Poster Maker' },
+        { href: 'https://shamsi.co.za/ad', icon: 'fas fa-rectangle-ad', label: 'Create Ad' },
+        { href: 'https://itesteye.com', icon: 'fa fa-random', label: 'Optometry' },
+        { href: 'https://gbps.me/chromia.html', icon: 'fas fa-swatchbook', label: 'Golden Ratio Palette' },
+        { href: 'https://gbps.me/invoice', icon: 'fas fa-file-invoice-dollar', label: 'Invoice Maker' },
+        {
+            href: 'https://itesteye.com/letter',
+            icon: 'fas fa-file-pen',
+            label: 'Letter Maker',
+            title: 'A valid sick note must be issued and signed by a medical practitioner registered with the HPCSA'
+        },
+        { href: 'https://gbps.me/profit.html', icon: 'fas fa-chart-line', label: 'Profit Calculator' },
+        { href: 'https://theattn.com', icon: 'fa-solid fa-newspaper', label: 'News' },
+        { href: 'https://shamsi.co.za', icon: 'fas fa-house-chimney', label: 'Properties' },
+        { href: 'https://gbps.me/more', icon: 'fas fa-gauge-high', label: 'Tools Home' }
+    ];
+
+    function gbpsm3Init() {
+        if (window.__gbpsM3FooterInit || document.getElementById(BAR_ID)) return;
+        if (!document.body) return;
+        window.__gbpsM3FooterInit = true;
+
+        // Auto-load Font Awesome & M3 Expressive fonts only if absent on host page
+        gbpsm3EnsureLink(
+            'link[href*="font-awesome"]',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
+            'fa'
+        );
+        gbpsm3EnsureLink(
+            'link[href*="Plus+Jakarta+Sans"]',
+            'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap',
+            'jakarta'
+        );
+        gbpsm3EnsureLink(
+            'link[href*="JetBrains+Mono"]',
+            'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap',
+            'jbmono'
+        );
+
+        if (!document.getElementById(STYLE_ID)) {
+            var style = document.createElement('style');
+            style.id = STYLE_ID;
+            style.textContent = gbpsm3BuildCss();
+            (document.head || document.documentElement).appendChild(style);
         }
 
-        // Auto-load dependencies
-        if (!document.querySelector('link[href*="font-awesome"]')) {
-            const fa = document.createElement('link');
-            fa.rel = 'stylesheet';
-            fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
-            document.head.appendChild(fa);
+        var rawTitle = document.title || (document.querySelector('title') ? document.querySelector('title').textContent : '');
+        var cleanTitle = rawTitle.trim();
+        var pageTitle = cleanTitle || window.location.pathname.split('/').pop().replace('.html', '') || 'Home';
+
+        document.body.style.paddingBottom = 'calc(44px + env(safe-area-inset-bottom, 0px))';
+
+        // Build Bottom Bar with safe DOM methods (textContent for dynamic values)
+        var bar = document.createElement('div');
+        bar.id = BAR_ID;
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Site navigation bar');
+
+        var toggleBtn = document.createElement('button');
+        toggleBtn.id = 'gbpsm3-toggle';
+        toggleBtn.type = 'button';
+        toggleBtn.setAttribute('aria-label', 'Toggle menu');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.setAttribute('aria-controls', MENU_ID);
+
+        var burger = document.createElement('span');
+        burger.className = 'gbpsm3-burger';
+        burger.setAttribute('aria-hidden', 'true');
+        for (var b = 0; b < 3; b++) {
+            var line = document.createElement('span');
+            line.className = 'gbpsm3-burger-line';
+            burger.appendChild(line);
         }
-        if (!document.querySelector('link[href*="Barlow+Condensed"]')) {
-            const bf = document.createElement('link');
-            bf.rel = 'stylesheet';
-            bf.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap';
-            document.head.appendChild(bf);
-        }
-        if (!document.querySelector('link[href*="Sora"]')) {
-            const sora = document.createElement('link');
-            sora.rel = 'stylesheet';
-            sora.href = 'https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap';
-            document.head.appendChild(sora);
-        }
+        toggleBtn.appendChild(burger);
 
-        const style = document.createElement('style');
-        style.id = 'pl-unified-bar-styles';
-        style.textContent = `
-            :root {
-                --pl-bar-height: 36px;
-                --pl-glass-bg: rgba(255, 255, 255, 0.58);
-                --pl-glass-border: rgba(255, 255, 255, 0.78);
-                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 12px 32px -14px rgba(20, 60, 140, 0.30);
-                --pl-text: #0b1b33;
-                --pl-tint: rgba(43, 108, 255, 0.10);
-                --pl-tint-strong: rgba(43, 108, 255, 0.14);
-                --pl-accent: #071C4D;
-                --pl-accent-2: #19b5e6;
-            }
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --pl-glass-bg: rgba(18, 28, 48, 0.58);
-                    --pl-glass-border: rgba(120, 160, 255, 0.20);
-                    --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-                    --pl-text: #e6eefc;
-                }
-            }
-            :root[data-theme="dark"] {
-                --pl-glass-bg: rgba(18, 28, 48, 0.58);
-                --pl-glass-border: rgba(120, 160, 255, 0.20);
-                --pl-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.6);
-                --pl-text: #e6eefc;
-            }
+        var titleLink = document.createElement('a');
+        titleLink.id = 'gbpsm3-title-link';
+        titleLink.href = '/';
+        titleLink.title = 'Go to Home';
 
-            /* --- Bottom Bar Container (Original Glass Theme) --- */
-            #pl-unified-bar {
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: calc(var(--pl-bar-height) + env(safe-area-inset-bottom, 0px));
-                padding: 0 12px env(safe-area-inset-bottom, 0px);
-                box-sizing: border-box;
-                z-index: 99999;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(16px) saturate(1.4);
-                backdrop-filter: blur(16px) saturate(1.4);
-                border-top: 1px solid var(--pl-glass-border);
-                box-shadow: var(--pl-glass-shadow);
-                transform: translateY(100%);
-                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-            #pl-unified-bar.show { transform: translateY(0); }
+        var titleSpan = document.createElement('span');
+        titleSpan.id = 'gbpsm3-page-title';
+        titleSpan.textContent = pageTitle;
+        titleLink.appendChild(titleSpan);
 
-            /* --- Menu Button (Instrument Panel Gradient Style) --- */
-            #pl-menu-btn {
-                width: 26px;
-                height: 26px;
-                padding: 0;                      /* Neutralizes global button padding */
-                box-sizing: border-box;          /* Locks dimensions */
-                line-height: 1;                  /* Prevents icon from stretching height */
-                border-radius: 50%;
-                border: 1px solid rgba(130, 195, 255, 0.38);
-                background:
-                    radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 230, 0.5), transparent 60%),
-                    linear-gradient(150deg, #0a2a66 0%, #1550c8 55%, #2b86f0 100%);
-                color: #ffffff;
-                box-shadow: 0 14px 30px -12px rgba(43, 108, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-                flex-shrink: 0;
-                font-size: 0.85rem;
-            }
-            #pl-menu-btn:active {
-                transform: scale(0.97);
-            }
-            @media (hover: hover) {
-                #pl-menu-btn:hover {
-                    filter: brightness(1.08);
-                }
-            }
-            #pl-menu-btn:focus-visible {
-                outline: 3px solid rgba(25, 181, 230, 0.55);
-                outline-offset: 2px;
-            }
+        var rightWrap = document.createElement('div');
+        rightWrap.id = 'gbpsm3-right';
 
-            /* --- Page Title & Right Side (Original Glass Theme) --- */
-            #pl-title-link {
-                flex: 1;
-                min-width: 0;
-                text-decoration: none;
-                color: var(--pl-text);
-                display: flex;
-                align-items: center;
-            }
-            #pl-page-title {
-                font-size: 13px;
-                font-weight: 600;
-                font-family: "Sora", system-ui, -apple-system, sans-serif;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                letter-spacing: -0.01em;
-            }
-            #pl-bar-right {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font: 600 11px "Sora", system-ui, -apple-system, sans-serif;
-                color: var(--pl-text);
-                opacity: 0.85;
-                white-space: nowrap;
-                flex-shrink: 0;
-            }
-            #pl-visits { opacity: 0.7; }
-
-            /* --- Dropdown Menu (Original Glass Theme) --- */
-            #pl-menu-dropdown {
-                position: fixed;
-                bottom: calc(var(--pl-bar-height) + 12px + env(safe-area-inset-bottom, 0px));
-                left: 16px;
-                z-index: 99998;
-                width: min(300px, calc(100vw - 32px));
-                max-height: calc(100vh - 120px);
-                overflow-y: auto;
-                background: var(--pl-glass-bg);
-                -webkit-backdrop-filter: blur(16px) saturate(1.4);
-                backdrop-filter: blur(16px) saturate(1.4);
-                border: 1px solid var(--pl-glass-border);
-                border-radius: 20px;
-                padding: 8px;
-                box-shadow: var(--pl-glass-shadow);
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(8px);
-                transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
-            }
-            #pl-menu-dropdown.active {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-            }
-
-            .menu-links { display: flex; flex-direction: column; gap: 4px; }
-            .menu-item {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px 14px;
-                border-radius: 14px;
-                color: var(--pl-text);
-                text-decoration: none;
-                font-family: "Sora", system-ui, -apple-system, sans-serif;
-                font-size: 0.95rem;
-                font-weight: 600;
-                letter-spacing: -0.01em;
-                transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
-            }
-            .menu-item i {
-                width: 1.4em;
-                text-align: center;
-                color: var(--pl-accent);
-            }
-            .menu-item:active {
-                background: var(--pl-tint-strong);
-                transform: scale(0.97);
-            }
-            @media (hover: hover) {
-                .menu-item:hover {
-                    background: var(--pl-tint);
-                    color: var(--pl-accent);
-                }
-            }
-        `;
-        document.head.appendChild(style);
-
-        const rawTitle = document.title || (document.querySelector('title') ? document.querySelector('title').textContent : '');
-        const cleanTitle = rawTitle.trim();
-        const pageTitle = cleanTitle || window.location.pathname.split('/').pop().replace('.html', '') || 'Home';
-
-        document.body.style.paddingBottom = 'calc(var(--pl-bar-height) + env(safe-area-inset-bottom, 0px))';
-
-        const bar = document.createElement('div');
-        bar.id = 'pl-unified-bar';
-        bar.innerHTML = `
-            <button id="pl-menu-btn" aria-label="Toggle menu" aria-expanded="false">
-                <i class="fas fa-bars"></i>
-            </button>
-            <a href="/" id="pl-title-link" title="Go to Home">
-                <span id="pl-page-title">${pageTitle}</span>
-            </a>
-            <div id="pl-bar-right">
-                <a href="/" id="pl-copyright" style="color: inherit; text-decoration: none;" title="Home"></a>
-                <span id="pl-visits"></span>
-            </div>
-        `;
-        document.body.appendChild(bar);
-
-        // --- Dynamic Copyright Logic ---
-        const siteName = location.hostname.replace(/^www\./, '');
-        const copyrightEl = document.getElementById('pl-copyright');
+        var siteName = location.hostname.replace(/^www\./, '');
+        var copyrightEl = document.createElement('a');
+        copyrightEl.id = 'gbpsm3-copyright';
+        copyrightEl.href = '/';
         copyrightEl.textContent = '© ' + new Date().getFullYear() + ' ' + siteName;
         copyrightEl.title = siteName + ' Home';
 
-        const dropdown = document.createElement('div');
-        dropdown.id = 'pl-menu-dropdown';
-        dropdown.className = 'hamburger-menu';
-        dropdown.innerHTML = `
-            <div class="menu-links">
-                <a class="menu-item" href="https://itesteye.com/about" target="_self" rel="noopener noreferrer"><i class="fa fa-user" aria-hidden="true"></i> About Me</a>
-                <a class="menu-item" href="https://gbps.me/download" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Apps</a>
-                <a class="menu-item" href="https://gbps.me/" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-cloud-moon"></i> Weather & Prayer</a>
-                 <a class="menu-item" href="https://gbps.me/poster" target="_self" rel="noopener noreferrer"><i class="fas fa-image" aria-hidden="true"></i> Poster Maker</a>
-                <a class="menu-item" href="https://shamsi.co.za/ad" target="_self" rel="noopener noreferrer"><i class="fas fa-rectangle-ad" aria-hidden="true"></i> Create Ad</a>
-                <a class="menu-item" href="https://itesteye.com" target="_self" rel="noopener noreferrer"><i class="fa fa-random" aria-hidden="true"></i> Optometry</a>
-                <a class="menu-item" href="https://gbps.me/chromia.html" target="_self" rel="noopener noreferrer"><i class="fas fa-swatchbook" aria-hidden="true"></i> Golden Ratio Palette</a>
-                <a class="menu-item" href="https://gbps.me/invoice" target="_self" rel="noopener noreferrer"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> Invoice Maker</a>
-                <a class="menu-item" href="https://itesteye.com/letter" target="_self" rel="noopener noreferrer" title="A valid sick note must be issued and signed by a medical practitioner registered with the HPCSA"><i class="fas fa-file-pen" aria-hidden="true"></i> Letter Maker</a>
-                <a class="menu-item" href="https://gbps.me/profit.html" target="_self" rel="noopener noreferrer"><i class="fas fa-chart-line" aria-hidden="true"></i> Profit Calculator</a>
-                <a class="menu-item" href="https://theattn.com" target="_self" rel="noopener noreferrer"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> News</a>
-                <a class="menu-item" href="https://shamsi.co.za" target="_self" rel="noopener noreferrer"><i class="fas fa-house-chimney" aria-hidden="true"></i> Properties</a>
-               <a class="menu-item" href="https://gbps.me/more" target="_self" rel="noopener noreferrer"><i class="fas fa-gauge-high" aria-hidden="true"></i> Tools Home</a>
-            </div>
-        `;
-        document.body.appendChild(dropdown);
+        var visitsEl = document.createElement('span');
+        visitsEl.id = 'gbpsm3-visits';
 
-        const menuBtn = document.getElementById('pl-menu-btn');
-        const menuIcon = menuBtn.querySelector('i');
+        rightWrap.appendChild(copyrightEl);
+        rightWrap.appendChild(visitsEl);
 
-        function closeMenu() {
-            dropdown.classList.remove('active');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            menuIcon.className = 'fas fa-bars';
+        bar.appendChild(toggleBtn);
+        bar.appendChild(titleLink);
+        bar.appendChild(rightWrap);
+        document.body.appendChild(bar);
+
+        // Build Slide-up Expressive Menu
+        var menu = document.createElement('nav');
+        menu.id = MENU_ID;
+        menu.setAttribute('aria-label', 'Tools and sites');
+        menu.setAttribute('aria-hidden', 'true');
+
+        var list = document.createElement('div');
+        list.id = 'gbpsm3-list';
+
+        var itemEls = [];
+        for (var i = 0; i < gbpsm3Items.length; i++) {
+            var item = gbpsm3Items[i];
+            var link = document.createElement('a');
+            link.className = 'gbpsm3-item';
+            link.href = item.href;
+            link.target = '_self';
+            link.rel = 'noopener noreferrer';
+            if (item.title) link.title = item.title;
+
+            var icoWrap = document.createElement('span');
+            icoWrap.className = 'gbpsm3-ico';
+            icoWrap.setAttribute('aria-hidden', 'true');
+
+            var ico = document.createElement('i');
+            ico.className = item.icon;
+            ico.setAttribute('aria-hidden', 'true');
+            icoWrap.appendChild(ico);
+
+            var label = document.createElement('span');
+            label.className = 'gbpsm3-label';
+            label.textContent = item.label;
+
+            link.appendChild(icoWrap);
+            link.appendChild(label);
+            list.appendChild(link);
+            itemEls.push(link);
+        }
+
+        menu.appendChild(list);
+        document.body.appendChild(menu);
+
+        function applyStagger(isOpen) {
+            var reduce = gbpsm3ReducedMotion();
+            for (var idx = 0; idx < itemEls.length; idx++) {
+                if (reduce || !isOpen) {
+                    itemEls[idx].style.transitionDelay = '0ms';
+                } else {
+                    itemEls[idx].style.transitionDelay = Math.min(idx * 18, 220) + 'ms';
+                }
+            }
+        }
+
+        function closeMenu(returnFocus) {
+            if (!menu.classList.contains('gbpsm3-open')) return;
+            applyStagger(false);
+            menu.classList.remove('gbpsm3-open');
+            menu.setAttribute('aria-hidden', 'true');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            if (returnFocus) toggleBtn.focus();
         }
 
         function toggleMenu(e) {
             if (e) e.stopPropagation();
-            const isActive = dropdown.classList.toggle('active');
-            menuBtn.setAttribute('aria-expanded', isActive);
-            menuIcon.className = isActive ? 'fas fa-times' : 'fas fa-bars';
+            var isOpen = menu.classList.toggle('gbpsm3-open');
+            applyStagger(isOpen);
+            menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
-        menuBtn.addEventListener('click', toggleMenu);
-        document.addEventListener('click', (e) => {
-            if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+        toggleBtn.addEventListener('pointerdown', function (e) {
+            gbpsm3SpawnRipple(toggleBtn, e);
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
+        toggleBtn.addEventListener('click', toggleMenu);
+
+        document.addEventListener('click', function (e) {
+            if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+                closeMenu(false);
+            }
         });
-        dropdown.querySelectorAll('.menu-item').forEach(link => {
-            link.addEventListener('click', function() {
-                if (this.getAttribute('target') !== '_blank') closeMenu();
-            });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                var focusInside = menu.contains(document.activeElement);
+                closeMenu(focusInside);
+            }
         });
 
-        const allowedDomains = /(^|\.)itesteye\.com$|(^|\.)gbps\.me$|(^|\.)theattn\.com$|(^|\.)akhtar\.co\.za$|(^|\.)shamsi\.co\.za$|(^|\.)amslergr\.id$/;
+        for (var j = 0; j < itemEls.length; j++) {
+            (function (el) {
+                el.addEventListener('pointerdown', function (e) {
+                    gbpsm3SpawnRipple(el, e);
+                });
+                el.addEventListener('click', function () {
+                    if (el.getAttribute('target') !== '_blank') closeMenu(false);
+                });
+            })(itemEls[j]);
+        }
+
+        // Preserve exact allowed-domain visit counter behavior
+        var allowedDomains = /(^|\.)itesteye\.com$|(^|\.)gbps\.me$|(^|\.)theattn\.com$|(^|\.)akhtar\.co\.za$|(^|\.)shamsi\.co\.za$|(^|\.)amslergr\.id$/;
         if (allowedDomains.test(location.hostname)) {
-            const COUNTER_URL = 'https://counter.tan360.workers.dev/';
-            const counterEl = document.getElementById('pl-visits');
-            const page = location.pathname;
-            let isNew = false;
+            var counterUrl = 'https://counter.tan360.workers.dev/';
+            var page = location.pathname;
+            var isNew = false;
             try {
-                const k = 'pv:' + page;
-                if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); isNew = true; }
-            } catch (e) {}
-            fetch(COUNTER_URL + '?p=' + encodeURIComponent(page), { method: isNew ? 'POST' : 'GET' })
-                .then(r => r.json())
-                .then(d => { if (typeof d.n === 'number') counterEl.textContent = d.n.toLocaleString('en-ZA') + ' visits'; })
-                .catch(() => {});
+                var key = 'pv:' + page;
+                if (!sessionStorage.getItem(key)) {
+                    sessionStorage.setItem(key, '1');
+                    isNew = true;
+                }
+            } catch (err) {}
+            fetch(counterUrl + '?p=' + encodeURIComponent(page), { method: isNew ? 'POST' : 'GET' })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (d && typeof d.n === 'number') {
+                        visitsEl.textContent = d.n.toLocaleString('en-ZA') + ' visits';
+                    }
+                })
+                .catch(function () {});
         }
 
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => { bar.classList.add('show'); });
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+                bar.classList.add('gbpsm3-show');
+            });
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initUnifiedBar);
+        document.addEventListener('DOMContentLoaded', gbpsm3Init);
     } else {
-        initUnifiedBar();
+        gbpsm3Init();
     }
 })();
