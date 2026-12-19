@@ -268,17 +268,15 @@ html,body{
   justify-content:center;
   gap:6px;
   -webkit-tap-highlight-color:transparent;
-  transition:border-radius 260ms var(--md-spring-spatial),transform 220ms var(--md-spring-fast),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects),box-shadow 200ms var(--md-spring-effects);
+  transition:border-radius 180ms var(--md-spring-effects),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects),box-shadow 180ms var(--md-spring-effects);
 }
 .glass-btn:hover{
-  border-radius:var(--md-shape-full);
+  border-radius:20px;
   background:var(--md-secondary-container);
   color:var(--md-on-secondary-container);
-  transform:translateY(-1px);
 }
 .glass-btn:active{
-  transform:scale(0.94);
-  border-radius:12px;
+  filter:brightness(.95);
 }
 .glass-btn.is-primary{
   background:var(--md-primary);
@@ -297,7 +295,7 @@ html,body{
   border-radius:12px;
 }
 .glass-btn.icon-only:hover{
-  border-radius:50%;
+  border-radius:16px;
 }
 .glass-btn:focus-visible{
   outline:2.5px solid var(--md-primary);
@@ -576,10 +574,10 @@ html,body{
   border:1px solid color-mix(in srgb,var(--md-outline-variant) 70%,transparent) !important;
   color:var(--md-on-surface) !important;
   box-shadow:var(--md-elevation-1) !important;
-  transition:border-radius 240ms var(--md-spring-spatial),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects) !important;
+  transition:border-radius 180ms var(--md-spring-effects),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects) !important;
 }
 .leaflet-control-zoom a:hover{
-  border-radius:50% !important;
+  border-radius:16px !important;
   background:var(--md-primary-container) !important;
   color:var(--md-on-primary-container) !important;
 }

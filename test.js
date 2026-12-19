@@ -230,6 +230,72 @@
     return cleanup;
   }
 
+  const COLO_MAP = {
+    JNB: 'Johannesburg', CPT: 'Cape Town', DUR: 'Durban', NBO: 'Nairobi', CAI: 'Cairo', LOS: 'Lagos',
+    LHR: 'London', MAN: 'Manchester', DUB: 'Dublin', FRA: 'Frankfurt', MUC: 'Munich', BER: 'Berlin',
+    AMS: 'Amsterdam', CDG: 'Paris', MRS: 'Marseille', BRU: 'Brussels', MAD: 'Madrid', BCN: 'Barcelona',
+    MXP: 'Milan', FCO: 'Rome', ZRH: 'Zurich', VIE: 'Vienna', WAW: 'Warsaw', ARN: 'Stockholm',
+    CPH: 'Copenhagen', OSL: 'Oslo', HEL: 'Helsinki', LIS: 'Lisbon', ATH: 'Athens', IST: 'Istanbul',
+    DXB: 'Dubai', DOH: 'Doha', RUH: 'Riyadh', TLV: 'Tel Aviv',
+    KHI: 'Karachi', LHE: 'Lahore', ISB: 'Islamabad', BOM: 'Mumbai', DEL: 'New Delhi', BLR: 'Bengaluru',
+    MAA: 'Chennai', HYD: 'Hyderabad', CCU: 'Kolkata', SIN: 'Singapore', KUL: 'Kuala Lumpur',
+    BKK: 'Bangkok', HKG: 'Hong Kong', TPE: 'Taipei', NRT: 'Tokyo', KIX: 'Osaka', ICN: 'Seoul',
+    SYD: 'Sydney', MEL: 'Melbourne', BNE: 'Brisbane', PER: 'Perth', AKL: 'Auckland',
+    EWR: 'Newark', JFK: 'New York', IAD: 'Ashburn', BOS: 'Boston', PHL: 'Philadelphia',
+    MIA: 'Miami', ATL: 'Atlanta', ORD: 'Chicago', DFW: 'Dallas', IAH: 'Houston', DEN: 'Denver',
+    PHX: 'Phoenix', LAX: 'Los Angeles', SFO: 'San Francisco', SJC: 'San Jose', SEA: 'Seattle',
+    YYZ: 'Toronto', YVR: 'Vancouver', YUL: 'Montreal', GRU: 'São Paulo', GIG: 'Rio de Janeiro',
+    EZE: 'Buenos Aires', SCL: 'Santiago', BOG: 'Bogotá', MEX: 'Mexico City'
+  };
+
+  function formatServerLabel(colo) {
+    if (!colo) return { main: 'Cloudflare Edge', sub: 'Anycast CDN' };
+    const code = colo.toUpperCase();
+    const city = COLO_MAP[code];
+    return {
+      main: city ? `${city} (${code})` : `Cloudflare (${code})`,
+      sub: `Cloudflare Edge · ${code}`
+    };
+  }
+
+  function applyClientServerUi(meta) {
+    const clientEl = document.getElementById('info-client');
+    const clientSub = document.getElementById('info-client-sub');
+    const serverEl = document.getElementById('info-server');
+    const serverSub = document.getElementById('info-server-sub');
+    const protoEl = document.getElementById('info-proto');
+
+    if (clientEl && clientSub) {
+      const locParts = [meta.clientCity, meta.clientCountry].filter(Boolean);
+      if (locParts.length) {
+        clientEl.textContent = locParts.join(', ');
+        const subParts = [];
+        if (meta.asn) subParts.push(`AS${meta.asn}`);
+        if (meta.ip) subParts.push(meta.ip);
+        clientSub.textContent = subParts.length ? subParts.join(' · ') : 'Public Client';
+      } else if (meta.ip) {
+        clientEl.textContent = meta.ip;
+        clientSub.textContent = meta.asn ? `AS${meta.asn}` : 'Client IP';
+      } else {
+        clientEl.textContent = 'Unavailable';
+        clientSub.textContent = '—';
+      }
+      clientEl.title = meta.ip ? `${clientEl.textContent} (${meta.ip})` : clientEl.textContent;
+      clientSub.title = clientSub.textContent;
+    }
+
+    if (serverEl && serverSub) {
+      const srv = formatServerLabel(meta.colo);
+      serverEl.textContent = srv.main;
+      serverSub.textContent = srv.sub;
+      serverEl.title = srv.main;
+    }
+
+    if (protoEl && meta.proto) {
+      protoEl.textContent = formatProtocol(meta.proto);
+    }
+  }
+
   async function timedProbe(signal, timeoutMs = 4000) {
     const url = `${DOWN_URL}?bytes=0&_=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
     const ctrl = new AbortController();
@@ -249,9 +315,16 @@
         if (entries && entries.length) proto = entries[entries.length - 1].nextHopProtocol || '';
       } catch (_) {}
 
-      const city = res.headers.get('cf-meta-city');
-      const colo = res.headers.get('cf-meta-colo');
-      return { ok: true, rtt, colo, city, proto };
+      return {
+        ok: true,
+        rtt,
+        colo: res.headers.get('cf-meta-colo') || '',
+        clientCity: res.headers.get('cf-meta-city') || '',
+        clientCountry: res.headers.get('cf-meta-country') || '',
+        asn: res.headers.get('cf-meta-asn') || '',
+        ip: res.headers.get('cf-meta-ip') || '',
+        proto
+      };
     } catch (err) {
       return { ok: false, aborted: !!(signal && signal.aborted) };
     } finally {
@@ -259,6 +332,46 @@
       if (signal) signal.removeEventListener('abort', onAbort);
     }
   }
+
+  async function fetchColoFromUp(signal) {
+    try {
+      const res = await fetch(`${UP_URLS[0]}?_=${Date.now().toString(36)}`, {
+        method: 'POST',
+        body: new Blob([''], { type: 'text/plain' }),
+        cache: 'no-store',
+        mode: 'cors',
+        signal
+      });
+      return res.headers.get('cf-meta-colo') || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  let lastMeta = { colo: '', clientCity: '', clientCountry: '', asn: '', ip: '', proto: '' };
+
+  async function detectEndpoints(signal) {
+    const probe = await timedProbe(signal, 4500);
+    if (probe.ok) {
+      lastMeta = {
+        colo: probe.colo || lastMeta.colo,
+        clientCity: probe.clientCity || lastMeta.clientCity,
+        clientCountry: probe.clientCountry || lastMeta.clientCountry,
+        asn: probe.asn || lastMeta.asn,
+        ip: probe.ip || lastMeta.ip,
+        proto: probe.proto || lastMeta.proto
+      };
+    }
+    if (!lastMeta.colo && !(signal && signal.aborted)) {
+      const upColo = await fetchColoFromUp(signal);
+      if (upColo) lastMeta.colo = upColo;
+    }
+    applyClientServerUi(lastMeta);
+    return lastMeta;
+  }
+
+  // Auto-detect client & server immediately on page load
+  detectEndpoints();
 
   function startLoadedLatencySampler(ctx) {
     const rtts = [];
@@ -287,23 +400,32 @@
     speedLabel.textContent = 'MEASURING LATENCY';
     log('Warming up connection to edge server...', 'info');
 
-    let serverLabel = 'Cloudflare Edge';
-    let protoLabel = 'HTTPS';
-
     // 2 warm-up requests excluded from stats (DNS + TCP + TLS handshake)
     for (let w = 0; w < 2; w++) {
       if (ctx.signal.aborted) return null;
       const warm = await timedProbe(ctx.signal, 4500);
       if (warm.ok) {
-        if (warm.city && warm.colo) serverLabel = `${warm.city} (${warm.colo})`;
-        else if (warm.colo) serverLabel = `CF ${warm.colo}`;
-        if (warm.proto) protoLabel = formatProtocol(warm.proto);
+        lastMeta = {
+          colo: warm.colo || lastMeta.colo,
+          clientCity: warm.clientCity || lastMeta.clientCity,
+          clientCountry: warm.clientCountry || lastMeta.clientCountry,
+          asn: warm.asn || lastMeta.asn,
+          ip: warm.ip || lastMeta.ip,
+          proto: warm.proto || lastMeta.proto
+        };
       }
     }
+    if (!lastMeta.colo && !ctx.signal.aborted) {
+      const upColo = await fetchColoFromUp(ctx.signal);
+      if (upColo) lastMeta.colo = upColo;
+    }
 
-    document.getElementById('info-server').textContent = serverLabel;
-    document.getElementById('info-proto').textContent  = protoLabel;
-    log(`Connected to ${serverLabel} via ${protoLabel}`, 'ok');
+    applyClientServerUi(lastMeta);
+    const srvInfo = formatServerLabel(lastMeta.colo);
+    const serverLabel = srvInfo.main;
+    const protoLabel = formatProtocol(lastMeta.proto);
+    const clientSummary = [lastMeta.clientCity, lastMeta.clientCountry].filter(Boolean).join(', ') || lastMeta.ip || 'Unknown';
+    log(`Client: ${clientSummary}${lastMeta.asn ? ' (AS' + lastMeta.asn + ')' : ''}  →  Server: ${serverLabel} via ${protoLabel}`, 'ok');
 
     const totalProbes = 10;
     const rtts = [];
@@ -321,7 +443,7 @@
     const lossPct = (failures / totalProbes) * 100;
     if (!rtts.length) {
       log(`All ${totalProbes} latency probes failed (${lossPct.toFixed(1)}% loss).`, 'error');
-      return { ping: null, jitter: null, loss: lossPct, server: serverLabel, proto: protoLabel };
+      return { ping: null, jitter: null, loss: lossPct, server: serverLabel, client: clientSummary, proto: protoLabel };
     }
 
     // Use median RTT for resistance to single OS/tab scheduling spikes
@@ -332,7 +454,7 @@
       `Idle latency: ${ping} ms median  ·  Jitter: ${jitter} ms  ·  Loss: ${lossPct.toFixed(1)}% (${rtts.length}/${totalProbes})`,
       lossPct > 0 ? 'warn' : 'ok'
     );
-    return { ping, jitter, loss: lossPct, server: serverLabel, proto: protoLabel };
+    return { ping, jitter, loss: lossPct, server: serverLabel, client: clientSummary, proto: protoLabel };
   }
 
   // ── 2. Quick probe to pick adaptive chunk size & parallel streams ──
@@ -726,7 +848,7 @@
       const el = document.getElementById(`phase-${p}`);
       if (el) el.className = 'phase-item';
     });
-    ['info-server', 'info-proto', 'info-jitter', 'info-loss'].forEach((id) => {
+    ['info-proto', 'info-jitter', 'info-loss', 'info-loaded'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.textContent = '—';
     });
@@ -831,6 +953,12 @@
     speedLabel.textContent = rating.desc;
     speedLabel.classList.add('rating-desc');
 
+    const loadedEl = document.getElementById('info-loaded');
+    const worstLoaded = [dl.loadedPing, ul.loadedPing].filter((v) => v != null);
+    if (loadedEl) {
+      loadedEl.textContent = worstLoaded.length ? `${Math.max(...worstLoaded)} ms` : '—';
+    }
+
     const dlLoadedDelta = (pr.ping !== null && dl.loadedPing !== null) ? Math.max(0, dl.loadedPing - pr.ping) : null;
     const ulLoadedDelta = (pr.ping !== null && ul.loadedPing !== null) ? Math.max(0, ul.loadedPing - pr.ping) : null;
     const bloatText = (dlLoadedDelta !== null || ulLoadedDelta !== null)
@@ -852,6 +980,7 @@
       ul: Number(ul.mbps.toFixed(1)),
       dlLoaded: dl.loadedPing,
       ulLoaded: ul.loadedPing,
+      client: pr.client,
       server: pr.server,
       proto: pr.proto,
       t: Date.now()
