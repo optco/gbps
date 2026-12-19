@@ -416,7 +416,7 @@
             --sug-bg: #14203a;
             --shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 32px -14px rgba(0,0,0,.6);
           }
-          :root:not([data-theme="light"]) .city-title { background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.12) 100%); }
+          :root:not([data-theme="light"]) .city-title { background: none; }
           :root:not([data-theme="light"]) .city-country { color: rgba(230,238,252,.5); }
           :root:not([data-theme="light"]) .title-meta { color: rgba(230,238,252,.5); }
           :root:not([data-theme="light"]) .hist-table th { background: rgba(30,44,72,.95); }
@@ -439,7 +439,7 @@
         }
 
         .head-temp { font-weight: 200; font-size: clamp(1.2rem, 7.5vw, 3.5rem); line-height: .95; letter-spacing: -.06em; color: var(--ink); font-variant-numeric: tabular-nums; }
-        .city-title { font-weight: 700; letter-spacing: -.055em; background-image: linear-gradient(180deg, #071C4D 0%, rgba(11,27,51,.12) 100%); }
+        .city-title { font-weight: 700; letter-spacing: -.055em; background: none; }
         .city-country { color: rgba(11,27,51,.45); letter-spacing: .2em; }
         .title-meta { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: rgba(11,27,51,.5); letter-spacing: 0; }
 
@@ -777,7 +777,7 @@
             --sug-bg: #14203a;
             --shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 32px -14px rgba(0,0,0,.6);
           }
-          :root[data-theme="dark"] .city-title { background-image: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.12) 100%); }
+          :root[data-theme="dark"] .city-title { background: none; }
           :root[data-theme="dark"] .city-country { color: rgba(230,238,252,.5); }
           :root[data-theme="dark"] .title-meta { color: rgba(230,238,252,.5); }
           :root[data-theme="dark"] .hist-table th { background: rgba(30,44,72,.95); }
@@ -1284,8 +1284,10 @@ body {
 
 /* Expressive Ripple Surface */
 .m3-ripple-host {
-  position: relative;
   overflow: hidden;
+}
+.m3-ripple-rel {
+  position: relative;
 }
 .m3-ripple {
   position: absolute;
@@ -1535,7 +1537,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.96;
-  background: none;
+  background: none !important;
   -webkit-background-clip: border-box;
   background-clip: border-box;
   -webkit-text-fill-color: var(--md-on-surface);
@@ -4206,6 +4208,9 @@ if ("serviceWorker" in navigator) {
     var target = e.target.closest(RIPPLE_SEL);
     if (!target || target.disabled) return;
     target.classList.add('m3-ripple-host');
+    if (getComputedStyle(target).position === 'static') {
+      target.classList.add('m3-ripple-rel');
+    }
     var rect = target.getBoundingClientRect();
     var size = Math.max(rect.width, rect.height) * 2.1;
     var r = document.createElement('span');
