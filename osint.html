@@ -3,678 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>gbps.me — OSINT & Cybersecurity Resources</title>
-<meta name="description" content="Curated collection of OSINT tools and cybersecurity resources for reconnaissance, analysis, and threat intelligence." />
+<title>OSINT Tools · gbps.me</title>
+<meta name="description" content="Searchable OSINT tools directory: search engines, domain and IP lookups, username and email tools, geolocation, archives, metadata, frameworks and verification.">
+<meta name="theme-color" content="#0056b3">
+<link rel="canonical" href="https://gbps.me/osint.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-  :root {
-    --bg: #0a0b0d;
-    --surface: #111318;
-    --border: #1e2229;
-    --border-bright: #2d333d;
-    --text: #c8cdd6;
-    --text-dim: #4a5060;
-    --text-bright: #e8ecf2;
-    --accent: #00e5a0;
-    --accent-dim: #00b07a;
-    --accent-glow: rgba(0, 229, 160, 0.15);
-    --warn: #ff6b35;
-    --warn-glow: rgba(255, 107, 53, 0.15);
-    --blue: #3d9eff;
-    --blue-glow: rgba(61, 158, 255, 0.15);
-    --purple: #a855f7;
-    --purple-glow: rgba(168, 85, 247, 0.15);
-    --mono: 'Share Tech Mono', monospace;
-    --cond: 'Barlow Condensed', sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 16px 60px;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, #0a0b0d 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  header {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 28px 0 24px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    z-index: 1;
-  }
-
-  .logo {
-    font-family: var(--cond);
-    font-weight: 900;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--text-bright);
-    text-transform: lowercase;
-    display: flex;
-    align-items: baseline;
-    gap: 1px;
-  }
-  .logo-gbps { color: var(--accent); }
-  .logo-dot  { color: var(--text-dim); }
-  .logo-me   { color: var(--text-bright); }
-
-  .header-status {
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .header-status a { text-decoration: none; color: inherit; }
-  .status-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  main {
-    width: 100%;
-    max-width: 1200px;
-    position: relative;
-    z-index: 1;
-    margin-top: 48px;
-  }
-
-  .page-title {
-    font-family: var(--cond);
-    font-weight: 700;
-    font-size: 42px;
-    color: var(--text-bright);
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-
-  .page-subtitle {
-    font-size: 13px;
-    color: var(--text-dim);
-    letter-spacing: 1px;
-    margin-bottom: 48px;
-    max-width: 800px;
-    line-height: 1.6;
-  }
-
-  .category-section {
-    margin-bottom: 56px;
-  }
-
-  .category-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .category-icon {
-    width: 32px;
-    height: 32px;
-    background: var(--accent-glow);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .category-title {
-    font-family: var(--cond);
-    font-weight: 700;
-    font-size: 24px;
-    color: var(--text-bright);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 16px;
-  }
-
-  .tool-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-
-  .tool-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--border-bright);
-    transition: background 0.3s, box-shadow 0.3s;
-  }
-
-  .tool-card:hover {
-    border-color: var(--border-bright);
-    box-shadow: 0 0 20px rgba(0, 229, 160, 0.1);
-  }
-
-  .tool-card:hover::before {
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-  }
-
-  .tool-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .tool-name {
-    font-family: var(--cond);
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--text-bright);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .tool-status {
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .status-active {
-    background: var(--accent-glow);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-  }
-
-  .status-alternative {
-    background: var(--warn-glow);
-    color: var(--warn);
-    border: 1px solid var(--warn);
-  }
-
-  .tool-link {
-    font-size: 11px;
-    color: var(--accent);
-    text-decoration: none;
-    word-break: break-all;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 12px;
-    transition: color 0.2s;
-  }
-
-  .tool-link:hover {
-    color: var(--accent-dim);
-  }
-
-  .tool-description {
-    font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.6;
-    margin-bottom: 12px;
-  }
-
-  .tool-alternative {
-    font-size: 11px;
-    color: var(--text-dim);
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-
-  .tool-alternative strong {
-    color: var(--warn);
-  }
-
-  .tool-alternative a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .disclaimer {
-    margin-top: 64px;
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--warn);
-  }
-
-  .disclaimer-title {
-    font-family: var(--cond);
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--warn);
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-
-  .disclaimer-text {
-    font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.6;
-  }
-
-  @media (max-width: 768px) {
-    .tools-grid {
-      grid-template-columns: 1fr;
-    }
-    .page-title {
-      font-size: 32px;
-    }
-  }
+:root{--ink:#071C4D;--muted:#5b6b84;--accent:#2b6cff;--accent-2:#19b5e6;--bg-base:#F8FAFC;--d1:#BAE6FD;--d2:#7DD3FC;--blob:1;
+--glass:rgba(255,255,255,.58);--glass-edge:rgba(255,255,255,.78);--sug-bg:#fff;
+--shadow:0 1px 0 rgba(255,255,255,.85) inset,0 12px 32px -14px rgba(20,60,140,.30);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6eefc;--muted:#9fb0cc;--bg-base:#0e151b;--blob:.35;--glass:rgba(18,28,48,.58);--glass-edge:rgba(120,160,255,.20);--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 32px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--ink:#e6eefc;--muted:#9fb0cc;--bg-base:#0e151b;--blob:.35;--glass:rgba(18,28,48,.58);--glass-edge:rgba(120,160,255,.20);--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 32px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--bg-base)}
+body{font-family:"Sora",system-ui,-apple-system,sans-serif;color:var(--ink);letter-spacing:-.01em;max-width:900px;margin:1rem auto 3rem;padding:0 1rem;min-height:100vh}
+body::before{content:"";position:fixed;z-index:-2;top:-380px;left:50%;width:min(900px,150vw);height:min(900px,150vw);margin-left:calc(min(900px,150vw)/-2);border-radius:50%;filter:blur(40px);pointer-events:none;background:radial-gradient(circle,var(--d1) 0%,var(--d1) 30%,transparent 70%);opacity:calc(.9*var(--blob))}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(20,60,140,.15) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .grid-bg{background-image:radial-gradient(rgba(120,160,255,.16) 1px,transparent 1.2px)}}
+:root[data-theme="dark"] .grid-bg{background-image:radial-gradient(rgba(120,160,255,.16) 1px,transparent 1.2px)}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;min-width:0}
+.logo img{height:24px;width:auto;display:block}
+.badge{font:600 .58rem var(--mono);letter-spacing:.14em;color:var(--accent)}
+.corner{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--glass-edge);border-radius:999px;background:var(--glass);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.corner a,.corner button{background:transparent;color:var(--muted);border:0;border-radius:999px;font-weight:600;font-size:.8rem;padding:.3rem .7rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+.corner a:hover,.corner button:hover{background:rgba(43,108,255,.09);color:var(--ink)}
+h1{margin:1.6rem 0 .3rem;font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95;font-weight:700;letter-spacing:-.055em;padding-bottom:.08em;background:linear-gradient(180deg,#071C4D 0%,rgba(11,27,51,.15) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{background-image:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.14) 100%)}}
+:root[data-theme="dark"] h1{background-image:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.14) 100%)}
+.sub{margin:0 0 1rem;color:var(--muted);font-size:.9rem;max-width:62ch;line-height:1.5}
+.search{position:relative;margin-bottom:.7rem}
+.search input{width:100%;padding:.85rem 2.8rem .85rem 2.6rem;border-radius:16px;border:1px solid var(--glass-edge);background:var(--glass);color:var(--ink);font-size:1rem;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,108,255,.18)}
+.search .si{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}
+.search .clr{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:2.2rem;height:2.2rem;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+.search .clr:hover{background:rgba(43,108,255,.10);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1rem}
+.chip{background:var(--glass);color:var(--ink);border:1px solid var(--glass-edge);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.chip:hover{background:rgba(43,108,255,.10);border-color:var(--accent)}
+.count{margin-left:auto;font:600 .7rem var(--mono);color:var(--muted)}
+.folder{margin-bottom:.6rem;border:1px solid var(--glass-edge);border-radius:18px;background:var(--glass);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);overflow:hidden}
+.fh{width:100%;display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:transparent;border:0;color:var(--ink);font-size:1rem;font-weight:600;text-align:left;cursor:pointer;border-radius:0}
+.fh:hover{background:rgba(43,108,255,.07)}
+.fh .ic{width:2rem;height:2rem;flex:none;display:grid;place-items:center;border-radius:10px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-size:.85rem}
+.fh .n{flex:1;min-width:0}
+.fh .num{font:600 .68rem var(--mono);color:var(--muted)}
+.fh .chev{color:var(--muted);font-size:.8rem;transition:transform .2s ease}
+.folder.open .chev{transform:rotate(90deg)}
+.fb{display:none;padding:.2rem .8rem .8rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem}
+.folder.open .fb{display:grid}
+.tool{display:flex;flex-direction:column;gap:.3rem;padding:.7rem .8rem;border:1px solid var(--glass-edge);border-radius:14px;background:rgba(127,127,127,.10);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.tool:hover{border-color:var(--accent);background:rgba(43,108,255,.09)}
+.tool b{font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.tool b i{font-size:.7rem;color:var(--accent)}
+.tool p{margin:0;font-size:.78rem;line-height:1.5;color:var(--muted)}
+.tool small{margin-top:auto;font:400 .64rem var(--mono);color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:2rem 1rem;text-align:center;color:var(--muted)}
+.note{margin-top:1.4rem;font-size:.75rem;line-height:1.5;color:var(--muted)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-
 </head>
 <body>
-
-<header>
-  <div class="logo">
-    <span class="logo-gbps">gbps</span><span class="logo-dot">.</span><span class="logo-me">me</span>
-  </div>
-  <div class="header-status">
-    <div class="status-dot"></div>
-    <span><a href="https://gbps.me">by gbps.me</a> // OSINT RESOURCES</span>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top-bar">
+  <a class="logo" href="/" aria-label="gbps.me home"><img src="gbps.png" alt="gbps.me"><span class="badge">OSINT</span></a>
+  <div class="corner" role="group" aria-label="Site options">
+    <a href="/" title="Weather &amp; Prayer"><i class="fas fa-cloud-sun" aria-hidden="true"></i>Weather</a>
+    <button type="button" id="themeBtn" aria-label="Theme"></button>
   </div>
 </header>
 
-<main>
-  <h1 class="page-title">OSINT & Cybersecurity Toolkit</h1>
-  <p class="page-subtitle">
-    Curated collection of open-source intelligence tools, reconnaissance frameworks, and cybersecurity utilities 
-    for ethical hacking, threat intelligence, and digital investigations. All tools are for educational and 
-    authorized security testing purposes only.
-  </p>
+<h1>OSINT Tools</h1>
+<p class="sub">A reference list of open-source intelligence tools, grouped by what they help you find. Open a folder or search by name, purpose or category.</p>
 
-  <!-- SEARCH ENGINES & RECONNAISSANCE -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon">🔍</div>
-      <h2 class="category-title">Search Engines & Reconnaissance</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Shodan</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://www.shodan.io" class="tool-link" target="_blank">→ https://www.shodan.io</a>
-        <p class="tool-description">
-          Search engine for Internet-connected devices. Find servers, cameras, printers, IoT devices, 
-          and vulnerable systems exposed to the internet. Essential for infrastructure reconnaissance.
-        </p>
-      </div>
+<div class="search">
+  <i class="fas fa-magnifying-glass si" aria-hidden="true"></i>
+  <input type="search" id="q" placeholder="Search tools (e.g. subdomains, username, EXIF)" autocomplete="off" aria-label="Search tools">
+  <button type="button" class="clr" id="clr" aria-label="Clear search" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+</div>
+<div class="bar">
+  <button type="button" class="chip" id="openAll">Expand all</button>
+  <button type="button" class="chip" id="closeAll">Collapse all</button>
+  <span class="count" id="count"></span>
+</div>
+<main id="list"></main>
+<p class="note">Use these tools only on public information and within the law and each service's terms. Some services are paid or rate-limited, and sites change or go offline, so check that a tool still works before relying on it.</p>
 
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Censys</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://censys.io" class="tool-link" target="_blank">→ https://censys.io</a>
-        <p class="tool-description">
-          Attack surface management platform. Discover and analyze internet-connected assets, 
-          certificates, and hosts. Advanced search capabilities for security researchers.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Intelligence X</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://intelx.io" class="tool-link" target="_blank">→ https://intelx.io</a>
-        <p class="tool-description">
-          Search engine and data archive. Search through leaks, data breaches, darknet, and public 
-          records. Powerful OSINT tool for finding historical data and compromised credentials.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">FOSSA</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://fossa.com" class="tool-link" target="_blank">→ https://fossa.com</a>
-        <p class="tool-description">
-          Open source dependency tracking and security. Identify vulnerabilities in software 
-          supply chains and third-party components.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- NETWORK SCANNING -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon"></div>
-      <h2 class="category-title">Network Scanning & Enumeration</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Maltego</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://www.maltego.com" class="tool-link" target="_blank">→ https://www.maltego.com</a>
-        <p class="tool-description">
-          Graph-based link analysis and data mining tool. Visualize relationships between people, 
-          companies, domains, IPs, and infrastructure. Community edition available.
-        </p>
-        <div class="tool-alternative">
-          <strong>Alternative:</strong> <a href="https://www.spiderfoot.net" target="_blank">SpiderFoot</a> (open-source alternative)
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">SpiderFoot</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://www.spiderfoot.net" class="tool-link" target="_blank">→ https://www.spiderfoot.net</a>
-        <p class="tool-description">
-          Open-source intelligence automation tool. Collect data from over 100 sources for IP addresses, 
-          domains, emails, and more. CLI and web interface available.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Recon-ng</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/lanmaster53/recon-ng" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Full-featured web reconnaissance framework written in Python. Modular architecture with 
-          numerous modules for gathering information from public sources.
-        </p>
-        <div class="tool-alternative">
-          <strong>Alternative:</strong> <a href="https://github.com/bbot-dev/bbot" target="_blank">BBOT</a> (modern alternative)
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">BBOT</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/bbot-dev/bbot" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Big Bad Offensive Security Tool. Fast, recursive OSINT scanner and framework. Modern 
-          alternative to Recon-ng with improved speed and automation.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">CloudFox</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/iadgov/CloudFox" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          AWS and cloud infrastructure enumeration tool. Automate cloud security assessments and 
-          identify misconfigurations in AWS, Azure, and GCP environments.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOCIAL MEDIA OSINT -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon">👤</div>
-      <h2 class="category-title">Social Media & Identity OSINT</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Sherlock</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/sherlock-project/sherlock" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Find usernames across social networks. Search for accounts by username across 300+ 
-          social media platforms. Essential for digital footprint analysis.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">PhoneInfoga</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/sundowndev/PhoneInfoga" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Advanced phone number reconnaissance tool. Gather information about phone numbers using 
-          various search engines and APIs. Web interface and CLI available.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- VULNERABILITY SCANNING -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon">⚡</div>
-      <h2 class="category-title">Vulnerability Scanning & Testing</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Nuclei</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/projectdiscovery/nuclei" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Fast, customizable vulnerability scanner. Template-based scanning for web applications, 
-          networks, and cloud infrastructure. Large community template library.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Burp Suite</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://portswigger.net/burp" class="tool-link" target="_blank">→ https://portswigger.net/burp</a>
-        <p class="tool-description">
-          Industry-standard web application security testing tool. Intercept, analyze, and modify 
-          web traffic. Community (free) and Professional editions available.
-        </p>
-        <div class="tool-alternative">
-          <strong>Free Alternative:</strong> <a href="https://caido.io" target="_blank">Caido</a> (lightweight alternative)
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Caido</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://caido.io" class="tool-link" target="_blank">→ https://caido.io</a>
-        <p class="tool-description">
-          Lightweight web security testing platform. Modern alternative to Burp Suite with focus 
-          on speed and simplicity. Web proxy and vulnerability scanner.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">BloodHound</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/BloodHoundAD/BloodHound" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Active Directory attack path analysis. Visualize and identify complex attack paths in 
-          AD environments. Essential for red team operations and AD security assessments.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Evilginx3</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://github.com/gophish/evilginx" class="tool-link" target="_blank">→ GitHub Repository</a>
-        <p class="tool-description">
-          Advanced phishing framework with MFA bypass capabilities. Create man-in-the-middle 
-          phishing attacks that capture credentials and session cookies.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANALYSIS TOOLS -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon">🔬</div>
-      <h2 class="category-title">Analysis & Decoding Tools</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">CyberChef</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://gchq.github.io/CyberChef" class="tool-link" target="_blank">→ https://gchq.github.io/CyberChef</a>
-        <p class="tool-description">
-          "Cyber Swiss Army Knife" for encoding, decoding, and data analysis. Hundreds of 
-          operations for cryptography, compression, and data transformation. Runs in browser.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">EXIF Search</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://exif.tools" class="tool-link" target="_blank">→ https://exif.tools</a>
-        <p class="tool-description">
-          Extract metadata from images and documents. Find GPS coordinates, camera info, 
-          software used, and hidden data in file metadata.
-        </p>
-        <div class="tool-alternative">
-          <strong>Alternative:</strong> <a href="https://www.exifdata.com" target="_blank">ExifData.com</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DARK WEB SEARCH -->
-  <div class="category-section">
-    <div class="category-header">
-      <div class="category-icon">🌑</div>
-      <h2 class="category-title">Dark Web Search Engines</h2>
-    </div>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Ahmia</div>
-          <span class="tool-status status-active">Active</span>
-        </div>
-        <a href="https://ahmia.fi" class="tool-link" target="_blank">→ https://ahmia.fi</a>
-        <p class="tool-description">
-          Search engine for Tor hidden services. Index .onion sites with focus on safety and 
-          removing abuse content. Clearnet interface to search dark web content.
-        </p>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Torch</div>
-          <span class="tool-status status-alternative">Unstable</span>
-        </div>
-        <a href="http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion" class="tool-link" target="_blank">→ Tor Hidden Service (.onion)</a>
-        <p class="tool-description">
-          One of the oldest Tor search engines. Index thousands of .onion sites. Note: Requires 
-          Tor Browser to access. Availability varies frequently.
-        </p>
-        <div class="tool-alternative">
-          <strong>Alternatives:</strong> <a href="https://ahmia.fi" target="_blank">Ahmia</a> (more stable), 
-          <a href="https://dark.fail" target="_blank">Dark.fail</a> (directory)
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-header">
-          <div class="tool-name">Grams</div>
-          <span class="tool-status status-alternative">Offline</span>
-        </div>
-        <div class="tool-link" style="color: var(--text-dim);">→ Service No Longer Available</div>
-        <p class="tool-description">
-          Dark web search engine (discontinued). Was popular for searching darknet markets and 
-          hidden services.
-        </p>
-        <div class="tool-alternative">
-          <strong>Alternatives:</strong> <a href="https://ahmia.fi" target="_blank">Ahmia</a>, 
-          <a href="https://intelx.io" target="_blank">Intelligence X</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DISCLAIMER -->
-  <div class="disclaimer">
-    <div class="disclaimer-title">⚠️ Legal Disclaimer</div>
-    <p class="disclaimer-text">
-      These tools are provided for educational purposes, authorized security testing, and ethical 
-      hacking only. Always obtain proper authorization before scanning, testing, or accessing systems 
-      you do not own or have explicit permission to test. Unauthorized access to computer systems is 
-      illegal in most jurisdictions. The creators of this resource page are not responsible for misuse 
-      of these tools. Use responsibly and ethically.
-    </p>
-  </div>
-</main>
-
-  <script src="https://theattn.com/load.js"></script>
+<script>
+const T = {
+dorks:["Google Dorks","https://www.exploit-db.com/google-hacking-database","Advanced Google operators such as site:, filetype: and inurl: that surface exposed files and pages. The Google Hacking Database lists ready-made queries."],
+bing:["Bing","https://www.bing.com","Independent index that often returns different results from Google. Supports the ip: operator to find sites on one address."],
+yandex:["Yandex","https://yandex.com","Strong for regional content (Russia and CIS) and for matching faces and places in images."],
+brave:["Brave Search","https://search.brave.com","Independent, privacy-focused index. Goggles let you re-rank results with your own rules."],
+ddg:["DuckDuckGo","https://duckduckgo.com","Private search with !bang shortcuts that jump straight into the search of other sites."],
+startpage:["Startpage","https://www.startpage.com","Returns Google results without passing on your IP, so queries stay unlinked to you."],
+whois:["whois","https://whois.domaintools.com","Registration records for a domain: registrar, creation and expiry dates, nameservers and sometimes contacts."],
+dnsdumpster:["DNSDumpster","https://dnsdumpster.com","Free DNS recon that maps a domain's hosts, MX and TXT records and shows a visual graph."],
+sectrails:["SecurityTrails","https://securitytrails.com","Current and historical DNS data, subdomains and associated domains. API available, with a free tier."],
+crtsh:["crt.sh","https://crt.sh","Searches certificate transparency logs, which often reveal subdomains that are not publicly linked."],
+subfinder:["Subfinder","https://github.com/projectdiscovery/subfinder","Command-line tool that finds subdomains passively by querying many public data sources."],
+amass:["Amass","https://github.com/owasp-amass/amass","OWASP tool for attack-surface mapping and subdomain enumeration using passive and active techniques."],
+viewdns:["ViewDNS","https://viewdns.info","Web utilities for reverse IP, reverse WHOIS, DNS history and port checks."],
+shodan:["Shodan","https://www.shodan.io","Search engine for internet-connected devices. Finds servers, cameras and services by banner, port or product."],
+censys:["Censys","https://search.censys.io","Scans of hosts and certificates across the internet, useful for finding related infrastructure."],
+zoomeye:["ZoomEye","https://www.zoomeye.org","Cyberspace search engine for exposed devices and web services, with strong Asia coverage."],
+fofa:["FOFA","https://en.fofa.info","Asset search engine that indexes open ports, services and fingerprints."],
+greynoise:["GreyNoise","https://viz.greynoise.io","Shows whether an IP is mass-scanning the internet, which helps separate background noise from targeted activity."],
+hebgp:["Hurricane Electric BGP","https://bgp.he.net","Look up an IP or ASN to see who owns it, its prefixes, peers and routing."],
+sherlock:["Sherlock","https://github.com/sherlock-project/sherlock","Command-line tool that checks one username across hundreds of social sites."],
+wmn:["WhatsMyName","https://whatsmyname.app","Web interface for a community-maintained dataset that checks usernames across many sites."],
+maigret:["Maigret","https://github.com/soxoj/maigret","Builds a profile report from a username by checking thousands of sites and parsing the pages found."],
+namechk:["Namechk","https://namechk.com","Checks whether a username or domain is taken across social networks and TLDs."],
+instantuser:["Instant Username Search","https://instantusername.com","Fast, browser-based check of username availability across many platforms."],
+hunter:["Hunter.io","https://hunter.io","Finds the email format and public addresses used by a company's domain, and verifies addresses."],
+hibp:["Have I Been Pwned","https://haveibeenpwned.com","Shows whether an email address or phone number appears in known data breaches."],
+dehashed:["Dehashed","https://dehashed.com","Paid search engine over leaked credential databases, by email, username, IP or name."],
+intelx:["IntelX","https://intelx.io","Searches leaks, pastes, darknet and historical data for selectors such as emails, domains and IPs."],
+epieos:["Epieos","https://epieos.com","Looks up an email or phone number to find linked Google account details and registered services."],
+holehe:["holehe","https://github.com/megadose/holehe","Checks which sites an email address is registered on, using password-reset responses."],
+phoneinfoga:["PhoneInfoga","https://github.com/sundowndev/phoneinfoga","Gathers carrier, country and line type for a phone number and builds search queries for it."],
+truecaller:["Truecaller","https://www.truecaller.com","Crowdsourced caller ID that links numbers to names. Requires an account."],
+syncme:["Sync.me","https://sync.me","Caller ID and reverse phone lookup built on shared contact data."],
+numverify:["Numverify","https://numverify.com","API that validates phone numbers and returns country, location, carrier and line type."],
+socsearcher:["Social Searcher","https://www.social-searcher.com","Searches public posts across several social networks for a keyword or name, with alerts."],
+twint:["Twint alternatives","https://github.com/twintproject/twint","Twint scraped Twitter/X without the API but is no longer maintained. Look for current forks or tools for X data."],
+igblade:["IGBlade","https://igblade.com","Browse public Instagram profiles and posts without logging in. Availability changes often."],
+picuki:["Picuki","https://www.picuki.com","Instagram viewer for public profiles and hashtags. Availability changes often."],
+redditmetis:["RedditMetis","https://redditmetis.com","Analyzes a public Reddit account's activity, active communities and posting times."],
+lens:["Google Lens","https://lens.google.com","Reverse image search that identifies objects, landmarks, text and similar images."],
+tineye:["TinEye","https://tineye.com","Reverse image search focused on finding where an image appeared first and its edited versions."],
+yimg:["Yandex Images","https://yandex.com/images","Reverse image search that is particularly good at faces and locations."],
+invid:["InVID","https://www.invid-project.eu/tools-and-services/invid-verification-plugin/","Browser plugin to extract keyframes from videos, run reverse searches and check metadata."],
+foto:["FotoForensics","https://fotoforensics.com","Error level analysis and metadata viewer for spotting edited images."],
+gearth:["Google Earth Pro","https://www.google.com/earth/versions/","Desktop app with historical satellite imagery, measurement tools and 3D terrain."],
+suncalc:["SunCalc","https://www.suncalc.org","Shows sun position and shadow direction for any place and time. Useful for dating and placing photos."],
+geoguessr:["GeoGuessr tools","https://www.plonkit.net","Plonkit guides cover road markings, bollards, signs and other clues that help identify a country or region."],
+overpass:["Overpass Turbo","https://overpass-turbo.eu","Query OpenStreetMap data, for example to find every bridge or fuel station that matches a photo."],
+wikimapia:["Wikimapia","https://wikimapia.org","Crowdsourced map with labels for buildings and sites that other maps may not name."],
+sentinel:["Sentinel Hub","https://apps.sentinel-hub.com/eo-browser/","EO Browser for free Sentinel and Landsat satellite imagery with a wide date range."],
+zoomearth:["Zoom Earth","https://zoom.earth","Near-real-time satellite imagery with weather, storms and fire overlays."],
+worldview:["NASA Worldview","https://worldview.earthdata.nasa.gov","Daily global satellite imagery and fire, aerosol and weather layers, with a timeline."],
+osm:["OpenStreetMap","https://www.openstreetmap.org","Open map database with detailed tags for roads, buildings and points of interest."],
+wayback:["Wayback Machine","https://web.archive.org","Archive of web page snapshots, for viewing deleted or changed content."],
+archivetoday:["archive.today","https://archive.ph","Creates on-demand snapshots of a page, including content behind soft paywalls."],
+commoncrawl:["Common Crawl","https://commoncrawl.org","Open repository of large web crawls, useful for bulk research and finding URLs."],
+cachedview:["CachedView","https://cachedview.nl","Finds cached copies of a page across Google Cache, the Wayback Machine and others. Availability varies."],
+opencorp:["OpenCorporates","https://opencorporates.com","The largest open database of company registrations, with officers and filings by jurisdiction."],
+crunchbase:["Crunchbase","https://www.crunchbase.com","Funding, investors, leadership and acquisitions for startups and companies."],
+linkedin:["LinkedIn","https://www.linkedin.com","Professional profiles and company pages that show roles, staff and connections."],
+builtwith:["BuiltWith","https://builtwith.com","Shows the technologies a website uses and sites that share the same trackers or IDs."],
+wappalyzer:["Wappalyzer","https://www.wappalyzer.com","Identifies a site's CMS, frameworks, analytics and hosting, with a browser extension."],
+ahmia:["Ahmia","https://ahmia.fi","Search engine for Tor onion services that filters out abusive content."],
+darksearch:["DarkSearch","https://darksearch.io","Search engine and API for the dark web. Check that the service is still online before relying on it."],
+onionscan:["OnionScan","https://github.com/s-rah/onionscan","Open-source tool that checks onion services for operational security leaks."],
+tor:["Tor Browser","https://www.torproject.org","Browser that routes traffic through Tor so you can reach onion sites and limit tracking."],
+exiftool:["ExifTool","https://exiftool.org","Reads and writes metadata in images, video, audio and documents, including GPS and camera data."],
+jeffrey:["Jeffrey's Exif Viewer","https://exif.regex.info/exif.cgi","Upload a file or paste a URL to view its EXIF data in the browser."],
+foca:["FOCA","https://github.com/ElevenPaths/FOCA","Finds and analyzes metadata in documents from a domain to reveal usernames, software and paths."],
+metagoofil:["metagoofil","https://github.com/opsdisorder/metagoofil","Searches for public documents on a domain and extracts their metadata."],
+maltego:["Maltego","https://www.maltego.com","Graph-based link analysis that connects people, domains, infrastructure and social data."],
+spiderfoot:["SpiderFoot","https://www.spiderfoot.net","Automates OSINT collection from over 200 sources about a domain, IP, email or name."],
+reconng:["Recon-ng","https://github.com/lanmaster53/recon-ng","Modular reconnaissance framework with a Metasploit-style command line."],
+harvester:["theHarvester","https://github.com/laramies/theHarvester","Collects emails, subdomains, hosts and names from public sources."],
+osintfw:["OSINT Framework","https://osintframework.com","Directory of free OSINT tools arranged by category in a tree."],
+snusbase:["Snusbase","https://snusbase.com","Paid search over breached databases and credentials."],
+leakcheck:["LeakCheck","https://leakcheck.io","Breach search by email, username or phone, with API access."],
+amnesty:["Amnesty YouTube Dataviewer","https://citizenevidence.org/2014/07/01/youtube-dataviewer/","Shows a YouTube video's exact upload time and thumbnails for reverse image search."]
+};
+const C = [
+["Search Engines","fa-magnifying-glass",["dorks","bing","yandex","brave","ddg","startpage"]],
+["Domain & DNS","fa-globe",["whois","dnsdumpster","sectrails","crtsh","subfinder","amass","viewdns"]],
+["IP & Infrastructure","fa-server",["shodan","censys","zoomeye","fofa","greynoise","hebgp"]],
+["Username Search","fa-user",["sherlock","wmn","maigret","namechk","instantuser"]],
+["Email Investigation","fa-envelope",["hunter","hibp","dehashed","intelx","epieos","holehe"]],
+["Phone Numbers","fa-phone",["phoneinfoga","truecaller","syncme","numverify"]],
+["Social Media","fa-share-nodes",["socsearcher","twint","igblade","picuki","redditmetis"]],
+["Images & Video","fa-image",["lens","tineye","yimg","invid","foto"]],
+["Geolocation","fa-location-dot",["gearth","suncalc","geoguessr","overpass","wikimapia"]],
+["Maps & Satellite","fa-satellite",["sentinel","zoomearth","worldview","osm"]],
+["Web Archives","fa-clock-rotate-left",["wayback","archivetoday","commoncrawl","cachedview"]],
+["Company Research","fa-building",["opencorp","crunchbase","linkedin","builtwith","wappalyzer"]],
+["Dark Web","fa-user-secret",["ahmia","darksearch","onionscan","tor"]],
+["Metadata","fa-file-lines",["exiftool","jeffrey","foca","metagoofil"]],
+["Frameworks","fa-diagram-project",["maltego","spiderfoot","reconng","harvester","osintfw"]],
+["Breach Data","fa-key",["hibp","dehashed","intelx","snusbase","leakcheck"]],
+["Verification","fa-circle-check",["invid","amnesty","suncalc","foto"]]
+];
+const list=document.getElementById('list'),q=document.getElementById('q'),clr=document.getElementById('clr'),count=document.getElementById('count');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+const folders=C.map(([name,icon,keys])=>{
+  const el=document.createElement('section');el.className='folder';
+  el.innerHTML=`<button type="button" class="fh" aria-expanded="false"><span class="ic"><i class="fas ${icon}" aria-hidden="true"></i></span><span class="n">${esc(name)}</span><span class="num"></span><i class="fas fa-chevron-right chev" aria-hidden="true"></i></button><div class="fb"></div>`;
+  const body=el.querySelector('.fb');
+  const tools=keys.map(k=>{const t=T[k];const a=document.createElement('a');a.className='tool';a.href=t[1];a.target='_blank';a.rel='noopener noreferrer';
+    a.innerHTML=`<b>${esc(t[0])}<i class="fas fa-arrow-up-right-from-square" aria-label="Opens in a new tab"></i></b><p>${esc(t[2])}</p><small>${esc(host(t[1]))}</small>`;
+    a.dataset.s=(t[0]+' '+t[2]+' '+name).toLowerCase();body.appendChild(a);return a;});
+  const btn=el.querySelector('.fh');
+  btn.addEventListener('click',()=>setOpen(el,!el.classList.contains('open')));
+  list.appendChild(el);return{el,tools,btn,num:el.querySelector('.num'),total:keys.length};
+});
+function setOpen(el,o){el.classList.toggle('open',o);el.querySelector('.fh').setAttribute('aria-expanded',String(o));}
+const none=document.createElement('p');none.className='empty';none.hidden=true;none.textContent='No tools match your search. Try a shorter or different term.';list.appendChild(none);
+function filter(){
+  const term=q.value.trim().toLowerCase(),words=term.split(/\s+/).filter(Boolean);
+  clr.hidden=!term;let shown=0;
+  folders.forEach(f=>{
+    let m=0;
+    f.tools.forEach(t=>{const ok=words.every(w=>t.dataset.s.includes(w));t.hidden=!ok;if(ok)m++;});
+    f.el.hidden=m===0;shown+=m;
+    f.num.textContent=term?m+' / '+f.total:String(f.total);
+    if(term&&m)setOpen(f.el,true);
+  });
+  none.hidden=shown>0;
+  count.textContent=term?shown+' result'+(shown===1?'':'s'):folders.reduce((s,f)=>s+f.total,0)+' tools · '+folders.length+' folders';
+}
+q.addEventListener('input',filter);
+clr.addEventListener('click',()=>{q.value='';filter();folders.forEach(f=>setOpen(f.el,false));q.focus();});
+document.getElementById('openAll').addEventListener('click',()=>folders.forEach(f=>{if(!f.el.hidden)setOpen(f.el,true);}));
+document.getElementById('closeAll').addEventListener('click',()=>folders.forEach(f=>setOpen(f.el,false)));
+filter();
+const themeBtn=document.getElementById('themeBtn'),ICON={auto:'fa-circle-half-stroke',light:'fa-sun',dark:'fa-moon'};
+let pref='auto';try{const t=localStorage.getItem('themePref');if(t==='light'||t==='dark')pref=t;}catch(_){}
+function applyTheme(){
+  if(pref==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=pref;
+  themeBtn.innerHTML='<i class="fas '+ICON[pref]+'" aria-hidden="true"></i>';
+  themeBtn.title='Theme: '+pref+' (click to change)';themeBtn.setAttribute('aria-label','Theme: '+pref);
+}
+themeBtn.addEventListener('click',()=>{pref=pref==='auto'?'light':pref==='light'?'dark':'auto';try{localStorage.setItem('themePref',pref);}catch(_){}applyTheme();});
+applyTheme();
+</script>
 </body>
 </html>
