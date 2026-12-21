@@ -1,82 +1,109 @@
-# 14-Day Weather Forecast & Prayer Times
+# gbps.me — Free Browser Utilities
 
-A high-performance, mobile-responsive web application that delivers 14-day weather forecasts, interactive map views, historical weather data, and localized Islamic prayer times. Built with HTML, CSS, and vanilla JavaScript, it runs entirely as a static site.
+A fast, mobile-responsive collection of standalone web utilities built with HTML, CSS, and vanilla JavaScript. No accounts or sign-ups are required, and pages share a Material 3 Expressive light/dark theme (`themePref` stored locally in the browser).
 
-**Live Demo:** [https://gbps.me/](https://gbps.me/)
+**Live Site:** [https://gbps.me/](https://gbps.me/)
 
-## Table of Contents
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Local Development](#local-development)
-- [Data and Privacy](#data-and-privacy)
-- [Operational Considerations](#operational-considerations)
-- [License](#license)
-- [Author](#author)
+## Core Apps
 
-## Features
+### Weather & Prayer Times (`/`)
+- 14-day forecasts with daily highs/lows, hourly trends, precipitation probability, wind, UV, and air quality layers (`uvlayer.js`).
+- Dynamic solar sky arc and localized Islamic prayer times (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with Hijri date and Standard/Hanafi options.
+- Hero snapshot export (`html2canvas`) with light/dark and weather-seeded dynamic palettes.
+- IP-based fallback or optional browser GPS geolocation, saved locations, and °C/°F unit preferences.
 
-- **14-Day Forecast:** Daily high and low temperatures, conditions, wind speed, and precipitation probability.
-- **Hourly Charts:** Temperature trends and precipitation overlays for the selected day.
-- **Prayer Times:** Daily Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha times, Hijri date support, and Standard/Hanafi Asr calculation options.
-- **Dynamic Sky Arc:** A visual sun path with markers for relevant prayer times.
-- **Interactive Map:** Click or search locations using Leaflet and OpenStreetMap to retrieve local weather data.
-- **Historical Weather:** View recent observations and archive data from Open-Meteo.
-- **Location Detection:** Use IP-based geolocation or precise browser GPS.
-- **Weather Themes:** Background gradients that adapt to sunny, cloudy, rainy, stormy, and nighttime conditions.
-- **Unit Preferences:** Switch between Celsius and Fahrenheit. Preferences are saved in local storage.
+### Internet Speed Test (`/speed`)
+- Measures download speed, upload speed, ping, jitter, packet loss, and loaded latency against Cloudflare Speed endpoints (`test.js`).
+- Displays live client and server edge route details, real-time animated gauge, and console phase log.
+- Saves recent test history in `localStorage`, supports one-click copy of results, and auto-scrolls the history panel into view on open.
+
+### Antipode & Timezone Explorer (`/map`)
+- Split 2D Leaflet map (`Street` and `Topo` layers, no API keys required) paired with a HiDPI 3D canvas globe supporting full 2-axis orbit drag.
+- Live solar day/night terminator on the 3D globe and click-to-center synchronization between cards, map, and globe.
+- **Antipode** and **Compare A–B** modes with city search (Nominatim), GPS location, swap, shareable URL hashes, true great-circle arcs (split at the antimeridian), UTC offsets, time differences, compass bearing, and flight-time estimates.
+- Mobile-only right-edge draggable scroll rail and **Map / Globe / Details** jump bar so touch scrolling never gets trapped in map or globe gestures.
+
+## Additional Tools & Pages
+
+| Route | File | Description |
+| --- | --- | --- |
+| `/chromia` | `chromia.html` | Golden ratio UI color palette generator |
+| `/invoice` | `invoice.html` | Document & invoice maker |
+| `/xinvoice` | `xinvoice.html` | Professional invoice maker |
+| `/poster` | `poster.html` | Quick poster maker |
+| `/ad` | `ad.html` | attn:AdStudio property ad maker |
+| `/profit` | `profit.html` | SA e-commerce profit & markup calculator |
+| `/search` | `search.html` | attn:Search page |
+| `/osint` | `osint.html` | Curated OSINT tools directory |
+| `/download` | `download.html` | gbps Image Downloader & file-sorter companion downloads |
+| `/more` | `more.html` | Tools & resources hub with contact form (Web3Forms) |
+| `/about` | `about.html` | About & contact overview |
+| `/privacy` | `privacy.html` | Privacy Policy (local storage, third-party APIs, AdSense disclosure) |
+| `/terms` | `terms.html` | Terms of Service |
+
+## Project Structure
+
+```text
+.
+├── index.html          # Weather & Prayer Times (homepage)
+├── speed.html          # Internet Speed Test
+├── map.html            # Antipode & Timezone Explorer
+├── footer.js           # Shared bottom navigation & site links
+├── test.js             # Speed test measurement logic
+├── uvlayer.js          # UV / weather map layer support
+├── load.js             # Shared loader script
+├── install.js / sw.js  # PWA install prompt & service worker
+├── server.js           # Express static server (extensionless HTML routing)
+├── ads.txt             # Google AdSense authorized seller record
+├── robots.txt          # Crawler directives (incl. Mediapartners-Google)
+├── sitemap.xml         # XML sitemap for primary public routes
+└── fav/                # Icons & web app manifest
+```
+
+*(Legacy/variant pages such as `chromiaV1.html`, `indexGlass.html`, and `simple.html` remain in the repo but are excluded from `sitemap.xml`.)*
 
 ## Tech Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
-- **Mapping:** [Leaflet.js](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/) tiles
-- **Weather Data:** [Open-Meteo API](https://open-meteo.com/)
-- **Prayer Times:** [Aladhan API](https://aladhan.com/prayer-times-api)
-- **Location Data:** BigDataCloud and IpWho
-- **Icons:** Font Awesome and Unicode emoji
+- **Frontend:** HTML5, CSS3 (custom properties, light/dark themes), Vanilla JavaScript (ES6+), inline SVGs
+- **Typography:** Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono (Google Fonts)
+- **Mapping & Globe:** [Leaflet.js](https://leafletjs.com/), [OpenStreetMap](https://www.openstreetmap.org/), [OpenTopoMap](https://opentopomap.org/), and `world-atlas` TopoJSON
+- **External APIs:** [Open-Meteo](https://open-meteo.com/), [Aladhan](https://aladhan.com/prayer-times-api), Cloudflare Speed endpoints, [Nominatim](https://nominatim.org/), [TimeAPI](https://timeapi.io/), and Web3Forms (contact form on `/more`)
+- **Server:** Node.js + [Express](https://expressjs.com/) (`server.js`)
 
 ## Local Development
 
-The application is static and does not require a build step or backend server.
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone <your-repo-url>
+   cd <repo-folder>
+   npm install
+   ```
 
-1. Clone the repository:
-```bash
-   git clone https://github.com/optco/test.git
-   cd test
-```
-   *Note: Update this URL to match your actual repository.*
+2. Start the local server (serves clean extensionless URLs such as `/speed`, `/map`, and `/privacy`):
+   ```bash
+   npm start
+   ```
 
-2. Start a local HTTP server:
-```bash
-   python3 -m http.server 8000
-```
-   Alternatively, with Node.js:
-```bash
-   npx serve
-```
+3. Open `http://localhost:3000` in your browser.
 
-3. Open `http://localhost:8000` in your browser, or use the URL printed by `npx serve`.
+For static-only hosting (e.g. GitHub Pages with the included `CNAME`), the HTML/CSS/JS files run directly without a build step. Always serve over HTTP/HTTPS—opening files via `file://` blocks geolocation and `fetch()` calls.
 
-*Serving over HTTP or HTTPS is required for location and browser API features. Opening `index.html` directly via the `file://` protocol will block geolocation and fetch requests due to browser security restrictions.*
+## SEO, Privacy & Monetization
 
-## Data and Privacy
+- Configured with Google AdSense account verification (`<meta name="google-adsense-account">`), async loader script, `/ads.txt`, `/robots.txt`, and `/sitemap.xml`.
+- Includes dedicated `/privacy`, `/terms`, and `/about` pages linked from the shared footer menu (`footer.js`).
+- No API keys or backend secrets are stored in this repository.
+- User preferences (theme, units, saved locations, speed test history) stay in browser `localStorage`; GPS access is strictly optional and triggered only by user action.
 
-- Weather and prayer time requests are sent to third-party APIs.
-- IP-based location detection estimates location and may not be accurate.
-- Browser GPS requires explicit user permission and is strictly optional.
-- No API keys are stored in this repository.
-- User preferences, such as temperature units, are stored locally in the browser.
+## Operational Notes
 
-## Operational Considerations
-
-- IP geolocation may resolve to an ISP hub rather than the user's exact city. The interface allows switching to browser GPS for precision.
-- Open-Meteo and Aladhan are external services subject to fair-use limits and potential temporary unavailability.
-- Historical weather availability and archive data may lag behind the current date.
-- Third-party scripts and font assets require an active internet connection.
+- External services (Open-Meteo, Aladhan, Nominatim, TimeAPI, OpenStreetMap, OpenTopoMap, Cloudflare Speed) have their own availability and fair-use rate limits.
+- IP-based geolocation is approximate; browser GPS provides higher accuracy when permitted.
+- Speed test results vary with Wi-Fi quality, device limits, routing, and ISP congestion.
 
 ## License
 
-This project is currently unlicensed. All rights are reserved by the author. 
-*(If you intend for others to use, modify, or distribute this code, replace this text with an appropriate open-source license, such as MIT or Apache 2.0).*
+Unlicensed — all rights reserved by the author unless a license file is added later.
 
 ## Author
 
