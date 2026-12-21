@@ -976,22 +976,22 @@ header.top-bar{
 .leaflet-tile-pane{
   transition:filter 220ms var(--md-spring-effects);
 }
-#map-panel[data-layer="clean"] .leaflet-tile-pane{
-  filter:saturate(0.48) contrast(0.96) brightness(1.03);
+#map-panel[data-layer="street"] .leaflet-tile-pane{
+  filter:saturate(0.76) contrast(1.01) brightness(1.01);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #map-panel[data-layer="clean"] .leaflet-tile-pane{
-    filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.55);
+  :root:not([data-theme="light"]) #map-panel[data-layer="street"] .leaflet-tile-pane{
+    filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.6);
   }
-  :root:not([data-theme="light"]) #map-panel:not([data-layer="clean"]) .leaflet-tile-pane{
-    filter:brightness(0.86) contrast(1.06);
+  :root:not([data-theme="light"]) #map-panel[data-layer="topo"] .leaflet-tile-pane{
+    filter:brightness(0.84) contrast(1.06);
   }
 }
-:root[data-theme="dark"] #map-panel[data-layer="clean"] .leaflet-tile-pane{
-  filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.55);
+:root[data-theme="dark"] #map-panel[data-layer="street"] .leaflet-tile-pane{
+  filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.6);
 }
-:root[data-theme="dark"] #map-panel:not([data-layer="clean"]) .leaflet-tile-pane{
-  filter:brightness(0.86) contrast(1.06);
+:root[data-theme="dark"] #map-panel[data-layer="topo"] .leaflet-tile-pane{
+  filter:brightness(0.84) contrast(1.06);
 }
 .leaflet-control-attribution{
   font-size:10px!important;
@@ -1150,8 +1150,7 @@ header.top-bar{
       <div id="map"></div>
       <div class="map-overlay-top">
         <div class="layer-switch" role="group" aria-label="Map layer">
-          <button type="button" class="layer-btn" data-layer="clean" aria-pressed="true">Clean</button>
-          <button type="button" class="layer-btn" data-layer="street" aria-pressed="false">Street</button>
+          <button type="button" class="layer-btn" data-layer="street" aria-pressed="true">Street</button>
           <button type="button" class="layer-btn" data-layer="topo" aria-pressed="false">Topo</button>
         </div>
       </div>
@@ -1248,7 +1247,7 @@ window.addEventListener('load', () => {
   let nextSlot = 'A';       // which pin next click sets in compare mode
   let pinA = null, pinB = null;
   let metaA = null, metaB = null; // { name, tz, isOcean }
-  let activeLayer = 'clean';
+  let activeLayer = 'street';
   let showDayNight = true;
   let autoSpin = true;
   let ticker = null;
@@ -1490,11 +1489,6 @@ window.addEventListener('load', () => {
 
   let currentTileLayer = null;
   const TILE_DEFS = {
-    clean: {
-      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    },
     street: {
       url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -1508,7 +1502,7 @@ window.addEventListener('load', () => {
   };
 
   function applyTileLayer(){
-    const def = TILE_DEFS[activeLayer] || TILE_DEFS.clean;
+    const def = TILE_DEFS[activeLayer] || TILE_DEFS.street;
     const panel = $('map-panel');
     if (panel) panel.setAttribute('data-layer', activeLayer);
     const sameUrl = currentTileLayer && currentTileLayer._url === def.url;

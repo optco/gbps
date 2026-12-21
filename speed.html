@@ -474,13 +474,16 @@ main{
   color:rgba(240,246,255,.88);
 }
 
-.btn-wrap{margin-top:.9rem;display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.btn-wrap{margin-top:.9rem;width:min(100%,252px);display:flex;flex-direction:column;align-items:stretch;gap:.45rem}
+.btn-subrow{display:flex;width:100%;gap:.45rem}
+.btn-subrow:not(:has(> button:not([hidden]))){display:none}
 #startBtn{
   position:relative;
   overflow:hidden;
+  width:100%;
   border:0;
   border-radius:16px;
-  padding:.82rem 2.15rem;
+  padding:.82rem 1.4rem;
   font-family:var(--md-font-display);
   font-weight:700;
   font-size:.96rem;
@@ -514,21 +517,26 @@ main{
 .ghost{
   position:relative;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,.32);
-  background:rgba(255,255,255,.12);
-  color:#FFFFFF;
-  border-radius:16px;
-  padding:.82rem 1.2rem;
+  flex:1 1 0;
+  min-width:0;
+  white-space:nowrap;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.11);
+  color:rgba(255,255,255,.94);
+  border-radius:11px;
+  padding:.46rem .5rem;
   font-weight:600;
-  font-size:.78rem;
-  letter-spacing:.08em;
+  font-size:.64rem;
+  letter-spacing:.05em;
+  line-height:1.2;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   transition:border-radius 180ms var(--md-spring-effects),background-color 180ms var(--md-spring-effects);
 }
 .ghost:hover{
-  background:rgba(255,255,255,.22);
-  border-radius:22px;
+  background:rgba(255,255,255,.21);
+  border-radius:16px;
 }
 .ghost:active{background-image:none;}
 
@@ -840,8 +848,10 @@ button:focus-visible,a:focus-visible{outline:2.5px solid #7CCBFF;outline-offset:
 
     <div class="btn-wrap">
       <button id="startBtn" type="button" onclick="runTest()">BEGIN TEST</button>
-      <button id="copyBtn" class="ghost" type="button" hidden>COPY RESULT</button>
-      <button id="histBtn" class="ghost" type="button" hidden>HISTORY</button>
+      <div class="btn-subrow">
+        <button id="copyBtn" class="ghost" type="button" hidden>COPY RESULT</button>
+        <button id="histBtn" class="ghost" type="button" hidden>HISTORY</button>
+      </div>
     </div>
     <p class="last-line" id="lastLine" hidden></p>
   </div>
@@ -1043,7 +1053,14 @@ button:focus-visible,a:focus-visible{outline:2.5px solid #7CCBFF;outline-offset:
     if (!start.classList.contains('is-stop')) copyBtn.hidden = true;
   });
   histBtn.addEventListener('click', function () {
-    histPanel.hidden = !histPanel.hidden;
+    var opening = histPanel.hidden;
+    histPanel.hidden = !opening;
+    if (opening) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(function () {
+        histPanel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
+      });
+    }
   });
   copyBtn.addEventListener('click', function () {
     if (!latest) return;
