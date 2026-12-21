@@ -973,6 +973,26 @@ header.top-bar{
   background:var(--md-surface-container)!important;
   font-family:var(--md-font-body)!important;
 }
+.leaflet-tile-pane{
+  transition:filter 220ms var(--md-spring-effects);
+}
+#map-panel[data-layer="clean"] .leaflet-tile-pane{
+  filter:saturate(0.48) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #map-panel[data-layer="clean"] .leaflet-tile-pane{
+    filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.55);
+  }
+  :root:not([data-theme="light"]) #map-panel:not([data-layer="clean"]) .leaflet-tile-pane{
+    filter:brightness(0.86) contrast(1.06);
+  }
+}
+:root[data-theme="dark"] #map-panel[data-layer="clean"] .leaflet-tile-pane{
+  filter:invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.55);
+}
+:root[data-theme="dark"] #map-panel:not([data-layer="clean"]) .leaflet-tile-pane{
+  filter:brightness(0.86) contrast(1.06);
+}
 .leaflet-control-attribution{
   font-size:10px!important;
   font-family:var(--md-font-mono)!important;
@@ -1470,14 +1490,9 @@ window.addEventListener('load', () => {
 
   let currentTileLayer = null;
   const TILE_DEFS = {
-    lightClean: {
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      maxZoom: 19
-    },
-    darkClean: {
-      url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    clean: {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
     },
     street: {
@@ -1493,10 +1508,11 @@ window.addEventListener('load', () => {
   };
 
   function applyTileLayer(){
-    const dark = window.__isMapDark ? window.__isMapDark() : false;
-    const def = activeLayer === 'clean'
-      ? (dark ? TILE_DEFS.darkClean : TILE_DEFS.lightClean)
-      : TILE_DEFS[activeLayer];
+    const def = TILE_DEFS[activeLayer] || TILE_DEFS.clean;
+    const panel = $('map-panel');
+    if (panel) panel.setAttribute('data-layer', activeLayer);
+    const sameUrl = currentTileLayer && currentTileLayer._url === def.url;
+    if (sameUrl) return;
     if (currentTileLayer) map.removeLayer(currentTileLayer);
     currentTileLayer = L.tileLayer(def.url, { maxZoom: def.maxZoom, attribution: def.attr }).addTo(map);
   }
