@@ -1241,10 +1241,6 @@
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
   50%      { transform: translate3d(0, -4px, 0) rotate(2.5deg); }
 }
-@keyframes m3SunPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50%      { transform: scale(1.1); opacity: 0.9; }
-}
 @keyframes m3DrawLine {
   from { stroke-dashoffset: var(--md-path-len, 1600); }
   to   { stroke-dashoffset: 0; }
@@ -1544,9 +1540,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
   transform-origin: center;
 }
 #sun {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: m3SunPulse 3.6s ease-in-out infinite;
+  pointer-events: none;
 }
 .arc-path { stroke: var(--md-tertiary); stroke-opacity: 0.55; }
 .sky-lbl { font-family: var(--md-font-mono); fill: var(--md-on-surface-variant); }
@@ -1651,6 +1645,9 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 .toolbar .view-toggle {
   gap: 4px;
   padding: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
   border: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
@@ -1660,6 +1657,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 }
 .toolbar .view-toggle button {
   position: relative;
+  min-width: 0;
   min-height: 42px;
   padding: 0.55rem 1.05rem;
   font-family: var(--md-font-body);
@@ -1696,6 +1694,31 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
   color: var(--md-on-primary);
   border-radius: var(--md-shape-full);
   box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--md-primary) 58%, transparent);
+}
+@media (max-width: 600px) {
+  .toolbar .view-toggle {
+    width: 100%;
+    gap: 3px;
+    padding: 4px;
+  }
+  .toolbar .view-toggle button {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 400px) {
+  .toolbar .view-toggle {
+    gap: 2px;
+    padding: 3px;
+  }
+  .toolbar .view-toggle button {
+    min-height: 36px;
+    padding: 0.42rem 0.34rem;
+    font-size: 0.71rem;
+    letter-spacing: -0.01em;
+  }
 }
 
 /* Status & Error */
@@ -2346,12 +2369,66 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             const panelBg = isDark ? '#0a0d13' : '#ffffff';
             const panelBd = isDark ? 'rgba(120, 160, 255, 0.24)' : 'rgba(11, 27, 51, 0.08)';
 
+            const colorProbe = document.createElement('canvas');
+            colorProbe.width = colorProbe.height = 1;
+            const probeCtx = colorProbe.getContext('2d', { willReadFrequently: true });
+            const hasUnsupportedColor = v => typeof v === 'string' && /color-mix\(|color\(|oklch\(|oklab\(/i.test(v);
+            const resolveToRgba = (v, fallback) => {
+                if (!hasUnsupportedColor(v)) return v;
+                try {
+                    probeCtx.clearRect(0, 0, 1, 1);
+                    probeCtx.fillStyle = v;
+                    probeCtx.fillRect(0, 0, 1, 1);
+                    const d = probeCtx.getImageData(0, 0, 1, 1).data;
+                    return `rgba(${d[0]}, ${d[1]}, ${d[2]}, ${(d[3] / 255).toFixed(3)})`;
+                } catch (e) {
+                    return fallback || 'transparent';
+                }
+            };
+            const liveHeroStyle = getComputedStyle(titleRow);
+            const resolvedSolidBg = resolveToRgba(liveHeroStyle.backgroundColor, solidBg) || solidBg;
+
             const canvas = await html2canvas(titleRow, {
-                backgroundColor: solidBg,
+                backgroundColor: resolvedSolidBg,
                 scale: Math.min(2, window.devicePixelRatio || 2),
                 useCORS: true,
                 logging: false,
                 onclone: clonedDoc => {
+                    const clonedWin = clonedDoc.defaultView || window;
+                    const fixStyle = clonedDoc.createElement('style');
+                    fixStyle.textContent = [
+                        '.hero.exporting::before, .hero.exporting::after { display: none !important; content: none !important; }',
+                        '.hero.exporting, .hero.exporting * { animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }',
+                        '.hero.exporting .rc-dot { box-shadow: 0 0 0 4px ' + (isDark ? 'rgba(255, 184, 112, 0.28)' : 'rgba(156, 83, 0, 0.24)') + ' !important; }'
+                    ].join('\n');
+                    (clonedDoc.head || clonedDoc.documentElement).appendChild(fixStyle);
+
+                    // Strip color-mix() in cloned stylesheets safely using balanced parentheses
+                    const stripColorMix = css => {
+                        let out = '', i = 0;
+                        const lower = css.toLowerCase();
+                        while (i < css.length) {
+                            const idx = lower.indexOf('color-mix(', i);
+                            if (idx === -1) { out += css.slice(i); break; }
+                            out += css.slice(i, idx);
+                            let depth = 0, j = idx + 9;
+                            for (; j < css.length; j++) {
+                                if (css[j] === '(') depth++;
+                                else if (css[j] === ')') {
+                                    depth--;
+                                    if (depth === 0) { j++; break; }
+                                }
+                            }
+                            out += 'rgba(128,128,128,0.22)';
+                            i = j;
+                        }
+                        return out;
+                    };
+                    clonedDoc.querySelectorAll('style').forEach(st => {
+                        if (st === fixStyle || !st.textContent || st.textContent.toLowerCase().indexOf('color-mix(') === -1) return;
+                        st.textContent = stripColorMix(st.textContent);
+                    });
+
                     const clonedHero = clonedDoc.getElementById('titleRow');
                     clonedDoc.querySelectorAll('.today-uv').forEach(el => {
                         const r = '10px';
@@ -2361,7 +2438,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                     });
                     if (clonedHero) {
                         clonedHero.classList.add('exporting');
-                        clonedHero.style.background = solidBg;
+                        clonedHero.style.background = resolvedSolidBg;
                         clonedHero.style.backgroundImage = 'none';
                         clonedHero.style.boxShadow = 'none';
                         clonedHero.style.backdropFilter = 'none';
@@ -2375,6 +2452,22 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                             p.style.boxShadow = 'none';
                             p.style.borderColor = panelBd;
                         });
+                        // Convert any remaining computed modern color functions inside hero to rgba()
+                        const nodes = [clonedHero, ...clonedHero.querySelectorAll('*')];
+                        const colorProps = ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'outlineColor'];
+                        nodes.forEach(node => {
+                            if (!node.style) return;
+                            const cs = clonedWin.getComputedStyle(node);
+                            colorProps.forEach(prop => {
+                                const val = cs[prop];
+                                if (hasUnsupportedColor(val)) {
+                                    node.style[prop] = resolveToRgba(val, 'transparent');
+                                }
+                            });
+                            if (hasUnsupportedColor(cs.boxShadow)) {
+                                node.style.boxShadow = 'none';
+                            }
+                        });
                     }
                     const ct = clonedDoc.getElementById('cityTitle');
                     if (ct) {
@@ -2383,7 +2476,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                         ct.style.webkitBackgroundClip = 'border-box';
                         ct.style.backgroundClip = 'border-box';
                         ct.style.webkitTextFillColor = 'initial';
-                        ct.style.color = isDark ? '#ffffff' : '#071C4D';
+                        ct.style.color = isDark ? '#E6ECF7' : '#121826';
                     }
                 }
             });
@@ -3405,14 +3498,28 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         const sun = document.getElementById('sun');
         if (!sun) return;
 
+        // Keep viewBox and arc path strictly synced with rendered container size
+        const wrap = document.querySelector('.sky-arc-wrap');
+        const svg = document.querySelector('.sky-arc');
+        const path = document.querySelector('.arc-path');
+        if (wrap && svg && path && wrap.clientWidth && wrap.clientHeight) {
+            if (sky.w !== wrap.clientWidth || sky.h !== wrap.clientHeight) {
+                sky = { w: wrap.clientWidth, h: wrap.clientHeight };
+                svg.setAttribute('viewBox', `0 0 ${sky.w} ${sky.h}`);
+                const y0 = sky.h - 2, cy = 2 * 22 - y0;
+                path.setAttribute('d', `M 10 ${y0} Q ${sky.w / 2} ${cy} ${sky.w - 10} ${y0}`);
+            }
+        }
+
         if (!fc || !fc.daily || !fc.daily.sunrise || !fc.daily.sunset || !fc.daily.sunrise[0] || !fc.daily.sunset[0]) {
             sun.setAttribute('opacity', '0');
+            sun.style.display = 'none';
             return;
         }
 
         const sunriseStr = fc.daily.sunrise[0];
         const sunsetStr = fc.daily.sunset[0];
-        
+
         const srMin = toMin(sunriseStr.split('T')[1]);
         const ssMin = toMin(sunsetStr.split('T')[1]);
 
@@ -3426,28 +3533,31 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             if (currentPrayerTimes) {
                 const fajrMin = toMin(currentPrayerTimes.Fajr);
                 const ishaMin = toMin(currentPrayerTimes.Isha);
-                
+
                 let duration = ishaMin - fajrMin;
-                if (duration <= 0) duration = 1440; 
-                
+                if (duration <= 0) duration = 1440;
+
                 let t = (nowMin - fajrMin) / duration;
                 t = Math.max(0, Math.min(1, t));
 
                 const pt = getPointOnCurve(t);
                 sun.setAttribute('cx', pt.x);
                 sun.setAttribute('cy', pt.y);
+                sun.style.display = '';
                 sun.setAttribute('opacity', '1');
             } else {
                 let t = (nowMin - srMin) / (ssMin - srMin);
                 t = Math.max(0, Math.min(1, t));
-                let arcT = 0.2 + t * 0.6; 
+                let arcT = 0.2 + t * 0.6;
                 const pt = getPointOnCurve(arcT);
                 sun.setAttribute('cx', pt.x);
                 sun.setAttribute('cy', pt.y);
+                sun.style.display = '';
                 sun.setAttribute('opacity', '1');
             }
         } else {
             sun.setAttribute('opacity', '0');
+            sun.style.display = 'none';
         }
 
         if (currentPrayerTimes) {
