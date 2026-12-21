@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-7287344098210114">
+<title>Terms of Service — gbps.me</title>
+<meta name="description" content="Terms of Service for using gbps.me free web utilities including Weather, Speed Test, Map Explorer, and productivity tools.">
+<link rel="canonical" href="https://gbps.me/terms">
+<link rel="apple-touch-icon" sizes="180x180" href="fav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="fav/favicon-16x16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("themePref")||localStorage.getItem("gbps-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{
+  --md-font-display:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
+  --md-font-body:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --md-font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --md-shape-lg:24px;
+  --md-shape-full:999px;
+  --md-spring-effects:cubic-bezier(0.2,0,0,1);
+  --md-primary:#1B5EBD;
+  --md-secondary-container:#D8E4F8;
+  --md-on-secondary-container:#11223B;
+  --md-tertiary-container:#CCF2EE;
+  --md-on-tertiary-container:#002B27;
+  --md-surface:#F4F7FC;
+  --md-surface-container-lowest:#FFFFFF;
+  --md-surface-container-low:#EDF2FA;
+  --md-surface-container-high:#DCE4F2;
+  --md-on-surface:#121826;
+  --md-on-surface-variant:#445066;
+  --md-outline-variant:#C2CCDD;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --md-primary:#A6C8FF;
+    --md-secondary-container:#2D3D56;
+    --md-on-secondary-container:#D8E4F8;
+    --md-tertiary-container:#0A4741;
+    --md-on-tertiary-container:#C8F5EE;
+    --md-surface:#0F131A;
+    --md-surface-container-lowest:#0A0D13;
+    --md-surface-container-low:#161B25;
+    --md-surface-container-high:#252C3B;
+    --md-on-surface:#E7ECF7;
+    --md-on-surface-variant:#B3BDD2;
+    --md-outline-variant:#394256;
+  }
+}
+:root[data-theme="dark"]{
+  --md-primary:#A6C8FF;
+  --md-secondary-container:#2D3D56;
+  --md-on-secondary-container:#D8E4F8;
+  --md-tertiary-container:#0A4741;
+  --md-on-tertiary-container:#C8F5EE;
+  --md-surface:#0F131A;
+  --md-surface-container-lowest:#0A0D13;
+  --md-surface-container-low:#161B25;
+  --md-surface-container-high:#252C3B;
+  --md-on-surface:#E7ECF7;
+  --md-on-surface-variant:#B3BDD2;
+  --md-outline-variant:#394256;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--md-surface)}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--md-surface);
+  color:var(--md-on-surface);
+  font-family:var(--md-font-body);
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color 240ms var(--md-spring-effects),color 240ms var(--md-spring-effects);
+}
+a{color:var(--md-primary);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+header.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin:0 auto;
+  padding:.95rem 16px .3rem;
+  max-width:960px;
+  width:100%;
+}
+.logo{display:inline-flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.logo:hover{opacity:.86;text-decoration:none}
+.fixed-center-img{height:24px;width:auto;display:block}
+.corner-unit{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:4px;
+  border-radius:var(--md-shape-full);
+  background:var(--md-surface-container-high);
+  border:1px solid color-mix(in srgb,var(--md-outline-variant) 55%,transparent);
+}
+.corner-unit a,.corner-unit button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:40px;
+  min-height:36px;
+  padding:.35rem .82rem;
+  border:0;
+  font-family:var(--md-font-body);
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--md-on-surface-variant);
+  background:var(--md-surface-container-lowest);
+  border-radius:8px;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-radius 180ms var(--md-spring-effects),background-color 180ms var(--md-spring-effects),color 180ms var(--md-spring-effects);
+}
+.corner-unit > :first-child{border-radius:var(--md-shape-full) 8px 8px var(--md-shape-full)}
+.corner-unit > :last-child{border-radius:8px var(--md-shape-full) var(--md-shape-full) 8px}
+.corner-unit a:hover,.corner-unit button:hover{
+  background:var(--md-secondary-container);
+  color:var(--md-on-secondary-container);
+  border-radius:14px;
+  text-decoration:none;
+}
+.corner-unit > :first-child:hover{border-radius:var(--md-shape-full) 14px 14px var(--md-shape-full)}
+.corner-unit > :last-child:hover{border-radius:14px var(--md-shape-full) var(--md-shape-full) 14px}
+.corner-unit #theme-toggle{min-width:38px;padding:.35rem .65rem;color:var(--md-on-surface)}
+.corner-unit #theme-toggle:hover{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container)}
+main{
+  flex:1;
+  width:100%;
+  max-width:860px;
+  margin:1.25rem auto 2.5rem;
+  padding:0 16px;
+}
+article{
+  background:var(--md-surface-container-low);
+  border:1px solid color-mix(in srgb,var(--md-outline-variant) 60%,transparent);
+  border-radius:var(--md-shape-lg);
+  padding:clamp(1.5rem,4vw,2.6rem);
+}
+h1{
+  font-family:var(--md-font-display);
+  font-size:clamp(1.9rem,4vw,2.6rem);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.15;
+  margin:0 0 .4rem;
+}
+.meta{
+  font-family:var(--md-font-mono);
+  font-size:.78rem;
+  color:var(--md-on-surface-variant);
+  margin:0 0 1.8rem;
+}
+h2{
+  font-family:var(--md-font-display);
+  font-size:1.22rem;
+  font-weight:700;
+  letter-spacing:-.015em;
+  margin:1.9rem 0 .55rem;
+}
+p,li{font-size:.96rem;color:var(--md-on-surface-variant);max-width:72ch}
+p{margin:0 0 .9rem}
+ul{margin:0 0 1rem;padding-left:1.3rem}
+li{margin-bottom:.38rem}
+strong{color:var(--md-on-surface)}
+footer.site-foot{
+  max-width:860px;
+  width:100%;
+  margin:0 auto 2rem;
+  padding:1rem 16px 0;
+  border-top:1px solid color-mix(in srgb,var(--md-outline-variant) 50%,transparent);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.6rem 1.2rem;
+  font-size:.82rem;
+  color:var(--md-on-surface-variant);
+}
+footer.site-foot nav{display:flex;flex-wrap:wrap;gap:1rem}
+@media (max-width:600px){
+  .corner-unit a,.corner-unit button{padding:.3rem .62rem;font-size:.74rem;min-height:32px}
+}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a class="logo" href="/" aria-label="gbps.me - Home">
+    <img src="gbps.png" class="fixed-center-img" alt="gbps.me">
+  </a>
+  <nav class="corner-unit" aria-label="Navigation and theme">
+    <a href="/">Weather</a>
+    <a href="/speed">Speed</a>
+    <a href="/map">Map</a>
+    <button type="button" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <h1>Terms of Service</h1>
+    <p class="meta">Effective date: December 21, 2026 &nbsp;·&nbsp; gbps.me</p>
+
+    <p>By accessing or using <strong>gbps.me</strong>, you agree to these Terms of Service. If you do not agree, please discontinue use of the site.</p>
+
+    <h2>1. Free Utilities, Provided "As Is"</h2>
+    <p>All tools on gbps.me—including weather forecasts, prayer time estimates, internet speed diagnostics, antipode &amp; timezone exploration, invoice/poster makers, color generators, and calculators—are provided free of charge on an "as is" and "as available" basis without warranties of any kind.</p>
+
+    <h2>2. Accuracy &amp; Reliance Disclaimer</h2>
+    <ul>
+      <li><strong>Speed tests:</strong> Results reflect throughput between your device and the test server at the moment of testing and may vary based on Wi-Fi, routing, ISP congestion, or browser limits.</li>
+      <li><strong>Weather &amp; prayer times:</strong> Forecasts, UV/AQI values, and calculated astronomical/prayer times are informational estimates. Confirm critical safety warnings with official local authorities and religious schedules with your local mosque or community.</li>
+      <li><strong>Maps &amp; external tools:</strong> Geographic boundaries, coordinates, place names, and third-party directory links are provided for general reference only.</li>
+    </ul>
+
+    <h2>3. Acceptable Use</h2>
+    <p>You agree to use gbps.me lawfully and responsibly. You may not attempt to disrupt the site, automate excessive requests against third-party APIs via our pages, or use reference directories for unlawful activity. Please respect the terms and rate limits of any third-party services linked from this site.</p>
+
+    <h2>4. Third-Party Links &amp; Advertising</h2>
+    <p>gbps.me may display third-party advertisements (including via Google AdSense) and links to external websites. We do not control or endorse the content, products, or privacy practices of external sites.</p>
+
+    <h2>5. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, gbps.me and its operators shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of, or inability to use, the tools or information provided on this site.</p>
+
+    <h2>6. Changes &amp; Contact</h2>
+    <p>We may update these terms as new tools or policies are introduced. Continued use of gbps.me constitutes acceptance of the updated terms. Questions can be sent via the contact form on <a href="/more">gbps.me/more</a>.</p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <span>&copy; 2026 gbps.me</span>
+  <nav aria-label="Legal and site links">
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/more">Tools &amp; Contact</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  var sun = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var moon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function dark(){ var t = root.getAttribute('data-theme'); return t === 'dark' ? true : t === 'light' ? false : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+  function sync(){ if (btn) btn.innerHTML = dark() ? sun : moon; }
+  sync();
+  if (btn) btn.addEventListener('click', function(){ var n = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('themePref', n); } catch (e) {} sync(); });
+})();
+</script>
+</body>
+</html>

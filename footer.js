@@ -416,7 +416,10 @@
         { href: 'https://gbps.me/profit.html', icon: 'fas fa-chart-line', label: 'Profit Calculator' },
         { href: 'https://theattn.com', icon: 'fa-solid fa-newspaper', label: 'News' },
         { href: 'https://shamsi.co.za', icon: 'fas fa-house-chimney', label: 'Properties' },
-        { href: 'https://gbps.me/more', icon: 'fas fa-gauge-high', label: 'Tools Home' }
+        { href: 'https://gbps.me/more', icon: 'fas fa-gauge-high', label: 'Tools Home' },
+        { href: '/about', icon: 'fa-solid fa-circle-info', label: 'About' },
+        { href: '/privacy', icon: 'fa-solid fa-shield-halved', label: 'Privacy Policy' },
+        { href: '/terms', icon: 'fa-solid fa-file-contract', label: 'Terms' }
     ];
 
     function gbpsm3Init() {
