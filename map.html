@@ -1053,18 +1053,88 @@ header.top-bar{
   animation:toastIn 200ms var(--md-spring-effects) both;
 }
 
+/* Mobile-only quick jump bar & thick draggable scroll rail */
+.mobile-jump{display:none;}
+#mobile-scroll-rail{display:none;}
+
 /* Responsive */
 @media (max-width:960px){
+  header.top-bar{padding-right:34px;}
+  #app{padding-right:34px;}
   #main{grid-template-columns:1fr;flex:none;}
   #map-panel{min-height:360px;}
   #globe-panel{min-height:340px;}
   #info-bar{grid-template-columns:1fr 1fr;}
   #card-dist{grid-column:1 / -1;max-width:none;}
+
+  .mobile-jump{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:4px;
+    padding:4px;
+    border-radius:14px;
+    background:var(--md-surface-container-low);
+    border:1px solid color-mix(in srgb,var(--md-outline-variant) 60%,transparent);
+    box-shadow:var(--md-elevation-1);
+  }
+  .mobile-jump button{
+    height:34px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:var(--md-on-surface-variant);
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color 160ms var(--md-spring-effects),color 160ms var(--md-spring-effects),border-radius 160ms var(--md-spring-effects);
+  }
+  .mobile-jump button[aria-current="true"]{
+    background:var(--md-primary-container);
+    color:var(--md-on-primary-container);
+    border-radius:12px;
+  }
+  .mobile-jump button:active{background-image:none;}
+
+  #mobile-scroll-rail{
+    display:block;
+    position:fixed;
+    top:12px;
+    bottom:12px;
+    right:5px;
+    width:22px;
+    z-index:850;
+    border-radius:999px;
+    background:color-mix(in srgb,var(--md-outline-variant) 34%,transparent);
+    border:1px solid color-mix(in srgb,var(--md-outline-variant) 42%,transparent);
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #mobile-scroll-rail.is-hidden{display:none;}
+  #mobile-scroll-thumb{
+    position:absolute;
+    left:3px;
+    right:3px;
+    top:0;
+    height:64px;
+    border-radius:999px;
+    background:color-mix(in srgb,var(--md-primary) 72%,transparent);
+    box-shadow:0 2px 6px rgba(0,0,0,.18);
+    transition:background-color 140ms ease;
+    cursor:grab;
+  }
+  #mobile-scroll-rail.is-dragging #mobile-scroll-thumb{
+    background:var(--md-primary);
+    cursor:grabbing;
+  }
 }
 @media (max-width:680px){
-  header.top-bar{padding:.75rem 8px .2rem;gap:.5rem;}
+  header.top-bar{padding:.75rem 34px .2rem 8px;gap:.5rem;}
   .corner-unit a,.corner-unit button{padding:.3rem .62rem;font-size:.74rem;min-height:32px;}
-  #app{padding:.45rem 8px 14px;gap:8px;}
+  #app{padding:.45rem 34px 16px 8px;gap:8px;}
   .workspace-bar{padding:8px;gap:8px;}
   .search-wrap{max-width:none;flex:1 1 100%;}
   .seg-control{flex:1 1 auto;}
@@ -1072,8 +1142,8 @@ header.top-bar{
   .tool-group{width:100%;justify-content:flex-start;}
   .tool-btn{flex:1 1 auto;padding:0 10px;font-size:12px;}
   .tool-btn.icon-only{flex:0 0 36px;}
-  #map-panel{min-height:320px;}
-  #globe-panel{min-height:310px;}
+  #map-panel{min-height:310px;}
+  #globe-panel{min-height:300px;}
   #info-bar{grid-template-columns:1fr;}
   .icard{padding:13px 14px;}
   .map-overlay-top{top:10px;right:10px;}
@@ -1147,6 +1217,12 @@ header.top-bar{
     </div>
   </div>
 
+  <div class="mobile-jump" role="navigation" aria-label="Jump to section">
+    <button type="button" data-jump="map-panel" aria-current="true">Map</button>
+    <button type="button" data-jump="globe-panel" aria-current="false">Globe</button>
+    <button type="button" data-jump="info-bar" aria-current="false">Details</button>
+  </div>
+
   <div id="main">
     <section id="map-panel" aria-label="Interactive world map">
       <div id="map"></div>
@@ -1190,6 +1266,9 @@ header.top-bar{
 
 </main>
 
+<div id="mobile-scroll-rail" aria-label="Scroll page" role="scrollbar" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div id="mobile-scroll-thumb"></div>
+</div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2358,6 +2437,101 @@ window.addEventListener('load', () => {
   }
   restoreFromHash();
 });
+</script>
+<script id="mobile-scroll-controls">
+(function(){
+  const rail = document.getElementById('mobile-scroll-rail');
+  const thumb = document.getElementById('mobile-scroll-thumb');
+  const jumpBtns = Array.from(document.querySelectorAll('.mobile-jump button[data-jump]'));
+  if (!rail || !thumb) return;
+
+  const mq = window.matchMedia('(max-width: 960px)');
+  let dragging = false;
+  let grabOffset = 0;
+
+  function maxScroll(){
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function syncRail(){
+    if (!mq.matches) return;
+    const ms = maxScroll();
+    if (ms <= 4){
+      rail.classList.add('is-hidden');
+      return;
+    }
+    rail.classList.remove('is-hidden');
+    const railH = rail.clientHeight;
+    const ratio = window.innerHeight / document.documentElement.scrollHeight;
+    const thumbH = Math.max(56, Math.min(railH * 0.6, Math.round(railH * ratio)));
+    const maxTop = Math.max(0, railH - thumbH);
+    const pct = window.scrollY / ms;
+    thumb.style.height = thumbH + 'px';
+    thumb.style.transform = 'translateY(' + Math.round(maxTop * pct) + 'px)';
+    rail.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+
+    // Highlight active section in jump bar
+    const anchor = window.scrollY + window.innerHeight * 0.42;
+    let activeId = 'map-panel';
+    jumpBtns.forEach(btn => {
+      const target = document.getElementById(btn.dataset.jump);
+      if (target && (target.getBoundingClientRect().top + window.scrollY) <= anchor) activeId = btn.dataset.jump;
+    });
+    jumpBtns.forEach(btn => btn.setAttribute('aria-current', String(btn.dataset.jump === activeId)));
+  }
+
+  function scrollFromClientY(clientY){
+    const rect = rail.getBoundingClientRect();
+    const thumbH = thumb.offsetHeight || 56;
+    const maxTop = Math.max(1, rect.height - thumbH);
+    const desiredTop = Math.max(0, Math.min(maxTop, clientY - rect.top - grabOffset));
+    const pct = desiredTop / maxTop;
+    window.scrollTo({ top: pct * maxScroll(), behavior: 'auto' });
+  }
+
+  rail.addEventListener('pointerdown', e => {
+    if (!mq.matches) return;
+    e.preventDefault();
+    dragging = true;
+    rail.classList.add('is-dragging');
+    const thumbRect = thumb.getBoundingClientRect();
+    if (e.clientY >= thumbRect.top && e.clientY <= thumbRect.bottom){
+      grabOffset = e.clientY - thumbRect.top;
+    } else {
+      grabOffset = thumbRect.height / 2;
+      scrollFromClientY(e.clientY);
+    }
+    try { rail.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  rail.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    e.preventDefault();
+    scrollFromClientY(e.clientY);
+  });
+  function stopDrag(){
+    if (!dragging) return;
+    dragging = false;
+    rail.classList.remove('is-dragging');
+  }
+  rail.addEventListener('pointerup', stopDrag);
+  rail.addEventListener('pointercancel', stopDrag);
+
+  jumpBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.jump);
+      if (!target) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  window.addEventListener('scroll', syncRail, { passive: true });
+  window.addEventListener('resize', syncRail);
+  if (typeof ResizeObserver === 'function'){
+    new ResizeObserver(syncRail).observe(document.body);
+  }
+  setTimeout(syncRail, 120);
+})();
 </script>
 </body>
 </html>
