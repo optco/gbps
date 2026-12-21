@@ -575,6 +575,10 @@ header.top-bar{
   box-shadow:var(--md-elevation-1);
 }
 .layer-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
   border:0;
   height:28px;
   padding:0 10px;
@@ -588,6 +592,7 @@ header.top-bar{
   -webkit-tap-highlight-color:transparent;
   transition:background-color 160ms var(--md-spring-effects),color 160ms var(--md-spring-effects),border-radius 160ms var(--md-spring-effects);
 }
+.layer-btn svg{width:13px;height:13px;flex:none;}
 .layer-btn:hover:not([aria-pressed="true"]){
   color:var(--md-on-surface);
   background:var(--md-surface-container-high);
@@ -656,42 +661,8 @@ header.top-bar{
   pointer-events:none;
 }
 .globe-controls{
-  display:flex;
-  align-items:center;
-  gap:5px;
   pointer-events:auto;
 }
-.globe-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  height:30px;
-  padding:0 10px;
-  border:1px solid color-mix(in srgb,var(--md-outline-variant) 70%,transparent);
-  border-radius:10px;
-  background:color-mix(in srgb,var(--md-surface-container-low) 88%,transparent);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  color:var(--md-on-surface-variant);
-  font-size:11.5px;
-  font-weight:600;
-  white-space:nowrap;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:border-radius 160ms var(--md-spring-effects),background-color 160ms var(--md-spring-effects),color 160ms var(--md-spring-effects);
-}
-.globe-chip svg{width:13px;height:13px;flex:none;}
-.globe-chip:hover{
-  border-radius:15px;
-  background:var(--md-secondary-container);
-  color:var(--md-on-secondary-container);
-}
-.globe-chip[aria-pressed="true"]{
-  background:var(--md-primary-container);
-  color:var(--md-on-primary-container);
-  border-color:color-mix(in srgb,var(--md-primary) 35%,transparent);
-}
-.globe-chip:active{background-image:none;}
 
 .globe-legend{
   position:absolute;
@@ -753,12 +724,23 @@ header.top-bar{
   background:var(--md-surface-container);
   border-color:color-mix(in srgb,var(--md-primary) 42%,var(--md-outline-variant));
 }
-.icard-head{
+.icard-top{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
-  gap:8px;
-  margin-bottom:6px;
+  gap:12px;
+}
+.icard-main{
+  min-width:0;
+  flex:1;
+}
+.icard-aside{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+  flex-shrink:0;
+  text-align:right;
 }
 .icard .lbl{
   font-family:var(--md-font-mono);
@@ -768,6 +750,7 @@ header.top-bar{
   display:inline-flex;
   align-items:center;
   gap:6px;
+  margin-bottom:5px;
 }
 .solar-meta{
   display:inline-flex;
@@ -780,6 +763,33 @@ header.top-bar{
 .solar-meta svg{width:13px;height:13px;flex:none;}
 .solar-meta.is-day{color:var(--day-ink);}
 .solar-meta.is-night{color:var(--night-ink);}
+.env-mini{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:1px;
+  font-family:var(--md-font-mono);
+  font-size:10.5px;
+  line-height:1.35;
+  color:var(--md-on-surface-variant);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.env-mini strong{
+  color:var(--md-on-surface);
+  font-weight:600;
+}
+.env-mini .env-ok{color:#0F766E;}
+.env-mini .env-warn{color:#B45309;}
+.env-mini .env-low{color:#B91C1C;}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .env-mini .env-ok{color:#5EEAD4;}
+  :root:not([data-theme="light"]) .env-mini .env-warn{color:#FBBF24;}
+  :root:not([data-theme="light"]) .env-mini .env-low{color:#FCA5A5;}
+}
+:root[data-theme="dark"] .env-mini .env-ok{color:#5EEAD4;}
+:root[data-theme="dark"] .env-mini .env-warn{color:#FBBF24;}
+:root[data-theme="dark"] .env-mini .env-low{color:#FCA5A5;}
 
 .icard .place{
   font-family:var(--md-font-display);
@@ -1106,8 +1116,8 @@ header.top-bar{
     width:22px;
     z-index:850;
     border-radius:999px;
-    background:color-mix(in srgb,var(--md-outline-variant) 34%,transparent);
-    border:1px solid color-mix(in srgb,var(--md-outline-variant) 42%,transparent);
+    background:rgba(148,163,184,.18);
+    border:1px solid rgba(100,116,139,.20);
     touch-action:none;
     user-select:none;
     -webkit-user-select:none;
@@ -1116,19 +1126,73 @@ header.top-bar{
   #mobile-scroll-rail.is-hidden{display:none;}
   #mobile-scroll-thumb{
     position:absolute;
-    left:3px;
-    right:3px;
+    left:2px;
+    right:2px;
     top:0;
     height:64px;
     border-radius:999px;
-    background:color-mix(in srgb,var(--md-primary) 72%,transparent);
-    box-shadow:0 2px 6px rgba(0,0,0,.18);
-    transition:background-color 140ms ease;
+    background:#D6DCE5;
+    border:1px solid rgba(15,23,42,.14);
+    box-shadow:0 2px 6px rgba(15,23,42,.14);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background-color 140ms ease,border-color 140ms ease;
     cursor:grab;
   }
+  #mobile-scroll-thumb::before{
+    content:"";
+    width:8px;
+    height:12px;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(51,65,85,.48) 0 1.5px,
+      transparent 1.5px 5px
+    );
+    border-radius:1px;
+  }
   #mobile-scroll-rail.is-dragging #mobile-scroll-thumb{
-    background:var(--md-primary);
+    background:#C5CDD9;
+    border-color:rgba(15,23,42,.24);
     cursor:grabbing;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) #mobile-scroll-rail{
+      background:rgba(148,163,184,.12);
+      border-color:rgba(148,163,184,.22);
+    }
+    :root:not([data-theme="light"]) #mobile-scroll-thumb{
+      background:#6E788A;
+      border-color:rgba(255,255,255,.18);
+    }
+    :root:not([data-theme="light"]) #mobile-scroll-thumb::before{
+      background:repeating-linear-gradient(
+        to bottom,
+        rgba(241,245,249,.62) 0 1.5px,
+        transparent 1.5px 5px
+      );
+    }
+    :root:not([data-theme="light"]) #mobile-scroll-rail.is-dragging #mobile-scroll-thumb{
+      background:#828CA0;
+    }
+  }
+  :root[data-theme="dark"] #mobile-scroll-rail{
+    background:rgba(148,163,184,.12);
+    border-color:rgba(148,163,184,.22);
+  }
+  :root[data-theme="dark"] #mobile-scroll-thumb{
+    background:#6E788A;
+    border-color:rgba(255,255,255,.18);
+  }
+  :root[data-theme="dark"] #mobile-scroll-thumb::before{
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(241,245,249,.62) 0 1.5px,
+      transparent 1.5px 5px
+    );
+  }
+  :root[data-theme="dark"] #mobile-scroll-rail.is-dragging #mobile-scroll-thumb{
+    background:#828CA0;
   }
 }
 @media (max-width:680px){
@@ -1162,7 +1226,7 @@ header.top-bar{
 
 <header class="top-bar">
   <a class="logo" href="/" aria-label="gbps.me - Home">
-    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">MAP</span>
+    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">Map</span>
   </a>
   <nav class="corner-unit" aria-label="Navigation and theme">
     <a href="/">Weather</a>
@@ -1239,12 +1303,12 @@ header.top-bar{
       <canvas id="globe-canvas"></canvas>
       <div class="globe-overlay-top">
         <span class="globe-title" id="globe-title">3D Globe · Live solar angle</span>
-        <div class="globe-controls">
-          <button type="button" class="globe-chip" id="daynight-btn" aria-pressed="true" title="Toggle live day/night terminator">
+        <div class="globe-controls layer-switch" role="group" aria-label="Globe options">
+          <button type="button" class="layer-btn" id="daynight-btn" aria-pressed="true" title="Toggle live day/night terminator">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity=".32"/></svg>
             Day/Night
           </button>
-          <button type="button" class="globe-chip" id="spin-btn" aria-pressed="true" title="Toggle auto rotation">
+          <button type="button" class="layer-btn" id="spin-btn" aria-pressed="true" title="Toggle auto rotation">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             Spin
           </button>
@@ -1666,10 +1730,51 @@ window.addEventListener('load', () => {
     el.classList.remove('is-clickable');
     el.onclick = null;
     el.innerHTML = `
-      <div class="icard-head">
+      <div class="icard-top">
         <div class="lbl" style="color:${color}">${ICONS.pin} ${label}</div>
       </div>
       <div class="loading-row"><span class="spinner"></span>Resolving place and timezone…</div>`;
+  }
+
+  function useFahrenheit(){
+    try { return localStorage.getItem('tempUnit') === 'F'; } catch (e) { return false; }
+  }
+  function fmtTemp(tempC){
+    if (tempC == null || Number.isNaN(tempC)) return '—';
+    return useFahrenheit() ? `${Math.round(tempC * 9 / 5 + 32)}°F` : `${Math.round(tempC)}°C`;
+  }
+  async function getWeather(lat, lng){
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=temperature_2m&timezone=auto`);
+      const d = await r.json();
+      return {
+        tempC: (d && d.current && typeof d.current.temperature_2m === 'number') ? d.current.temperature_2m : null,
+        elev: (d && typeof d.elevation === 'number' && !Number.isNaN(d.elevation)) ? d.elevation : null,
+        tz: (d && d.timezone) ? d.timezone : null
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+  function envHtml(lat, wx){
+    if (!wx) return '';
+    const tempTxt = fmtTemp(wx.tempC);
+    const h = wx.elev;
+    if (h == null){
+      return `<div class="env-mini"><span><strong>${tempTxt}</strong></span></div>`;
+    }
+    const o2 = Math.pow(1 - 2.25577e-5 * h, 5.25588) * 100;
+    const s1 = Math.sin(lat * DEG), s2 = Math.sin(2 * lat * DEG);
+    const g = 9.780327 * (1 + 0.0053024 * s1 * s1 - 0.0000058 * s2 * s2) - 3.086e-6 * h;
+    const pct = (g - 9.80) / 9.80 * 100;
+    const o2Cls = o2 >= 95 ? 'env-ok' : o2 >= 80 ? 'env-warn' : 'env-low';
+    const ab = Math.abs(pct).toFixed(2);
+    const gTxt = ab === '0.00' ? '0.00%' : (pct < 0 ? '-' + ab + '%' : '+' + ab + '%');
+    const gCls = ab === '0.00' ? '' : (pct < 0 ? 'env-low' : 'env-ok');
+    return `<div class="env-mini">
+      <span title="Current temperature and elevation above sea level"><strong>${tempTxt}</strong> · Alt ${Math.round(h).toLocaleString()} m</span>
+      <span title="Oxygen availability vs sea level · Gravity ${g.toFixed(4)} m/s² vs 9.80 baseline">O₂ <span class="${o2Cls}">${Math.round(o2)}%</span> · g <span class="${gCls}">${gTxt}</span></span>
+    </div>`;
   }
 
   function renderLocationCard(id, label, color, pin, meta){
@@ -1681,18 +1786,21 @@ window.addEventListener('load', () => {
     el.classList.add('is-clickable');
     el.title = 'Click to center map and globe on this pin';
     el.innerHTML = `
-      <div>
-        <div class="icard-head">
+      <div class="icard-top">
+        <div class="icard-main">
           <div class="lbl" style="color:${color}">${ICONS.pin} ${label}</div>
+          <div class="place" title="${escapeHtml(meta.name)}">${escapeHtml(meta.name)}</div>
+          <div class="coord-row">
+            <button type="button" class="copy-coord" data-copy="${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}" title="Copy coordinates">
+              <span>${coordStr}</span>${ICONS.copy}
+            </button>
+          </div>
+        </div>
+        <div class="icard-aside">
           <span class="solar-meta ${solar.isDay ? 'is-day' : 'is-night'}" id="${id}-solar">
             ${solar.isDay ? ICONS.sun : ICONS.moon} ${solar.label}
           </span>
-        </div>
-        <div class="place" title="${escapeHtml(meta.name)}">${escapeHtml(meta.name)}</div>
-        <div class="coord-row">
-          <button type="button" class="copy-coord" data-copy="${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}" title="Copy coordinates">
-            <span>${coordStr}</span>${ICONS.copy}
-          </button>
+          ${envHtml(pin.lat, meta.wx)}
         </div>
       </div>
       <div class="icard-foot">
@@ -1789,10 +1897,14 @@ window.addEventListener('load', () => {
     const label = isA ? 'Pin A' : (appMode === 'antipode' ? 'Antipode of A' : 'Pin B');
 
     renderLoadingCard(id, label, color);
-    const [info, tz] = await Promise.all([locInfo(pin.lat, pin.lng), getTZ(pin.lat, pin.lng)]);
+    const [info, tz, wx] = await Promise.all([
+      locInfo(pin.lat, pin.lng),
+      getTZ(pin.lat, pin.lng),
+      getWeather(pin.lat, pin.lng)
+    ]);
     if ((isA && seq !== reqSeqA) || (!isA && seq !== reqSeqB)) return;
 
-    const meta = { name: info.name, isOcean: info.isOcean, tz };
+    const meta = { name: info.name, isOcean: info.isOcean, tz: (wx && wx.tz) ? wx.tz : tz, wx };
     if (isA) metaA = meta; else metaB = meta;
     renderLocationCard(id, label, color, pin, meta);
     renderCenterCard();
