@@ -234,9 +234,11 @@
         .hour .h-temp { font-weight: 600; }
         .hour .h-rain { font-size: 0.75rem; opacity: .85; min-height: 1.1em; }
         .hour.now { background: rgba(255,255,255,.25); outline: 1px solid rgba(255,255,255,.6); }
+        @media (max-width: 759px) {
+            .calendar { grid-template-columns: repeat(2, 1fr); }
+        }
         @media (min-width: 760px) {
             .calendar { grid-template-columns: repeat(7, 1fr); }
-            .calendar .day-card:last-child { grid-column: span 2; }
         }
         .error { color: #FF2B2E; margin-top: 1rem; font-weight: bold; }
         .status { color: #666; margin: 0.5rem 0 0.75rem 0; }
@@ -2011,6 +2013,40 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
   background: color-mix(in srgb, currentColor 16%, transparent);
   color: inherit;
 }
+:is(.calendar, .past-grid) .day-card.summary-card {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: inherit;
+  font-size: inherit;
+  text-align: center;
+  cursor: pointer;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 1px solid color-mix(in srgb, var(--md-primary) 26%, transparent);
+}
+:is(.calendar, .past-grid) .day-card.summary-card:hover {
+  background: color-mix(in srgb, var(--md-primary-container) 86%, var(--md-primary));
+}
+:is(.calendar, .past-grid) .day-card.summary-card .icon {
+  color: var(--md-primary);
+  font-size: 1.45rem;
+}
+:is(.calendar, .past-grid) .day-card.summary-card .rain-pct {
+  background: color-mix(in srgb, var(--md-primary) 14%, transparent);
+  color: var(--md-primary);
+  font-family: var(--md-font-body);
+  font-weight: 700;
+  white-space: nowrap;
+}
+:is(.calendar, .past-grid) .day-card.summary-card .rain-pct i {
+  font-size: 0.72em;
+  margin-left: 0.15rem;
+}
 
 /* M3 Expressive Filter Chips (Map Layers & Historical Presets) */
 .chips { gap: 0.45rem; }
@@ -2481,8 +2517,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                                 <stop offset="100%" stop-color="#FFB300" />
                             </radialGradient>
                         </defs>
-                        <path class="arc-path" d="M 10 248 Q 500 20 990 248" fill="none" stroke="rgba(255,213,79,0.8)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
-                        <g id="sun" transform="translate(50, 248)" filter="url(#glow)" opacity="0">
+                        <path class="arc-path" d="M 10 240 Q 500 20 990 240" fill="none" stroke="rgba(255,213,79,0.8)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+                        <g id="sun" transform="translate(50, 240)" filter="url(#glow)" opacity="0">
                             <g fill="#FFB300">
                                 <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6"/>
                                 <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(45)"/>
@@ -2496,12 +2532,12 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                             <circle r="8.2" fill="url(#sunGrad)"/>
                         </g>
                         
-                        <circle id="dot-Fajr" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Fajr</title></circle>
-                        <circle id="dot-Sunrise" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Sunrise</title></circle>
+                        <circle id="dot-Fajr" cx="50" cy="240" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Fajr</title></circle>
+                        <circle id="dot-Sunrise" cx="50" cy="240" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Sunrise</title></circle>
                         <circle id="dot-Dhuhr" cx="500" cy="20" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Dhuhr</title></circle>
-                        <circle id="dot-Asr" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Asr</title></circle>
-                        <circle id="dot-Maghrib" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Maghrib</title></circle>
-                        <circle id="dot-Isha" cx="950" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Isha</title></circle>
+                        <circle id="dot-Asr" cx="50" cy="240" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Asr</title></circle>
+                        <circle id="dot-Maghrib" cx="50" cy="240" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Maghrib</title></circle>
+                        <circle id="dot-Isha" cx="950" cy="240" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Isha</title></circle>
 
                         <g id="skyLabels"></g>
                     </svg>
@@ -3555,6 +3591,37 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                 }
                 calendarDiv.appendChild(card);
             });
+            if (days.length > 1) {
+                const maxArr = (fc.daily.temperature_2m_max || []).filter(v => v != null && !isNaN(v));
+                const minArr = (fc.daily.temperature_2m_min || []).filter(v => v != null && !isNaN(v));
+                const rainArr = fc.daily.precipitation_probability_max || [];
+                const validRain = rainArr.filter(v => v != null && !isNaN(v));
+                const wetDays = validRain.filter(v => v >= 50).length;
+                const hiAll = maxArr.length ? Math.max(...maxArr) : null;
+                const loAll = minArr.length ? Math.min(...minArr) : null;
+                const rainSummary = validRain.length
+                    ? (wetDays > 0 ? `${wetDays} rainy day${wetDays === 1 ? '' : 's'}` : 'Mostly dry')
+                    : 'Forecast summary';
+                const sumCard = document.createElement('button');
+                sumCard.type = 'button';
+                sumCard.className = 'day-card summary-card';
+                sumCard.title = 'View historical weather data';
+                sumCard.setAttribute('aria-label', `${days.length}-day summary. Open Historical view`);
+                sumCard.innerHTML = `
+                    <div class="date">${days.length}-Day</div>
+                    <div class="icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                    <div class="temp">
+                        ${hiAll != null ? `<span class="t-hi"><span class="arr" aria-label="Peak high">▲</span>${tv(hiAll, true)}</span>` : ''}
+                        ${loAll != null ? `<span class="t-lo"><span class="arr" aria-label="Lowest low">▼</span>${tv(loAll, true)}</span>` : ''}
+                    </div>
+                    <div class="condition">${rainSummary}</div>
+                    <div class="rain-pct">Historical <i class="fas fa-arrow-right" aria-hidden="true"></i></div>`;
+                sumCard.addEventListener('click', () => {
+                    setView('hist');
+                    if (histView) histView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                calendarDiv.appendChild(sumCard);
+            }
             const nowBlock = calendarDiv.querySelector('.hour.now');
             const scroller = calendarDiv.querySelector('.hourly-scroll');
             if (nowBlock && scroller) scroller.scrollLeft = Math.max(0, nowBlock.offsetLeft - 16);
@@ -3855,7 +3922,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
     let sky = { w: 1000, h: 250 };
 
     function getPointOnCurve(t) {
-        const y0 = sky.h - 2, cy = 2 * 22 - y0;
+        const y0 = sky.h - 10, cy = 2 * 22 - y0;
         const P0 = { x: 10, y: y0 }, P1 = { x: sky.w / 2, y: cy }, P2 = { x: sky.w - 10, y: y0 };
         const x = (1-t)*(1-t)*P0.x + 2*(1-t)*t*P1.x + t*t*P2.x;
         const y = (1-t)*(1-t)*P0.y + 2*(1-t)*t*P1.y + t*t*P2.y;
@@ -3871,7 +3938,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         if (!w || !h) return;
         sky = { w, h };
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        const y0 = h - 2, cy = 2 * 22 - y0;
+        const y0 = h - 10, cy = 2 * 22 - y0;
         path.setAttribute('d', `M 10 ${y0} Q ${w / 2} ${cy} ${w - 10} ${y0}`);
         updateSkyArc(lastFc);
     }
@@ -3907,7 +3974,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             if (sky.w !== wrap.clientWidth || sky.h !== wrap.clientHeight) {
                 sky = { w: wrap.clientWidth, h: wrap.clientHeight };
                 svg.setAttribute('viewBox', `0 0 ${sky.w} ${sky.h}`);
-                const y0 = sky.h - 2, cy = 2 * 22 - y0;
+                const y0 = sky.h - 10, cy = 2 * 22 - y0;
                 path.setAttribute('d', `M 10 ${y0} Q ${sky.w / 2} ${cy} ${sky.w - 10} ${y0}`);
             }
         }
