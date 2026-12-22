@@ -2280,8 +2280,12 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 }
 @media (min-width: 1100px) {
   .color-legend {
+    grid-column: 2;
+    min-width: 0;
+    margin-top: 0.95rem;
+  }
+  body:has(#titleRow.empty) .color-legend {
     grid-column: 1 / -1;
-    margin-top: 1.35rem;
   }
 }
 .cl-title {
