@@ -1573,8 +1573,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 .rc-area { fill: var(--md-rain-bar); animation: m3AreaReveal 620ms var(--md-ease-emphasized) both; }
 .rc-line { stroke: var(--md-primary); stroke-width: 2.5; }
 .rc-guide { stroke: var(--md-outline-variant); }
-.rc-now { border-left-color: var(--md-tertiary); }
-.rc-dot { background: var(--md-tertiary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-tertiary) 24%, transparent); }
+.rc-now { border-left-color: var(--md-primary); }
+.rc-dot { background: var(--md-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-primary) 24%, transparent); }
 .rc-t, .rc-hours span { font-family: var(--md-font-mono); color: var(--md-on-surface-variant); }
 
 /* UV + AQI Expressive Capsules (accessible in light & dark) */
@@ -2731,7 +2731,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                     fixStyle.textContent = [
                         '.hero.exporting::before, .hero.exporting::after { display: none !important; content: none !important; }',
                         '.hero.exporting, .hero.exporting * { animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }',
-                        '.hero.exporting .rc-dot { box-shadow: 0 0 0 4px ' + (isDark ? 'rgba(255, 184, 112, 0.28)' : 'rgba(156, 83, 0, 0.24)') + ' !important; }'
+                        '.hero.exporting .rc-dot { box-shadow: 0 0 0 4px ' + (isDark ? 'rgba(166, 200, 255, 0.28)' : 'rgba(27, 94, 189, 0.24)') + ' !important; }'
                     ].join('\n');
                     (clonedDoc.head || clonedDoc.documentElement).appendChild(fixStyle);
 
@@ -3308,9 +3308,9 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 
         const n = v.length;
         const X = i => i / (n - 1) * 100;
-        const Y = p => 100 - p * 0.8;
+        const Y = p => 94 - p * 0.76;
         const line = 'M' + v.map((p, i) => X(i).toFixed(2) + ',' + Y(p).toFixed(2)).join(' L');
-        const area = line + ' L100,100 L0,100 Z';
+        const area = line + ' L100,' + Y(0) + ' L0,' + Y(0) + ' Z';
 
         const nowH = Math.min(n - 1, new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000).getUTCHours());
         const nx = X(nowH), ny = Y(v[nowH]);
@@ -4599,7 +4599,7 @@ if ("serviceWorker" in navigator) {
     root.querySelectorAll('.day-card').forEach(function (card, idx) {
       card.style.setProperty('--i', String(Math.min(idx, 14)));
     });
-    root.querySelectorAll('.ch-hi, .ch-lo, .rc-line').forEach(function (path) {
+    root.querySelectorAll('.ch-hi, .ch-lo').forEach(function (path) {
       if (path.dataset.m3Drawn) return;
       path.dataset.m3Drawn = '1';
       try {
@@ -4612,7 +4612,7 @@ if ("serviceWorker" in navigator) {
     });
   }
 
-  ['calendar', 'pastView', 'histOut', 'rainChart'].forEach(function (id) {
+  ['calendar', 'pastView', 'histOut'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
     enhanceSubtree(el);
