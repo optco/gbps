@@ -1530,7 +1530,11 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 #sun {
   pointer-events: none;
 }
-.arc-path { stroke: var(--md-tertiary); stroke-opacity: 0.55; }
+.arc-path { stroke: #FFB300; stroke-opacity: 0.78; }
+:root[data-theme="dark"] .arc-path { stroke: #FFD54F; stroke-opacity: 0.8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .arc-path { stroke: #FFD54F; stroke-opacity: 0.8; }
+}
 .sky-lbl { font-family: var(--md-font-mono); fill: var(--md-on-surface-variant); }
 .sky-lbl.active { fill: var(--md-primary); font-weight: 700; }
 
@@ -1576,6 +1580,43 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 .rc-now { border-left-color: var(--md-primary); }
 .rc-dot { background: var(--md-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-primary) 24%, transparent); }
 .rc-t, .rc-hours span { font-family: var(--md-font-mono); color: var(--md-on-surface-variant); }
+
+/* Weather Font Awesome icons (adaptive subtle tints on light, dark & slate cards) */
+.wx-fa { display: inline-block; vertical-align: -0.04em; line-height: 1; }
+.wx-drop { font-size: 0.82em; margin-right: 0.16em; opacity: 0.86; vertical-align: 0.02em; }
+.wx-fa.wx-sun    { color: #d97706; }
+.wx-fa.wx-partly { color: #b45309; }
+.wx-fa.wx-cloud  { color: currentColor; opacity: 0.82; }
+.wx-fa.wx-fog    { color: currentColor; opacity: 0.7; }
+.wx-fa.wx-rain   { color: #1d4ed8; }
+.wx-fa.wx-snow   { color: #0284c7; }
+.wx-fa.wx-storm  { color: #6d28d9; }
+.wx-fa.wx-moon   { color: #4338ca; }
+.wx-fa.wx-muted  { color: currentColor; opacity: 0.55; }
+.rain-4 .wx-fa.wx-sun,    .rain-5 .wx-fa.wx-sun    { color: #fcd34d; }
+.rain-4 .wx-fa.wx-partly, .rain-5 .wx-fa.wx-partly { color: #fde68a; }
+.rain-4 .wx-fa.wx-rain,   .rain-5 .wx-fa.wx-rain   { color: #93c5fd; }
+.rain-4 .wx-fa.wx-snow,   .rain-5 .wx-fa.wx-snow   { color: #bae6fd; }
+.rain-4 .wx-fa.wx-storm,  .rain-5 .wx-fa.wx-storm  { color: #ddd6fe; }
+.rain-4 .wx-fa.wx-moon,   .rain-5 .wx-fa.wx-moon   { color: #c7d2fe; }
+:root[data-theme="dark"] .wx-fa.wx-sun    { color: #fbbf24; }
+:root[data-theme="dark"] .wx-fa.wx-partly { color: #fcd34d; }
+:root[data-theme="dark"] .wx-fa.wx-rain   { color: #93c5fd; }
+:root[data-theme="dark"] .wx-fa.wx-snow   { color: #bae6fd; }
+:root[data-theme="dark"] .wx-fa.wx-storm  { color: #c4b5fd; }
+:root[data-theme="dark"] .wx-fa.wx-moon   { color: #c7d2fe; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wx-fa.wx-sun    { color: #fbbf24; }
+  :root:not([data-theme="light"]) .wx-fa.wx-partly { color: #fcd34d; }
+  :root:not([data-theme="light"]) .wx-fa.wx-rain   { color: #93c5fd; }
+  :root:not([data-theme="light"]) .wx-fa.wx-snow   { color: #bae6fd; }
+  :root:not([data-theme="light"]) .wx-fa.wx-storm  { color: #c4b5fd; }
+  :root:not([data-theme="light"]) .wx-fa.wx-moon   { color: #c7d2fe; }
+}
+.head-icon .wx-fa { font-size: 0.78em; vertical-align: 0.02em; }
+.today-icon .wx-fa { font-size: 0.88em; }
+.hour .h-icon .wx-fa { font-size: 0.96em; }
+.hist-table td .wx-fa { font-size: 0.95em; }
 
 /* UV + AQI Expressive Capsules (accessible in light & dark) */
 .today-uv-row { gap: 4px; margin-top: 0.5rem; }
@@ -2441,7 +2482,19 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                             </radialGradient>
                         </defs>
                         <path class="arc-path" d="M 10 248 Q 500 20 990 248" fill="none" stroke="rgba(255,213,79,0.8)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
-                        <circle id="sun" cx="50" cy="248" r="16" fill="url(#sunGrad)" filter="url(#glow)" opacity="0"/>
+                        <g id="sun" transform="translate(50, 248)" filter="url(#glow)" opacity="0">
+                            <g fill="#FFB300">
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(45)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(90)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(135)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(180)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(225)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(270)"/>
+                                <rect x="-1.6" y="-15.2" width="3.2" height="5" rx="1.6" transform="rotate(315)"/>
+                            </g>
+                            <circle r="8.2" fill="url(#sunGrad)"/>
+                        </g>
                         
                         <circle id="dot-Fajr" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Fajr</title></circle>
                         <circle id="dot-Sunrise" cx="50" cy="248" r="4.5" fill="#9aa5b1" stroke="#fff" stroke-width="1.5"><title>Sunrise</title></circle>
@@ -2527,17 +2580,38 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script>
+    const wxIco = (cls, tone) => '<i class="fas ' + cls + ' wx-fa' + (tone ? ' wx-' + tone : '') + '" aria-hidden="true"></i>';
+    const WX_UNKNOWN = wxIco('fa-circle-question', 'muted');
+    const WX_DROP = '<i class="fas fa-droplet wx-drop" aria-hidden="true"></i>';
     const WMO = {
-        0:['Clear sky','☀️'], 1:['Mainly clear','🌤️'], 2:['Partly cloudy','⛅'], 3:['Overcast','☁️'],
-        45:['Fog','🌫️'], 48:['Rime fog','🌫️'],
-        51:['Light drizzle','🌦️'], 53:['Drizzle','🌦️'], 55:['Heavy drizzle','🌧️'],
-        56:['Freezing drizzle','🌧️'], 57:['Heavy freezing drizzle','🌧️'],
-        61:['Light rain','🌦️'], 63:['Rain','🌧️'], 65:['Heavy rain','🌧️'],
-        66:['Freezing rain','🌧️'], 67:['Heavy freezing rain','🌧️'],
-        71:['Light snow','🌨️'], 73:['Snow','🌨️'], 75:['Heavy snow','❄️'], 77:['Snow grains','❄️'],
-        80:['Light showers','🌦️'], 81:['Showers','🌧️'], 82:['Heavy showers','⛈️'],
-        85:['Snow showers','🌨️'], 86:['Heavy snow showers','❄️'],
-        95:['Thunderstorm','⛈️'], 96:['Storm with hail','⛈️'], 99:['Heavy storm with hail','⛈️']
+        0:['Clear sky', wxIco('fa-sun', 'sun')],
+        1:['Mainly clear', wxIco('fa-sun', 'sun')],
+        2:['Partly cloudy', wxIco('fa-cloud-sun', 'partly')],
+        3:['Overcast', wxIco('fa-cloud', 'cloud')],
+        45:['Fog', wxIco('fa-smog', 'fog')],
+        48:['Rime fog', wxIco('fa-smog', 'fog')],
+        51:['Light drizzle', wxIco('fa-cloud-rain', 'rain')],
+        53:['Drizzle', wxIco('fa-cloud-rain', 'rain')],
+        55:['Heavy drizzle', wxIco('fa-cloud-showers-heavy', 'rain')],
+        56:['Freezing drizzle', wxIco('fa-cloud-meatball', 'snow')],
+        57:['Heavy freezing drizzle', wxIco('fa-cloud-meatball', 'snow')],
+        61:['Light rain', wxIco('fa-cloud-rain', 'rain')],
+        63:['Rain', wxIco('fa-cloud-showers-heavy', 'rain')],
+        65:['Heavy rain', wxIco('fa-cloud-showers-heavy', 'rain')],
+        66:['Freezing rain', wxIco('fa-cloud-meatball', 'snow')],
+        67:['Heavy freezing rain', wxIco('fa-cloud-meatball', 'snow')],
+        71:['Light snow', wxIco('fa-snowflake', 'snow')],
+        73:['Snow', wxIco('fa-snowflake', 'snow')],
+        75:['Heavy snow', wxIco('fa-snowflake', 'snow')],
+        77:['Snow grains', wxIco('fa-snowflake', 'snow')],
+        80:['Light showers', wxIco('fa-cloud-sun-rain', 'rain')],
+        81:['Showers', wxIco('fa-cloud-showers-heavy', 'rain')],
+        82:['Heavy showers', wxIco('fa-cloud-bolt', 'storm')],
+        85:['Snow showers', wxIco('fa-snowflake', 'snow')],
+        86:['Heavy snow showers', wxIco('fa-snowflake', 'snow')],
+        95:['Thunderstorm', wxIco('fa-cloud-bolt', 'storm')],
+        96:['Storm with hail', wxIco('fa-cloud-bolt', 'storm')],
+        99:['Heavy storm with hail', wxIco('fa-cloud-bolt', 'storm')]
     };
 
     // ========== TEMPERATURE UNIT (C / F) ==========
@@ -3021,10 +3095,10 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 
         const blocks = idx.map(i => {
             const code = h.weather_code[i];
-            let icon = (WMO[code] || ['', '❔'])[1];
+            let icon = (WMO[code] || ['', WX_UNKNOWN])[1];
             if (h.is_day && h.is_day[i] === 0) {
-                if (code === 0 || code === 1) icon = '🌙';
-                else if (code === 2) icon = '☁️';
+                if (code === 0 || code === 1) icon = wxIco('fa-moon', 'moon');
+                else if (code === 2) icon = wxIco('fa-cloud-moon', 'moon');
             }
             const rain = h.precipitation_probability && h.precipitation_probability[i] != null ? h.precipitation_probability[i] : 0;
             const isNow = h.time[i].slice(0, 13) === nowKey;
@@ -3032,7 +3106,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                         <div class="h-time">${h.time[i].slice(11, 16)}</div>
                         <div class="h-icon">${icon}</div>
                         <div class="h-temp">${tv(h.temperature_2m[i])}</div>
-                        <div class="h-rain${rain === 0 ? ' is-dry' : ''}">💧${rain}%</div>
+                        <div class="h-rain${rain === 0 ? ' is-dry' : ''}">${WX_DROP}${rain}%</div>
                     </div>`;
         }).join('');
 
@@ -3181,8 +3255,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
     let pickToken = 0;
 
     const iconFor = (code, isDay) => {
-        let icon = (WMO[code] || ['', '❔'])[1];
-        if (isDay === 0) { if (code === 0 || code === 1) icon = '🌙'; else if (code === 2) icon = '☁️'; }
+        let icon = (WMO[code] || ['', WX_UNKNOWN])[1];
+        if (isDay === 0) { if (code === 0 || code === 1) icon = wxIco('fa-moon', 'moon'); else if (code === 2) icon = wxIco('fa-cloud-moon', 'moon'); }
         return icon;
     };
 
@@ -3408,7 +3482,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                 const d = new Date(dateStr + 'T12:00:00');
                 const min = fc.daily.temperature_2m_min[i];
                 const max = fc.daily.temperature_2m_max[i];
-                const [phrase, icon] = WMO[fc.daily.weather_code[i]] || ['No data', '❔'];
+                const [phrase, icon] = WMO[fc.daily.weather_code[i]] || ['No data', WX_UNKNOWN];
                 const card = document.createElement('div');
 
                 if (i === 0) {
@@ -3420,7 +3494,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                     const cur = fc.current || {};
                     const curTemp = cur.temperature_2m != null ? cur.temperature_2m : max;
                     const curCode = cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[i];
-                    const [curPhrase, curIcon] = WMO[curCode] || ['No data', '❔'];
+                    const curPhrase = (WMO[curCode] || ['No data', WX_UNKNOWN])[0];
+                    const curIcon = iconFor(curCode, cur.is_day);
                     const curUv = cur.uv_index != null ? cur.uv_index : (fc.daily.uv_index_max ? fc.daily.uv_index_max[0] : null);
                     const uvVal = curUv != null ? Math.round(curUv) : null;
                     let uvClass = '', uvName = '';
@@ -3476,7 +3551,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                             <span class="t-lo"><span class="arr" aria-label="Low">▼</span>${tv(min, true)}</span>
                         </div>
                         <div class="condition">${phrase}</div>
-                        <div class="rain-pct">💧 ${rainP != null ? rainP + '%' : '–'}</div>`;
+                        <div class="rain-pct">${WX_DROP}${rainP != null ? rainP + '%' : '–'}</div>`;
                 }
                 calendarDiv.appendChild(card);
             });
@@ -3497,7 +3572,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             headTemp.dataset.u = '1';
             headTemp.textContent = tvText(headC);
             setWeatherBg(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
-            document.getElementById('headIcon').textContent = iconFor(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
+            document.getElementById('headIcon').innerHTML = iconFor(cur.weather_code != null ? cur.weather_code : fc.daily.weather_code[0], cur.is_day);
             renderEnv(fc, loc);
             renderWind(fc);
             renderStats(fc, loc);
@@ -3695,10 +3770,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         const age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
         const idx = Math.floor(age / SYN * 8 + 0.5) % 8;
         const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-        const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
         const illum = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
-        const lat = fc.latitude != null ? fc.latitude : loc.latitude;
-        add(emo(icons[idx], lat < 0), 'Moon', illum + '%', names[idx] + ', ' + illum + '% lit');
+        add(fa('fa-moon'), 'Moon', illum + '%', names[idx] + ', ' + illum + '% lit');
 
         // Next Islamic holiday
         let f;
@@ -3869,8 +3942,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                 t = Math.max(0, Math.min(1, t));
 
                 const pt = getPointOnCurve(t);
-                sun.setAttribute('cx', pt.x);
-                sun.setAttribute('cy', pt.y);
+                sun.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
                 sun.style.display = '';
                 sun.setAttribute('opacity', '1');
             } else {
@@ -3878,8 +3950,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                 t = Math.max(0, Math.min(1, t));
                 let arcT = 0.2 + t * 0.6;
                 const pt = getPointOnCurve(arcT);
-                sun.setAttribute('cx', pt.x);
-                sun.setAttribute('cy', pt.y);
+                sun.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
                 sun.style.display = '';
                 sun.setAttribute('opacity', '1');
             }
@@ -4041,7 +4112,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         const grid = document.createElement('div');
         grid.className = 'past-grid';
         rows.slice().reverse().forEach(r => {
-            const [phrase, icon] = WMO[r.code] || ['No data', '❔'];
+            const [phrase, icon] = WMO[r.code] || ['No data', WX_UNKNOWN];
             const card = document.createElement('div');
             card.className = 'day-card rain-' + rainLevelMm(r.rain);
             card.innerHTML = `
@@ -4052,7 +4123,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
                     <span class="t-lo"><span class="arr" aria-label="Low">▼</span>${tvOr(r.min, true)}</span>
                 </div>
                 <div class="condition">${phrase}</div>
-                <div class="rain-pct">💧 ${mmFmt(r.rain)}</div>`;
+                <div class="rain-pct">${WX_DROP}${mmFmt(r.rain)}</div>`;
             grid.appendChild(card);
         });
         pastView.appendChild(grid);
@@ -4118,7 +4189,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             <th>${mode === 'day' ? '' : 'Avg '}Low</th><th>${mode === 'day' ? '' : 'Avg '}High</th><th>Rain</th>
             </tr></thead><tbody>` +
             data.slice().reverse().map(r =>
-                `<tr><td>${rowLab(r)}</td>${showCond ? `<td>${(WMO[r.code] || ['', '❔'])[1]}</td>` : ''}
+                `<tr><td>${rowLab(r)}</td>${showCond ? `<td>${(WMO[r.code] || ['', WX_UNKNOWN])[1]}</td>` : ''}
                  <td>${tvOr(r.min)}</td><td>${tvOr(r.max)}</td><td>${mmFmt(r.rain)}</td></tr>`).join('') +
             '</tbody></table>';
         histOut.appendChild(wrap);
