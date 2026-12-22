@@ -1058,56 +1058,49 @@
   --pl-tint-strong: color-mix(in srgb, var(--md-primary) 20%, transparent);
 }
 
-/* Weather-seeded Dynamic Palettes (Light) */
-:root[data-weather="sunny"] {
+/* Weather-seeded Dynamic Palettes (Light) — scoped to Today card & Hero glow; UI buttons stay blue */
+:root[data-weather="sunny"] .today-card {
   --md-primary: #0F62B5; --md-primary-vibrant: #2D82DB; --md-primary-container: #D3E7FF; --md-on-primary-container: #001D3D;
   --md-tertiary: #A65200; --md-tertiary-container: #FFDFB5; --md-on-tertiary-container: #361700;
-  --md-surface: #F7FAFF; --md-surface-container-low: #EFF5FD; --md-surface-container: #E7F0FB; --md-surface-container-high: #DFEAFA; --md-surface-container-highest: #D5E3F6;
-  --md-hero-tint-1: #BFE3FF; --md-hero-tint-2: #FFE5B2;
 }
-:root[data-weather="partly"] {
+:root[data-weather="sunny"] .hero { --md-hero-tint-1: #BFE3FF; --md-hero-tint-2: #FFE5B2; }
+:root[data-weather="partly"] .today-card {
   --md-primary: #2D5BB8; --md-primary-vibrant: #4778DA; --md-primary-container: #DAE4FF; --md-on-primary-container: #071A49;
   --md-tertiary: #8A5B00; --md-tertiary-container: #FCE2AC; --md-on-tertiary-container: #2D1B00;
-  --md-surface: #F6F8FF; --md-surface-container-low: #EEF2FB; --md-surface-container: #E6ECF7; --md-surface-container-high: #DDE5F3; --md-surface-container-highest: #D4DEEE;
-  --md-hero-tint-1: #C8DEFF; --md-hero-tint-2: #E8E3F7;
 }
-:root[data-weather="cloudy"] {
+:root[data-weather="partly"] .hero { --md-hero-tint-1: #C8DEFF; --md-hero-tint-2: #E8E3F7; }
+:root[data-weather="cloudy"] .today-card {
   --md-primary: #3F5E78; --md-primary-vibrant: #557A98; --md-primary-container: #D2E4F5; --md-on-primary-container: #091E30;
   --md-tertiary: #4E6758; --md-tertiary-container: #D0EAD9; --md-on-tertiary-container: #0C2317;
-  --md-surface: #F6F8FA; --md-surface-container-low: #EEF1F5; --md-surface-container: #E6EBF0; --md-surface-container-high: #DEE4EA; --md-surface-container-highest: #D5DCE4;
-  --md-hero-tint-1: #D4DEE9; --md-hero-tint-2: #DDE6E3;
 }
-:root[data-weather="fog"] {
+:root[data-weather="cloudy"] .hero { --md-hero-tint-1: #D4DEE9; --md-hero-tint-2: #DDE6E3; }
+:root[data-weather="fog"] .today-card {
   --md-primary: #406266; --md-primary-vibrant: #557E83; --md-primary-container: #CEE8EC; --md-on-primary-container: #041F23;
   --md-tertiary: #65557A; --md-tertiary-container: #EBDDFD; --md-on-tertiary-container: #221434;
-  --md-surface: #F5F8F9; --md-surface-container-low: #ECF1F2; --md-surface-container: #E4EBEB; --md-surface-container-high: #DCE4E5; --md-surface-container-highest: #D3DCDE;
-  --md-hero-tint-1: #D4E4E6; --md-hero-tint-2: #E6E1EE;
 }
-:root[data-weather="rain"],
-:root[data-weather="rain-dark"] {
+:root[data-weather="fog"] .hero { --md-hero-tint-1: #D4E4E6; --md-hero-tint-2: #E6E1EE; }
+:root[data-weather="rain"] .today-card,
+:root[data-weather="rain-dark"] .today-card {
   --md-primary: #00657D; --md-primary-vibrant: #14839E; --md-primary-container: #C4ECFA; --md-on-primary-container: #001F29;
   --md-tertiary: #4C5B92; --md-tertiary-container: #DCE2FF; --md-on-tertiary-container: #111D4C;
-  --md-surface: #F3F8FA; --md-surface-container-low: #EAF2F5; --md-surface-container: #E1ECF0; --md-surface-container-high: #D8E5EA; --md-surface-container-highest: #CFDEE4;
-  --md-hero-tint-1: #BBE2EE; --md-hero-tint-2: #CFD9F5;
 }
-:root[data-weather="storm"] {
+:root[data-weather="rain"] .hero,
+:root[data-weather="rain-dark"] .hero { --md-hero-tint-1: #BBE2EE; --md-hero-tint-2: #CFD9F5; }
+:root[data-weather="storm"] .today-card {
   --md-primary: #5246B2; --md-primary-vibrant: #6B5EE0; --md-primary-container: #E2DEFF; --md-on-primary-container: #160A54;
   --md-tertiary: #9E4226; --md-tertiary-container: #FFDBD0; --md-on-tertiary-container: #390D02;
-  --md-surface: #F6F5FC; --md-surface-container-low: #EEECF8; --md-surface-container: #E6E3F3; --md-surface-container-high: #DDDAEE; --md-surface-container-highest: #D4D0E8;
-  --md-hero-tint-1: #D2CEF7; --md-hero-tint-2: #F4D4CB;
 }
-:root[data-weather="snow"] {
+:root[data-weather="storm"] .hero { --md-hero-tint-1: #D2CEF7; --md-hero-tint-2: #F4D4CB; }
+:root[data-weather="snow"] .today-card {
   --md-primary: #1F5FAD; --md-primary-vibrant: #3D80D2; --md-primary-container: #D7E7FF; --md-on-primary-container: #001B3F;
   --md-tertiary: #006A78; --md-tertiary-container: #C4F0F7; --md-on-tertiary-container: #002026;
-  --md-surface: #F5F9FF; --md-surface-container-low: #EDF4FC; --md-surface-container: #E4EEF9; --md-surface-container-high: #DCE8F5; --md-surface-container-highest: #D2E1F1;
-  --md-hero-tint-1: #CCE6FF; --md-hero-tint-2: #C9F0F6;
 }
-:root[data-weather="night"] {
+:root[data-weather="snow"] .hero { --md-hero-tint-1: #CCE6FF; --md-hero-tint-2: #C9F0F6; }
+:root[data-weather="night"] .today-card {
   --md-primary: #4A44B8; --md-primary-vibrant: #645ED6; --md-primary-container: #E1DFFF; --md-on-primary-container: #12085B;
   --md-tertiary: #7D5280; --md-tertiary-container: #F7D8F9; --md-on-tertiary-container: #310E36;
-  --md-surface: #F5F4FC; --md-surface-container-low: #ECEBF8; --md-surface-container: #E4E2F3; --md-surface-container-high: #DBD9EE; --md-surface-container-highest: #D2CFE8;
-  --md-hero-tint-1: #D4D1FA; --md-hero-tint-2: #F0D9F3;
 }
+:root[data-weather="night"] .hero { --md-hero-tint-1: #D4D1FA; --md-hero-tint-2: #F0D9F3; }
 
 /* Dark Mode Tonal Hierarchy (Auto + Manual) */
 @media (prefers-color-scheme: dark) {
@@ -1153,13 +1146,20 @@
 
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.26), 0 14px 32px -16px rgba(0, 0, 0, 0.52);
   }
-  :root:not([data-theme="light"])[data-weather="sunny"]     { --md-primary: #9CCAFF; --md-primary-container: #15457A; --md-tertiary: #FFCA7A; --md-tertiary-container: #5F3C00; --md-hero-tint-1: rgba(98, 175, 255, 0.24); --md-hero-tint-2: rgba(255, 202, 122, 0.16); }
-  :root:not([data-theme="light"])[data-weather="rain"],
-  :root:not([data-theme="light"])[data-weather="rain-dark"] { --md-primary: #7CD6EC; --md-primary-container: #004E61; --md-tertiary: #B6C4FF; --md-tertiary-container: #313F70; --md-hero-tint-1: rgba(70, 195, 224, 0.22); --md-hero-tint-2: rgba(130, 152, 235, 0.16); }
-  :root:not([data-theme="light"])[data-weather="storm"]     { --md-primary: #C4BEFF; --md-primary-container: #3C3194; --md-tertiary: #FFB59E; --md-tertiary-container: #6E2914; --md-hero-tint-1: rgba(145, 132, 255, 0.24); --md-hero-tint-2: rgba(255, 138, 102, 0.15); }
-  :root:not([data-theme="light"])[data-weather="fog"]       { --md-primary: #9AD2D8; --md-primary-container: #224D52; --md-tertiary: #D6BFFA; --md-tertiary-container: #493961; --md-hero-tint-1: rgba(120, 192, 198, 0.20); --md-hero-tint-2: rgba(190, 162, 235, 0.14); }
-  :root:not([data-theme="light"])[data-weather="night"]     { --md-primary: #C2BFFF; --md-primary-container: #342E94; --md-tertiary: #EDB8F2; --md-tertiary-container: #5A355E; --md-hero-tint-1: rgba(148, 140, 255, 0.22); --md-hero-tint-2: rgba(220, 150, 232, 0.14); }
-  :root:not([data-theme="light"])[data-weather="snow"]      { --md-primary: #A6CCFF; --md-primary-container: #154580; --md-tertiary: #84DCE8; --md-tertiary-container: #004E5A; --md-hero-tint-1: rgba(130, 195, 255, 0.24); --md-hero-tint-2: rgba(132, 220, 232, 0.15); }
+  :root:not([data-theme="light"])[data-weather="sunny"] .today-card     { --md-primary: #9CCAFF; --md-primary-container: #15457A; --md-tertiary: #FFCA7A; --md-tertiary-container: #5F3C00; }
+  :root:not([data-theme="light"])[data-weather="sunny"] .hero           { --md-hero-tint-1: rgba(98, 175, 255, 0.24); --md-hero-tint-2: rgba(255, 202, 122, 0.16); }
+  :root:not([data-theme="light"])[data-weather="rain"] .today-card,
+  :root:not([data-theme="light"])[data-weather="rain-dark"] .today-card { --md-primary: #7CD6EC; --md-primary-container: #004E61; --md-tertiary: #B6C4FF; --md-tertiary-container: #313F70; }
+  :root:not([data-theme="light"])[data-weather="rain"] .hero,
+  :root:not([data-theme="light"])[data-weather="rain-dark"] .hero       { --md-hero-tint-1: rgba(70, 195, 224, 0.22); --md-hero-tint-2: rgba(130, 152, 235, 0.16); }
+  :root:not([data-theme="light"])[data-weather="storm"] .today-card     { --md-primary: #C4BEFF; --md-primary-container: #3C3194; --md-tertiary: #FFB59E; --md-tertiary-container: #6E2914; }
+  :root:not([data-theme="light"])[data-weather="storm"] .hero           { --md-hero-tint-1: rgba(145, 132, 255, 0.24); --md-hero-tint-2: rgba(255, 138, 102, 0.15); }
+  :root:not([data-theme="light"])[data-weather="fog"] .today-card       { --md-primary: #9AD2D8; --md-primary-container: #224D52; --md-tertiary: #D6BFFA; --md-tertiary-container: #493961; }
+  :root:not([data-theme="light"])[data-weather="fog"] .hero             { --md-hero-tint-1: rgba(120, 192, 198, 0.20); --md-hero-tint-2: rgba(190, 162, 235, 0.14); }
+  :root:not([data-theme="light"])[data-weather="night"] .today-card     { --md-primary: #C2BFFF; --md-primary-container: #342E94; --md-tertiary: #EDB8F2; --md-tertiary-container: #5A355E; }
+  :root:not([data-theme="light"])[data-weather="night"] .hero           { --md-hero-tint-1: rgba(148, 140, 255, 0.22); --md-hero-tint-2: rgba(220, 150, 232, 0.14); }
+  :root:not([data-theme="light"])[data-weather="snow"] .today-card      { --md-primary: #A6CCFF; --md-primary-container: #154580; --md-tertiary: #84DCE8; --md-tertiary-container: #004E5A; }
+  :root:not([data-theme="light"])[data-weather="snow"] .hero            { --md-hero-tint-1: rgba(130, 195, 255, 0.24); --md-hero-tint-2: rgba(132, 220, 232, 0.15); }
 }
 
 :root[data-theme="dark"] {
@@ -1204,13 +1204,20 @@
 
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.26), 0 14px 32px -16px rgba(0, 0, 0, 0.52);
 }
-:root[data-theme="dark"][data-weather="sunny"]     { --md-primary: #9CCAFF; --md-primary-container: #15457A; --md-tertiary: #FFCA7A; --md-tertiary-container: #5F3C00; --md-hero-tint-1: rgba(98, 175, 255, 0.24); --md-hero-tint-2: rgba(255, 202, 122, 0.16); }
-:root[data-theme="dark"][data-weather="rain"],
-:root[data-theme="dark"][data-weather="rain-dark"] { --md-primary: #7CD6EC; --md-primary-container: #004E61; --md-tertiary: #B6C4FF; --md-tertiary-container: #313F70; --md-hero-tint-1: rgba(70, 195, 224, 0.22); --md-hero-tint-2: rgba(130, 152, 235, 0.16); }
-:root[data-theme="dark"][data-weather="storm"]     { --md-primary: #C4BEFF; --md-primary-container: #3C3194; --md-tertiary: #FFB59E; --md-tertiary-container: #6E2914; --md-hero-tint-1: rgba(145, 132, 255, 0.24); --md-hero-tint-2: rgba(255, 138, 102, 0.15); }
-:root[data-theme="dark"][data-weather="fog"]       { --md-primary: #9AD2D8; --md-primary-container: #224D52; --md-tertiary: #D6BFFA; --md-tertiary-container: #493961; --md-hero-tint-1: rgba(120, 192, 198, 0.20); --md-hero-tint-2: rgba(190, 162, 235, 0.14); }
-:root[data-theme="dark"][data-weather="night"]     { --md-primary: #C2BFFF; --md-primary-container: #342E94; --md-tertiary: #EDB8F2; --md-tertiary-container: #5A355E; --md-hero-tint-1: rgba(148, 140, 255, 0.22); --md-hero-tint-2: rgba(220, 150, 232, 0.14); }
-:root[data-theme="dark"][data-weather="snow"]      { --md-primary: #A6CCFF; --md-primary-container: #154580; --md-tertiary: #84DCE8; --md-tertiary-container: #004E5A; --md-hero-tint-1: rgba(130, 195, 255, 0.24); --md-hero-tint-2: rgba(132, 220, 232, 0.15); }
+:root[data-theme="dark"][data-weather="sunny"] .today-card     { --md-primary: #9CCAFF; --md-primary-container: #15457A; --md-tertiary: #FFCA7A; --md-tertiary-container: #5F3C00; }
+:root[data-theme="dark"][data-weather="sunny"] .hero           { --md-hero-tint-1: rgba(98, 175, 255, 0.24); --md-hero-tint-2: rgba(255, 202, 122, 0.16); }
+:root[data-theme="dark"][data-weather="rain"] .today-card,
+:root[data-theme="dark"][data-weather="rain-dark"] .today-card { --md-primary: #7CD6EC; --md-primary-container: #004E61; --md-tertiary: #B6C4FF; --md-tertiary-container: #313F70; }
+:root[data-theme="dark"][data-weather="rain"] .hero,
+:root[data-theme="dark"][data-weather="rain-dark"] .hero       { --md-hero-tint-1: rgba(70, 195, 224, 0.22); --md-hero-tint-2: rgba(130, 152, 235, 0.16); }
+:root[data-theme="dark"][data-weather="storm"] .today-card     { --md-primary: #C4BEFF; --md-primary-container: #3C3194; --md-tertiary: #FFB59E; --md-tertiary-container: #6E2914; }
+:root[data-theme="dark"][data-weather="storm"] .hero           { --md-hero-tint-1: rgba(145, 132, 255, 0.24); --md-hero-tint-2: rgba(255, 138, 102, 0.15); }
+:root[data-theme="dark"][data-weather="fog"] .today-card       { --md-primary: #9AD2D8; --md-primary-container: #224D52; --md-tertiary: #D6BFFA; --md-tertiary-container: #493961; }
+:root[data-theme="dark"][data-weather="fog"] .hero             { --md-hero-tint-1: rgba(120, 192, 198, 0.20); --md-hero-tint-2: rgba(190, 162, 235, 0.14); }
+:root[data-theme="dark"][data-weather="night"] .today-card     { --md-primary: #C2BFFF; --md-primary-container: #342E94; --md-tertiary: #EDB8F2; --md-tertiary-container: #5A355E; }
+:root[data-theme="dark"][data-weather="night"] .hero           { --md-hero-tint-1: rgba(148, 140, 255, 0.22); --md-hero-tint-2: rgba(220, 150, 232, 0.14); }
+:root[data-theme="dark"][data-weather="snow"] .today-card      { --md-primary: #A6CCFF; --md-primary-container: #154580; --md-tertiary: #84DCE8; --md-tertiary-container: #004E5A; }
+:root[data-theme="dark"][data-weather="snow"] .hero            { --md-hero-tint-1: rgba(130, 195, 255, 0.24); --md-hero-tint-2: rgba(132, 220, 232, 0.15); }
 
 /* Keyframe Animations */
 @keyframes m3AmbientFloat {
@@ -2533,7 +2540,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         <div class="cl-title">Color Guide</div>
         <div class="cl-rows">
             <div class="cl-row">
-                <span class="cl-k">Theme</span>
+                <span class="cl-k">Today card</span>
                 <span class="cl-item"><i class="cl-dot sw-sunny"></i>Clear / Sunny</span>
                 <span class="cl-item"><i class="cl-dot sw-cloudy"></i>Cloudy</span>
                 <span class="cl-item"><i class="cl-dot sw-fog"></i>Fog</span>
