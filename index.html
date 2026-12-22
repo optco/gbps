@@ -2110,6 +2110,250 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 }
 .hist-table tr:hover td { background: color-mix(in srgb, var(--md-primary) 6%, transparent); }
 
+/* Compact Historical Tab: single-line controls & 6-column summary row */
+.hist-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+#histView .hist-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0;
+  min-width: 0;
+}
+#histView .hist-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+}
+#histView .hist-controls input[type="date"] {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 132px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 0.4rem;
+  font-size: 0.72rem;
+  border-radius: 9px;
+}
+#histView #histGo {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 0.68rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 9px;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+#histView #histGo:hover { border-radius: 14px; }
+#histView .chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0;
+  flex: 0 0 auto;
+}
+#histView .chip {
+  box-sizing: border-box;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 0.52rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+#histView .map-hint {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+}
+#histView .sum-card {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--md-shape-lg);
+}
+#histView .sum-card .today-head {
+  margin-bottom: 0.35rem;
+  gap: 0.2rem 0.6rem;
+}
+#histView .sum-card .today-label { font-size: 0.9rem; }
+#histView .sum-card .today-date { font-size: 0.72rem; opacity: 0.9; }
+#histView .sum-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.3rem;
+}
+#histView .sum-item { min-width: 0; }
+#histView .sum-item .k {
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#histView .sum-item .v {
+  font-size: 1.15rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#histView .sum-item .s {
+  font-size: 0.62rem;
+  min-height: 0.9em;
+  opacity: 0.84;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#histView .chart-card {
+  margin: 0.55rem 0;
+  padding: 0.5rem 0.6rem;
+}
+#histView .table-scroll {
+  max-height: 320px;
+}
+@media (max-width: 720px) {
+  .hist-bar {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  #histView .hist-controls {
+    width: 100%;
+    gap: 0.3rem;
+  }
+  #histView .hist-controls label {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.6rem;
+    gap: 0.18rem;
+  }
+  #histView .hist-controls input[type="date"] {
+    width: 100%;
+    max-width: none;
+    padding: 0 0.28rem;
+    font-size: 0.68rem;
+  }
+  #histView #histGo {
+    padding: 0 0.55rem;
+    font-size: 0.7rem;
+  }
+  #histView .chips {
+    width: 100%;
+  }
+  #histView .chip {
+    flex: 1 1 0;
+    padding: 0 0.3rem;
+    font-size: 0.67rem;
+    text-align: center;
+  }
+  #histView .sum-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem 0.6rem;
+  }
+}
+
+/* Bottom Color Legend */
+.color-legend {
+  margin-top: 1.25rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--md-on-surface-variant);
+}
+@media (min-width: 1100px) {
+  .color-legend {
+    grid-column: 1 / -1;
+    margin-top: 1.35rem;
+  }
+}
+.cl-title {
+  font-family: var(--md-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--md-on-surface);
+  margin-bottom: 0.35rem;
+}
+.cl-rows {
+  display: grid;
+  gap: 0.28rem;
+}
+.cl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.75rem;
+}
+.cl-k {
+  font-family: var(--md-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  min-width: 68px;
+}
+.cl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+.cl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-block;
+  border: 1px solid color-mix(in srgb, var(--md-on-surface) 14%, transparent);
+}
+.cl-dot.sw-ramp {
+  width: 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--md-wx-0-bg), var(--md-wx-2-bg), var(--md-wx-4-bg));
+}
+.cl-dot.sw-sunny  { background: #0F62B5; }
+.cl-dot.sw-cloudy { background: #3F5E78; }
+.cl-dot.sw-fog    { background: #406266; }
+.cl-dot.sw-rain   { background: #00657D; }
+.cl-dot.sw-storm  { background: #5246B2; }
+.cl-dot.sw-night  { background: #4A44B8; }
+.cl-dot.sw-good   { background: #4ade80; }
+.cl-dot.sw-mod    { background: #facc15; }
+.cl-dot.sw-high   { background: #fb923c; }
+.cl-dot.sw-vhigh  { background: #f87171; }
+.cl-dot.sw-ext    { background: #c084fc; }
+.cl-dot.sw-egreen { background: #1e8e4e; }
+.cl-dot.sw-eamber { background: #c77700; }
+.cl-dot.sw-ered   { background: #FF2B2E; }
+.cl-dot.sw-hi     { background: var(--md-chart-hi); }
+.cl-dot.sw-lo     { background: var(--md-chart-lo); }
+:root[data-theme="dark"] .cl-dot.sw-egreen { background: #4ade80; }
+:root[data-theme="dark"] .cl-dot.sw-eamber { background: #fbbf24; }
+:root[data-theme="dark"] .cl-dot.sw-ered   { background: #f87171; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cl-dot.sw-egreen { background: #4ade80; }
+  :root:not([data-theme="light"]) .cl-dot.sw-eamber { background: #fbbf24; }
+  :root:not([data-theme="light"]) .cl-dot.sw-ered   { background: #f87171; }
+}
+
 /* Map Container & Unified M3 Legend */
 #map {
   border-radius: var(--md-shape-xl);
@@ -2265,19 +2509,56 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
     <div id="calendar" class="calendar"></div>
     <div id="pastView" hidden></div>
     <div id="histView" hidden>
-        <div class="hist-controls">
-            <label>From <input type="date" id="histFrom"></label>
-            <label>To <input type="date" id="histTo"></label>
-            <button type="button" id="histGo">Show</button>
-        </div>
-        <div class="chips" id="histChips">
-            <button type="button" class="chip" data-p="30d" aria-pressed="false">Last 30 days</button>
-            <button type="button" class="chip" data-p="12m" aria-pressed="false">Last 12 months</button>
-            <button type="button" class="chip" data-p="5y" aria-pressed="false">Last 5 years</button>
-            <button type="button" class="chip" data-p="30y" aria-pressed="false">Last 30 years</button>
+        <div class="hist-bar">
+            <div class="hist-controls">
+                <label>From <input type="date" id="histFrom"></label>
+                <label>To <input type="date" id="histTo"></label>
+                <button type="button" id="histGo">Show</button>
+            </div>
+            <div class="chips" id="histChips">
+                <button type="button" class="chip" data-p="30d" aria-pressed="false" aria-label="Last 30 days" title="Last 30 days">Last 30d</button>
+                <button type="button" class="chip" data-p="12m" aria-pressed="true" aria-label="Last 12 months" title="Last 12 months">Last 12m</button>
+                <button type="button" class="chip" data-p="5y" aria-pressed="false" aria-label="Last 5 years" title="Last 5 years">Last 5y</button>
+                <button type="button" class="chip" data-p="30y" aria-pressed="false" aria-label="Last 30 years" title="Last 30 years">Last 30y</button>
+            </div>
         </div>
         <div id="histOut"></div>
     </div>
+
+    <section class="color-legend" aria-label="Color guide">
+        <div class="cl-title">Color Guide</div>
+        <div class="cl-rows">
+            <div class="cl-row">
+                <span class="cl-k">Theme</span>
+                <span class="cl-item"><i class="cl-dot sw-sunny"></i>Clear / Sunny</span>
+                <span class="cl-item"><i class="cl-dot sw-cloudy"></i>Cloudy</span>
+                <span class="cl-item"><i class="cl-dot sw-fog"></i>Fog</span>
+                <span class="cl-item"><i class="cl-dot sw-rain"></i>Rain</span>
+                <span class="cl-item"><i class="cl-dot sw-storm"></i>Storm</span>
+                <span class="cl-item"><i class="cl-dot sw-night"></i>Night</span>
+            </div>
+            <div class="cl-row">
+                <span class="cl-k">UV &amp; AQI</span>
+                <span class="cl-item"><i class="cl-dot sw-good"></i>Low / Good</span>
+                <span class="cl-item"><i class="cl-dot sw-mod"></i>Moderate</span>
+                <span class="cl-item"><i class="cl-dot sw-high"></i>High / Sensitive</span>
+                <span class="cl-item"><i class="cl-dot sw-vhigh"></i>Very high / Unhealthy</span>
+                <span class="cl-item"><i class="cl-dot sw-ext"></i>Extreme</span>
+            </div>
+            <div class="cl-row">
+                <span class="cl-k">O₂ &amp; g</span>
+                <span class="cl-item"><i class="cl-dot sw-egreen"></i>Normal O₂ (≥95%) / Higher g</span>
+                <span class="cl-item"><i class="cl-dot sw-eamber"></i>Reduced O₂ (80–94%)</span>
+                <span class="cl-item"><i class="cl-dot sw-ered"></i>Low O₂ (&lt;80%) / Lower g</span>
+            </div>
+            <div class="cl-row">
+                <span class="cl-k">Cards</span>
+                <span class="cl-item"><i class="cl-dot sw-ramp"></i>Light blue → slate grey as rain increases</span>
+                <span class="cl-item"><i class="cl-dot sw-hi"></i>High temp</span>
+                <span class="cl-item"><i class="cl-dot sw-lo"></i>Low temp</span>
+            </div>
+        </div>
+    </section>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -3894,7 +4175,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         const maxD = addDays(isoDay(new Date()), -2);
         histFrom.max = histTo.max = maxD;
         histFrom.min = histTo.min = '1940-01-01';
-        if (!histFrom.value || !histTo.value) { histTo.value = maxD; histFrom.value = addDays(maxD, -29); setChips('30d'); }
+        if (!histFrom.value || !histTo.value) { histTo.value = maxD; histFrom.value = addDays(maxD, -364); setChips('12m'); }
         let from = histFrom.value, to = histTo.value;
         if (from > to) { [from, to] = [to, from]; histFrom.value = from; histTo.value = to; }
         if (to > maxD) { to = maxD; histTo.value = to; }
