@@ -417,7 +417,7 @@
         { href: 'https://shamsi.co.za', icon: 'fas fa-house-chimney', label: 'Properties' },
         { href: 'https://gbps.me/more', icon: 'fas fa-gauge-high', label: 'Tools Home' },
         { href: 'https://itesteye.com/about', icon: 'fa-solid fa-circle-info', label: 'About' },
-        { href: '/disclaimer', icon: 'fa-solid fa-circle-exclamation', label: 'Disclaimer' }
+        { href: 'https://theattn.com/disclaimer', icon: 'fa-solid fa-circle-exclamation', label: 'Disclaimer' }
     ];
 
     function gbpsm3Init() {
