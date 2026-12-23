@@ -399,7 +399,6 @@
     }
 
     var gbpsm3Items = [
-        { href: 'https://itesteye.com/about', icon: 'fa fa-user', label: 'About Me' },
         { href: 'https://gbps.me/download', icon: 'fa-solid fa-download', label: 'Download Apps' },
         { href: 'https://gbps.me/', icon: 'fa-solid fa-cloud-moon', label: 'Weather & Prayer' },
         { href: 'https://gbps.me/poster', icon: 'fas fa-image', label: 'Poster Maker' },
@@ -417,9 +416,8 @@
         { href: 'https://theattn.com', icon: 'fa-solid fa-newspaper', label: 'News' },
         { href: 'https://shamsi.co.za', icon: 'fas fa-house-chimney', label: 'Properties' },
         { href: 'https://gbps.me/more', icon: 'fas fa-gauge-high', label: 'Tools Home' },
-        { href: '/about', icon: 'fa-solid fa-circle-info', label: 'About' },
-        { href: '/privacy', icon: 'fa-solid fa-shield-halved', label: 'Privacy Policy' },
-        { href: '/terms', icon: 'fa-solid fa-file-contract', label: 'Terms' }
+        { href: 'https://itesteye.com/about', icon: 'fa-solid fa-circle-info', label: 'About' },
+        { href: '/disclaimer', icon: 'fa-solid fa-circle-exclamation', label: 'Disclaimer' }
     ];
 
     function gbpsm3Init() {
