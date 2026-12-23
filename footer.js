@@ -157,6 +157,15 @@
             '    color: var(--gbpsm3-surface);',
             '    box-shadow: 0 8px 18px -8px rgba(18, 24, 38, 0.36);',
             '}',
+            '@keyframes gbpsm3Squash {',
+            '    0%   { transform: scale(1, 1); }',
+            '    28%  { transform: scale(1.18, 0.82); }',
+            '    62%  { transform: scale(0.92, 1.08); }',
+            '    100% { transform: scale(1, 1); }',
+            '}',
+            '#gbpsm3-toggle.gbpsm3-squash {',
+            '    animation: gbpsm3Squash 280ms var(--gbpsm3-spring-spatial);',
+            '}',
             '#gbpsm3-toggle:focus-visible {',
             '    outline: 2.5px solid var(--gbpsm3-primary);',
             '    outline-offset: 2px;',
@@ -290,21 +299,22 @@
             '    padding: 8px;',
             '    background: var(--gbpsm3-surface-high);',
             '    border: 1px solid color-mix(in srgb, var(--gbpsm3-outline-var) 75%, transparent);',
-            '    border-radius: 26px;',
+            '    border-radius: 44px;',
             '    box-shadow: var(--gbpsm3-menu-shadow);',
-            '    transform-origin: bottom left;',
+            '    transform-origin: 16px calc(100% + 28px);',
             '    opacity: 0;',
             '    visibility: hidden;',
             '    pointer-events: none;',
-            '    transform: translateY(14px) scale(0.92);',
-            '    transition: opacity 180ms var(--gbpsm3-ease-fx), transform 340ms var(--gbpsm3-spring-spatial), visibility 0s linear 200ms;',
+            '    transform: scale(0.2);',
+            '    transition: opacity 130ms var(--gbpsm3-ease-fx), transform 260ms var(--gbpsm3-ease-fx), border-radius 240ms var(--gbpsm3-ease-fx), visibility 0s linear 220ms;',
             '}',
             '#' + MENU_ID + '.gbpsm3-open {',
+            '    border-radius: 26px;',
             '    opacity: 1;',
             '    visibility: visible;',
             '    pointer-events: auto;',
-            '    transform: translateY(0) scale(1);',
-            '    transition: opacity 180ms var(--gbpsm3-ease-fx), transform 380ms var(--gbpsm3-spring-spatial), visibility 0s linear 0s;',
+            '    transform: scale(1);',
+            '    transition: opacity 160ms var(--gbpsm3-ease-fx), transform 400ms var(--gbpsm3-spring-spatial), border-radius 360ms var(--gbpsm3-ease-fx), visibility 0s linear 0s;',
             '}',
             '#gbpsm3-list {',
             '    display: flex;',
@@ -570,8 +580,19 @@
             if (returnFocus) toggleBtn.focus();
         }
 
+        function triggerSquash() {
+            if (gbpsm3ReducedMotion()) return;
+            toggleBtn.classList.remove('gbpsm3-squash');
+            void toggleBtn.offsetWidth;
+            toggleBtn.classList.add('gbpsm3-squash');
+        }
+        toggleBtn.addEventListener('animationend', function () {
+            toggleBtn.classList.remove('gbpsm3-squash');
+        });
+
         function toggleMenu(e) {
             if (e) e.stopPropagation();
+            triggerSquash();
             var isOpen = menu.classList.toggle('gbpsm3-open');
             applyStagger(isOpen);
             menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
