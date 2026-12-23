@@ -285,8 +285,8 @@
         /* Rain chart overlay */
         .rain-chart{position:absolute;left:0;right:0;bottom:calc(100% + .25rem);height:clamp(70px,14vw,120px);pointer-events:none;z-index:2;display:flex;flex-direction:column}
         .rain-chart:empty{display:none}
-        .rc-plot{position:relative;flex:1}
-        .rc-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+        .rc-plot{position:relative;flex:1;overflow:hidden}
+        .rc-plot svg,.rc-water-layer{position:absolute;inset:0;width:100%;height:100%;display:block}
         .rc-area{fill:rgba(0,86,179,.12)}
         .rc-line{fill:none;stroke:rgba(0,86,179,.6);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
         .rc-guide{stroke:rgba(0,0,0,.15);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
@@ -1149,17 +1149,15 @@
   to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 :root { --wx-scroll-y: 0px; }
-.head-icon,
-.today-icon,
-:is(.calendar, .past-grid) .day-card .icon,
-.hour .h-icon {
+.head-icon {
   transform: translate3d(0, var(--wx-scroll-y, 0px), 0);
+}
+.rc-water-layer {
+  transform: translate3d(0, calc(var(--wx-scroll-y, 0px) * 0.45), 0);
 }
 @media (prefers-reduced-motion: reduce) {
   .head-icon,
-  .today-icon,
-  :is(.calendar, .past-grid) .day-card .icon,
-  .hour .h-icon {
+  .rc-water-layer {
     transform: none !important;
   }
 }
@@ -3428,7 +3426,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         const X = i => i / (n - 1) * 100;
         const Y = p => 94 - p * 0.76;
         const line = 'M' + v.map((p, i) => X(i).toFixed(2) + ',' + Y(p).toFixed(2)).join(' L');
-        const area = line + ' L100,' + Y(0) + ' L0,' + Y(0) + ' Z';
+        const area = line + ' L100,115 L0,115 Z';
 
         const nowH = Math.min(n - 1, new Date(Date.now() + (fc.utc_offset_seconds || 0) * 1000).getUTCHours());
         const nx = X(nowH), ny = Y(v[nowH]);
@@ -3438,10 +3436,13 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         let html = '<div class="rc-plot">' +
             '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
             '<line class="rc-guide" x1="0" x2="100" y1="' + Y(50) + '" y2="' + Y(50) + '"/>' +
-            '<line class="rc-guide" x1="0" x2="100" y1="' + Y(100) + '" y2="' + Y(100) + '"/>' +
-            '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
+            '<line class="rc-guide" x1="0" x2="100" y1="' + Y(100) + '" y2="' + Y(100) + '"/></svg>' +
             '<div class="rc-now" style="left:' + nx + '%"></div>' +
+            '<div class="rc-water-layer">' +
+            '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
+            '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
             '<div class="rc-dot" style="left:' + nx + '%;top:' + ny + '%"></div>' +
+            '</div>' +
             '<div class="rc-t dim" style="right:0;top:' + Y(50) + '%;transform:translateY(-120%)">50%</div>' +
             '<div class="rc-t dim" style="right:0;top:' + Y(100) + '%;transform:translateY(-120%)">100%</div>' +
             '</div><div class="rc-hours">';
