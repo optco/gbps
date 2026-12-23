@@ -1148,9 +1148,20 @@
   from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
   to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-@keyframes m3IconFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%      { transform: translate3d(0, -4px, 0) rotate(2.5deg); }
+:root { --wx-scroll-y: 0px; }
+.head-icon,
+.today-icon,
+:is(.calendar, .past-grid) .day-card .icon,
+.hour .h-icon {
+  transform: translate3d(0, var(--wx-scroll-y, 0px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .head-icon,
+  .today-icon,
+  :is(.calendar, .past-grid) .day-card .icon,
+  .hour .h-icon {
+    transform: none !important;
+  }
 }
 @keyframes m3DrawLine {
   from { stroke-dashoffset: var(--md-path-len, 1600); }
@@ -1490,7 +1501,6 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 }
 .head-icon {
   display: inline-block;
-  animation: m3IconFloat 4.8s ease-in-out infinite;
   transform-origin: center;
 }
 #sun {
@@ -1880,7 +1890,6 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 .today-label { font-family: var(--md-font-display); font-weight: 700; letter-spacing: -0.02em; }
 .today-icon {
   display: inline-block;
-  animation: m3IconFloat 5.2s ease-in-out infinite;
   transform-origin: center;
 }
 .today-main .today-temp > .tv,
@@ -4755,6 +4764,38 @@ if ("serviceWorker" in navigator) {
     enhanceSubtree(el);
     new MutationObserver(function () { enhanceSubtree(el); }).observe(el, { childList: true, subtree: true });
   });
+
+  // Subtle scroll-inertia spring bounce on weather icons (0% CPU when idle)
+  var rootStyle = document.documentElement.style;
+  var lastY = window.scrollY || 0;
+  var offset = 0, vel = 0, raf = 0;
+  var STIFFNESS = 0.14, DAMPING = 0.78, MAX_OFFSET = 7;
+
+  function tick() {
+    vel += -offset * STIFFNESS;
+    vel *= DAMPING;
+    offset += vel;
+    if (offset > MAX_OFFSET) { offset = MAX_OFFSET; if (vel > 0) vel *= 0.2; }
+    if (offset < -MAX_OFFSET) { offset = -MAX_OFFSET; if (vel < 0) vel *= 0.2; }
+    if (Math.abs(offset) < 0.04 && Math.abs(vel) < 0.04) {
+      offset = 0;
+      vel = 0;
+      rootStyle.setProperty('--wx-scroll-y', '0px');
+      raf = 0;
+      return;
+    }
+    rootStyle.setProperty('--wx-scroll-y', offset.toFixed(2) + 'px');
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('scroll', function () {
+    var curY = window.scrollY || 0;
+    var dy = curY - lastY;
+    lastY = curY;
+    if (!dy) return;
+    vel += Math.max(-10, Math.min(10, dy * 0.22));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
 
 })();
 </script>
