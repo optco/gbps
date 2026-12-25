@@ -2571,16 +2571,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7287344098210114" crossorigin="anonymous"></script>
 </head>
 <body>
- <header class="top-bar">
-  <a class="logo" href="/" aria-label="gbps.me - Home">
-   <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">Weather</span>
-  </a>
-  <nav class="corner-unit" aria-label="Navigation and theme">
-    <a href="/speed">Speed</a>
-    <a href="/map">Map</a>
-    <button type="button" id="themeBtn" aria-label="Theme" title="Theme: auto"></button>
-  </nav>
- </header>
+ <script src="/header.js" data-max-width="1240px"></script>
 
     <div class="grid-bg" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -4484,24 +4475,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
         }
     }
 
-    // ========== THEME TOGGLE (auto / light / dark) ==========
-    const themeBtn = document.getElementById('themeBtn');
-    const THEME_ICON = { auto: 'fa-circle-half-stroke', light: 'fa-sun', dark: 'fa-moon' };
-    let themePref = 'auto';
-    try { const t = localStorage.getItem('themePref'); if (t === 'light' || t === 'dark') themePref = t; } catch (_) {}
-    function applyTheme() {
-        if (themePref === 'auto') delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme = themePref;
-        themeBtn.innerHTML = '<i class="fas ' + THEME_ICON[themePref] + '" aria-hidden="true"></i>';
-        themeBtn.title = 'Theme: ' + themePref + ' (click to change)';
-        themeBtn.setAttribute('aria-label', 'Theme: ' + themePref);
-    }
-    themeBtn.addEventListener('click', () => {
-        themePref = themePref === 'auto' ? 'light' : themePref === 'light' ? 'dark' : 'auto';
-        try { localStorage.setItem('themePref', themePref); } catch (_) {}
-        applyTheme();
-    });
-    applyTheme();
+    // Theme toggle is handled globally by /header.js
 
     const saved = readLoc();
     if (saved) {
@@ -4933,7 +4907,7 @@ if ("serviceWorker" in navigator) {
     });
   }
   bindSquash(document.getElementById('unitToggle'));
-  bindSquash(document.getElementById('themeBtn'));
+  bindSquash(document.getElementById('gbpsm3h-theme-btn'));
   document.querySelectorAll('#histChips .chip').forEach(bindSquash);
 
   // Tab glide indicator for the main view toggle bar

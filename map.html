@@ -1224,18 +1224,7 @@ header.top-bar{
 </head>
 <body>
 
-<header class="top-bar">
-  <a class="logo" href="/" aria-label="gbps.me - Home">
-    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">Map</span>
-  </a>
-  <nav class="corner-unit" aria-label="Navigation and theme">
-    <a href="/">Weather</a>
-    <a href="/speed">Speed</a>
-    <button type="button" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-  </nav>
-</header>
+<script src="/header.js" data-max-width="1280px" data-pad-right-mobile="34px"></script>
 
 <main id="app">
 
@@ -1337,41 +1326,15 @@ header.top-bar{
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-(function(){
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('theme-toggle');
-  const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-  function isDark(){
-    const t = root.getAttribute('data-theme');
+// Theme toggle and window.__isMapDark are provided by /header.js
+if (typeof window.__isMapDark !== 'function') {
+  window.__isMapDark = function () {
+    const t = document.documentElement.getAttribute('data-theme');
     if (t === 'dark') return true;
     if (t === 'light') return false;
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-  function syncIcon(){
-    if (themeBtn) themeBtn.innerHTML = isDark() ? sunSvg : moonSvg;
-  }
-  syncIcon();
-
-  if (themeBtn){
-    themeBtn.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('themePref', next); } catch (e) {}
-      syncIcon();
-      if (typeof window.__onMapThemeChange === 'function') window.__onMapThemeChange();
-    });
-  }
-  if (window.matchMedia){
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', () => {
-      syncIcon();
-      if (typeof window.__onMapThemeChange === 'function') window.__onMapThemeChange();
-    });
-  }
-  window.__isMapDark = isDark;
-})();
+  };
+}
 </script>
 <script>
 window.addEventListener('load', () => {

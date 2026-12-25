@@ -76,13 +76,7 @@ h1{margin:1.6rem 0 .3rem;font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95;font
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
-<header class="top-bar">
-  <a class="logo" href="/" aria-label="gbps.me home"><img src="gbps.png" alt="gbps.me"><span class="badge">OSINT</span></a>
-  <div class="corner" role="group" aria-label="Site options">
-    <a href="/" title="Weather &amp; Prayer"><i class="fas fa-cloud-sun" aria-hidden="true"></i>Weather</a>
-    <button type="button" id="themeBtn" aria-label="Theme"></button>
-  </div>
-</header>
+<script src="/header.js" data-max-width="960px"></script>
 
 <h1>OSINT Tools</h1>
 <p class="sub">A reference list of open-source intelligence tools, grouped by what they help you find. Open a folder or search by name, purpose or category.</p>
@@ -234,15 +228,7 @@ clr.addEventListener('click',()=>{q.value='';filter();folders.forEach(f=>setOpen
 document.getElementById('openAll').addEventListener('click',()=>folders.forEach(f=>{if(!f.el.hidden)setOpen(f.el,true);}));
 document.getElementById('closeAll').addEventListener('click',()=>folders.forEach(f=>setOpen(f.el,false)));
 filter();
-const themeBtn=document.getElementById('themeBtn'),ICON={auto:'fa-circle-half-stroke',light:'fa-sun',dark:'fa-moon'};
-let pref='auto';try{const t=localStorage.getItem('themePref');if(t==='light'||t==='dark')pref=t;}catch(_){}
-function applyTheme(){
-  if(pref==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=pref;
-  themeBtn.innerHTML='<i class="fas '+ICON[pref]+'" aria-hidden="true"></i>';
-  themeBtn.title='Theme: '+pref+' (click to change)';themeBtn.setAttribute('aria-label','Theme: '+pref);
-}
-themeBtn.addEventListener('click',()=>{pref=pref==='auto'?'light':pref==='light'?'dark':'auto';try{localStorage.setItem('themePref',pref);}catch(_){}applyTheme();});
-applyTheme();
 </script>
+<script src="/load.js"></script>
 </body>
 </html>

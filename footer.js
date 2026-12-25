@@ -409,9 +409,7 @@
     }
 
     var gbpsm3Items = [
-        { href: 'https://gbps.me/fetch', icon: 'fa-solid fa-box-open', label: 'Fetch Files' },
         { href: 'https://gbps.me/download', icon: 'fa-solid fa-download', label: 'Download Apps' },
-        { href: 'https://gbps.me/', icon: 'fa-solid fa-cloud-moon', label: 'Weather & Prayer' },
         { href: 'https://gbps.me/poster', icon: 'fas fa-image', label: 'Poster Maker' },
         { href: 'https://shamsi.co.za/ad', icon: 'fas fa-rectangle-ad', label: 'Create Ad' },
         { href: 'https://itesteye.com', icon: 'fa fa-random', label: 'Optometry' },

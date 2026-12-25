@@ -804,18 +804,7 @@ button:focus-visible,a:focus-visible{outline:2.5px solid #7CCBFF;outline-offset:
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
 
-<header class="top-bar">
-  <a class="logo" href="/" aria-label="gbps.me - Home">
-    <img src="gbps.png" class="fixed-center-img" alt="gbps.me"><span class="status-text">Speed Test</span>
-  </a>
-  <nav class="corner-unit" aria-label="Navigation and theme">
-    <a href="/">Weather</a>
-    <a href="/map">Map</a>
-    <button type="button" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-  </nav>
-</header>
+<script src="/header.js" data-max-width="1120px"></script>
 
 <main>
   <!-- GAUGE -->
@@ -1085,39 +1074,7 @@ button:focus-visible,a:focus-visible{outline:2.5px solid #7CCBFF;outline-offset:
 })();
 </script>
 
-<script id="m3-speed-motion">
-(function () {
-  var root = document.documentElement;
-  var btn = document.getElementById('themeToggle');
-  var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-  function isDark() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'dark') return true;
-    if (t === 'light') return false;
-    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-  function syncIcon() {
-    if (btn) btn.innerHTML = isDark() ? sunSvg : moonSvg;
-  }
-  try {
-    var saved = localStorage.getItem('themePref') || localStorage.getItem('gbps-theme');
-    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  } catch (e) {}
-  syncIcon();
-
-  if (btn) {
-    btn.addEventListener('click', function () {
-      var next = isDark() ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('themePref', next); } catch (e) {}
-      syncIcon();
-    });
-  }
-
-})();
-</script>
+<!-- Theme toggle is handled globally by /header.js -->
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e164e38ad2c444e6a2ad7c864854eb62","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 <script src="/load.js"></script>
