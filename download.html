@@ -261,11 +261,18 @@ a.about-btn{text-decoration:none}
       <span class="chip">Code</span><span class="chip">Fonts</span><span class="chip">Other</span>
     </div>
 
+    <div class="feat-line" aria-label="Key features">
+      <span><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Drag &amp; drop or paste path</span>
+      <span><i class="fa-solid fa-table-list" aria-hidden="true"></i> Live category preview</span>
+      <span><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Silent desktop launch</span>
+      <span><i class="fa-solid fa-feather" aria-hidden="true"></i> Standard library only</span>
+    </div>
+
     <ol>
-      <li><div><strong>Download <code>sortfiles_setup.bat</code></strong><span class="d">Or grab the portable <code>sortfiles.bat</code> if you want to drop it straight inside a folder with nothing to install.</span></div></li>
+      <li><div><strong>Download <code>sortfiles_setup.bat</code></strong><span class="d">Or grab the portable <code>sortfiles.bat</code> if you want a console script with nothing to install.</span></div></li>
       <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>sortfiles_setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first, then click <b>Yes</b>.</span></div></li>
-      <li><div><strong>Wait for setup to finish</strong><span class="d">If Python 3 is missing, the installer installs Python 3.12 automatically and saves the app into <code>C:\Program Files\gbps Sort Files</code> with a custom folder icon.</span></div></li>
-      <li><div><strong>Sort any folder</strong><span class="d">Double-click <b>gbps Sort Files</b> on your Desktop to pick a folder (or press Enter for Desktop), or drag and drop any folder straight onto its shortcut. Type <code>y</code> to confirm before anything moves.</span></div></li>
+      <li><div><strong>Wait for setup to finish</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically and saves the app into <code>C:\Program Files\gbps Sort Files</code> with a custom folder icon.</span></div></li>
+      <li><div><strong>Drop or paste a folder to sort</strong><span class="d">Double-click <b>gbps Sort Files</b> on your Desktop or Start menu. It opens silently without a console window—drag any folder into the drop area, paste its path into the address bar, preview categories, and click <b>Sort Files</b>.</span></div></li>
     </ol>
 
     <h3 class="sub">Safe by design</h3>
@@ -291,7 +298,7 @@ a.about-btn{text-decoration:none}
     </details>
     <details>
       <summary>What do the installers change on my PC?</summary>
-      <p>They show a console window during setup, install Python 3.12 (with Tkinter for Fetch and Image Downloader) only if you don't already have it, save each app inside <code>C:\Program Files</code> (<code>gbps Fetch</code>, <code>gbps Image Downloader</code>, or <code>gbps Sort Files</code>), and create Desktop and Start menu shortcuts. After install, Fetch and Image Downloader launch silently via <code>pythonw.exe</code> (<code>.pyw</code>) with no console window, while Sort Files opens a console preview so you can confirm before moving files. None of the apps need extra pip packages.</p>
+      <p>They show a console window during setup, install Python 3.12 (with Tkinter) only if you don't already have it, save each app as a <code>.pyw</code> file inside <code>C:\Program Files</code> (<code>gbps Fetch</code>, <code>gbps Image Downloader</code>, or <code>gbps Sort Files</code>), and create Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code> with no console window. None of the apps need extra pip packages.</p>
     </details>
     <details>
       <summary>How do I uninstall an app?</summary>
