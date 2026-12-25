@@ -134,7 +134,7 @@ a.about-btn{text-decoration:none}
 .web-link:hover{text-decoration:underline}
 
 .to-top{
-  position:fixed; right:22px; bottom:22px; z-index:40;
+  position:fixed; right:22px; bottom:calc(44px + 18px + env(safe-area-inset-bottom, 0px)); z-index:99997;
   width:46px; height:46px; border-radius:50%; border:1px solid var(--edge);
   background:rgba(255,255,255,.88); color:var(--deep);
   -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
@@ -150,7 +150,7 @@ a.about-btn{text-decoration:none}
 }
 
 @media (max-width:640px){ .app-grid{grid-template-columns:1fr} }
-@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} .to-top{right:16px; bottom:16px; width:42px; height:42px} }
+@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} .to-top{right:16px; bottom:calc(44px + 14px + env(safe-area-inset-bottom, 0px)); width:42px; height:42px} }
 @media (prefers-reduced-motion:reduce){ .btn,.app-card,.to-top{transition:none} html{scroll-behavior:auto} }
 </style>
 <meta name="google-adsense-account" content="ca-pub-7287344098210114">
