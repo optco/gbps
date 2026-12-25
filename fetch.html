@@ -2017,8 +2017,12 @@ table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
     })
       .then(function (res) {
         if (!res.ok) {
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.status === 404 && ct.indexOf('application/json') === -1) {
+            throw new Error('ZIP bundling needs the Fetch server. Use row buttons or Copy links.');
+          }
           return res.json().catch(function () { return {}; }).then(function (err) {
-            throw new Error(err.error || 'Could not create ZIP archive.');
+            throw new Error(err.error || 'Could not create ZIP archive (HTTP ' + res.status + ').');
           });
         }
         var skipped = Number(res.headers.get('X-Skipped-Count') || 0);
@@ -2543,7 +2547,10 @@ table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
       body: JSON.stringify({ urls: targets }),
       signal: controller ? controller.signal : undefined,
     })
-      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (res) {
+        var ct = (res.headers.get('content-type') || '').toLowerCase();
+        return res.ok && ct.indexOf('application/json') !== -1 ? res.json() : null;
+      })
       .then(function (payload) {
         if (state.probeController !== controller) return;
         state.probingSizes = false;
@@ -2561,6 +2568,408 @@ table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
           renderResults();
         }
       });
+  }
+
+  // ---- Direct browser fallback (used when /api/fetch-files is unavailable on static hosts) ----
+  var CLIENT_FILE_EXTS = {
+    exe: ['Windows', 'installer', 100], msi: ['Windows', 'installer', 98], msix: ['Windows', 'installer', 96],
+    msixbundle: ['Windows', 'installer', 96], appx: ['Windows', 'installer', 94], appxbundle: ['Windows', 'installer', 94],
+    nupkg: ['Windows', 'package', 60], bat: ['Windows', 'script', 45], ps1: ['Windows', 'script', 45],
+    dmg: ['macOS', 'installer', 100], pkg: ['macOS', 'installer', 98], mpkg: ['macOS', 'installer', 94],
+    appimage: ['Linux', 'installer', 100], deb: ['Linux', 'installer', 98], rpm: ['Linux', 'installer', 96],
+    flatpak: ['Linux', 'installer', 92], snap: ['Linux', 'installer', 90], run: ['Linux', 'installer', 82],
+    'pkg.tar.zst': ['Linux', 'package', 88], 'pkg.tar.xz': ['Linux', 'package', 88],
+    apk: ['Android', 'installer', 100], xapk: ['Android', 'installer', 95], apkm: ['Android', 'installer', 92],
+    apks: ['Android', 'installer', 90], aab: ['Android', 'package', 72], ipa: ['iOS', 'installer', 96],
+    zip: ['Archive', 'archive', 78], '7z': ['Archive', 'archive', 80], rar: ['Archive', 'archive', 72],
+    'tar.gz': ['Archive', 'archive', 74], tgz: ['Archive', 'archive', 74], 'tar.xz': ['Archive', 'archive', 74],
+    txz: ['Archive', 'archive', 74], 'tar.bz2': ['Archive', 'archive', 70], 'tar.zst': ['Archive', 'archive', 72],
+    tar: ['Archive', 'archive', 62], gz: ['Archive', 'archive', 58], xz: ['Archive', 'archive', 58],
+    iso: ['Disk Image', 'image', 88], img: ['Disk Image', 'image', 84], vhd: ['Disk Image', 'image', 76],
+    vhdx: ['Disk Image', 'image', 78], ova: ['Disk Image', 'image', 76], qcow2: ['Disk Image', 'image', 76],
+    jar: ['Cross-Platform', 'package', 74], whl: ['Cross-Platform', 'package', 68], vsix: ['Cross-Platform', 'package', 72],
+    crx: ['Cross-Platform', 'package', 68], xpi: ['Cross-Platform', 'package', 68],
+    sha256: ['Checksum', 'checksum', 10], sha512: ['Checksum', 'checksum', 10], md5: ['Checksum', 'checksum', 10],
+    sha256sums: ['Checksum', 'checksum', 10], sig: ['Checksum', 'checksum', 10], asc: ['Checksum', 'checksum', 10]
+  };
+  var CLIENT_MEDIA_EXTS = {
+    jpg: ['Images', 'image-media', 90], jpeg: ['Images', 'image-media', 90], png: ['Images', 'image-media', 92],
+    webp: ['Images', 'image-media', 90], avif: ['Images', 'image-media', 92], gif: ['Images', 'image-media', 84],
+    svg: ['Images', 'image-media', 78], bmp: ['Images', 'image-media', 70], heic: ['Images', 'image-media', 86],
+    mp4: ['Video', 'video-media', 100], webm: ['Video', 'video-media', 96], mkv: ['Video', 'video-media', 98],
+    mov: ['Video', 'video-media', 95], m4v: ['Video', 'video-media', 92], avi: ['Video', 'video-media', 88],
+    ogv: ['Video', 'video-media', 84],
+    mp3: ['Audio', 'audio-media', 98], flac: ['Audio', 'audio-media', 100], wav: ['Audio', 'audio-media', 96],
+    m4a: ['Audio', 'audio-media', 94], aac: ['Audio', 'audio-media', 92], ogg: ['Audio', 'audio-media', 90],
+    opus: ['Audio', 'audio-media', 92]
+  };
+  var CLIENT_COMPOUND = ['pkg.tar.zst', 'pkg.tar.xz', 'tar.gz', 'tar.xz', 'tar.bz2', 'tar.zst'];
+  var CLIENT_GH_RESERVED = {
+    about: 1, collections: 1, contact: 1, enterprise: 1, events: 1, explore: 1, features: 1,
+    issues: 1, login: 1, marketplace: 1, new: 1, notifications: 1, organizations: 1, orgs: 1,
+    pricing: 1, pulls: 1, search: 1, security: 1, settings: 1, signup: 1, sponsors: 1, topics: 1,
+    trending: 1, users: 1
+  };
+
+  function normalizeClientUrl(raw) {
+    var trimmed = String(raw || '').trim();
+    if (!trimmed) return null;
+    if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(trimmed)) {
+      if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed) && trimmed.indexOf('.') === -1) {
+        trimmed = 'https://github.com/' + trimmed;
+      } else {
+        trimmed = 'https://' + trimmed;
+      }
+    }
+    try {
+      var u = new URL(trimmed);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      if (u.username || u.password) return null;
+      return u;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clientNameFromUrl(urlStr) {
+    try {
+      var segs = new URL(urlStr).pathname.split('/').filter(Boolean);
+      if (!segs.length) return '';
+      return decodeURIComponent(segs[segs.length - 1]);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function detectClientExt(name, map) {
+    var lower = String(name || '').toLowerCase();
+    if (!lower) return null;
+    if (map === CLIENT_FILE_EXTS && /^(sha(1|256|512)sums?|md5sums?|checksums?)(\.txt)?$/.test(lower)) {
+      return 'sha256';
+    }
+    if (map === CLIENT_FILE_EXTS) {
+      for (var i = 0; i < CLIENT_COMPOUND.length; i++) {
+        if (lower.endsWith('.' + CLIENT_COMPOUND[i])) return CLIENT_COMPOUND[i];
+      }
+    }
+    var dot = lower.lastIndexOf('.');
+    if (dot <= 0 || dot === lower.length - 1) return null;
+    var ext = lower.slice(dot + 1);
+    return map[ext] ? ext : null;
+  }
+
+  function inferClientPlatform(name, ext, label) {
+    var meta = CLIENT_FILE_EXTS[ext];
+    if (meta && meta[1] === 'checksum') return 'Checksum';
+    if (meta && ['Windows', 'macOS', 'Linux', 'Android', 'iOS'].indexOf(meta[0]) !== -1) return meta[0];
+    var s = (name + ' ' + (label || '')).toLowerCase();
+    if (/(^|[-_.\s(])(win|win32|win64|windows|mingw|msvc)([-_.\s)]|$)/.test(s)) return 'Windows';
+    if (/(^|[-_.\s(])(mac|macos|osx|darwin|apple-silicon|universal)([-_.\s)]|$)/.test(s)) return 'macOS';
+    if (/(^|[-_.\s(])(linux|ubuntu|debian|fedora|arch|alpine|musl|gnu)([-_.\s)]|$)/.test(s)) return 'Linux';
+    if (/(^|[-_.\s(])(android|arm64-v8a|armeabi-v7a)([-_.\s)]|$)/.test(s)) return 'Android';
+    if (/(^|[-_.\s(])(ios|iphone|ipad)([-_.\s)]|$)/.test(s)) return 'iOS';
+    return meta ? meta[0] : 'Archive';
+  }
+
+  function inferClientArch(name, label) {
+    var s = (name + ' ' + (label || '')).toLowerCase();
+    if (/universal2?|\bfat\b/.test(s)) return 'Universal';
+    if (/arm64-v8a|aarch64|arm64/.test(s)) return 'ARM64';
+    if (/armeabi-v7a|armv7l?|armhf/.test(s)) return 'ARMv7';
+    if (/x86_64|amd64|win64|x64|64-?bit/.test(s)) return 'x64';
+    if (/i[3-6]86|win32|ia32|x86(?!_64)|32-?bit/.test(s)) return 'x86';
+    return null;
+  }
+
+  function parseClientGitHub(u) {
+    var host = u.hostname.toLowerCase();
+    if (host !== 'github.com' && host !== 'www.github.com') return null;
+    var parts = u.pathname.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    var owner = parts[0];
+    var repo = parts[1].replace(/\.git$/i, '');
+    if (!owner || !repo || CLIENT_GH_RESERVED[owner.toLowerCase()]) return null;
+    var requestedTag = null;
+    var wantLatest = false;
+    if (parts[2] === 'releases') {
+      if (parts[3] === 'latest') wantLatest = true;
+      else if (parts[3] === 'tag' && parts[4]) {
+        try { requestedTag = decodeURIComponent(parts.slice(4).join('/')); } catch (e) { requestedTag = parts.slice(4).join('/'); }
+      }
+    }
+    return { owner: owner, repo: repo, requestedTag: requestedTag, wantLatest: wantLatest };
+  }
+
+  function parseClientGitLab(u) {
+    if (u.hostname.toLowerCase() !== 'gitlab.com') return null;
+    var cleanPath = u.pathname.replace(/\/-\/.*$/, '').replace(/^\/|\/$/g, '');
+    var parts = cleanPath.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    return { projectPath: cleanPath, name: parts[parts.length - 1] };
+  }
+
+  function buildClientFile(o) {
+    var meta = CLIENT_FILE_EXTS[o.ext] || ['Archive', 'archive', 50];
+    var isChecksum = meta[1] === 'checksum';
+    return {
+      name: o.name,
+      label: o.label && o.label !== o.name ? o.label.slice(0, 120) : '',
+      url: o.url,
+      ext: o.ext,
+      category: o.isSource ? 'source' : isChecksum ? 'checksum' : meta[1],
+      platform: o.isSource ? 'Archive' : inferClientPlatform(o.name, o.ext, o.label),
+      arch: (o.isSource || isChecksum) ? null : inferClientArch(o.name, o.label),
+      size: Number.isFinite(o.size) && o.size > 0 ? o.size : null,
+      sizeLabel: null,
+      downloads: Number.isFinite(o.downloads) && o.downloads >= 0 ? o.downloads : null,
+      releaseTag: o.releaseTag || null,
+      releaseDate: o.releaseDate || null,
+      isPrerelease: Boolean(o.isPrerelease),
+      isSource: Boolean(o.isSource),
+      isChecksum: isChecksum,
+      weight: o.isSource ? 20 : meta[2]
+    };
+  }
+
+  function scanGitHubDirect(gh, mode, originalUrl) {
+    var baseRepoUrl = 'https://github.com/' + gh.owner + '/' + gh.repo;
+    var repoApi = 'https://api.github.com/repos/' + encodeURIComponent(gh.owner) + '/' + encodeURIComponent(gh.repo);
+
+    if (mode === 'media') {
+      return fetch(repoApi + '/readme', { headers: { Accept: 'application/vnd.github.html+json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Could not load GitHub README media (HTTP ' + r.status + ').');
+          return r.text();
+        })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var seen = {};
+          var files = [];
+          var add = function (raw, label, kind) {
+            if (!raw || raw.indexOf('data:') === 0) return;
+            var abs;
+            try { abs = new URL(raw, baseRepoUrl + '/blob/HEAD/').href; } catch (e) { return; }
+            if (!safeHttpUrl(abs) || seen[abs]) return;
+            seen[abs] = true;
+            var name = clientNameFromUrl(abs) || 'media';
+            var ext = detectClientExt(name, CLIENT_MEDIA_EXTS) || (kind === 'Video' ? 'mp4' : kind === 'Audio' ? 'mp3' : 'jpg');
+            var meta = CLIENT_MEDIA_EXTS[ext] || [kind || 'Images', 'image-media', 60];
+            files.push({
+              name: name, label: (label || '').slice(0, 120), url: abs, ext: ext,
+              category: meta[1], platform: meta[0], arch: null, size: null, sizeLabel: null,
+              downloads: null, releaseTag: null, releaseDate: null, isPrerelease: false,
+              isSource: false, isChecksum: false, isMedia: true, weight: meta[2]
+            });
+          };
+          doc.querySelectorAll('img').forEach(function (el) { add(el.getAttribute('src'), el.getAttribute('alt'), 'Images'); });
+          doc.querySelectorAll('video, source').forEach(function (el) {
+            var s = el.getAttribute('src');
+            if (s) add(s, '', el.tagName === 'VIDEO' ? 'Video' : 'Images');
+          });
+          doc.querySelectorAll('audio').forEach(function (el) { add(el.getAttribute('src'), '', 'Audio'); });
+          return {
+            sourceType: 'webpage', mode: 'media', title: gh.owner + '/' + gh.repo,
+            subtitle: 'github.com', sourceUrl: baseRepoUrl, inputUrl: originalUrl,
+            repo: null, releases: [], files: files.slice(0, 250),
+            note: files.length ? null : 'No direct image, audio, or video links were found in this repository README.'
+          };
+        });
+    }
+
+    var relUrl = repoApi + '/releases?per_page=10';
+    if (gh.requestedTag) relUrl = repoApi + '/releases/tags/' + encodeURIComponent(gh.requestedTag);
+    else if (gh.wantLatest) relUrl = repoApi + '/releases/latest';
+
+    return Promise.all([
+      fetch(repoApi, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(relUrl, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+        if (r.status === 404 && !gh.requestedTag && !gh.wantLatest) return [];
+        if (r.status === 404) {
+          return fetch(repoApi + '/releases?per_page=10', { headers: { Accept: 'application/vnd.github+json' } }).then(function (r2) { return r2.ok ? r2.json() : []; });
+        }
+        if (r.status === 403 || r.status === 429) throw new Error('GitHub API rate limit reached. Please wait a minute and try again.');
+        if (!r.ok) throw new Error('GitHub returned HTTP ' + r.status + ' for that repository.');
+        return r.json();
+      })
+    ]).then(function (pair) {
+      var repoInfo = pair[0];
+      var rawRels = Array.isArray(pair[1]) ? pair[1] : (pair[1] ? [pair[1]] : []);
+      var releases = [];
+      var files = [];
+
+      rawRels.forEach(function (rel) {
+        if (!rel || rel.draft) return;
+        var tag = rel.tag_name || rel.name || 'release';
+        releases.push({
+          tag: tag, name: rel.name || tag,
+          publishedAt: rel.published_at || rel.created_at || null,
+          prerelease: Boolean(rel.prerelease),
+          url: safeHttpUrl(rel.html_url) || (baseRepoUrl + '/releases')
+        });
+        (rel.assets || []).forEach(function (asset) {
+          if (!asset || !safeHttpUrl(asset.browser_download_url)) return;
+          var name = asset.name || clientNameFromUrl(asset.browser_download_url);
+          var ext = detectClientExt(name, CLIENT_FILE_EXTS) || 'bin';
+          files.push(buildClientFile({
+            name: name, label: asset.label || '', url: asset.browser_download_url, ext: ext,
+            size: asset.size, downloads: asset.download_count, releaseTag: tag,
+            releaseDate: asset.updated_at || rel.published_at || null,
+            isPrerelease: Boolean(rel.prerelease), isSource: false
+          }));
+        });
+        var encTag = encodeURIComponent(tag);
+        files.push(buildClientFile({
+          name: gh.repo + '-' + tag + '-source.zip', label: 'Source code (zip) · ' + tag,
+          url: baseRepoUrl + '/archive/refs/tags/' + encTag + '.zip', ext: 'zip',
+          releaseTag: tag, releaseDate: rel.published_at || null, isPrerelease: Boolean(rel.prerelease), isSource: true
+        }));
+        files.push(buildClientFile({
+          name: gh.repo + '-' + tag + '-source.tar.gz', label: 'Source code (tar.gz) · ' + tag,
+          url: baseRepoUrl + '/archive/refs/tags/' + encTag + '.tar.gz', ext: 'tar.gz',
+          releaseTag: tag, releaseDate: rel.published_at || null, isPrerelease: Boolean(rel.prerelease), isSource: true
+        }));
+      });
+
+      var note = null;
+      if (!releases.length) {
+        var branch = (repoInfo && repoInfo.default_branch) || 'main';
+        files.push(buildClientFile({ name: gh.repo + '-' + branch + '.zip', label: 'Source archive (' + branch + ' branch)', url: baseRepoUrl + '/archive/refs/heads/' + encodeURIComponent(branch) + '.zip', ext: 'zip', isSource: false }));
+        files.push(buildClientFile({ name: gh.repo + '-' + branch + '.tar.gz', label: 'Source archive (' + branch + ' branch)', url: baseRepoUrl + '/archive/refs/heads/' + encodeURIComponent(branch) + '.tar.gz', ext: 'tar.gz', isSource: false }));
+        note = 'No published GitHub Releases were found for this repository, so branch source archives are listed instead.';
+      }
+
+      return {
+        sourceType: 'github-releases', mode: 'files',
+        title: (repoInfo && repoInfo.full_name) || (gh.owner + '/' + gh.repo),
+        subtitle: (repoInfo && repoInfo.description) || (releases.length ? releases.length + ' GitHub releases found' : 'GitHub repository'),
+        sourceUrl: baseRepoUrl + '/releases', inputUrl: originalUrl,
+        repo: { owner: gh.owner, name: gh.repo, stars: repoInfo && typeof repoInfo.stargazers_count === 'number' ? repoInfo.stargazers_count : null, description: (repoInfo && repoInfo.description) || '', htmlUrl: baseRepoUrl },
+        releases: releases, files: files.slice(0, 250), note: note
+      };
+    });
+  }
+
+  function scanGitLabDirect(gl, originalUrl) {
+    var apiUrl = 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(gl.projectPath) + '/releases?per_page=10';
+    return fetch(apiUrl)
+      .then(function (r) {
+        if (!r.ok) throw new Error('Could not read releases for that GitLab project (HTTP ' + r.status + ').');
+        return r.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error('Unexpected response from GitLab.');
+        var releases = [];
+        var files = [];
+        var seen = {};
+        data.forEach(function (rel) {
+          var tag = rel.tag_name || rel.name || 'release';
+          releases.push({
+            tag: tag, name: rel.name || tag, publishedAt: rel.released_at || rel.created_at || null,
+            prerelease: Boolean(rel.upcoming_release),
+            url: (rel._links && safeHttpUrl(rel._links.self)) || ('https://gitlab.com/' + gl.projectPath + '/-/releases')
+          });
+          ((rel.assets && rel.assets.links) || []).forEach(function (link) {
+            var url = link.direct_asset_url || link.url;
+            if (!safeHttpUrl(url) || seen[url]) return;
+            seen[url] = true;
+            var name = clientNameFromUrl(url) || link.name || 'download';
+            var ext = detectClientExt(name, CLIENT_FILE_EXTS) || detectClientExt(link.name || '', CLIENT_FILE_EXTS) || 'bin';
+            files.push(buildClientFile({ name: name, label: link.name || '', url: url, ext: ext, releaseTag: tag, releaseDate: rel.released_at || null, isPrerelease: Boolean(rel.upcoming_release) }));
+          });
+          ((rel.assets && rel.assets.sources) || []).forEach(function (src) {
+            if (!safeHttpUrl(src.url) || seen[src.url]) return;
+            seen[src.url] = true;
+            var ext = detectClientExt(src.url, CLIENT_FILE_EXTS) || src.format || 'zip';
+            files.push(buildClientFile({ name: gl.name + '-' + tag + '-source.' + ext, label: 'Source code (' + ext + ') · ' + tag, url: src.url, ext: ext, releaseTag: tag, releaseDate: rel.released_at || null, isSource: true }));
+          });
+        });
+        return {
+          sourceType: 'gitlab-releases', mode: 'files', title: gl.projectPath,
+          subtitle: releases.length + ' GitLab releases found',
+          sourceUrl: 'https://gitlab.com/' + gl.projectPath + '/-/releases', inputUrl: originalUrl,
+          repo: { owner: gl.projectPath.split('/')[0], name: gl.name, stars: null, description: '', htmlUrl: 'https://gitlab.com/' + gl.projectPath },
+          releases: releases, files: files.slice(0, 250),
+          note: files.length ? null : 'No downloadable release files were found on this GitLab project.'
+        };
+      });
+  }
+
+  function tryDirectBrowserFallback(trimmed, mode) {
+    var u = normalizeClientUrl(trimmed);
+    if (!u) return null;
+    var gh = parseClientGitHub(u);
+    if (gh) return scanGitHubDirect(gh, mode, u.href);
+    var gl = parseClientGitLab(u);
+    if (gl && mode === 'files') return scanGitLabDirect(gl, u.href);
+
+    var name = clientNameFromUrl(u.href);
+    var mediaExt = detectClientExt(name, CLIENT_MEDIA_EXTS);
+    var fileExt = detectClientExt(name, CLIENT_FILE_EXTS);
+    if (mode === 'media' && mediaExt) {
+      var mMeta = CLIENT_MEDIA_EXTS[mediaExt];
+      return Promise.resolve({
+        sourceType: 'direct-file', mode: 'media', title: name,
+        subtitle: u.hostname.replace(/^www\./i, ''), sourceUrl: u.href, inputUrl: u.href,
+        repo: null, releases: [],
+        files: [{ name: name, label: '', url: u.href, ext: mediaExt, category: mMeta[1], platform: mMeta[0], arch: null, size: null, sizeLabel: null, downloads: null, releaseTag: null, releaseDate: null, isPrerelease: false, isSource: false, isChecksum: false, isMedia: true, weight: mMeta[2] }],
+        note: 'This link points directly to a media file.'
+      });
+    }
+    if (fileExt) {
+      return Promise.resolve({
+        sourceType: 'direct-file', mode: mode, title: name,
+        subtitle: u.hostname.replace(/^www\./i, ''), sourceUrl: u.href, inputUrl: u.href,
+        repo: null, releases: [],
+        files: [buildClientFile({ name: name, label: '', url: u.href, ext: fileExt })],
+        note: 'This link points directly to a downloadable file.'
+      });
+    }
+    return null;
+  }
+
+  function showScanError(msg) {
+    els.loadingPanel.hidden = true;
+    els.scanBtn.disabled = false;
+    els.errorMessage.textContent = msg;
+    els.errorBanner.hidden = false;
+    els.idlePanel.hidden = false;
+  }
+
+  function applyScanResult(body, trimmed, allowProbe) {
+    els.loadingPanel.hidden = true;
+    els.scanBtn.disabled = false;
+    try {
+      state.data = body;
+      state.platform = 'All';
+      state.query = '';
+      state.showExtras = false;
+      state.sort = 'recommended';
+      els.fileFilter.value = '';
+      els.sortSelect.value = 'recommended';
+      els.showExtras.checked = false;
+
+      if (body.releases && body.releases.length > 0 && state.mode === 'files') {
+        state.releaseTag = body.releases[0].tag;
+      } else {
+        state.releaseTag = '__all__';
+      }
+      els.releaseSelect.innerHTML = '';
+
+      var primaryCount = state.mode === 'media'
+        ? (body.files || []).length
+        : (body.files || []).filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
+      saveHistory({
+        url: body.inputUrl || trimmed,
+        mode: state.mode,
+        title: body.title || trimmed,
+        count: primaryCount || (body.files || []).length,
+      });
+
+      renderResults();
+      if (allowProbe) probeMissingSizes(getReleaseScopedFiles());
+    } catch (err) {
+      showScanError('Could not display the scan results. Please try again.');
+    }
   }
 
   // ---- Scan Action ----
@@ -2595,58 +3004,50 @@ table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
       window.history.replaceState({}, '', shareUrl.pathname + shareUrl.search);
     } catch (e) {}
 
-    fetch('/api/fetch-files?mode=' + encodeURIComponent(state.mode) + '&url=' + encodeURIComponent(trimmed))
+    var scanMode = state.mode;
+    fetch('/api/fetch-files?mode=' + encodeURIComponent(scanMode) + '&url=' + encodeURIComponent(trimmed))
       .then(function (res) {
-        return res.json().then(function (body) {
-          return { ok: res.ok, body: body };
-        });
+        var ct = (res.headers.get('content-type') || '').toLowerCase();
+        var isJson = ct.indexOf('application/json') !== -1;
+        if (isJson) {
+          return res.json().then(function (body) {
+            return { kind: 'api', ok: res.ok, status: res.status, body: body };
+          });
+        }
+        return { kind: 'non-json', ok: false, status: res.status, body: null };
       })
       .then(function (out) {
-        els.loadingPanel.hidden = true;
-        els.scanBtn.disabled = false;
-
-        if (!out.ok) {
-          els.errorMessage.textContent = (out.body && out.body.error) || 'Could not scan that link.';
-          els.errorBanner.hidden = false;
-          els.idlePanel.hidden = false;
+        if (out.kind === 'api') {
+          if (!out.ok) {
+            showScanError((out.body && out.body.error) || 'Could not scan that link (HTTP ' + out.status + ').');
+            return;
+          }
+          applyScanResult(out.body, trimmed, true);
           return;
         }
-
-        state.data = out.body;
-        state.platform = 'All';
-        state.query = '';
-        state.showExtras = false;
-        state.sort = 'recommended';
-        els.fileFilter.value = '';
-        els.sortSelect.value = 'recommended';
-        els.showExtras.checked = false;
-
-        if (out.body.releases && out.body.releases.length > 0 && state.mode === 'files') {
-          state.releaseTag = out.body.releases[0].tag;
-        } else {
-          state.releaseTag = '__all__';
+        // Static host (e.g. GitHub Pages where /api/fetch-files returns 404 HTML/empty)
+        var fallback = tryDirectBrowserFallback(trimmed, scanMode);
+        if (fallback) {
+          fallback
+            .then(function (body) { applyScanResult(body, trimmed, false); })
+            .catch(function (err) { showScanError(err.message || 'Could not load data for that link.'); });
+          return;
         }
-        els.releaseSelect.innerHTML = '';
-
-        var primaryCount = state.mode === 'media'
-          ? (out.body.files || []).length
-          : (out.body.files || []).filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
-        saveHistory({
-          url: out.body.inputUrl || trimmed,
-          mode: state.mode,
-          title: out.body.title || trimmed,
-          count: primaryCount || (out.body.files || []).length,
-        });
-
-        renderResults();
-        probeMissingSizes(getReleaseScopedFiles());
+        if (out.status === 404) {
+          showScanError('This host only serves static pages, so general webpage scanning is unavailable here. GitHub repos, GitLab repos, and direct file/media links still work.');
+        } else {
+          showScanError('The scan server returned an unexpected response (HTTP ' + out.status + '). Please try again.');
+        }
       })
       .catch(function () {
-        els.loadingPanel.hidden = true;
-        els.scanBtn.disabled = false;
-        els.errorMessage.textContent = 'Network error while scanning that link. Please try again.';
-        els.errorBanner.hidden = false;
-        els.idlePanel.hidden = false;
+        var fallback = tryDirectBrowserFallback(trimmed, scanMode);
+        if (fallback) {
+          fallback
+            .then(function (body) { applyScanResult(body, trimmed, false); })
+            .catch(function (err) { showScanError(err.message || 'Network error while scanning that link. Please try again.'); });
+          return;
+        }
+        showScanError('Network error while scanning that link. Please try again.');
       });
   }
 
