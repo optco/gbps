@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/fav/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
+<link rel="manifest" href="/fav/site.webmanifest">
+<title>gbps Fetch – Find Installable Files on Any Website</title>
+<meta name="title" content="gbps Fetch – Find Installable Files on Any Website">
+<meta name="description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
+<meta name="keywords" content="find installable files, extract download links, github release downloader, find exe on website, msi downloader, dmg finder, apk extractor, appimage download, deb rpm links, zip archive finder, direct download link finder, open directory file lister, gbps fetch">
+<meta name="author" content="gbps.me">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="language" content="English">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="gbps Fetch">
+<link rel="canonical" href="https://gbps.me/fetch">
+<link rel="alternate" type="text/plain" title="LLMs overview" href="https://gbps.me/llms.txt">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gbps.me/fetch">
+<meta property="og:title" content="gbps Fetch – Find Installable Files on Any Website">
+<meta property="og:description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
+<meta property="og:image" content="https://gbps.me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gbps Fetch interface listing installable files from a website or GitHub repository">
+<meta property="og:site_name" content="gbps.me">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://gbps.me/fetch">
+<meta name="twitter:title" content="gbps Fetch – Find Installable Files on Any Website">
+<meta name="twitter:description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
+<meta name="twitter:image" content="https://gbps.me/og-image.png">
+<meta name="twitter:image:alt" content="gbps Fetch interface listing installable files from a website or GitHub repository">
+<meta name="twitter:site" content="@gbpsme">
+
+<meta name="theme-color" content="#F4F7FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F131A" media="(prefers-color-scheme: dark)">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "gbps Fetch",
+      "alternateName": "Fetch by gbps.me",
+      "url": "https://gbps.me/fetch",
+      "description": "Free web tool to find and list installable and downloadable files (.exe, .msi, .dmg, .pkg, .AppImage, .deb, .rpm, .apk, .zip, .7z, .iso) from any public website, directory listing, GitHub repository, or GitLab project.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Find installable files on any public webpage",
+        "List GitHub and GitLab release assets with file sizes and download counts",
+        "Filter files by Windows, macOS, Linux, Android, iOS, and Archives",
+        "Detect and suggest the best installer for the visitor's operating system",
+        "Support for exe, msi, msix, dmg, pkg, AppImage, deb, rpm, apk, ipa, zip, 7z, tar.gz, iso, and checksums",
+        "Copy or export all direct download links as a text file",
+        "Direct downloads from original publishers with no account required"
+      ],
+      "screenshot": "https://gbps.me/og-image.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "gbps.me",
+        "url": "https://gbps.me/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "gbps.me",
+        "url": "https://gbps.me/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "gbps.me",
+          "item": "https://gbps.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fetch",
+          "item": "https://gbps.me/fetch"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does gbps Fetch do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists all installable and downloadable files in one clean table with one-click direct download links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which file formats does Fetch detect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fetch detects Windows installers (.exe, .msi, .msix, .appx), macOS packages (.dmg, .pkg, .mpkg), Linux binaries (.AppImage, .deb, .rpm, .snap, .flatpak, .run), mobile apps (.apk, .xapk, .aab, .ipa), archives (.zip, .7z, .rar, .tar.gz, .tar.xz, .tar.bz2), disk images (.iso, .img, .vhd, .vhdx, .ova, .qcow2), developer packages (.jar, .whl, .vsix, .crx, .xpi), and optional checksum files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I list downloads from a GitHub repository?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any GitHub repository URL or owner/repo shorthand into Fetch. It reads the project's published releases and displays each installer with its operating system, architecture, file size, and download count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are downloaded files hosted by gbps.me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every download link points directly to the original publisher's official URL so you always get the unaltered file directly from its source."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('themePref') || localStorage.getItem('gbps-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --shape-sm: 12px;
+  --shape-md: 16px;
+  --shape-lg: 22px;
+  --shape-xl: 28px;
+  --shape-full: 999px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --md-primary: #1B5EBD;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D6E4FF;
+  --md-on-primary-container: #001B46;
+  --md-primary-hover: #154DA0;
+  --md-secondary-container: #D8E4F8;
+  --md-on-secondary-container: #11223B;
+  --md-tertiary: #0F766E;
+  --md-tertiary-container: #CCF2EE;
+  --md-on-tertiary-container: #002B27;
+
+  --md-surface: #F4F7FC;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #EDF2FA;
+  --md-surface-container: #E5ECF7;
+  --md-surface-container-high: #DCE4F2;
+  --md-surface-container-highest: #D2DCEB;
+  --md-on-surface: #121826;
+  --md-on-surface-variant: #445066;
+  --md-outline: #707C93;
+  --md-outline-variant: #C9D3E3;
+  --md-hairline: rgba(18, 24, 38, 0.09);
+
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: rgba(185, 28, 28, 0.22);
+
+  --shadow-sm: 0 2px 6px rgba(18, 24, 38, 0.04), 0 12px 28px -18px rgba(18, 24, 38, 0.16);
+  --shadow-md: 0 6px 20px rgba(18, 24, 38, 0.06), 0 22px 44px -22px rgba(20, 58, 132, 0.26);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --md-primary: #8AB8FF;
+    --md-on-primary: #002857;
+    --md-primary-container: #18427D;
+    --md-on-primary-container: #D6E4FF;
+    --md-primary-hover: #A6C8FF;
+    --md-secondary-container: #243249;
+    --md-on-secondary-container: #D8E4F8;
+    --md-tertiary: #5EDBC9;
+    --md-tertiary-container: #0D423C;
+    --md-on-tertiary-container: #C8F5EE;
+
+    --md-surface: #0F131A;
+    --md-surface-container-lowest: #141923;
+    --md-surface-container-low: #171D28;
+    --md-surface-container: #1C2331;
+    --md-surface-container-high: #232B3B;
+    --md-surface-container-highest: #2C3648;
+    --md-on-surface: #E9EEF8;
+    --md-on-surface-variant: #A8B3C8;
+    --md-outline: #7D8AA3;
+    --md-outline-variant: #2D3648;
+    --md-hairline: rgba(233, 238, 248, 0.09);
+
+    --danger: #FCA5A5;
+    --danger-bg: rgba(220, 38, 38, 0.12);
+    --danger-border: rgba(248, 113, 113, 0.28);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28), 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42), 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  --md-primary: #8AB8FF;
+  --md-on-primary: #002857;
+  --md-primary-container: #18427D;
+  --md-on-primary-container: #D6E4FF;
+  --md-primary-hover: #A6C8FF;
+  --md-secondary-container: #243249;
+  --md-on-secondary-container: #D8E4F8;
+  --md-tertiary: #5EDBC9;
+  --md-tertiary-container: #0D423C;
+  --md-on-tertiary-container: #C8F5EE;
+
+  --md-surface: #0F131A;
+  --md-surface-container-lowest: #141923;
+  --md-surface-container-low: #171D28;
+  --md-surface-container: #1C2331;
+  --md-surface-container-high: #232B3B;
+  --md-surface-container-highest: #2C3648;
+  --md-on-surface: #E9EEF8;
+  --md-on-surface-variant: #A8B3C8;
+  --md-outline: #7D8AA3;
+  --md-outline-variant: #2D3648;
+  --md-hairline: rgba(233, 238, 248, 0.09);
+
+  --danger: #FCA5A5;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.28);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28), 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42), 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--md-surface); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+}
+
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+body::before {
+  width: min(640px, 82vw);
+  height: min(640px, 82vw);
+  top: -280px;
+  left: -180px;
+  background: color-mix(in srgb, var(--md-primary-container) 72%, transparent);
+  opacity: 0.7;
+}
+body::after {
+  width: min(500px, 70vw);
+  height: min(500px, 70vw);
+  bottom: -240px;
+  right: -140px;
+  background: color-mix(in srgb, var(--md-tertiary-container) 65%, transparent);
+  opacity: 0.5;
+}
+
+button, input, select { font-family: inherit; }
+a { color: var(--md-primary); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2.5px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Top Bar (3-zone contract matching speed.html) ---- */
+header.top-bar {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 20px 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.logo img { height: 24px; width: auto; display: block; }
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.top-nav a {
+  color: var(--md-on-surface-variant);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color 160ms var(--ease);
+}
+.top-nav a:hover { color: var(--md-on-surface); }
+.top-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--md-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease);
+}
+.top-nav a:hover::after { transform: scaleX(1); }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--shape-full);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.theme-btn:hover {
+  background: var(--md-secondary-container);
+  border-color: var(--md-primary);
+}
+
+/* ---- Main Layout ---- */
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 20px 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---- Hero & Search Command Surface ---- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 820px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--md-on-surface);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 1.04rem;
+  color: var(--md-on-surface-variant);
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+.scan-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.url-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.url-field:focus-within {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary) 18%, transparent);
+}
+
+.url-field .lead-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--md-on-surface-variant);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+.url-field input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 5.5rem 0 2.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 0.98rem;
+  font-family: var(--font-body);
+  outline: none;
+}
+.url-field input::placeholder { color: var(--md-on-surface-variant); opacity: 0.72; }
+
+.field-actions {
+  position: absolute;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.icon-action {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.icon-action:hover {
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+}
+
+.scan-btn {
+  flex: 0 0 auto;
+  height: 52px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--shape-md);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--md-primary) 72%, transparent);
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.scan-btn:hover:not(:disabled) {
+  background: var(--md-primary-hover);
+}
+.scan-btn:active:not(:disabled) { transform: translateY(1px); }
+.scan-btn:disabled { opacity: 0.65; cursor: progress; }
+
+.examples-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.84rem;
+  color: var(--md-on-surface-variant);
+}
+.examples-row .ex-label { font-weight: 500; }
+.examples-row .sep { opacity: 0.45; }
+.example-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--md-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.example-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Error Banner ---- */
+.error-banner {
+  padding: 1rem 1.25rem;
+  border-radius: var(--shape-md);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.error-banner p { margin: 0; font-size: 0.94rem; font-weight: 500; }
+.error-retry {
+  flex: 0 0 auto;
+  border: 1px solid var(--danger-border);
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.error-retry:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+/* ---- Initial Idle Workspace (Supported formats + Recent scans) ---- */
+.idle-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--md-hairline);
+}
+
+.section-heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-on-surface);
+}
+
+.format-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.format-list li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--md-hairline);
+}
+.format-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.format-group { font-weight: 600; color: var(--md-on-surface); }
+.format-exts {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+}
+
+.recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.recent-header .section-heading { margin: 0; }
+.text-btn {
+  border: 0;
+  padding: 0.2rem 0.35rem;
+  background: none;
+  color: var(--md-on-surface-variant);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.text-btn:hover { color: var(--md-primary); text-decoration: underline; }
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.recent-item {
+  border-bottom: 1px solid var(--md-hairline);
+}
+.recent-item:last-child { border-bottom: 0; }
+.recent-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--md-on-surface);
+  transition: color 140ms var(--ease);
+}
+.recent-btn:hover .recent-title { color: var(--md-primary); }
+.recent-meta-wrap { min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.recent-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-sub {
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-count {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.recent-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+}
+
+/* ---- Results Surface (Single Elevation) ---- */
+.results-surface {
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-hairline);
+  border-radius: var(--shape-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: fadeSlide 200ms var(--ease) both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.source-header {
+  padding: 1.5rem 1.5rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--md-hairline);
+}
+
+.source-info { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.source-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.source-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--md-on-surface);
+  overflow-wrap: anywhere;
+}
+.source-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+  max-width: 66ch;
+}
+.source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.source-meta .sep { opacity: 0.45; }
+.source-meta a {
+  color: var(--md-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.source-meta a:hover { text-decoration: underline; }
+
+.source-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ghost-btn {
+  height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.ghost-btn:hover {
+  background: var(--md-surface-container-low);
+  border-color: var(--md-outline);
+}
+
+/* ---- Suggested Download Row ---- */
+.suggested-bar {
+  padding: 0.95rem 1.5rem;
+  background: color-mix(in srgb, var(--md-primary-container) 36%, var(--md-surface-container-lowest));
+  border-bottom: 1px solid var(--md-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.suggested-copy { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.suggested-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--md-primary);
+}
+.suggested-name {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.suggested-meta {
+  font-size: 0.8rem;
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Toolbar (Segmented filters + live search + sort) ---- */
+.toolbar {
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--md-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--md-surface-container-low);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tab {
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-tab:hover { color: var(--md-on-surface); }
+.filter-tab[aria-pressed="true"] {
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  box-shadow: 0 1px 3px rgba(18, 24, 38, 0.08);
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mini-search {
+  height: 36px;
+  width: 185px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 9px;
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  font-size: 0.84rem;
+}
+.mini-search::placeholder { color: var(--md-on-surface-variant); opacity: 0.75; }
+
+.mini-select {
+  height: 36px;
+  padding: 0 0.65rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 9px;
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  font-size: 0.84rem;
+  font-weight: 500;
+  max-width: 180px;
+}
+
+.extras-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.extras-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+}
+
+/* ---- Notice line ---- */
+.source-note {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.86rem;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-low);
+  border-bottom: 1px solid var(--md-hairline);
+}
+
+/* ---- File Table ---- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.file-table thead th {
+  padding: 0.7rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+  border-bottom: 1px solid var(--md-hairline);
+  white-space: nowrap;
+}
+.file-table thead th:first-child,
+.file-table tbody td:first-child { padding-left: 1.5rem; }
+.file-table thead th:last-child,
+.file-table tbody td:last-child { padding-right: 1.5rem; }
+.file-table th.num, .file-table td.num { text-align: right; }
+
+.file-table tbody tr {
+  border-bottom: 1px solid var(--md-hairline);
+  transition: background-color 120ms var(--ease);
+}
+.file-table tbody tr:last-child { border-bottom: 0; }
+.file-table tbody tr:hover {
+  background: color-mix(in srgb, var(--md-surface-container-low) 72%, transparent);
+}
+
+.file-table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.file-cell {
+  max-width: 520px;
+}
+.file-name-link {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--md-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.file-name-link:hover {
+  color: var(--md-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.file-sub {
+  margin-top: 0.2rem;
+  font-size: 0.79rem;
+  color: var(--md-on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.file-sub .sep { opacity: 0.45; }
+.file-ext {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--md-on-surface);
+  font-size: 0.76rem;
+}
+
+.num-val {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.dl-btn {
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 9px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: background-color 150ms var(--ease);
+}
+.dl-btn:hover { background: var(--md-primary-hover); }
+
+.dl-btn.secondary {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.dl-btn.secondary:hover {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.copy-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+.copy-icon-btn:hover {
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  border-color: var(--md-outline);
+}
+
+/* ---- Skeleton Loading Rows ---- */
+.skeleton-wrap { padding: 0.5rem 1.5rem 1.25rem; }
+.skeleton-row {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--md-hairline);
+}
+.skeleton-row:last-child { border-bottom: 0; }
+.skel {
+  height: 14px;
+  border-radius: 6px;
+  background: var(--md-surface-container);
+  position: relative;
+  overflow: hidden;
+}
+.skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--md-surface-container-lowest) 65%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+.skel-name { width: min(360px, 55%); }
+.skel-size { width: 72px; }
+.skel-btn { width: 96px; height: 32px; border-radius: 8px; }
+
+/* ---- Empty Results State ---- */
+.empty-results {
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+.empty-results h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.empty-results p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+}
+
+/* ---- Subtle FAQ (backs FAQPage JSON-LD) ---- */
+.faq-section {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--md-hairline);
+  max-width: 820px;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+.faq-list details {
+  border-bottom: 1px solid var(--md-hairline);
+  padding: 0.85rem 0;
+}
+.faq-list details:last-child { border-bottom: 0; }
+.faq-list summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--md-on-surface-variant);
+  flex-shrink: 0;
+}
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--md-on-surface-variant);
+  max-width: 68ch;
+}
+
+/* ---- Subtle Safety Note & Toast ---- */
+.safety-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 1200;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--shape-full);
+  background: var(--md-on-surface);
+  color: var(--md-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Responsive ---- */
+@media (max-width: 820px) {
+  .idle-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .source-header { flex-direction: column; }
+  .suggested-bar { flex-direction: column; align-items: flex-start; }
+  .file-cell { max-width: 260px; }
+  .col-downloads { display: none; }
+}
+
+@media (max-width: 600px) {
+  header.top-bar { padding: 0.85rem 16px 0.35rem; gap: 1rem; }
+  .top-nav { gap: 1rem; }
+  .top-nav a { font-size: 0.84rem; }
+  main { padding: 1.5rem 16px 3rem; gap: 1.5rem; }
+  .scan-form { flex-direction: column; }
+  .scan-btn { width: 100%; }
+  .source-header, .toolbar, .suggested-bar { padding-left: 1rem; padding-right: 1rem; }
+  .file-table thead th:first-child,
+  .file-table tbody td:first-child { padding-left: 1rem; }
+  .file-table thead th:last-child,
+  .file-table tbody td:last-child { padding-right: 1rem; }
+  .col-size { display: none; }
+  .dl-btn .btn-text { display: none; }
+  .dl-btn { width: 38px; padding: 0; justify-content: center; }
+  .mini-search { flex: 1 1 140px; width: auto; }
+  .format-list li { grid-template-columns: 96px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a class="logo" href="/" aria-label="gbps.me home">
+    <img src="gbps.png" alt="gbps.me">
+  </a>
+  <nav class="top-nav" aria-label="Site navigation">
+    <a href="/">Weather</a>
+    <a href="/speed">Speed</a>
+    <a href="/map">Map</a>
+    <a href="/more">More</a>
+  </nav>
+  <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Fetch</h1>
+    <p class="hero-lead">Paste any website, directory listing, or GitHub repository link to list installable files ready for direct download.</p>
+
+    <form class="scan-form" id="scanForm" autocomplete="off" novalidate>
+      <div class="url-field">
+        <i class="fa-solid fa-link lead-icon" aria-hidden="true"></i>
+        <input
+          type="url"
+          id="urlInput"
+          name="url"
+          inputmode="url"
+          spellcheck="false"
+          placeholder="https://github.com/owner/repo or any download page"
+          aria-label="Website or GitHub URL"
+        >
+        <div class="field-actions">
+          <button type="button" class="icon-action" id="clearBtn" title="Clear link" aria-label="Clear link" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-action" id="pasteBtn" title="Paste from clipboard" aria-label="Paste from clipboard">
+            <i class="fa-regular fa-paste" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="scan-btn" id="scanBtn">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span>Fetch files</span>
+      </button>
+    </form>
+
+    <div class="examples-row" aria-label="Example links">
+      <span class="ex-label">Try:</span>
+      <button type="button" class="example-link" data-url="https://github.com/git-for-windows/git">git-for-windows/git</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button type="button" class="example-link" data-url="https://github.com/notepad-plus-plus/notepad-plus-plus">notepad-plus-plus</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button type="button" class="example-link" data-url="https://www.7-zip.org/download.html">7-zip.org</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button type="button" class="example-link" data-url="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">PuTTY</button>
+    </div>
+  </section>
+
+  <div class="error-banner" id="errorBanner" role="alert" hidden>
+    <p id="errorMessage"></p>
+    <button type="button" class="error-retry" id="retryBtn">Retry</button>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <section class="results-surface" id="loadingPanel" aria-label="Scanning for files" aria-busy="true" hidden>
+    <div class="source-header">
+      <div class="source-info" style="width: 100%;">
+        <div class="skel" style="width: 240px; height: 22px;"></div>
+        <div class="skel" style="width: 340px; max-width: 80%; height: 13px; margin-top: 8px;"></div>
+      </div>
+    </div>
+    <div class="skeleton-wrap">
+      <div class="skeleton-row"><div class="skel skel-name"></div><div class="skel skel-size"></div><div class="skel skel-btn"></div></div>
+      <div class="skeleton-row"><div class="skel skel-name" style="width: 46%;"></div><div class="skel skel-size"></div><div class="skel skel-btn"></div></div>
+      <div class="skeleton-row"><div class="skel skel-name" style="width: 60%;"></div><div class="skel skel-size"></div><div class="skel skel-btn"></div></div>
+      <div class="skeleton-row"><div class="skel skel-name" style="width: 42%;"></div><div class="skel skel-size"></div><div class="skel skel-btn"></div></div>
+      <div class="skeleton-row"><div class="skel skel-name" style="width: 52%;"></div><div class="skel skel-size"></div><div class="skel skel-btn"></div></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="results-surface" id="resultsPanel" hidden>
+    <div class="source-header">
+      <div class="source-info">
+        <div class="source-title-row">
+          <h2 class="source-title" id="sourceTitle"></h2>
+        </div>
+        <p class="source-desc" id="sourceDesc" hidden></p>
+        <div class="source-meta" id="sourceMeta"></div>
+      </div>
+      <div class="source-actions">
+        <button type="button" class="ghost-btn" id="copyAllBtn" title="Copy visible download links">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span>Copy links</span>
+        </button>
+        <button type="button" class="ghost-btn" id="exportBtn" title="Save visible download links as text file">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+          <span>Export .txt</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="suggested-bar" id="suggestedBar" hidden>
+      <div class="suggested-copy">
+        <span class="suggested-kicker" id="suggestedKicker"></span>
+        <span class="suggested-name" id="suggestedName"></span>
+        <span class="suggested-meta" id="suggestedMeta"></span>
+      </div>
+      <a class="dl-btn" id="suggestedLink" href="#" rel="noopener noreferrer" download>
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <span>Download</span>
+      </a>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="filter-tabs" id="platformTabs" role="group" aria-label="Filter by platform"></div>
+      <div class="toolbar-controls">
+        <select class="mini-select" id="releaseSelect" aria-label="Filter by release" hidden></select>
+        <input type="search" class="mini-search" id="fileFilter" placeholder="Filter filename..." aria-label="Filter filename">
+        <select class="mini-select" id="sortSelect" aria-label="Sort files">
+          <option value="recommended">Recommended</option>
+          <option value="size">Largest first</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="downloads" id="sortDownloadsOpt">Most downloaded</option>
+        </select>
+        <label class="extras-toggle" id="extrasWrap" hidden>
+          <input type="checkbox" id="showExtras">
+          <span id="extrasLabel">Checksums &amp; source</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="source-note" id="sourceNote" hidden></div>
+
+    <div class="table-wrap" id="tableWrap">
+      <table class="file-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th class="num col-size">Size</th>
+            <th class="num col-downloads" id="downloadsHeader" hidden>Downloads</th>
+            <th class="num">Download</th>
+          </tr>
+        </thead>
+        <tbody id="fileTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="empty-results" id="emptyResults" hidden>
+      <h3 id="emptyTitle">No matching files</h3>
+      <p id="emptyDesc"></p>
+      <a class="ghost-btn" id="openSourceBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        <span>Open source page</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Initial Idle State -->
+  <section class="idle-grid" id="idlePanel">
+    <div>
+      <h2 class="section-heading">Supported file types</h2>
+      <ul class="format-list">
+        <li><span class="format-group">Windows</span><span class="format-exts">.exe · .msi · .msix · .appx · .bat · .ps1</span></li>
+        <li><span class="format-group">macOS</span><span class="format-exts">.dmg · .pkg · .mpkg</span></li>
+        <li><span class="format-group">Linux</span><span class="format-exts">.AppImage · .deb · .rpm · .snap · .flatpak · .run</span></li>
+        <li><span class="format-group">Mobile</span><span class="format-exts">.apk · .xapk · .apkm · .aab · .ipa</span></li>
+        <li><span class="format-group">Archives</span><span class="format-exts">.zip · .7z · .rar · .tar.gz · .tar.xz · .tar.bz2</span></li>
+        <li><span class="format-group">Disk &amp; VM</span><span class="format-exts">.iso · .img · .vhd · .vhdx · .ova · .qcow2</span></li>
+        <li><span class="format-group">Packages</span><span class="format-exts">.jar · .whl · .vsix · .crx · .xpi · .nupkg</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="recent-header">
+        <h2 class="section-heading">Recent scans</h2>
+        <button type="button" class="text-btn" id="clearHistoryBtn" hidden>Clear</button>
+      </div>
+      <p class="recent-empty" id="recentEmpty">Pages you scan are saved on this device so you can reopen them quickly.</p>
+      <ul class="recent-list" id="recentList" hidden></ul>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-label="Frequently asked questions">
+    <h2 class="section-heading">Common questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What does gbps Fetch do?</summary>
+        <p>gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists all installable and downloadable files in one clean table with one-click direct download links.</p>
+      </details>
+      <details>
+        <summary>Which file formats does Fetch detect?</summary>
+        <p>Fetch detects Windows installers (.exe, .msi, .msix, .appx), macOS packages (.dmg, .pkg, .mpkg), Linux binaries (.AppImage, .deb, .rpm, .snap, .flatpak, .run), mobile apps (.apk, .xapk, .aab, .ipa), archives (.zip, .7z, .rar, .tar.gz, .tar.xz, .tar.bz2), disk images (.iso, .img, .vhd, .vhdx, .ova, .qcow2), developer packages (.jar, .whl, .vsix, .crx, .xpi), and optional checksum files.</p>
+      </details>
+      <details>
+        <summary>How do I list downloads from a GitHub repository?</summary>
+        <p>Paste any GitHub repository URL or owner/repo shorthand into Fetch. It reads the project’s published releases and displays each installer with its operating system, architecture, file size, and download count.</p>
+      </details>
+      <details>
+        <summary>Are downloaded files hosted by gbps.me?</summary>
+        <p>No. Every download link points directly to the original publisher’s official URL so you always get the unaltered file directly from its source.</p>
+      </details>
+    </div>
+  </section>
+
+  <p class="safety-note">Files download directly from the original publisher. Always check the domain and verify checksums before running an installer.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var HISTORY_KEY = 'gbpsFetchHistory';
+  var MAX_HISTORY = 8;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    form: $('scanForm'),
+    urlInput: $('urlInput'),
+    scanBtn: $('scanBtn'),
+    clearBtn: $('clearBtn'),
+    pasteBtn: $('pasteBtn'),
+    errorBanner: $('errorBanner'),
+    errorMessage: $('errorMessage'),
+    retryBtn: $('retryBtn'),
+    loadingPanel: $('loadingPanel'),
+    resultsPanel: $('resultsPanel'),
+    idlePanel: $('idlePanel'),
+    sourceTitle: $('sourceTitle'),
+    sourceDesc: $('sourceDesc'),
+    sourceMeta: $('sourceMeta'),
+    sourceNote: $('sourceNote'),
+    copyAllBtn: $('copyAllBtn'),
+    exportBtn: $('exportBtn'),
+    suggestedBar: $('suggestedBar'),
+    suggestedKicker: $('suggestedKicker'),
+    suggestedName: $('suggestedName'),
+    suggestedMeta: $('suggestedMeta'),
+    suggestedLink: $('suggestedLink'),
+    toolbar: $('toolbar'),
+    platformTabs: $('platformTabs'),
+    releaseSelect: $('releaseSelect'),
+    fileFilter: $('fileFilter'),
+    sortSelect: $('sortSelect'),
+    sortDownloadsOpt: $('sortDownloadsOpt'),
+    extrasWrap: $('extrasWrap'),
+    showExtras: $('showExtras'),
+    extrasLabel: $('extrasLabel'),
+    tableWrap: $('tableWrap'),
+    downloadsHeader: $('downloadsHeader'),
+    fileTbody: $('fileTbody'),
+    emptyResults: $('emptyResults'),
+    emptyTitle: $('emptyTitle'),
+    emptyDesc: $('emptyDesc'),
+    openSourceBtn: $('openSourceBtn'),
+    recentEmpty: $('recentEmpty'),
+    recentList: $('recentList'),
+    clearHistoryBtn: $('clearHistoryBtn'),
+    toast: $('toast'),
+    themeToggle: $('themeToggle'),
+  };
+
+  var state = {
+    data: null,
+    platform: 'All',
+    releaseTag: '__latest__',
+    query: '',
+    sort: 'recommended',
+    showExtras: false,
+    lastUrl: '',
+    toastTimer: null,
+    probeController: null,
+  };
+
+  // ---- Theme Switcher (synced with speed.html & footer.js) ----
+  var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncThemeIcon() {
+    els.themeToggle.innerHTML = isDark() ? sunSvg : moonSvg;
+  }
+  syncThemeIcon();
+  els.themeToggle.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('themePref', next); } catch (e) {}
+    syncThemeIcon();
+  });
+
+  // ---- Utilities ----
+  function safeHttpUrl(raw) {
+    if (typeof raw !== 'string') return null;
+    try {
+      var u = new URL(raw);
+      return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '—';
+    var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    var val = bytes;
+    var i = 0;
+    while (val >= 1024 && i < units.length - 1) {
+      val /= 1024;
+      i++;
+    }
+    return (i === 0 ? Math.round(val) : val >= 100 ? Math.round(val) : val.toFixed(1)) + ' ' + units[i];
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function formatCount(n) {
+    if (!Number.isFinite(n) || n < 0) return '—';
+    return n.toLocaleString();
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () {
+      els.toast.classList.remove('show');
+    }, 1800);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(successMsg || 'Copied'); },
+        function () { fallbackCopy(text, successMsg); }
+      );
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg || 'Copied');
+    } catch (e) {
+      showToast('Copy failed');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function detectVisitorOs() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform ? navigator.userAgentData.platform : navigator.platform || '').toLowerCase();
+    if (/android/.test(ua)) return { os: 'Android', arch: 'ARM64' };
+    if (/iphone|ipad|ipod/.test(ua)) return { os: 'iOS', arch: null };
+    if (/win/.test(plat) || /windows/.test(ua)) return { os: 'Windows', arch: /arm64|wow64_arm/.test(ua) ? 'ARM64' : 'x64' };
+    if (/mac/.test(plat) || /mac os x/.test(ua)) return { os: 'macOS', arch: 'ARM64' };
+    if (/linux|x11/.test(plat) || /linux/.test(ua)) return { os: 'Linux', arch: /aarch64|arm64/.test(ua) ? 'ARM64' : 'x64' };
+    return { os: null, arch: null };
+  }
+
+  var visitor = detectVisitorOs();
+
+  function sourceLabel(type) {
+    switch (type) {
+      case 'github-releases': return 'GitHub Releases';
+      case 'gitlab-releases': return 'GitLab Releases';
+      case 'directory': return 'Directory Listing';
+      case 'direct-file': return 'Direct File';
+      default: return 'Web Page';
+    }
+  }
+
+  // ---- LocalStorage History ----
+  function loadHistory() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory(entry) {
+    var list = loadHistory().filter(function (item) {
+      return item && item.url !== entry.url;
+    });
+    list.unshift(entry);
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+    } catch (e) {}
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var list = loadHistory();
+    els.recentList.innerHTML = '';
+    if (!list.length) {
+      els.recentEmpty.hidden = false;
+      els.recentList.hidden = true;
+      els.clearHistoryBtn.hidden = true;
+      return;
+    }
+    els.recentEmpty.hidden = true;
+    els.recentList.hidden = false;
+    els.clearHistoryBtn.hidden = false;
+
+    list.forEach(function (item) {
+      if (!item || !safeHttpUrl(item.url)) return;
+      var li = document.createElement('li');
+      li.className = 'recent-item';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-btn';
+
+      var wrap = document.createElement('span');
+      wrap.className = 'recent-meta-wrap';
+
+      var title = document.createElement('span');
+      title.className = 'recent-title';
+      title.textContent = item.title || item.url;
+
+      var sub = document.createElement('span');
+      sub.className = 'recent-sub';
+      try {
+        var u = new URL(item.url);
+        sub.textContent = u.hostname.replace(/^www\./, '') + (u.pathname !== '/' ? u.pathname : '');
+      } catch (e) {
+        sub.textContent = item.url;
+      }
+
+      wrap.appendChild(title);
+      wrap.appendChild(sub);
+
+      var count = document.createElement('span');
+      count.className = 'recent-count';
+      var n = typeof item.count === 'number' ? item.count : 0;
+      count.textContent = n + (n === 1 ? ' file' : ' files');
+
+      btn.appendChild(wrap);
+      btn.appendChild(count);
+      btn.addEventListener('click', function () {
+        els.urlInput.value = item.url;
+        updateClearButton();
+        runScan(item.url);
+      });
+
+      li.appendChild(btn);
+      els.recentList.appendChild(li);
+    });
+  }
+
+  els.clearHistoryBtn.addEventListener('click', function () {
+    try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    renderHistory();
+  });
+
+  // ---- Input Controls ----
+  function updateClearButton() {
+    els.clearBtn.hidden = !els.urlInput.value.trim();
+  }
+  els.urlInput.addEventListener('input', updateClearButton);
+
+  els.clearBtn.addEventListener('click', function () {
+    els.urlInput.value = '';
+    updateClearButton();
+    els.urlInput.focus();
+  });
+
+  els.pasteBtn.addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      els.urlInput.focus();
+      showToast('Press Ctrl+V to paste');
+      return;
+    }
+    navigator.clipboard.readText().then(
+      function (text) {
+        var clean = String(text || '').trim();
+        if (!clean) {
+          showToast('Clipboard is empty');
+          return;
+        }
+        els.urlInput.value = clean;
+        updateClearButton();
+        runScan(clean);
+      },
+      function () {
+        els.urlInput.focus();
+        showToast('Clipboard access blocked');
+      }
+    );
+  });
+
+  document.querySelectorAll('.example-link').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var u = btn.getAttribute('data-url');
+      if (!u) return;
+      els.urlInput.value = u;
+      updateClearButton();
+      runScan(u);
+    });
+  });
+
+  els.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    runScan(els.urlInput.value);
+  });
+
+  els.retryBtn.addEventListener('click', function () {
+    if (state.lastUrl) runScan(state.lastUrl);
+  });
+
+  // ---- Filtering & Rendering ----
+  function getReleaseScopedFiles() {
+    var all = (state.data && Array.isArray(state.data.files)) ? state.data.files : [];
+    if (state.data && state.data.releases && state.data.releases.length > 1 && state.releaseTag !== '__all__') {
+      return all.filter(function (f) { return f.releaseTag === state.releaseTag; });
+    }
+    return all;
+  }
+
+  function getVisibleFiles() {
+    var files = getReleaseScopedFiles().slice();
+
+    if (!state.showExtras) {
+      files = files.filter(function (f) { return !f.isSource && !f.isChecksum; });
+    }
+
+    if (state.platform !== 'All') {
+      if (state.platform === 'Archives') {
+        files = files.filter(function (f) { return f.category === 'archive' || f.category === 'source' || f.platform === 'Archive'; });
+      } else {
+        files = files.filter(function (f) { return f.platform === state.platform; });
+      }
+    }
+
+    var q = state.query.trim().toLowerCase();
+    if (q) {
+      files = files.filter(function (f) {
+        var hay = (f.name + ' ' + f.ext + ' ' + f.platform + ' ' + (f.arch || '') + ' ' + (f.label || '') + ' ' + (f.releaseTag || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    files.sort(function (a, b) {
+      if (state.sort === 'size') {
+        return (b.size || 0) - (a.size || 0);
+      }
+      if (state.sort === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      if (state.sort === 'downloads') {
+        return (b.downloads || 0) - (a.downloads || 0);
+      }
+      // Recommended: prioritize visitor OS, real installers, non-source/checksum, higher weight, downloads
+      if (a.isChecksum !== b.isChecksum) return a.isChecksum ? 1 : -1;
+      if (a.isSource !== b.isSource) return a.isSource ? 1 : -1;
+      var aMatch = visitor.os && a.platform === visitor.os ? 1 : 0;
+      var bMatch = visitor.os && b.platform === visitor.os ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
+      if ((b.weight || 0) !== (a.weight || 0)) return (b.weight || 0) - (a.weight || 0);
+      if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
+      return a.name.localeCompare(b.name);
+    });
+
+    return files;
+  }
+
+  function pickSuggestedInstaller(scopedFiles) {
+    if (!visitor.os || scopedFiles.length < 2) return null;
+    var candidates = scopedFiles.filter(function (f) {
+      return !f.isSource && !f.isChecksum && f.category === 'installer' && f.platform === visitor.os;
+    });
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) {
+      var aArch = a.arch === visitor.arch ? 2 : a.arch === 'Universal' ? 1 : 0;
+      var bArch = b.arch === visitor.arch ? 2 : b.arch === 'Universal' ? 1 : 0;
+      if (aArch !== bArch) return bArch - aArch;
+      if ((b.weight || 0) !== (a.weight || 0)) return (b.weight || 0) - (a.weight || 0);
+      return (b.downloads || 0) - (a.downloads || 0);
+    });
+    return candidates[0];
+  }
+
+  function appendMetaPart(parent, text, isFirst) {
+    if (!isFirst) {
+      var sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      parent.appendChild(sep);
+    }
+    var span = document.createElement('span');
+    span.textContent = text;
+    parent.appendChild(span);
+  }
+
+  function renderResults() {
+    var d = state.data;
+    if (!d) return;
+
+    els.idlePanel.hidden = true;
+    els.loadingPanel.hidden = true;
+    els.resultsPanel.hidden = false;
+
+    els.sourceTitle.textContent = d.title || 'Available files';
+    if (d.repo && d.repo.description) {
+      els.sourceDesc.textContent = d.repo.description;
+      els.sourceDesc.hidden = false;
+    } else {
+      els.sourceDesc.hidden = true;
+    }
+
+    var scoped = getReleaseScopedFiles();
+    var primaryCount = scoped.filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
+    var extrasCount = scoped.length - primaryCount;
+
+    // Show extras toggle if checksums/source exist
+    if (extrasCount > 0) {
+      els.extrasWrap.hidden = false;
+      els.extrasLabel.textContent = 'Checksums & source (' + extrasCount + ')';
+    } else {
+      els.extrasWrap.hidden = true;
+    }
+
+    // Release selector for multi-release repos
+    if (d.releases && d.releases.length > 1) {
+      els.releaseSelect.hidden = false;
+      if (els.releaseSelect.options.length !== d.releases.length + 1) {
+        els.releaseSelect.innerHTML = '';
+        d.releases.forEach(function (rel, idx) {
+          var opt = document.createElement('option');
+          opt.value = rel.tag;
+          opt.textContent = rel.tag + (idx === 0 ? ' (latest)' : rel.prerelease ? ' (pre)' : '');
+          els.releaseSelect.appendChild(opt);
+        });
+        var allOpt = document.createElement('option');
+        allOpt.value = '__all__';
+        allOpt.textContent = 'All ' + d.releases.length + ' releases';
+        els.releaseSelect.appendChild(allOpt);
+      }
+      els.releaseSelect.value = state.releaseTag;
+    } else {
+      els.releaseSelect.hidden = true;
+    }
+
+    // Source meta line (zero-pill typography with · separators)
+    els.sourceMeta.innerHTML = '';
+    var hasMeta = false;
+    appendMetaPart(els.sourceMeta, sourceLabel(d.sourceType), !hasMeta);
+    hasMeta = true;
+    if (d.releases && d.releases.length === 1 && d.releases[0].tag) {
+      appendMetaPart(els.sourceMeta, d.releases[0].tag, false);
+    }
+    var countText = primaryCount + (primaryCount === 1 ? ' installable file' : ' installable files');
+    appendMetaPart(els.sourceMeta, countText, false);
+    var totalSize = scoped.reduce(function (sum, f) {
+      return (!f.isSource && !f.isChecksum && f.size) ? sum + f.size : sum;
+    }, 0);
+    if (totalSize > 0) {
+      appendMetaPart(els.sourceMeta, formatBytes(totalSize) + ' total', false);
+    }
+    if (d.repo && typeof d.repo.stars === 'number') {
+      appendMetaPart(els.sourceMeta, d.repo.stars.toLocaleString() + ' stars', false);
+    }
+    var safeSrc = safeHttpUrl(d.sourceUrl);
+    if (safeSrc) {
+      var sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      els.sourceMeta.appendChild(sep);
+      var srcLink = document.createElement('a');
+      srcLink.href = safeSrc;
+      srcLink.target = '_blank';
+      srcLink.rel = 'noopener noreferrer';
+      srcLink.textContent = 'Open source';
+      els.sourceMeta.appendChild(srcLink);
+    }
+
+    // Suggested installer for visitor's OS
+    var suggested = pickSuggestedInstaller(scoped);
+    var suggestedUrl = suggested ? safeHttpUrl(suggested.url) : null;
+    if (suggested && suggestedUrl) {
+      els.suggestedBar.hidden = false;
+      els.suggestedKicker.textContent = 'Suggested for ' + visitor.os;
+      els.suggestedName.textContent = suggested.name;
+      var sParts = [suggested.ext.toUpperCase()];
+      if (suggested.arch) sParts.push(suggested.arch);
+      if (suggested.size) sParts.push(formatBytes(suggested.size));
+      els.suggestedMeta.textContent = sParts.join(' · ');
+      els.suggestedLink.href = suggestedUrl;
+    } else {
+      els.suggestedBar.hidden = true;
+    }
+
+    // Note banner
+    if (d.note) {
+      els.sourceNote.textContent = d.note;
+      els.sourceNote.hidden = false;
+    } else {
+      els.sourceNote.hidden = true;
+    }
+
+    // Platform filter tabs
+    var baseForTabs = state.showExtras
+      ? scoped
+      : scoped.filter(function (f) { return !f.isSource && !f.isChecksum; });
+
+    var counts = { All: baseForTabs.length };
+    baseForTabs.forEach(function (f) {
+      var key = (f.category === 'archive' || f.category === 'source' || f.platform === 'Archive') ? 'Archives' : f.platform;
+      counts[key] = (counts[key] || 0) + 1;
+    });
+
+    var order = ['All', 'Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Archives', 'Disk Image', 'Cross-Platform', 'Checksum'];
+    var activeKeys = order.filter(function (k) { return k === 'All' || counts[k] > 0; });
+    if (activeKeys.indexOf(state.platform) === -1) {
+      state.platform = 'All';
+    }
+
+    els.platformTabs.innerHTML = '';
+    activeKeys.forEach(function (k) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-tab';
+      btn.setAttribute('aria-pressed', state.platform === k ? 'true' : 'false');
+      btn.textContent = k + ' (' + (counts[k] || 0) + ')';
+      btn.addEventListener('click', function () {
+        state.platform = k;
+        renderResults();
+      });
+      els.platformTabs.appendChild(btn);
+    });
+
+    // Show downloads column only if dataset includes real counts
+    var hasDownloads = scoped.some(function (f) { return typeof f.downloads === 'number'; });
+    els.downloadsHeader.hidden = !hasDownloads;
+    els.sortDownloadsOpt.hidden = !hasDownloads;
+    if (!hasDownloads && state.sort === 'downloads') {
+      state.sort = 'recommended';
+      els.sortSelect.value = 'recommended';
+    }
+
+    var visible = getVisibleFiles();
+    els.copyAllBtn.hidden = visible.length === 0;
+    els.exportBtn.hidden = visible.length === 0;
+
+    if (visible.length === 0) {
+      els.tableWrap.hidden = true;
+      els.emptyResults.hidden = false;
+      if (d.files.length === 0) {
+        els.toolbar.hidden = true;
+        els.emptyTitle.textContent = 'No installable files found';
+        els.emptyDesc.textContent = d.note || 'Try pasting the project’s dedicated downloads or releases page instead.';
+        if (safeSrc) {
+          els.openSourceBtn.href = safeSrc;
+          els.openSourceBtn.hidden = false;
+        } else {
+          els.openSourceBtn.hidden = true;
+        }
+      } else {
+        els.toolbar.hidden = false;
+        els.emptyTitle.textContent = 'No files match this filter';
+        els.emptyDesc.textContent = primaryCount === 0 && extrasCount > 0
+          ? 'Only checksum or source archive files were found. Check "Checksums & source" above to view them.'
+          : 'Try clearing the filename filter or switching back to All platforms.';
+        els.openSourceBtn.hidden = true;
+      }
+      return;
+    }
+
+    els.toolbar.hidden = false;
+    els.tableWrap.hidden = false;
+    els.emptyResults.hidden = true;
+    els.fileTbody.innerHTML = '';
+
+    visible.forEach(function (file) {
+      var href = safeHttpUrl(file.url);
+      if (!href) return;
+
+      var tr = document.createElement('tr');
+
+      // File cell
+      var tdFile = document.createElement('td');
+      tdFile.className = 'file-cell';
+
+      var nameLink = document.createElement('a');
+      nameLink.className = 'file-name-link';
+      nameLink.href = href;
+      nameLink.rel = 'noopener noreferrer';
+      nameLink.setAttribute('download', '');
+      nameLink.title = file.name;
+      nameLink.textContent = file.name;
+      tdFile.appendChild(nameLink);
+
+      var sub = document.createElement('div');
+      sub.className = 'file-sub';
+
+      var extSpan = document.createElement('span');
+      extSpan.className = 'file-ext';
+      extSpan.textContent = String(file.ext || 'file').toUpperCase();
+      sub.appendChild(extSpan);
+
+      appendMetaPart(sub, file.platform, false);
+      if (file.arch) appendMetaPart(sub, file.arch, false);
+      if (state.releaseTag === '__all__' && file.releaseTag) appendMetaPart(sub, file.releaseTag, false);
+      if (file.releaseDate) {
+        var fdate = formatDate(file.releaseDate);
+        if (fdate) appendMetaPart(sub, fdate, false);
+      }
+      if (file.isSource) appendMetaPart(sub, 'Source', false);
+      if (file.isChecksum) appendMetaPart(sub, 'Checksum', false);
+      if (!file.isSource && !file.isChecksum && file.label && file.label.length < 48 && file.label.toLowerCase() !== file.name.toLowerCase()) {
+        appendMetaPart(sub, file.label, false);
+      }
+      tdFile.appendChild(sub);
+
+      // Size cell
+      var tdSize = document.createElement('td');
+      tdSize.className = 'num col-size';
+      var sizeSpan = document.createElement('span');
+      sizeSpan.className = 'num-val';
+      sizeSpan.textContent = formatBytes(file.size);
+      tdSize.appendChild(sizeSpan);
+
+      tr.appendChild(tdFile);
+      tr.appendChild(tdSize);
+
+      // Downloads cell (when available)
+      if (hasDownloads) {
+        var tdDlCount = document.createElement('td');
+        tdDlCount.className = 'num col-downloads';
+        var cntSpan = document.createElement('span');
+        cntSpan.className = 'num-val';
+        cntSpan.textContent = formatCount(file.downloads);
+        tdDlCount.appendChild(cntSpan);
+        tr.appendChild(tdDlCount);
+      }
+
+      // Action cell
+      var tdAct = document.createElement('td');
+      tdAct.className = 'num';
+      var actWrap = document.createElement('div');
+      actWrap.className = 'row-actions';
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-icon-btn';
+      copyBtn.title = 'Copy download link';
+      copyBtn.setAttribute('aria-label', 'Copy link for ' + file.name);
+      var copyIcon = document.createElement('i');
+      copyIcon.className = 'fa-regular fa-copy';
+      copyIcon.setAttribute('aria-hidden', 'true');
+      copyBtn.appendChild(copyIcon);
+      copyBtn.addEventListener('click', function () {
+        copyText(href, 'Link copied');
+      });
+
+      var dlBtn = document.createElement('a');
+      dlBtn.className = (file.isSource || file.isChecksum) ? 'dl-btn secondary' : 'dl-btn';
+      dlBtn.href = href;
+      dlBtn.rel = 'noopener noreferrer';
+      dlBtn.setAttribute('download', '');
+      dlBtn.setAttribute('aria-label', 'Download ' + file.name);
+      var dlIcon = document.createElement('i');
+      dlIcon.className = 'fa-solid fa-download';
+      dlIcon.setAttribute('aria-hidden', 'true');
+      var dlText = document.createElement('span');
+      dlText.className = 'btn-text';
+      dlText.textContent = 'Download';
+      dlBtn.appendChild(dlIcon);
+      dlBtn.appendChild(dlText);
+
+      actWrap.appendChild(copyBtn);
+      actWrap.appendChild(dlBtn);
+      tdAct.appendChild(actWrap);
+      tr.appendChild(tdAct);
+
+      els.fileTbody.appendChild(tr);
+    });
+  }
+
+  // ---- Background size probing for non-GitHub sites ----
+  function probeMissingSizes(files) {
+    if (state.probeController) {
+      try { state.probeController.abort(); } catch (e) {}
+    }
+    var targets = files
+      .filter(function (f) { return !f.size && !f.isSource && !f.isChecksum; })
+      .slice(0, 16)
+      .map(function (f) { return f.url; });
+
+    if (!targets.length) return;
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    state.probeController = controller;
+
+    fetch('/api/probe-sizes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ urls: targets }),
+      signal: controller ? controller.signal : undefined,
+    })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (payload) {
+        if (!payload || !payload.sizes || !state.data) return;
+        var updated = false;
+        state.data.files.forEach(function (f) {
+          var info = payload.sizes[f.url];
+          if (info && info.size && !f.size) {
+            f.size = info.size;
+            updated = true;
+          }
+        });
+        if (updated) renderResults();
+      })
+      .catch(function () {});
+  }
+
+  // ---- Scan Action ----
+  function runScan(rawUrl) {
+    var trimmed = String(rawUrl || '').trim();
+    if (!trimmed) {
+      els.urlInput.focus();
+      showToast('Paste a website or GitHub link');
+      return;
+    }
+
+    if (state.probeController) {
+      try { state.probeController.abort(); } catch (e) {}
+    }
+
+    state.lastUrl = trimmed;
+    els.errorBanner.hidden = true;
+    els.idlePanel.hidden = true;
+    els.resultsPanel.hidden = true;
+    els.loadingPanel.hidden = false;
+    els.scanBtn.disabled = true;
+
+    // Reflect in address bar for shareable links
+    try {
+      var shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('url', trimmed);
+      window.history.replaceState({}, '', shareUrl.pathname + shareUrl.search);
+    } catch (e) {}
+
+    fetch('/api/fetch-files?url=' + encodeURIComponent(trimmed))
+      .then(function (res) {
+        return res.json().then(function (body) {
+          return { ok: res.ok, body: body };
+        });
+      })
+      .then(function (out) {
+        els.loadingPanel.hidden = true;
+        els.scanBtn.disabled = false;
+
+        if (!out.ok) {
+          els.errorMessage.textContent = (out.body && out.body.error) || 'Could not scan that link.';
+          els.errorBanner.hidden = false;
+          els.idlePanel.hidden = false;
+          return;
+        }
+
+        state.data = out.body;
+        state.platform = 'All';
+        state.query = '';
+        state.showExtras = false;
+        state.sort = 'recommended';
+        els.fileFilter.value = '';
+        els.sortSelect.value = 'recommended';
+        els.showExtras.checked = false;
+
+        if (out.body.releases && out.body.releases.length > 0) {
+          state.releaseTag = out.body.releases[0].tag;
+        } else {
+          state.releaseTag = '__all__';
+        }
+        // Reset dropdown options so it rebuilds for new repo
+        els.releaseSelect.innerHTML = '';
+
+        var primaryCount = (out.body.files || []).filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
+        saveHistory({
+          url: out.body.inputUrl || trimmed,
+          title: out.body.title || trimmed,
+          count: primaryCount || (out.body.files || []).length,
+        });
+
+        renderResults();
+        probeMissingSizes(getReleaseScopedFiles());
+      })
+      .catch(function () {
+        els.loadingPanel.hidden = true;
+        els.scanBtn.disabled = false;
+        els.errorMessage.textContent = 'Network error while scanning that link. Please try again.';
+        els.errorBanner.hidden = false;
+        els.idlePanel.hidden = false;
+      });
+  }
+
+  // ---- Filter & Export Listeners ----
+  els.fileFilter.addEventListener('input', function () {
+    state.query = els.fileFilter.value;
+    renderResults();
+  });
+
+  els.sortSelect.addEventListener('change', function () {
+    state.sort = els.sortSelect.value;
+    renderResults();
+  });
+
+  els.releaseSelect.addEventListener('change', function () {
+    state.releaseTag = els.releaseSelect.value;
+    renderResults();
+    probeMissingSizes(getReleaseScopedFiles());
+  });
+
+  els.showExtras.addEventListener('change', function () {
+    state.showExtras = els.showExtras.checked;
+    renderResults();
+  });
+
+  els.copyAllBtn.addEventListener('click', function () {
+    var urls = getVisibleFiles().map(function (f) { return f.url; }).filter(Boolean);
+    if (!urls.length) return;
+    copyText(urls.join('\n'), 'Copied ' + urls.length + (urls.length === 1 ? ' link' : ' links'));
+  });
+
+  els.exportBtn.addEventListener('click', function () {
+    var urls = getVisibleFiles().map(function (f) { return f.url; }).filter(Boolean);
+    if (!urls.length) return;
+    var blob = new Blob([urls.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+    var objectUrl = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var base = ((state.data && state.data.title) || 'downloads').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'downloads';
+    a.href = objectUrl;
+    a.download = base + '-links.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1000);
+    showToast('Saved ' + a.download);
+  });
+
+  // ---- Init ----
+  renderHistory();
+  try {
+    var initialUrl = new URLSearchParams(window.location.search).get('url');
+    if (initialUrl) {
+      els.urlInput.value = initialUrl;
+      updateClearButton();
+      runScan(initialUrl);
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="/load.js"></script>
+</body>
+</html>

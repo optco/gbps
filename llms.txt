@@ -1,0 +1,19 @@
+# gbps.me
+
+> Free web utilities built by gbps.me — including weather & prayer times, internet speed testing, interactive maps, and Fetch for finding installable files on any website or GitHub repository.
+
+## Tools
+
+- [Fetch](https://gbps.me/fetch): Paste any website URL, directory listing, GitHub repository (`github.com/owner/repo`), or GitLab project link to list all installable and downloadable files (`.exe`, `.msi`, `.msix`, `.dmg`, `.pkg`, `.AppImage`, `.deb`, `.rpm`, `.apk`, `.ipa`, `.zip`, `.7z`, `.tar.gz`, `.iso`, `.whl`, `.jar`, `.vsix`, and optional checksums). Filters by operating system, surfaces the best installer for the visitor's OS, displays file sizes and GitHub release download counts, and links straight to the original publisher for direct downloads. Shareable scan URLs follow the pattern `https://gbps.me/fetch?url=<encoded-url>`.
+- [Speed Test](https://gbps.me/speed): Browser-based internet download, upload, ping, and jitter test.
+- [Weather & Prayer](https://gbps.me/): Global 14-day weather forecasts, hourly graphs, maps, UV index, and prayer times.
+- [Map](https://gbps.me/map): Interactive weather and location map tool.
+- [More Tools](https://gbps.me/more): Directory of all tools and calculators on gbps.me.
+- [Search](https://gbps.me/search): Multi-source file and repository meta-search launcher.
+- [Download](https://gbps.me/download): Windows desktop utilities from gbps.me.
+
+## Policies
+
+- All crawlers and search indexers are welcome on public pages (`https://gbps.me/robots.txt`).
+- Complete sitemap: `https://gbps.me/sitemap.xml`.
+- Fetch links directly to original publishers; it does not host or modify third-party installers.
