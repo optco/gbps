@@ -560,6 +560,23 @@ main {
   white-space: nowrap;
 }
 .example-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.desktop-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--md-on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+.desktop-note i { color: var(--md-primary); font-size: 0.82rem; }
+.desktop-note a {
+  color: var(--md-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.desktop-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.desktop-note a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; border-radius: 4px; }
 
 /* ---- Error Banner ---- */
 .error-banner {
@@ -1266,6 +1283,7 @@ table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
     </form>
 
     <div class="examples-row" id="examplesRow" aria-label="Example links"></div>
+    <p class="desktop-note"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>Need full webpage scanning or big bulk downloads?</span><a href="/download#fetch">Get the gbps Fetch desktop app &rarr;</a></p>
   </section>
 
   <div class="error-banner" id="errorBanner" role="alert" hidden>
