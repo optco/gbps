@@ -878,11 +878,12 @@ class FetchApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title(APP_NAME)
-        self.root.geometry("980x680")
-        self.root.minsize(760, 540)
+        self.root.geometry("980x700")
+        self.root.minsize(760, 560)
         self.root.configure(bg=BG)
 
         self._load_icon()
+        self._img_unchecked, self._img_checked = self._make_checkbox_images(20)
         self._configure_styles()
 
         self.mode = tk.StringVar(value="files")
@@ -914,6 +915,41 @@ class FetchApp:
 
     def _default_download_dir(self) -> Path:
         return Path.home() / "Downloads" / "gbps Fetch"
+
+    def _make_checkbox_images(self, size: int = 20) -> tuple[tk.PhotoImage, tk.PhotoImage]:
+        """Draw crisp high-contrast checkbox icons using pure Tkinter PhotoImage."""
+        def make_box(checked: bool) -> tk.PhotoImage:
+            img = tk.PhotoImage(width=size, height=size)
+            border = DEEP if checked else "#64748b"
+            fill = DEEP if checked else "#ffffff"
+            corner_mask = {(0, 0), (0, size - 1), (size - 1, 0), (size - 1, size - 1)}
+            rows = []
+            for y in range(size):
+                row = []
+                for x in range(size):
+                    if (x, y) in corner_mask:
+                        row.append(SURFACE)
+                    elif x < 2 or x >= size - 2 or y < 2 or y >= size - 2:
+                        row.append(border)
+                    else:
+                        row.append(fill)
+                rows.append("{" + " ".join(row) + "}")
+            img.put(" ".join(rows))
+            if checked:
+                # Draw a crisp 2px-thick white checkmark
+                pts = [
+                    (5, 10), (6, 11), (7, 12), (8, 13), (9, 14),
+                    (10, 13), (11, 12), (12, 10), (13, 8), (14, 6), (15, 5),
+                ]
+                for px, py in pts:
+                    for dy in (0, 1):
+                        for dx in (0, 1):
+                            xx, yy = px + dx - 1, py + dy
+                            if 3 <= xx <= size - 4 and 3 <= yy <= size - 4:
+                                img.put("#ffffff", (xx, yy))
+            return img
+
+        return make_box(False), make_box(True)
 
     def _load_icon(self):
         script_dir = Path(__file__).resolve().parent
@@ -990,9 +1026,9 @@ class FetchApp:
             background=SURFACE,
             fieldbackground=SURFACE,
             foreground=TEXT,
-            rowheight=28,
+            rowheight=36,
             borderwidth=0,
-            font=("Segoe UI", 9),
+            font=("Segoe UI", 10),
         )
         style.configure(
             "Treeview.Heading",
@@ -1000,15 +1036,45 @@ class FetchApp:
             foreground=TEXT,
             font=("Segoe UI", 9, "bold"),
             relief="flat",
-            padding=(6, 6),
+            padding=(6, 7),
         )
         style.map("Treeview", background=[("selected", AMBER_SOFT)], foreground=[("selected", TEXT)])
+        # Remove the default tree expand/collapse arrow so #0 displays only the centered checkbox
+        try:
+            style.layout(
+                "Fetch.Treeview.Item",
+                [
+                    (
+                        "Treeitem.padding",
+                        {
+                            "sticky": "nswe",
+                            "children": [
+                                ("Treeitem.image", {"side": "left", "sticky": ""}),
+                                ("Treeitem.text", {"side": "left", "sticky": ""}),
+                            ],
+                        },
+                    )
+                ],
+            )
+            style.configure(
+                "Fetch.Treeview",
+                background=SURFACE,
+                fieldbackground=SURFACE,
+                foreground=TEXT,
+                rowheight=36,
+                borderwidth=0,
+                font=("Segoe UI", 10),
+                indent=0,
+            )
+            style.map("Fetch.Treeview", background=[("selected", AMBER_SOFT)], foreground=[("selected", TEXT)])
+        except tk.TclError:
+            pass
         style.configure("Horizontal.TProgressbar", troughcolor="#e2e9ec", background=AMBER, thickness=8)
 
     def _build_ui(self):
-        # Top bar
+        # Top bar (pack first)
         top = tk.Frame(self.root, bg=SURFACE, highlightthickness=1, highlightbackground=EDGE)
-        top.pack(fill="x")
+        top.pack(side="top", fill="x")
 
         top_inner = tk.Frame(top, bg=SURFACE, padx=18, pady=12)
         top_inner.pack(fill="x")
@@ -1026,9 +1092,38 @@ class FetchApp:
 
         ttk.Button(top_inner, text="About", style="Ghost.TButton", command=self.show_about).pack(side="right")
 
-        # Main container
-        body = ttk.Frame(self.root, padding=(18, 14, 18, 12))
-        body.pack(fill="both", expand=True)
+        # Bottom download panel MUST be packed BEFORE the expanding body frame
+        # so Tkinter always keeps the Save/Download bar visible at any window size.
+        dl_card = tk.Frame(self.root, bg=SURFACE, highlightthickness=1, highlightbackground=EDGE)
+        dl_card.pack(side="bottom", fill="x")
+        dl_inner = tk.Frame(dl_card, bg=SURFACE, padx=18, pady=12)
+        dl_inner.pack(fill="x")
+
+        dest_row = tk.Frame(dl_inner, bg=SURFACE)
+        dest_row.pack(fill="x", pady=(0, 8))
+        # Pack action buttons FIRST so they never get clipped on narrow windows or high DPI
+        self.stop_btn = ttk.Button(dest_row, text="Stop", style="Ghost.TButton", command=self.stop_download, state="disabled")
+        self.stop_btn.pack(side="right", padx=(6, 0))
+        self.dl_btn = ttk.Button(dest_row, text="Download selected (0)", style="Primary.TButton", command=self.start_download)
+        self.dl_btn.pack(side="right", padx=(12, 0))
+
+        ttk.Label(dest_row, text="Save to:", style="SurfaceMuted.TLabel").pack(side="left", padx=(0, 6))
+        self.open_folder_btn = ttk.Button(dest_row, text="Open folder", style="Ghost.TButton", command=self.open_download_folder)
+        self.open_folder_btn.pack(side="right", padx=(6, 0))
+        ttk.Button(dest_row, text="Browse...", style="Ghost.TButton", command=self.choose_folder).pack(side="right", padx=(6, 0))
+        self.dest_entry = ttk.Entry(dest_row, textvariable=self.dest_var)
+        self.dest_entry.pack(side="left", fill="x", expand=True, ipady=3)
+
+        prog_row = tk.Frame(dl_inner, bg=SURFACE)
+        prog_row.pack(fill="x")
+        self.progress = ttk.Progressbar(prog_row, mode="determinate", maximum=100)
+        self.progress.pack(fill="x", pady=(0, 4))
+        self.status_lbl = ttk.Label(prog_row, textvariable=self.status_var, style="SurfaceMuted.TLabel")
+        self.status_lbl.pack(anchor="w")
+
+        # Main container (fills remaining space between top bar and bottom download panel)
+        body = ttk.Frame(self.root, padding=(18, 12, 18, 8))
+        body.pack(side="top", fill="both", expand=True)
 
         self.lead_lbl = ttk.Label(
             body,
@@ -1086,19 +1181,34 @@ class FetchApp:
         self.summary_lbl = ttk.Label(toolbar, textvariable=self.summary_var, style="Muted.TLabel")
         self.summary_lbl.pack(side="right")
 
-        # Results card
-        table_card = tk.Frame(body, bg=SURFACE, highlightthickness=1, highlightbackground=EDGE)
-        table_card.pack(fill="both", expand=True)
+        # Selection utility bar (pack bottom inside body before expanding table)
+        sel_bar = ttk.Frame(body)
+        sel_bar.pack(side="bottom", fill="x", pady=(8, 0))
+        ttk.Button(sel_bar, text="Select all", style="Ghost.TButton", command=lambda: self.set_visible_checked(True)).pack(side="left", padx=(0, 6))
+        ttk.Button(sel_bar, text="Clear", style="Ghost.TButton", command=lambda: self.set_visible_checked(False)).pack(side="left", padx=(0, 6))
+        ttk.Button(sel_bar, text="Copy links", style="Ghost.TButton", command=self.copy_links).pack(side="left", padx=(0, 6))
+        ttk.Button(sel_bar, text="Export .txt", style="Ghost.TButton", command=self.export_txt).pack(side="left")
+        ttk.Label(sel_bar, text="Click checkbox or press Space to select  ·  Double-click to open link", style="Muted.TLabel").pack(side="right")
 
-        cols = ("chk", "name", "cat", "size", "source")
-        self.tree = ttk.Treeview(table_card, columns=cols, show="headings", selectmode="extended")
-        self.tree.heading("chk", text="☐", command=self.toggle_all_visible)
+        # Results card (fills remaining space inside body)
+        table_card = tk.Frame(body, bg=SURFACE, highlightthickness=1, highlightbackground=EDGE)
+        table_card.pack(side="top", fill="both", expand=True)
+
+        cols = ("name", "cat", "size", "source")
+        self.tree = ttk.Treeview(
+            table_card,
+            columns=cols,
+            show="tree headings",
+            selectmode="extended",
+            style="Fetch.Treeview",
+        )
+        self.tree.heading("#0", text="", image=self._img_unchecked, command=self.toggle_all_visible)
         self.tree.heading("name", text="File name", command=self.toggle_name_sort)
         self.tree.heading("cat", text="Type")
         self.tree.heading("size", text="Size", command=self.toggle_size_sort)
         self.tree.heading("source", text="Release / Source")
 
-        self.tree.column("chk", width=38, minwidth=36, anchor="center", stretch=False)
+        self.tree.column("#0", width=52, minwidth=48, anchor="center", stretch=False)
         self.tree.column("name", width=440, minwidth=220, anchor="w", stretch=True)
         self.tree.column("cat", width=110, minwidth=80, anchor="w", stretch=False)
         self.tree.column("size", width=105, minwidth=80, anchor="e", stretch=False)
@@ -1108,42 +1218,6 @@ class FetchApp:
         self.tree.configure(yscrollcommand=vsb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         vsb.pack(side="right", fill="y")
-
-        # Selection utility bar
-        sel_bar = ttk.Frame(body)
-        sel_bar.pack(fill="x", pady=(8, 8))
-        ttk.Button(sel_bar, text="Select all", style="Ghost.TButton", command=lambda: self.set_visible_checked(True)).pack(side="left", padx=(0, 6))
-        ttk.Button(sel_bar, text="Clear", style="Ghost.TButton", command=lambda: self.set_visible_checked(False)).pack(side="left", padx=(0, 6))
-        ttk.Button(sel_bar, text="Copy links", style="Ghost.TButton", command=self.copy_links).pack(side="left", padx=(0, 6))
-        ttk.Button(sel_bar, text="Export .txt", style="Ghost.TButton", command=self.export_txt).pack(side="left")
-
-        self.open_folder_btn = ttk.Button(sel_bar, text="Open folder", style="Ghost.TButton", command=self.open_download_folder)
-        self.open_folder_btn.pack(side="right")
-
-        # Bottom download panel
-        dl_card = tk.Frame(self.root, bg=SURFACE, highlightthickness=1, highlightbackground=EDGE)
-        dl_card.pack(fill="x", side="bottom")
-        dl_inner = tk.Frame(dl_card, bg=SURFACE, padx=18, pady=12)
-        dl_inner.pack(fill="x")
-
-        dest_row = tk.Frame(dl_inner, bg=SURFACE)
-        dest_row.pack(fill="x", pady=(0, 8))
-        ttk.Label(dest_row, text="Save to:", style="SurfaceMuted.TLabel").pack(side="left", padx=(0, 6))
-        self.dest_entry = ttk.Entry(dest_row, textvariable=self.dest_var)
-        self.dest_entry.pack(side="left", fill="x", expand=True, ipady=2, padx=(0, 6))
-        ttk.Button(dest_row, text="Browse...", style="Ghost.TButton", command=self.choose_folder).pack(side="left", padx=(0, 12))
-
-        self.stop_btn = ttk.Button(dest_row, text="Stop", style="Ghost.TButton", command=self.stop_download, state="disabled")
-        self.stop_btn.pack(side="right", padx=(6, 0))
-        self.dl_btn = ttk.Button(dest_row, text="Download selected (0)", style="Primary.TButton", command=self.start_download)
-        self.dl_btn.pack(side="right")
-
-        prog_row = tk.Frame(dl_inner, bg=SURFACE)
-        prog_row.pack(fill="x")
-        self.progress = ttk.Progressbar(prog_row, mode="determinate", maximum=100)
-        self.progress.pack(fill="x", pady=(0, 4))
-        self.status_lbl = ttk.Label(prog_row, textvariable=self.status_var, style="SurfaceMuted.TLabel")
-        self.status_lbl.pack(anchor="w")
 
         # Right-click menu
         self.ctx_menu = tk.Menu(self.root, tearoff=0)
@@ -1424,12 +1498,14 @@ class FetchApp:
         items = self._filtered_items()
         self.visible_ids = [it["id"] for it in items]
         for it in items:
-            mark = "☑" if it.get("checked") else "☐"
+            img = self._img_checked if it.get("checked") else self._img_unchecked
             self.tree.insert(
                 "",
                 "end",
                 iid=str(it["id"]),
-                values=(mark, it["name"], it["category"], format_bytes(it.get("size")), it.get("source", "")),
+                text="",
+                image=img,
+                values=(it["name"], it["category"], format_bytes(it.get("size")), it.get("source", "")),
             )
         self._update_summary()
         self._update_dl_button()
@@ -1451,6 +1527,8 @@ class FetchApp:
     def _update_dl_button(self):
         count = len(self._checked_items())
         self.dl_btn.configure(text=f"Download selected ({count})")
+        all_checked = bool(self.visible_ids) and count == len(self.visible_ids)
+        self.tree.heading("#0", image=self._img_checked if all_checked else self._img_unchecked)
 
     def toggle_size_sort(self):
         self.sort_size_asc = not self.sort_size_asc
@@ -1469,11 +1547,12 @@ class FetchApp:
         self.set_visible_checked(not all_checked)
 
     def set_visible_checked(self, state: bool):
+        img = self._img_checked if state else self._img_unchecked
         for i in self.visible_ids:
             self.item_by_id[i]["checked"] = state
             iid_str = str(i)
             if self.tree.exists(iid_str):
-                self.tree.set(iid_str, "chk", "☑" if state else "☐")
+                self.tree.item(iid_str, image=img)
         self._update_dl_button()
 
     def _toggle_item(self, iid_str: str):
@@ -1486,14 +1565,14 @@ class FetchApp:
             return
         item["checked"] = not item.get("checked")
         if self.tree.exists(iid_str):
-            self.tree.set(iid_str, "chk", "☑" if item["checked"] else "☐")
+            self.tree.item(iid_str, image=self._img_checked if item["checked"] else self._img_unchecked)
         self._update_dl_button()
 
     def _on_tree_click(self, event):
         region = self.tree.identify_region(event.x, event.y)
         col = self.tree.identify_column(event.x)
         row = self.tree.identify_row(event.y)
-        if region == "cell" and row and col == "#1":
+        if region in ("tree", "cell") and row and col == "#0":
             self._toggle_item(row)
             return "break"
 
