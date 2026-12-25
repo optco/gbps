@@ -11,23 +11,25 @@ rem Used only if winget is not available on this PC.
 set "PY_URL=https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe"
 rem ==================================================================
 
-rem ---------- Run as administrator ----------
-net session >nul 2>&1
-if %errorlevel% neq 0 goto :elevate
-goto :main
-
-:elevate
-echo Requesting administrator rights...
-set "GBPSID_SELF=%~f0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:GBPSID_SELF -Verb RunAs"
-exit /b
-
-:main
-cd /d "%~dp0"
 echo ============================================================
 echo   %APP_NAME% - Installer
 echo ============================================================
 echo.
+
+rem ---------- Run as administrator (keep installer console visible) ----------
+net session >nul 2>&1
+if %errorlevel% equ 0 goto :main
+if /i "%~1"=="--elevated" goto :fail_admin
+
+:elevate
+echo Requesting administrator rights...
+set "GBPSID_SELF=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[char]34; try { Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /c ' + $q + $q + $env:GBPSID_SELF + $q + ' --elevated' + $q) -Verb RunAs -WindowStyle Normal -ErrorAction Stop } catch { Write-Host $_.Exception.Message; exit 1 }"
+if errorlevel 1 goto :fail_admin
+exit /b 0
+
+:main
+cd /d "%~dp0"
 
 rem ---------- Step 1: Python ----------
 echo [1/5] Checking for Python...
@@ -64,21 +66,23 @@ rem ---------- Step 3: App files ----------
 echo [3/5] Installing app files to:
 echo       %APPDIR%
 if not exist "%APPDIR%" mkdir "%APPDIR%"
+if errorlevel 1 goto :fail_mkdir
 if exist "%APPDIR%\gbpsid.py" del /q "%APPDIR%\gbpsid.py" >nul 2>&1
 set "GBPSID_SELF=%~f0"
 set "GBPSID_OUT=%APPDIR%\%APP_FILE%"
 set "GBPSID_ICO=%APPDIR%\%ICON_FILE%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:GBPSID_SELF); $a='###B64-'+'START###'; $z='###B64-'+'END###'; $i=$t.IndexOf($a); if($i -lt 0){exit 1}; $i+=$a.Length; $j=$t.IndexOf($z,$i); if($j -lt 0){exit 1}; $b=[Convert]::FromBase64String(($t.Substring($i,$j-$i) -replace '\s','')); [IO.File]::WriteAllBytes($env:GBPSID_OUT,$b)"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $t=[IO.File]::ReadAllText($env:GBPSID_SELF); $a='###B64-'+'START###'; $z='###B64-'+'END###'; $i=$t.IndexOf($a); if($i -lt 0){throw 'Missing app payload start marker.'}; $i+=$a.Length; $j=$t.IndexOf($z,$i); if($j -lt 0){throw 'Missing app payload end marker.'}; $b=[Convert]::FromBase64String(($t.Substring($i,$j-$i) -replace '\s','')); [IO.File]::WriteAllBytes($env:GBPSID_OUT,$b) } catch { Write-Host $_.Exception.Message; exit 1 }"
 if errorlevel 1 goto :fail_files
 if not exist "%APPDIR%\%APP_FILE%" goto :fail_files
-"%PYEXE%" -c "import ast,os; ast.parse(open(os.environ['GBPSID_OUT'],'rb').read())" >nul 2>&1
+"%PYEXE%" -c "import ast,os; ast.parse(open(os.environ['GBPSID_OUT'],'rb').read())"
 if errorlevel 1 goto :fail_files
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:GBPSID_SELF); $a='###ICO-'+'START###'; $z='###ICO-'+'END###'; $i=$t.IndexOf($a); if($i -lt 0){exit 1}; $i+=$a.Length; $j=$t.IndexOf($z,$i); if($j -lt 0){exit 1}; $b=[Convert]::FromBase64String(($t.Substring($i,$j-$i) -replace '\s','')); [IO.File]::WriteAllBytes($env:GBPSID_ICO,$b)"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $t=[IO.File]::ReadAllText($env:GBPSID_SELF); $a='###ICO-'+'START###'; $z='###ICO-'+'END###'; $i=$t.IndexOf($a); if($i -lt 0){throw 'Missing icon payload start marker.'}; $i+=$a.Length; $j=$t.IndexOf($z,$i); if($j -lt 0){throw 'Missing icon payload end marker.'}; $b=[Convert]::FromBase64String(($t.Substring($i,$j-$i) -replace '\s','')); [IO.File]::WriteAllBytes($env:GBPSID_ICO,$b) } catch { Write-Host $_.Exception.Message; exit 1 }"
+if errorlevel 1 echo       Warning: could not extract custom icon; continuing with default icon.
 echo       Done.
 echo.
 
 rem ---------- Step 4: Shortcuts ----------
-echo [4/5] Creating shortcuts (silent launch, no console window)...
+echo [4/5] Creating shortcuts (app launches silently with no console window)...
 set "PYW="
 for %%F in ("%PYEXE%") do if exist "%%~dpFpythonw.exe" set "PYW=%%~dpFpythonw.exe"
 if not defined PYW for /f "delims=" %%I in ('where pyw 2^>nul') do if not defined PYW set "PYW=%%I"
@@ -155,8 +159,25 @@ goto :eof
 :mkshortcut
 set "GBPSID_LNK=%~1"
 set "GBPSID_TARGET_PY=%APPDIR%\%APP_FILE%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[char]34; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:GBPSID_LNK); $s.TargetPath=$env:PYW; $s.Arguments=$q+$env:GBPSID_TARGET_PY+$q; $s.WorkingDirectory=$env:APPDIR; $s.IconLocation=$env:ICONLOC; $s.WindowStyle=1; $s.Description=$env:APP_NAME; $s.Save()"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $q=[char]34; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:GBPSID_LNK); $s.TargetPath=$env:PYW; $s.Arguments=$q+$env:GBPSID_TARGET_PY+$q; $s.WorkingDirectory=$env:APPDIR; $s.IconLocation=$env:ICONLOC; $s.WindowStyle=1; $s.Description=$env:APP_NAME; $s.Save() } catch { Write-Host $_.Exception.Message; exit 1 }"
 goto :eof
+
+:fail_admin
+echo.
+echo ERROR: Administrator permission is required to install into Program Files.
+echo Please right-click "%~nx0" and choose "Run as administrator", then click Yes.
+echo.
+pause
+exit /b 1
+
+:fail_mkdir
+echo.
+echo ERROR: Could not create folder:
+echo   %APPDIR%
+echo Please right-click "%~nx0" and choose "Run as administrator".
+echo.
+pause
+exit /b 1
 
 :fail_python
 echo.
