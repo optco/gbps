@@ -4,7 +4,7 @@
 
 ## Tools
 
-- [Fetch](https://gbps.me/fetch): Paste any website URL, directory listing, GitHub repository (`github.com/owner/repo`), or GitLab project link to list all installable and downloadable files (`.exe`, `.msi`, `.msix`, `.dmg`, `.pkg`, `.AppImage`, `.deb`, `.rpm`, `.apk`, `.ipa`, `.zip`, `.7z`, `.tar.gz`, `.iso`, `.whl`, `.jar`, `.vsix`, and optional checksums). Filters by operating system, surfaces the best installer for the visitor's OS, displays file sizes and GitHub release download counts, and links straight to the original publisher for direct downloads. Shareable scan URLs follow the pattern `https://gbps.me/fetch?url=<encoded-url>`.
+- [Fetch](https://gbps.me/fetch): Paste any website URL, directory listing, GitHub repository (`github.com/owner/repo`), or GitLab project link to list installable files (`.exe`, `.msi`, `.msix`, `.dmg`, `.pkg`, `.AppImage`, `.deb`, `.rpm`, `.apk`, `.ipa`, `.zip`, `.7z`, `.tar.gz`, `.iso`, `.whl`, `.jar`, `.vsix`, and optional checksums) or toggle to Media mode for images, video, and audio. Supports sorting by size (largest or smallest first), platform/media filtering, OS-matched installer suggestions, image thumbnail previews, and selecting multiple items to download together as a ZIP archive. Shareable scan URLs follow `https://gbps.me/fetch?url=<encoded-url>&mode=files|media`.
 - [Speed Test](https://gbps.me/speed): Browser-based internet download, upload, ping, and jitter test.
 - [Weather & Prayer](https://gbps.me/): Global 14-day weather forecasts, hourly graphs, maps, UV index, and prayer times.
 - [Map](https://gbps.me/map): Interactive weather and location map tool.

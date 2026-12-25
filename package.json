@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check lib/scanner.js",
-    "lint": "node --check server.js && node --check lib/scanner.js"
+    "build": "node --check server.js && node --check lib/scanner.js && node --check lib/zip.js",
+    "lint": "node --check server.js && node --check lib/scanner.js && node --check lib/zip.js"
   },
   "dependencies": {
     "express": "^4.21.2"

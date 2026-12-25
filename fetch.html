@@ -8,10 +8,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
 <link rel="manifest" href="/fav/site.webmanifest">
-<title>gbps Fetch – Find Installable Files on Any Website</title>
-<meta name="title" content="gbps Fetch – Find Installable Files on Any Website">
-<meta name="description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
-<meta name="keywords" content="find installable files, extract download links, github release downloader, find exe on website, msi downloader, dmg finder, apk extractor, appimage download, deb rpm links, zip archive finder, direct download link finder, open directory file lister, gbps fetch">
+<title>gbps Fetch – Find Installable Files &amp; Media on Any Site</title>
+<meta name="title" content="gbps Fetch – Find Installable Files & Media on Any Site">
+<meta name="description" content="Paste any website or GitHub URL to find installable files (.exe, .msi, .dmg, .apk, .zip) or media (images, video, audio). Sort by size and download multiple as ZIP.">
+<meta name="keywords" content="find installable files, extract download links, github release downloader, find exe on website, media extractor, download images video audio from url, batch download zip, msi downloader, dmg finder, apk extractor, appimage download, gbps fetch">
 <meta name="author" content="gbps.me">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -23,21 +23,21 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gbps.me/fetch">
-<meta property="og:title" content="gbps Fetch – Find Installable Files on Any Website">
-<meta property="og:description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
+<meta property="og:title" content="gbps Fetch – Find Installable Files & Media on Any Site">
+<meta property="og:description" content="Paste any website or GitHub URL to find installable files or media (images, video, audio). Sort by size and download multiple as ZIP.">
 <meta property="og:image" content="https://gbps.me/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="gbps Fetch interface listing installable files from a website or GitHub repository">
+<meta property="og:image:alt" content="gbps Fetch interface listing installable files and media from a website or GitHub repository">
 <meta property="og:site_name" content="gbps.me">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://gbps.me/fetch">
-<meta name="twitter:title" content="gbps Fetch – Find Installable Files on Any Website">
-<meta name="twitter:description" content="Paste any website or GitHub repository URL to list installable .exe, .msi, .dmg, .AppImage, .deb, .apk, and .zip files for direct download.">
+<meta name="twitter:title" content="gbps Fetch – Find Installable Files & Media on Any Site">
+<meta name="twitter:description" content="Paste any website or GitHub URL to find installable files or media (images, video, audio). Sort by size and download multiple as ZIP.">
 <meta name="twitter:image" content="https://gbps.me/og-image.png">
-<meta name="twitter:image:alt" content="gbps Fetch interface listing installable files from a website or GitHub repository">
+<meta name="twitter:image:alt" content="gbps Fetch interface listing installable files and media from a website or GitHub repository">
 <meta name="twitter:site" content="@gbpsme">
 
 <meta name="theme-color" content="#F4F7FC" media="(prefers-color-scheme: light)">
@@ -52,7 +52,7 @@
       "name": "gbps Fetch",
       "alternateName": "Fetch by gbps.me",
       "url": "https://gbps.me/fetch",
-      "description": "Free web tool to find and list installable and downloadable files (.exe, .msi, .dmg, .pkg, .AppImage, .deb, .rpm, .apk, .zip, .7z, .iso) from any public website, directory listing, GitHub repository, or GitLab project.",
+      "description": "Free web tool to find and list installable files (.exe, .msi, .dmg, .pkg, .AppImage, .deb, .rpm, .apk, .zip, .7z, .iso) or media (images, video, audio) from any public website, directory listing, GitHub repository, or GitLab project. Sort by size and download multiple files together as a ZIP archive.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "isAccessibleForFree": true,
@@ -62,13 +62,13 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Find installable files on any public webpage",
+        "Toggle between Installable Files and Media (images, video, audio)",
         "List GitHub and GitLab release assets with file sizes and download counts",
-        "Filter files by Windows, macOS, Linux, Android, iOS, and Archives",
+        "Filter by platform (Windows, macOS, Linux, Android, iOS, Archives) or media type",
+        "Sort results by size (largest or smallest first), name, or downloads",
+        "Select multiple items and download them together as a single ZIP archive",
         "Detect and suggest the best installer for the visitor's operating system",
-        "Support for exe, msi, msix, dmg, pkg, AppImage, deb, rpm, apk, ipa, zip, 7z, tar.gz, iso, and checksums",
-        "Copy or export all direct download links as a text file",
-        "Direct downloads from original publishers with no account required"
+        "Copy or export direct download links as a text file"
       ],
       "screenshot": "https://gbps.me/og-image.png",
       "publisher": {
@@ -85,18 +85,8 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "gbps.me",
-          "item": "https://gbps.me/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Fetch",
-          "item": "https://gbps.me/fetch"
-        }
+        { "@type": "ListItem", "position": 1, "name": "gbps.me", "item": "https://gbps.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Fetch", "item": "https://gbps.me/fetch" }
       ]
     },
     {
@@ -107,23 +97,23 @@
           "name": "What does gbps Fetch do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists all installable and downloadable files in one clean table with one-click direct download links."
+            "text": "gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists either installable files or media (images, audio, and video) in one clean table."
           }
         },
         {
           "@type": "Question",
-          "name": "Which file formats does Fetch detect?",
+          "name": "Can I switch between installable files and media?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fetch detects Windows installers (.exe, .msi, .msix, .appx), macOS packages (.dmg, .pkg, .mpkg), Linux binaries (.AppImage, .deb, .rpm, .snap, .flatpak, .run), mobile apps (.apk, .xapk, .aab, .ipa), archives (.zip, .7z, .rar, .tar.gz, .tar.xz, .tar.bz2), disk images (.iso, .img, .vhd, .vhdx, .ova, .qcow2), developer packages (.jar, .whl, .vsix, .crx, .xpi), and optional checksum files."
+            "text": "Yes. Use the Files and Media toggle above the search bar to switch between installers/archives and images, video, or audio on the same URL."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I list downloads from a GitHub repository?",
+          "name": "How do I download multiple files at once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Paste any GitHub repository URL or owner/repo shorthand into Fetch. It reads the project's published releases and displays each installer with its operating system, architecture, file size, and download count."
+            "text": "Check the boxes next to the files or media you want (or use the top checkbox to select all visible rows), then click Download as .zip to save them together in one archive. Files over 25 MB each can be downloaded directly from their row button."
           }
         },
         {
@@ -131,7 +121,7 @@
           "name": "Are downloaded files hosted by gbps.me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Every download link points directly to the original publisher's official URL so you always get the unaltered file directly from its source."
+            "text": "No. Single downloads link straight to the original publisher's official URL. Multi-file ZIP downloads bundle the selected public files on the fly without storing them."
           }
         }
       ]
@@ -165,7 +155,6 @@
   --shape-sm: 12px;
   --shape-md: 16px;
   --shape-lg: 22px;
-  --shape-xl: 28px;
   --shape-full: 999px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -177,16 +166,12 @@
   --md-primary-hover: #154DA0;
   --md-secondary-container: #D8E4F8;
   --md-on-secondary-container: #11223B;
-  --md-tertiary: #0F766E;
   --md-tertiary-container: #CCF2EE;
-  --md-on-tertiary-container: #002B27;
 
   --md-surface: #F4F7FC;
   --md-surface-container-lowest: #FFFFFF;
   --md-surface-container-low: #EDF2FA;
   --md-surface-container: #E5ECF7;
-  --md-surface-container-high: #DCE4F2;
-  --md-surface-container-highest: #D2DCEB;
   --md-on-surface: #121826;
   --md-on-surface-variant: #445066;
   --md-outline: #707C93;
@@ -210,16 +195,12 @@
     --md-primary-hover: #A6C8FF;
     --md-secondary-container: #243249;
     --md-on-secondary-container: #D8E4F8;
-    --md-tertiary: #5EDBC9;
     --md-tertiary-container: #0D423C;
-    --md-on-tertiary-container: #C8F5EE;
 
     --md-surface: #0F131A;
     --md-surface-container-lowest: #141923;
     --md-surface-container-low: #171D28;
     --md-surface-container: #1C2331;
-    --md-surface-container-high: #232B3B;
-    --md-surface-container-highest: #2C3648;
     --md-on-surface: #E9EEF8;
     --md-on-surface-variant: #A8B3C8;
     --md-outline: #7D8AA3;
@@ -243,16 +224,12 @@
   --md-primary-hover: #A6C8FF;
   --md-secondary-container: #243249;
   --md-on-secondary-container: #D8E4F8;
-  --md-tertiary: #5EDBC9;
   --md-tertiary-container: #0D423C;
-  --md-on-tertiary-container: #C8F5EE;
 
   --md-surface: #0F131A;
   --md-surface-container-lowest: #141923;
   --md-surface-container-low: #171D28;
   --md-surface-container: #1C2331;
-  --md-surface-container-high: #232B3B;
-  --md-surface-container-highest: #2C3648;
   --md-on-surface: #E9EEF8;
   --md-on-surface-variant: #A8B3C8;
   --md-outline: #7D8AA3;
@@ -286,7 +263,7 @@ body {
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
 body::before, body::after {
@@ -334,7 +311,6 @@ header.top-bar {
   justify-content: space-between;
   gap: 2rem;
 }
-
 .logo {
   display: inline-flex;
   align-items: center;
@@ -343,7 +319,6 @@ header.top-bar {
   flex-shrink: 0;
 }
 .logo img { height: 24px; width: auto; display: block; }
-
 .top-nav {
   display: flex;
   align-items: center;
@@ -374,7 +349,6 @@ header.top-bar {
   transition: transform 180ms var(--ease);
 }
 .top-nav a:hover::after { transform: scaleX(1); }
-
 .theme-btn {
   display: inline-flex;
   align-items: center;
@@ -409,14 +383,20 @@ main {
   gap: 2rem;
 }
 
-/* ---- Hero & Search Command Surface ---- */
+/* ---- Hero & Mode Toggle ---- */
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  max-width: 820px;
+  gap: 1.05rem;
+  max-width: 840px;
 }
-
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -427,23 +407,54 @@ main {
   text-wrap: balance;
   color: var(--md-on-surface);
 }
-
 .hero-lead {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   color: var(--md-on-surface-variant);
-  max-width: 60ch;
+  max-width: 62ch;
   line-height: 1.55;
+}
+
+/* Interactive Files / Media Segmented Toggle */
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--md-surface-container);
+  border: 1px solid var(--md-hairline);
+  flex-shrink: 0;
+}
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.48rem 1rem;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.mode-btn:hover { color: var(--md-on-surface); }
+.mode-btn[aria-pressed="true"] {
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  box-shadow: 0 2px 6px rgba(18, 24, 38, 0.08);
 }
 
 .scan-form {
   display: flex;
   align-items: stretch;
   gap: 0.65rem;
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
   width: 100%;
 }
-
 .url-field {
   position: relative;
   flex: 1 1 auto;
@@ -460,7 +471,6 @@ main {
   border-color: var(--md-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary) 18%, transparent);
 }
-
 .url-field .lead-icon {
   position: absolute;
   left: 1rem;
@@ -468,7 +478,6 @@ main {
   font-size: 0.92rem;
   pointer-events: none;
 }
-
 .url-field input {
   width: 100%;
   min-width: 0;
@@ -478,11 +487,9 @@ main {
   background: transparent;
   color: var(--md-on-surface);
   font-size: 0.98rem;
-  font-family: var(--font-body);
   outline: none;
 }
 .url-field input::placeholder { color: var(--md-on-surface-variant); opacity: 0.72; }
-
 .field-actions {
   position: absolute;
   right: 0.45rem;
@@ -490,7 +497,6 @@ main {
   align-items: center;
   gap: 0.15rem;
 }
-
 .icon-action {
   width: 38px;
   height: 38px;
@@ -508,7 +514,6 @@ main {
   background: var(--md-surface-container-low);
   color: var(--md-on-surface);
 }
-
 .scan-btn {
   flex: 0 0 auto;
   height: 52px;
@@ -530,9 +535,7 @@ main {
   box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--md-primary) 72%, transparent);
   transition: background-color 160ms var(--ease), transform 160ms var(--ease);
 }
-.scan-btn:hover:not(:disabled) {
-  background: var(--md-primary-hover);
-}
+.scan-btn:hover:not(:disabled) { background: var(--md-primary-hover); }
 .scan-btn:active:not(:disabled) { transform: translateY(1px); }
 .scan-btn:disabled { opacity: 0.65; cursor: progress; }
 
@@ -555,7 +558,6 @@ main {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  text-decoration: none;
 }
 .example-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -586,7 +588,7 @@ main {
 }
 .error-retry:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
 
-/* ---- Initial Idle Workspace (Supported formats + Recent scans) ---- */
+/* ---- Initial Idle Workspace ---- */
 .idle-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -594,7 +596,6 @@ main {
   padding-top: 1.5rem;
   border-top: 1px solid var(--md-hairline);
 }
-
 .section-heading {
   margin: 0 0 0.75rem;
   font-family: var(--font-display);
@@ -603,7 +604,6 @@ main {
   letter-spacing: -0.02em;
   color: var(--md-on-surface);
 }
-
 .format-list {
   display: flex;
   flex-direction: column;
@@ -628,7 +628,6 @@ main {
   font-size: 0.82rem;
   color: var(--md-on-surface-variant);
 }
-
 .recent-header {
   display: flex;
   align-items: center;
@@ -648,17 +647,8 @@ main {
   white-space: nowrap;
 }
 .text-btn:hover { color: var(--md-primary); text-decoration: underline; }
-
-.recent-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-.recent-item {
-  border-bottom: 1px solid var(--md-hairline);
-}
+.recent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.recent-item { border-bottom: 1px solid var(--md-hairline); }
 .recent-item:last-child { border-bottom: 0; }
 .recent-btn {
   width: 100%;
@@ -672,7 +662,6 @@ main {
   text-align: left;
   cursor: pointer;
   color: var(--md-on-surface);
-  transition: color 140ms var(--ease);
 }
 .recent-btn:hover .recent-title { color: var(--md-primary); }
 .recent-meta-wrap { min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
@@ -699,11 +688,7 @@ main {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.recent-empty {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--md-on-surface-variant);
-}
+.recent-empty { margin: 0; font-size: 0.9rem; color: var(--md-on-surface-variant); }
 
 /* ---- Results Surface (Single Elevation) ---- */
 .results-surface {
@@ -712,9 +697,8 @@ main {
   border-radius: var(--shape-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  animation: fadeSlide 200ms var(--ease) both;
+  animation: fadeSlide 180ms var(--ease) both;
 }
-
 @keyframes fadeSlide {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
@@ -728,14 +712,7 @@ main {
   gap: 1.25rem;
   border-bottom: 1px solid var(--md-hairline);
 }
-
 .source-info { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-.source-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
 .source-title {
   margin: 0;
   font-family: var(--font-display);
@@ -746,12 +723,7 @@ main {
   color: var(--md-on-surface);
   overflow-wrap: anywhere;
 }
-.source-desc {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--md-on-surface-variant);
-  max-width: 66ch;
-}
+.source-desc { margin: 0; font-size: 0.9rem; color: var(--md-on-surface-variant); max-width: 66ch; }
 .source-meta {
   display: flex;
   flex-wrap: wrap;
@@ -762,19 +734,9 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .source-meta .sep { opacity: 0.45; }
-.source-meta a {
-  color: var(--md-primary);
-  text-decoration: none;
-  font-weight: 600;
-}
+.source-meta a { color: var(--md-primary); text-decoration: none; font-weight: 600; }
 .source-meta a:hover { text-decoration: underline; }
-
-.source-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
+.source-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 
 .ghost-btn {
   height: 40px;
@@ -794,10 +756,7 @@ main {
   text-decoration: none;
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
 }
-.ghost-btn:hover {
-  background: var(--md-surface-container-low);
-  border-color: var(--md-outline);
-}
+.ghost-btn:hover { background: var(--md-surface-container-low); border-color: var(--md-outline); }
 
 /* ---- Suggested Download Row ---- */
 .suggested-bar {
@@ -810,11 +769,7 @@ main {
   gap: 1rem;
 }
 .suggested-copy { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
-.suggested-kicker {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--md-primary);
-}
+.suggested-kicker { font-size: 0.78rem; font-weight: 600; color: var(--md-primary); }
 .suggested-name {
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -824,13 +779,9 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.suggested-meta {
-  font-size: 0.8rem;
-  color: var(--md-on-surface-variant);
-  font-variant-numeric: tabular-nums;
-}
+.suggested-meta { font-size: 0.8rem; color: var(--md-on-surface-variant); font-variant-numeric: tabular-nums; }
 
-/* ---- Toolbar (Segmented filters + live search + sort) ---- */
+/* ---- Toolbar ---- */
 .toolbar {
   padding: 0.9rem 1.5rem;
   border-bottom: 1px solid var(--md-hairline);
@@ -840,7 +791,6 @@ main {
   justify-content: space-between;
   gap: 0.75rem;
 }
-
 .filter-tabs {
   display: inline-flex;
   align-items: center;
@@ -853,7 +803,6 @@ main {
   scrollbar-width: none;
 }
 .filter-tabs::-webkit-scrollbar { display: none; }
-
 .filter-tab {
   border: 0;
   background: transparent;
@@ -874,17 +823,15 @@ main {
   color: var(--md-on-surface);
   box-shadow: 0 1px 3px rgba(18, 24, 38, 0.08);
 }
-
 .toolbar-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
 }
-
 .mini-search {
   height: 36px;
-  width: 185px;
+  width: 180px;
   padding: 0 0.75rem;
   border: 1px solid var(--md-outline-variant);
   border-radius: 9px;
@@ -893,7 +840,6 @@ main {
   font-size: 0.84rem;
 }
 .mini-search::placeholder { color: var(--md-on-surface-variant); opacity: 0.75; }
-
 .mini-select {
   height: 36px;
   padding: 0 0.65rem;
@@ -905,7 +851,6 @@ main {
   font-weight: 500;
   max-width: 180px;
 }
-
 .extras-toggle {
   display: inline-flex;
   align-items: center;
@@ -916,36 +861,74 @@ main {
   user-select: none;
   white-space: nowrap;
 }
-.extras-toggle input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--md-primary);
-  cursor: pointer;
-}
+.extras-toggle input { width: 15px; height: 15px; accent-color: var(--md-primary); cursor: pointer; }
 
-/* ---- Notice line ---- */
+/* ---- Multi-Select Action Bar ---- */
+.selection-bar {
+  padding: 0.72rem 1.5rem;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-primary) 22%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: fadeSlide 140ms var(--ease) both;
+}
+.selection-info {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.selection-info .sep { opacity: 0.5; }
+.selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.sel-btn {
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--md-on-primary-container) 22%, transparent);
+  background: transparent;
+  color: var(--md-on-primary-container);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: background-color 140ms var(--ease);
+}
+.sel-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--md-on-primary-container) 10%, transparent); }
+.sel-btn.primary {
+  border-color: transparent;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+.sel-btn.primary:hover:not(:disabled) { background: var(--md-primary-hover); }
+.sel-btn:disabled { opacity: 0.65; cursor: progress; }
+
 .source-note {
-  padding: 0.75rem 1.5rem;
-  font-size: 0.86rem;
+  padding: 0.72rem 1.5rem;
+  font-size: 0.84rem;
   color: var(--md-on-surface-variant);
   background: var(--md-surface-container-low);
   border-bottom: 1px solid var(--md-hairline);
 }
 
-/* ---- File Table ---- */
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-table.file-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
+/* ---- File / Media Table ---- */
+.table-wrap { width: 100%; overflow-x: auto; }
+table.file-table { width: 100%; border-collapse: collapse; text-align: left; }
 .file-table thead th {
-  padding: 0.7rem 1rem;
+  padding: 0.7rem 0.75rem;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--md-on-surface-variant);
@@ -953,10 +936,34 @@ table.file-table {
   white-space: nowrap;
 }
 .file-table thead th:first-child,
-.file-table tbody td:first-child { padding-left: 1.5rem; }
+.file-table tbody td:first-child { padding-left: 1.5rem; width: 42px; }
 .file-table thead th:last-child,
 .file-table tbody td:last-child { padding-right: 1.5rem; }
 .file-table th.num, .file-table td.num { text-align: right; }
+
+.th-sort-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+.th-sort-btn:hover { color: var(--md-on-surface); }
+
+.row-check {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+  vertical-align: middle;
+  margin: 0;
+}
 
 .file-table tbody tr {
   border-bottom: 1px solid var(--md-hairline);
@@ -966,21 +973,44 @@ table.file-table {
 .file-table tbody tr:hover {
   background: color-mix(in srgb, var(--md-surface-container-low) 72%, transparent);
 }
-
-.file-table td {
-  padding: 0.85rem 1rem;
-  vertical-align: middle;
+.file-table tbody tr.selected {
+  background: color-mix(in srgb, var(--md-primary-container) 34%, transparent);
 }
+.file-table td { padding: 0.8rem 0.75rem; vertical-align: middle; }
 
-.file-cell {
-  max-width: 520px;
+.file-cell { max-width: 500px; }
+.file-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
 }
+.media-thumb {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--md-surface-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-on-surface-variant);
+  font-size: 0.95rem;
+}
+.media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.file-entry-text { min-width: 0; flex: 1 1 auto; }
 .file-name-link {
   display: inline-block;
   max-width: 100%;
   color: var(--md-on-surface);
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -994,8 +1024,8 @@ table.file-table {
   text-underline-offset: 3px;
 }
 .file-sub {
-  margin-top: 0.2rem;
-  font-size: 0.79rem;
+  margin-top: 0.16rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
   display: flex;
   flex-wrap: wrap;
@@ -1003,31 +1033,18 @@ table.file-table {
   gap: 0.35rem;
 }
 .file-sub .sep { opacity: 0.45; }
-.file-ext {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--md-on-surface);
-  font-size: 0.76rem;
-}
-
+.file-ext { font-family: var(--font-mono); font-weight: 600; color: var(--md-on-surface); font-size: 0.75rem; }
 .num-val {
   font-family: var(--font-mono);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--md-on-surface-variant);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
-.row-actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.4rem;
-}
-
+.row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.4rem; }
 .dl-btn {
   height: 36px;
-  padding: 0 0.9rem;
+  padding: 0 0.85rem;
   border-radius: 9px;
   background: var(--md-primary);
   color: var(--md-on-primary);
@@ -1042,7 +1059,6 @@ table.file-table {
   transition: background-color 150ms var(--ease);
 }
 .dl-btn:hover { background: var(--md-primary-hover); }
-
 .dl-btn.secondary {
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
@@ -1051,7 +1067,6 @@ table.file-table {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
 }
-
 .copy-icon-btn {
   width: 36px;
   height: 36px;
@@ -1103,7 +1118,7 @@ table.file-table {
 .skel-size { width: 72px; }
 .skel-btn { width: 96px; height: 32px; border-radius: 8px; }
 
-/* ---- Empty Results State ---- */
+/* ---- Empty Results ---- */
 .empty-results {
   padding: 2.75rem 1.5rem;
   text-align: center;
@@ -1112,33 +1127,13 @@ table.file-table {
   align-items: center;
   gap: 0.65rem;
 }
-.empty-results h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-.empty-results p {
-  margin: 0;
-  max-width: 52ch;
-  font-size: 0.9rem;
-  color: var(--md-on-surface-variant);
-}
+.empty-results h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+.empty-results p { margin: 0; max-width: 52ch; font-size: 0.9rem; color: var(--md-on-surface-variant); }
 
-/* ---- Subtle FAQ (backs FAQPage JSON-LD) ---- */
-.faq-section {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--md-hairline);
-  max-width: 820px;
-}
-.faq-list {
-  display: flex;
-  flex-direction: column;
-}
-.faq-list details {
-  border-bottom: 1px solid var(--md-hairline);
-  padding: 0.85rem 0;
-}
+/* ---- FAQ ---- */
+.faq-section { padding-top: 1.5rem; border-top: 1px solid var(--md-hairline); max-width: 840px; }
+.faq-list { display: flex; flex-direction: column; }
+.faq-list details { border-bottom: 1px solid var(--md-hairline); padding: 0.85rem 0; }
 .faq-list details:last-child { border-bottom: 0; }
 .faq-list summary {
   cursor: pointer;
@@ -1156,7 +1151,6 @@ table.file-table {
   content: "+";
   font-family: var(--font-mono);
   font-size: 1.05rem;
-  font-weight: 400;
   color: var(--md-on-surface-variant);
   flex-shrink: 0;
 }
@@ -1169,13 +1163,7 @@ table.file-table {
   max-width: 68ch;
 }
 
-/* ---- Subtle Safety Note & Toast ---- */
-.safety-note {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--md-on-surface-variant);
-  text-align: center;
-}
+.safety-note { margin: 0; font-size: 0.82rem; color: var(--md-on-surface-variant); text-align: center; }
 
 .toast {
   position: fixed;
@@ -1196,12 +1184,11 @@ table.file-table {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---- Responsive ---- */
 @media (max-width: 820px) {
   .idle-grid { grid-template-columns: 1fr; gap: 2rem; }
   .source-header { flex-direction: column; }
   .suggested-bar { flex-direction: column; align-items: flex-start; }
-  .file-cell { max-width: 260px; }
+  .file-cell { max-width: 240px; }
   .col-downloads { display: none; }
 }
 
@@ -1212,7 +1199,7 @@ table.file-table {
   main { padding: 1.5rem 16px 3rem; gap: 1.5rem; }
   .scan-form { flex-direction: column; }
   .scan-btn { width: 100%; }
-  .source-header, .toolbar, .suggested-bar { padding-left: 1rem; padding-right: 1rem; }
+  .source-header, .toolbar, .suggested-bar, .selection-bar { padding-left: 1rem; padding-right: 1rem; }
   .file-table thead th:first-child,
   .file-table tbody td:first-child { padding-left: 1rem; }
   .file-table thead th:last-child,
@@ -1220,7 +1207,7 @@ table.file-table {
   .col-size { display: none; }
   .dl-btn .btn-text { display: none; }
   .dl-btn { width: 38px; padding: 0; justify-content: center; }
-  .mini-search { flex: 1 1 140px; width: auto; }
+  .mini-search { flex: 1 1 130px; width: auto; }
   .format-list li { grid-template-columns: 96px 1fr; }
 }
 
@@ -1246,8 +1233,21 @@ table.file-table {
 
 <main>
   <section class="hero">
-    <h1>Fetch</h1>
-    <p class="hero-lead">Paste any website, directory listing, or GitHub repository link to list installable files ready for direct download.</p>
+    <div class="hero-top-row">
+      <h1>Fetch</h1>
+      <div class="mode-toggle" role="group" aria-label="Scan mode">
+        <button type="button" class="mode-btn" data-mode="files" aria-pressed="true">
+          <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+          <span>Files</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="media" aria-pressed="false">
+          <i class="fa-regular fa-images" aria-hidden="true"></i>
+          <span>Media</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="hero-lead" id="heroLead">Paste any website, directory listing, or GitHub repository link to list installable files ready for direct download.</p>
 
     <form class="scan-form" id="scanForm" autocomplete="off" novalidate>
       <div class="url-field">
@@ -1272,20 +1272,11 @@ table.file-table {
       </div>
       <button type="submit" class="scan-btn" id="scanBtn">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <span>Fetch files</span>
+        <span id="scanBtnLabel">Fetch files</span>
       </button>
     </form>
 
-    <div class="examples-row" aria-label="Example links">
-      <span class="ex-label">Try:</span>
-      <button type="button" class="example-link" data-url="https://github.com/git-for-windows/git">git-for-windows/git</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button type="button" class="example-link" data-url="https://github.com/notepad-plus-plus/notepad-plus-plus">notepad-plus-plus</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button type="button" class="example-link" data-url="https://www.7-zip.org/download.html">7-zip.org</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button type="button" class="example-link" data-url="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">PuTTY</button>
-    </div>
+    <div class="examples-row" id="examplesRow" aria-label="Example links"></div>
   </section>
 
   <div class="error-banner" id="errorBanner" role="alert" hidden>
@@ -1294,7 +1285,7 @@ table.file-table {
   </div>
 
   <!-- Loading Skeleton -->
-  <section class="results-surface" id="loadingPanel" aria-label="Scanning for files" aria-busy="true" hidden>
+  <section class="results-surface" id="loadingPanel" aria-label="Scanning" aria-busy="true" hidden>
     <div class="source-header">
       <div class="source-info" style="width: 100%;">
         <div class="skel" style="width: 240px; height: 22px;"></div>
@@ -1314,18 +1305,16 @@ table.file-table {
   <section class="results-surface" id="resultsPanel" hidden>
     <div class="source-header">
       <div class="source-info">
-        <div class="source-title-row">
-          <h2 class="source-title" id="sourceTitle"></h2>
-        </div>
+        <h2 class="source-title" id="sourceTitle"></h2>
         <p class="source-desc" id="sourceDesc" hidden></p>
         <div class="source-meta" id="sourceMeta"></div>
       </div>
       <div class="source-actions">
-        <button type="button" class="ghost-btn" id="copyAllBtn" title="Copy visible download links">
+        <button type="button" class="ghost-btn" id="copyAllBtn" title="Copy visible links">
           <i class="fa-regular fa-copy" aria-hidden="true"></i>
           <span>Copy links</span>
         </button>
-        <button type="button" class="ghost-btn" id="exportBtn" title="Save visible download links as text file">
+        <button type="button" class="ghost-btn" id="exportBtn" title="Save visible links as text file">
           <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
           <span>Export .txt</span>
         </button>
@@ -1345,13 +1334,14 @@ table.file-table {
     </div>
 
     <div class="toolbar" id="toolbar">
-      <div class="filter-tabs" id="platformTabs" role="group" aria-label="Filter by platform"></div>
+      <div class="filter-tabs" id="platformTabs" role="group" aria-label="Filter items"></div>
       <div class="toolbar-controls">
         <select class="mini-select" id="releaseSelect" aria-label="Filter by release" hidden></select>
         <input type="search" class="mini-search" id="fileFilter" placeholder="Filter filename..." aria-label="Filter filename">
-        <select class="mini-select" id="sortSelect" aria-label="Sort files">
+        <select class="mini-select" id="sortSelect" aria-label="Sort results">
           <option value="recommended">Recommended</option>
-          <option value="size">Largest first</option>
+          <option value="size-desc">Largest first</option>
+          <option value="size-asc">Smallest first</option>
           <option value="name">Name (A–Z)</option>
           <option value="downloads" id="sortDownloadsOpt">Most downloaded</option>
         </select>
@@ -1362,14 +1352,38 @@ table.file-table {
       </div>
     </div>
 
+    <!-- Batch Selection Bar -->
+    <div class="selection-bar" id="selectionBar" hidden>
+      <div class="selection-info" id="selectionInfo"></div>
+      <div class="selection-actions">
+        <button type="button" class="sel-btn primary" id="downloadSelectedBtn">
+          <i class="fa-solid fa-file-zipper" aria-hidden="true"></i>
+          <span id="downloadSelectedLabel">Download .zip</span>
+        </button>
+        <button type="button" class="sel-btn" id="copySelectedBtn">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span>Copy links</span>
+        </button>
+        <button type="button" class="sel-btn" id="clearSelectedBtn">Clear</button>
+      </div>
+    </div>
+
     <div class="source-note" id="sourceNote" hidden></div>
 
     <div class="table-wrap" id="tableWrap">
       <table class="file-table">
         <thead>
           <tr>
-            <th>File</th>
-            <th class="num col-size">Size</th>
+            <th>
+              <input type="checkbox" class="row-check" id="selectAllCheck" aria-label="Select all visible items">
+            </th>
+            <th id="colItemHeader">File</th>
+            <th class="num col-size">
+              <button type="button" class="th-sort-btn" id="sizeSortHeader" title="Sort by file size">
+                <span>Size</span>
+                <span id="sizeSortArrow" aria-hidden="true"></span>
+              </button>
+            </th>
             <th class="num col-downloads" id="downloadsHeader" hidden>Downloads</th>
             <th class="num">Download</th>
           </tr>
@@ -1379,7 +1393,7 @@ table.file-table {
     </div>
 
     <div class="empty-results" id="emptyResults" hidden>
-      <h3 id="emptyTitle">No matching files</h3>
+      <h3 id="emptyTitle">No matching items</h3>
       <p id="emptyDesc"></p>
       <a class="ghost-btn" id="openSourceBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>
         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -1391,16 +1405,8 @@ table.file-table {
   <!-- Initial Idle State -->
   <section class="idle-grid" id="idlePanel">
     <div>
-      <h2 class="section-heading">Supported file types</h2>
-      <ul class="format-list">
-        <li><span class="format-group">Windows</span><span class="format-exts">.exe · .msi · .msix · .appx · .bat · .ps1</span></li>
-        <li><span class="format-group">macOS</span><span class="format-exts">.dmg · .pkg · .mpkg</span></li>
-        <li><span class="format-group">Linux</span><span class="format-exts">.AppImage · .deb · .rpm · .snap · .flatpak · .run</span></li>
-        <li><span class="format-group">Mobile</span><span class="format-exts">.apk · .xapk · .apkm · .aab · .ipa</span></li>
-        <li><span class="format-group">Archives</span><span class="format-exts">.zip · .7z · .rar · .tar.gz · .tar.xz · .tar.bz2</span></li>
-        <li><span class="format-group">Disk &amp; VM</span><span class="format-exts">.iso · .img · .vhd · .vhdx · .ova · .qcow2</span></li>
-        <li><span class="format-group">Packages</span><span class="format-exts">.jar · .whl · .vsix · .crx · .xpi · .nupkg</span></li>
-      </ul>
+      <h2 class="section-heading" id="supportedHeading">Supported file types</h2>
+      <ul class="format-list" id="supportedList"></ul>
     </div>
     <div>
       <div class="recent-header">
@@ -1417,24 +1423,24 @@ table.file-table {
     <div class="faq-list">
       <details>
         <summary>What does gbps Fetch do?</summary>
-        <p>gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists all installable and downloadable files in one clean table with one-click direct download links.</p>
+        <p>gbps Fetch scans any public website, open directory listing, GitHub repository, or GitLab project link and lists either installable files or media (images, audio, and video) in one clean table.</p>
       </details>
       <details>
-        <summary>Which file formats does Fetch detect?</summary>
-        <p>Fetch detects Windows installers (.exe, .msi, .msix, .appx), macOS packages (.dmg, .pkg, .mpkg), Linux binaries (.AppImage, .deb, .rpm, .snap, .flatpak, .run), mobile apps (.apk, .xapk, .aab, .ipa), archives (.zip, .7z, .rar, .tar.gz, .tar.xz, .tar.bz2), disk images (.iso, .img, .vhd, .vhdx, .ova, .qcow2), developer packages (.jar, .whl, .vsix, .crx, .xpi), and optional checksum files.</p>
+        <summary>Can I switch between installable files and media?</summary>
+        <p>Yes. Use the Files and Media toggle above the search bar to switch between installers/archives and images, video, or audio on the same URL.</p>
       </details>
       <details>
-        <summary>How do I list downloads from a GitHub repository?</summary>
-        <p>Paste any GitHub repository URL or owner/repo shorthand into Fetch. It reads the project’s published releases and displays each installer with its operating system, architecture, file size, and download count.</p>
+        <summary>How do I download multiple files at once?</summary>
+        <p>Check the boxes next to the files or media you want (or use the top checkbox to select all visible rows), then click Download as .zip to save them together in one archive. Files over 25 MB each can be downloaded directly from their row button.</p>
       </details>
       <details>
         <summary>Are downloaded files hosted by gbps.me?</summary>
-        <p>No. Every download link points directly to the original publisher’s official URL so you always get the unaltered file directly from its source.</p>
+        <p>No. Single downloads link straight to the original publisher’s official URL. Multi-file ZIP downloads bundle the selected public files on the fly without storing them.</p>
       </details>
     </div>
   </section>
 
-  <p class="safety-note">Files download directly from the original publisher. Always check the domain and verify checksums before running an installer.</p>
+  <p class="safety-note">Single files download directly from the original publisher. Always check the source domain before installing or opening files.</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1445,12 +1451,61 @@ table.file-table {
 
   var HISTORY_KEY = 'gbpsFetchHistory';
   var MAX_HISTORY = 8;
+  var MAX_ZIP_SELECT = 25;
+
+  var MODE_CONFIG = {
+    files: {
+      lead: 'Paste any website, directory listing, or GitHub repository link to list installable files ready for direct download.',
+      placeholder: 'https://github.com/owner/repo or any download page',
+      btnLabel: 'Fetch files',
+      colHeader: 'File',
+      supportedHeading: 'Supported file types',
+      examples: [
+        { label: 'git-for-windows/git', url: 'https://github.com/git-for-windows/git' },
+        { label: 'notepad-plus-plus', url: 'https://github.com/notepad-plus-plus/notepad-plus-plus' },
+        { label: '7-zip.org', url: 'https://www.7-zip.org/download.html' },
+        { label: 'PuTTY', url: 'https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html' },
+      ],
+      formats: [
+        ['Windows', '.exe · .msi · .msix · .appx · .bat · .ps1'],
+        ['macOS', '.dmg · .pkg · .mpkg'],
+        ['Linux', '.AppImage · .deb · .rpm · .snap · .flatpak · .run'],
+        ['Mobile', '.apk · .xapk · .apkm · .aab · .ipa'],
+        ['Archives', '.zip · .7z · .rar · .tar.gz · .tar.xz · .tar.bz2'],
+        ['Disk & VM', '.iso · .img · .vhd · .vhdx · .ova · .qcow2'],
+        ['Packages', '.jar · .whl · .vsix · .crx · .xpi · .nupkg'],
+      ],
+    },
+    media: {
+      lead: 'Paste any website link to find images, videos, and audio files. Preview thumbnails, sort by size, and download selected items as a ZIP.',
+      placeholder: 'https://example.com/gallery or any page with images, video, or audio',
+      btnLabel: 'Fetch media',
+      colHeader: 'Media',
+      supportedHeading: 'Supported media types',
+      examples: [
+        { label: 'Wikipedia: Sun', url: 'https://en.wikipedia.org/wiki/Sun' },
+        { label: 'gbps.me', url: 'https://gbps.me/' },
+        { label: 'MDN: Video & Audio', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio' },
+      ],
+      formats: [
+        ['Images', '.jpg · .jpeg · .png · .webp · .avif · .gif · .svg · .heic'],
+        ['Video', '.mp4 · .webm · .mkv · .mov · .m4v · .avi · .ogv'],
+        ['Audio', '.mp3 · .flac · .wav · .m4a · .aac · .ogg · .opus'],
+        ['Sources', '<img> · srcset · <picture> · <video> · <audio> · OpenGraph · links'],
+      ],
+    },
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     form: $('scanForm'),
     urlInput: $('urlInput'),
     scanBtn: $('scanBtn'),
+    scanBtnLabel: $('scanBtnLabel'),
+    heroLead: $('heroLead'),
+    examplesRow: $('examplesRow'),
+    supportedHeading: $('supportedHeading'),
+    supportedList: $('supportedList'),
     clearBtn: $('clearBtn'),
     pasteBtn: $('pasteBtn'),
     errorBanner: $('errorBanner'),
@@ -1479,6 +1534,16 @@ table.file-table {
     extrasWrap: $('extrasWrap'),
     showExtras: $('showExtras'),
     extrasLabel: $('extrasLabel'),
+    selectionBar: $('selectionBar'),
+    selectionInfo: $('selectionInfo'),
+    downloadSelectedBtn: $('downloadSelectedBtn'),
+    downloadSelectedLabel: $('downloadSelectedLabel'),
+    copySelectedBtn: $('copySelectedBtn'),
+    clearSelectedBtn: $('clearSelectedBtn'),
+    selectAllCheck: $('selectAllCheck'),
+    colItemHeader: $('colItemHeader'),
+    sizeSortHeader: $('sizeSortHeader'),
+    sizeSortArrow: $('sizeSortArrow'),
     tableWrap: $('tableWrap'),
     downloadsHeader: $('downloadsHeader'),
     fileTbody: $('fileTbody'),
@@ -1494,18 +1559,23 @@ table.file-table {
   };
 
   var state = {
+    mode: 'files',
     data: null,
     platform: 'All',
     releaseTag: '__latest__',
     query: '',
     sort: 'recommended',
     showExtras: false,
+    selected: new Set(),
+    lastCheckedIndex: -1,
+    probingSizes: false,
+    bundlingZip: false,
     lastUrl: '',
     toastTimer: null,
     probeController: null,
   };
 
-  // ---- Theme Switcher (synced with speed.html & footer.js) ----
+  // ---- Theme Switcher ----
   var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
   var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
@@ -1524,6 +1594,80 @@ table.file-table {
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('themePref', next); } catch (e) {}
     syncThemeIcon();
+  });
+
+  // ---- Mode UI Sync ----
+  function applyModeUI(mode) {
+    state.mode = mode === 'media' ? 'media' : 'files';
+    var cfg = MODE_CONFIG[state.mode];
+
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+
+    els.heroLead.textContent = cfg.lead;
+    els.urlInput.placeholder = cfg.placeholder;
+    els.scanBtnLabel.textContent = cfg.btnLabel;
+    els.colItemHeader.textContent = cfg.colHeader;
+    els.supportedHeading.textContent = cfg.supportedHeading;
+
+    els.examplesRow.innerHTML = '';
+    var exLabel = document.createElement('span');
+    exLabel.className = 'ex-label';
+    exLabel.textContent = 'Try:';
+    els.examplesRow.appendChild(exLabel);
+    cfg.examples.forEach(function (ex, idx) {
+      if (idx > 0) {
+        var sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        els.examplesRow.appendChild(sep);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'example-link';
+      btn.textContent = ex.label;
+      btn.addEventListener('click', function () {
+        els.urlInput.value = ex.url;
+        updateClearButton();
+        runScan(ex.url);
+      });
+      els.examplesRow.appendChild(btn);
+    });
+
+    els.supportedList.innerHTML = '';
+    cfg.formats.forEach(function (pair) {
+      var li = document.createElement('li');
+      var group = document.createElement('span');
+      group.className = 'format-group';
+      group.textContent = pair[0];
+      var exts = document.createElement('span');
+      exts.className = 'format-exts';
+      exts.textContent = pair[1];
+      li.appendChild(group);
+      li.appendChild(exts);
+      els.supportedList.appendChild(li);
+    });
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextMode = btn.getAttribute('data-mode') === 'media' ? 'media' : 'files';
+      if (nextMode === state.mode) return;
+      applyModeUI(nextMode);
+      state.selected.clear();
+      if (els.urlInput.value.trim()) {
+        runScan(els.urlInput.value.trim());
+      } else {
+        try {
+          var shareUrl = new URL(window.location.href);
+          if (nextMode === 'media') shareUrl.searchParams.set('mode', 'media');
+          else shareUrl.searchParams.delete('mode');
+          window.history.replaceState({}, '', shareUrl.pathname + shareUrl.search);
+        } catch (e) {}
+      }
+    });
   });
 
   // ---- Utilities ----
@@ -1567,7 +1711,7 @@ table.file-table {
     clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(function () {
       els.toast.classList.remove('show');
-    }, 1800);
+    }, 2400);
   }
 
   function copyText(text, successMsg) {
@@ -1611,7 +1755,12 @@ table.file-table {
 
   var visitor = detectVisitorOs();
 
-  function sourceLabel(type) {
+  function sourceLabel(type, mode) {
+    if (mode === 'media') {
+      if (type === 'directory') return 'Directory Media';
+      if (type === 'direct-file') return 'Direct Media';
+      return 'Page Media';
+    }
     switch (type) {
       case 'github-releases': return 'GitHub Releases';
       case 'gitlab-releases': return 'GitLab Releases';
@@ -1633,7 +1782,7 @@ table.file-table {
 
   function saveHistory(entry) {
     var list = loadHistory().filter(function (item) {
-      return item && item.url !== entry.url;
+      return item && !(item.url === entry.url && (item.mode || 'files') === entry.mode);
     });
     list.unshift(entry);
     try {
@@ -1657,6 +1806,7 @@ table.file-table {
 
     list.forEach(function (item) {
       if (!item || !safeHttpUrl(item.url)) return;
+      var itemMode = item.mode === 'media' ? 'media' : 'files';
       var li = document.createElement('li');
       li.className = 'recent-item';
 
@@ -1675,7 +1825,7 @@ table.file-table {
       sub.className = 'recent-sub';
       try {
         var u = new URL(item.url);
-        sub.textContent = u.hostname.replace(/^www\./, '') + (u.pathname !== '/' ? u.pathname : '');
+        sub.textContent = (itemMode === 'media' ? 'media · ' : '') + u.hostname.replace(/^www\./, '') + (u.pathname !== '/' ? u.pathname : '');
       } catch (e) {
         sub.textContent = item.url;
       }
@@ -1686,11 +1836,12 @@ table.file-table {
       var count = document.createElement('span');
       count.className = 'recent-count';
       var n = typeof item.count === 'number' ? item.count : 0;
-      count.textContent = n + (n === 1 ? ' file' : ' files');
+      count.textContent = n + (n === 1 ? ' item' : ' items');
 
       btn.appendChild(wrap);
       btn.appendChild(count);
       btn.addEventListener('click', function () {
+        applyModeUI(itemMode);
         els.urlInput.value = item.url;
         updateClearButton();
         runScan(item.url);
@@ -1742,16 +1893,6 @@ table.file-table {
     );
   });
 
-  document.querySelectorAll('.example-link').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var u = btn.getAttribute('data-url');
-      if (!u) return;
-      els.urlInput.value = u;
-      updateClearButton();
-      runScan(u);
-    });
-  });
-
   els.form.addEventListener('submit', function (e) {
     e.preventDefault();
     runScan(els.urlInput.value);
@@ -1761,7 +1902,160 @@ table.file-table {
     if (state.lastUrl) runScan(state.lastUrl);
   });
 
-  // ---- Filtering & Rendering ----
+  // ---- Selection Helpers ----
+  function getSelectedItems() {
+    var all = (state.data && Array.isArray(state.data.files)) ? state.data.files : [];
+    return all.filter(function (f) { return state.selected.has(f.url); });
+  }
+
+  function updateSelectionBar(visibleFiles) {
+    var selectedItems = getSelectedItems();
+    var count = selectedItems.length;
+
+    // Header select-all checkbox state
+    var visSelectedCount = visibleFiles.filter(function (f) { return state.selected.has(f.url); }).length;
+    els.selectAllCheck.checked = visibleFiles.length > 0 && visSelectedCount === visibleFiles.length;
+    els.selectAllCheck.indeterminate = visSelectedCount > 0 && visSelectedCount < visibleFiles.length;
+    els.selectAllCheck.disabled = visibleFiles.length === 0;
+
+    if (count === 0) {
+      els.selectionBar.hidden = true;
+      return;
+    }
+
+    els.selectionBar.hidden = false;
+    var totalBytes = selectedItems.reduce(function (acc, f) {
+      return f.size ? acc + f.size : acc;
+    }, 0);
+    var sizedCount = selectedItems.filter(function (f) { return Boolean(f.size); }).length;
+
+    els.selectionInfo.innerHTML = '';
+    var cSpan = document.createElement('span');
+    cSpan.textContent = count + ' selected';
+    els.selectionInfo.appendChild(cSpan);
+    if (totalBytes > 0) {
+      var sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      var sSpan = document.createElement('span');
+      sSpan.textContent = formatBytes(totalBytes) + (sizedCount < count ? '+' : '');
+      els.selectionInfo.appendChild(sep);
+      els.selectionInfo.appendChild(sSpan);
+    }
+
+    if (state.bundlingZip) {
+      els.downloadSelectedBtn.disabled = true;
+      els.downloadSelectedLabel.textContent = 'Preparing ZIP...';
+    } else if (count === 1) {
+      els.downloadSelectedBtn.disabled = false;
+      els.downloadSelectedLabel.textContent = 'Download';
+    } else {
+      var cappedNote = count > MAX_ZIP_SELECT ? ' (first ' + MAX_ZIP_SELECT + ')' : '';
+      els.downloadSelectedBtn.disabled = false;
+      els.downloadSelectedLabel.textContent = 'Download .zip (' + count + ')' + cappedNote;
+    }
+  }
+
+  els.selectAllCheck.addEventListener('change', function () {
+    var visible = getVisibleFiles();
+    if (els.selectAllCheck.checked) {
+      visible.forEach(function (f) { state.selected.add(f.url); });
+    } else {
+      visible.forEach(function (f) { state.selected.delete(f.url); });
+    }
+    state.lastCheckedIndex = -1;
+    renderResults();
+  });
+
+  els.clearSelectedBtn.addEventListener('click', function () {
+    state.selected.clear();
+    state.lastCheckedIndex = -1;
+    renderResults();
+  });
+
+  els.copySelectedBtn.addEventListener('click', function () {
+    var urls = getSelectedItems().map(function (f) { return f.url; }).filter(Boolean);
+    if (!urls.length) return;
+    copyText(urls.join('\n'), 'Copied ' + urls.length + (urls.length === 1 ? ' link' : ' links'));
+  });
+
+  els.downloadSelectedBtn.addEventListener('click', function () {
+    var items = getSelectedItems();
+    if (!items.length || state.bundlingZip) return;
+
+    // Single selection -> direct download straight from original host
+    if (items.length === 1) {
+      var href = safeHttpUrl(items[0].url);
+      if (!href) return;
+      var a = document.createElement('a');
+      a.href = href;
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('download', '');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+
+    // Multiple selection -> bundle into one ZIP via /api/download-zip
+    state.bundlingZip = true;
+    updateSelectionBar(getVisibleFiles());
+
+    var bundleName = ((state.data && state.data.title) || 'gbps-fetch') + (state.mode === 'media' ? '-media' : '-files');
+    var payload = {
+      bundleName: bundleName,
+      items: items.slice(0, MAX_ZIP_SELECT).map(function (f) {
+        return { url: f.url, name: f.name };
+      }),
+    };
+
+    fetch('/api/download-zip', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (err) {
+            throw new Error(err.error || 'Could not create ZIP archive.');
+          });
+        }
+        var skipped = Number(res.headers.get('X-Skipped-Count') || 0);
+        var included = Number(res.headers.get('X-Included-Count') || payload.items.length);
+        var cd = res.headers.get('Content-Disposition') || '';
+        var m = cd.match(/filename="([^"]+)"/i);
+        var filename = m ? m[1] : 'gbps-fetch-bundle.zip';
+        return res.blob().then(function (blob) {
+          return { blob: blob, filename: filename, skipped: skipped, included: included };
+        });
+      })
+      .then(function (out) {
+        var objectUrl = URL.createObjectURL(out.blob);
+        var a = document.createElement('a');
+        a.href = objectUrl;
+        a.download = out.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 2000);
+
+        if (out.skipped > 0) {
+          showToast('Saved ' + out.included + ' files as ZIP (' + out.skipped + ' skipped: over limit or blocked)');
+        } else {
+          showToast('Saved ' + out.included + ' files as ' + out.filename);
+        }
+      })
+      .catch(function (err) {
+        showToast(err.message || 'ZIP download failed');
+      })
+      .finally(function () {
+        state.bundlingZip = false;
+        updateSelectionBar(getVisibleFiles());
+      });
+  });
+
+  // ---- Filtering & Sorting ----
   function getReleaseScopedFiles() {
     var all = (state.data && Array.isArray(state.data.files)) ? state.data.files : [];
     if (state.data && state.data.releases && state.data.releases.length > 1 && state.releaseTag !== '__all__') {
@@ -1773,7 +2067,7 @@ table.file-table {
   function getVisibleFiles() {
     var files = getReleaseScopedFiles().slice();
 
-    if (!state.showExtras) {
+    if (!state.showExtras && state.mode === 'files') {
       files = files.filter(function (f) { return !f.isSource && !f.isChecksum; });
     }
 
@@ -1794,8 +2088,17 @@ table.file-table {
     }
 
     files.sort(function (a, b) {
-      if (state.sort === 'size') {
+      if (state.sort === 'size-desc') {
+        var aHas = Number.isFinite(a.size) && a.size > 0;
+        var bHas = Number.isFinite(b.size) && b.size > 0;
+        if (aHas !== bHas) return aHas ? -1 : 1;
         return (b.size || 0) - (a.size || 0);
+      }
+      if (state.sort === 'size-asc') {
+        var aOk = Number.isFinite(a.size) && a.size > 0;
+        var bOk = Number.isFinite(b.size) && b.size > 0;
+        if (aOk !== bOk) return aOk ? -1 : 1;
+        return (a.size || 0) - (b.size || 0);
       }
       if (state.sort === 'name') {
         return a.name.localeCompare(b.name);
@@ -1803,12 +2106,14 @@ table.file-table {
       if (state.sort === 'downloads') {
         return (b.downloads || 0) - (a.downloads || 0);
       }
-      // Recommended: prioritize visitor OS, real installers, non-source/checksum, higher weight, downloads
+      // Recommended
       if (a.isChecksum !== b.isChecksum) return a.isChecksum ? 1 : -1;
       if (a.isSource !== b.isSource) return a.isSource ? 1 : -1;
-      var aMatch = visitor.os && a.platform === visitor.os ? 1 : 0;
-      var bMatch = visitor.os && b.platform === visitor.os ? 1 : 0;
-      if (aMatch !== bMatch) return bMatch - aMatch;
+      if (state.mode === 'files') {
+        var aMatch = visitor.os && a.platform === visitor.os ? 1 : 0;
+        var bMatch = visitor.os && b.platform === visitor.os ? 1 : 0;
+        if (aMatch !== bMatch) return bMatch - aMatch;
+      }
       if ((b.weight || 0) !== (a.weight || 0)) return (b.weight || 0) - (a.weight || 0);
       if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
       return a.name.localeCompare(b.name);
@@ -1818,7 +2123,7 @@ table.file-table {
   }
 
   function pickSuggestedInstaller(scopedFiles) {
-    if (!visitor.os || scopedFiles.length < 2) return null;
+    if (state.mode !== 'files' || !visitor.os || scopedFiles.length < 2) return null;
     var candidates = scopedFiles.filter(function (f) {
       return !f.isSource && !f.isChecksum && f.category === 'installer' && f.platform === visitor.os;
     });
@@ -1846,6 +2151,39 @@ table.file-table {
     parent.appendChild(span);
   }
 
+  function createMediaThumb(file) {
+    var box = document.createElement('span');
+    box.className = 'media-thumb';
+
+    var makeFallbackIcon = function () {
+      box.innerHTML = '';
+      var ico = document.createElement('i');
+      ico.className = file.platform === 'Video'
+        ? 'fa-solid fa-film'
+        : file.platform === 'Audio'
+          ? 'fa-solid fa-music'
+          : 'fa-regular fa-image';
+      ico.setAttribute('aria-hidden', 'true');
+      box.appendChild(ico);
+    };
+
+    if (file.platform === 'Images') {
+      var safeSrc = safeHttpUrl(file.url);
+      if (safeSrc) {
+        var img = document.createElement('img');
+        img.src = safeSrc;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', makeFallbackIcon);
+        box.appendChild(img);
+        return box;
+      }
+    }
+    makeFallbackIcon();
+    return box;
+  }
+
   function renderResults() {
     var d = state.data;
     if (!d) return;
@@ -1854,19 +2192,23 @@ table.file-table {
     els.loadingPanel.hidden = true;
     els.resultsPanel.hidden = false;
 
-    els.sourceTitle.textContent = d.title || 'Available files';
-    if (d.repo && d.repo.description) {
+    els.sourceTitle.textContent = d.title || 'Results';
+    if (d.repo && d.repo.description && state.mode === 'files') {
       els.sourceDesc.textContent = d.repo.description;
       els.sourceDesc.hidden = false;
     } else {
       els.sourceDesc.hidden = true;
     }
 
-    var scoped = getReleaseScopedFiles();
-    var primaryCount = scoped.filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
-    var extrasCount = scoped.length - primaryCount;
+    // Update size header sort arrow
+    els.sizeSortArrow.textContent = state.sort === 'size-desc' ? '↓' : state.sort === 'size-asc' ? '↑' : '';
 
-    // Show extras toggle if checksums/source exist
+    var scoped = getReleaseScopedFiles();
+    var primaryCount = state.mode === 'media'
+      ? scoped.length
+      : scoped.filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
+    var extrasCount = state.mode === 'media' ? 0 : (scoped.length - primaryCount);
+
     if (extrasCount > 0) {
       els.extrasWrap.hidden = false;
       els.extrasLabel.textContent = 'Checksums & source (' + extrasCount + ')';
@@ -1874,8 +2216,7 @@ table.file-table {
       els.extrasWrap.hidden = true;
     }
 
-    // Release selector for multi-release repos
-    if (d.releases && d.releases.length > 1) {
+    if (d.releases && d.releases.length > 1 && state.mode === 'files') {
       els.releaseSelect.hidden = false;
       if (els.releaseSelect.options.length !== d.releases.length + 1) {
         els.releaseSelect.innerHTML = '';
@@ -1895,23 +2236,26 @@ table.file-table {
       els.releaseSelect.hidden = true;
     }
 
-    // Source meta line (zero-pill typography with · separators)
+    // Meta line
     els.sourceMeta.innerHTML = '';
-    var hasMeta = false;
-    appendMetaPart(els.sourceMeta, sourceLabel(d.sourceType), !hasMeta);
-    hasMeta = true;
-    if (d.releases && d.releases.length === 1 && d.releases[0].tag) {
+    appendMetaPart(els.sourceMeta, sourceLabel(d.sourceType, state.mode), true);
+    if (d.releases && d.releases.length === 1 && d.releases[0].tag && state.mode === 'files') {
       appendMetaPart(els.sourceMeta, d.releases[0].tag, false);
     }
-    var countText = primaryCount + (primaryCount === 1 ? ' installable file' : ' installable files');
-    appendMetaPart(els.sourceMeta, countText, false);
+    var itemWord = state.mode === 'media'
+      ? (primaryCount === 1 ? 'media item' : 'media items')
+      : (primaryCount === 1 ? 'installable file' : 'installable files');
+    appendMetaPart(els.sourceMeta, primaryCount + ' ' + itemWord, false);
     var totalSize = scoped.reduce(function (sum, f) {
       return (!f.isSource && !f.isChecksum && f.size) ? sum + f.size : sum;
     }, 0);
     if (totalSize > 0) {
       appendMetaPart(els.sourceMeta, formatBytes(totalSize) + ' total', false);
     }
-    if (d.repo && typeof d.repo.stars === 'number') {
+    if (state.probingSizes) {
+      appendMetaPart(els.sourceMeta, 'Checking sizes...', false);
+    }
+    if (d.repo && typeof d.repo.stars === 'number' && state.mode === 'files') {
       appendMetaPart(els.sourceMeta, d.repo.stars.toLocaleString() + ' stars', false);
     }
     var safeSrc = safeHttpUrl(d.sourceUrl);
@@ -1929,7 +2273,7 @@ table.file-table {
       els.sourceMeta.appendChild(srcLink);
     }
 
-    // Suggested installer for visitor's OS
+    // Suggested installer for visitor's OS (Files mode only)
     var suggested = pickSuggestedInstaller(scoped);
     var suggestedUrl = suggested ? safeHttpUrl(suggested.url) : null;
     if (suggested && suggestedUrl) {
@@ -1945,7 +2289,6 @@ table.file-table {
       els.suggestedBar.hidden = true;
     }
 
-    // Note banner
     if (d.note) {
       els.sourceNote.textContent = d.note;
       els.sourceNote.hidden = false;
@@ -1953,22 +2296,24 @@ table.file-table {
       els.sourceNote.hidden = true;
     }
 
-    // Platform filter tabs
-    var baseForTabs = state.showExtras
+    // Filter tabs
+    var baseForTabs = (state.showExtras || state.mode === 'media')
       ? scoped
       : scoped.filter(function (f) { return !f.isSource && !f.isChecksum; });
 
     var counts = { All: baseForTabs.length };
     baseForTabs.forEach(function (f) {
-      var key = (f.category === 'archive' || f.category === 'source' || f.platform === 'Archive') ? 'Archives' : f.platform;
+      var key = state.mode === 'media'
+        ? f.platform
+        : (f.category === 'archive' || f.category === 'source' || f.platform === 'Archive') ? 'Archives' : f.platform;
       counts[key] = (counts[key] || 0) + 1;
     });
 
-    var order = ['All', 'Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Archives', 'Disk Image', 'Cross-Platform', 'Checksum'];
+    var order = state.mode === 'media'
+      ? ['All', 'Images', 'Video', 'Audio']
+      : ['All', 'Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Archives', 'Disk Image', 'Cross-Platform', 'Checksum'];
     var activeKeys = order.filter(function (k) { return k === 'All' || counts[k] > 0; });
-    if (activeKeys.indexOf(state.platform) === -1) {
-      state.platform = 'All';
-    }
+    if (activeKeys.indexOf(state.platform) === -1) state.platform = 'All';
 
     els.platformTabs.innerHTML = '';
     activeKeys.forEach(function (k) {
@@ -1984,7 +2329,6 @@ table.file-table {
       els.platformTabs.appendChild(btn);
     });
 
-    // Show downloads column only if dataset includes real counts
     var hasDownloads = scoped.some(function (f) { return typeof f.downloads === 'number'; });
     els.downloadsHeader.hidden = !hasDownloads;
     els.sortDownloadsOpt.hidden = !hasDownloads;
@@ -1996,14 +2340,15 @@ table.file-table {
     var visible = getVisibleFiles();
     els.copyAllBtn.hidden = visible.length === 0;
     els.exportBtn.hidden = visible.length === 0;
+    updateSelectionBar(visible);
 
     if (visible.length === 0) {
       els.tableWrap.hidden = true;
       els.emptyResults.hidden = false;
       if (d.files.length === 0) {
         els.toolbar.hidden = true;
-        els.emptyTitle.textContent = 'No installable files found';
-        els.emptyDesc.textContent = d.note || 'Try pasting the project’s dedicated downloads or releases page instead.';
+        els.emptyTitle.textContent = state.mode === 'media' ? 'No media files found' : 'No installable files found';
+        els.emptyDesc.textContent = d.note || 'Try pasting a different page or switching between Files and Media.';
         if (safeSrc) {
           els.openSourceBtn.href = safeSrc;
           els.openSourceBtn.hidden = false;
@@ -2012,10 +2357,10 @@ table.file-table {
         }
       } else {
         els.toolbar.hidden = false;
-        els.emptyTitle.textContent = 'No files match this filter';
+        els.emptyTitle.textContent = 'No items match this filter';
         els.emptyDesc.textContent = primaryCount === 0 && extrasCount > 0
           ? 'Only checksum or source archive files were found. Check "Checksums & source" above to view them.'
-          : 'Try clearing the filename filter or switching back to All platforms.';
+          : 'Try clearing the filter or switching back to All.';
         els.openSourceBtn.hidden = true;
       }
       return;
@@ -2026,15 +2371,55 @@ table.file-table {
     els.emptyResults.hidden = true;
     els.fileTbody.innerHTML = '';
 
-    visible.forEach(function (file) {
+    visible.forEach(function (file, rowIdx) {
       var href = safeHttpUrl(file.url);
       if (!href) return;
 
       var tr = document.createElement('tr');
+      var isSelected = state.selected.has(file.url);
+      if (isSelected) tr.classList.add('selected');
 
-      // File cell
+      // Checkbox cell
+      var tdCheck = document.createElement('td');
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'row-check';
+      chk.checked = isSelected;
+      chk.setAttribute('aria-label', 'Select ' + file.name);
+      chk.addEventListener('click', function (ev) {
+        var checkState = chk.checked;
+        if (ev.shiftKey && state.lastCheckedIndex !== -1) {
+          var start = Math.min(state.lastCheckedIndex, rowIdx);
+          var end = Math.max(state.lastCheckedIndex, rowIdx);
+          for (var i = start; i <= end; i++) {
+            if (visible[i]) {
+              if (checkState) state.selected.add(visible[i].url);
+              else state.selected.delete(visible[i].url);
+            }
+          }
+        } else {
+          if (checkState) state.selected.add(file.url);
+          else state.selected.delete(file.url);
+        }
+        state.lastCheckedIndex = rowIdx;
+        renderResults();
+      });
+      tdCheck.appendChild(chk);
+      tr.appendChild(tdCheck);
+
+      // File / Media cell
       var tdFile = document.createElement('td');
       tdFile.className = 'file-cell';
+
+      var entryWrap = document.createElement('div');
+      entryWrap.className = 'file-entry';
+
+      if (state.mode === 'media') {
+        entryWrap.appendChild(createMediaThumb(file));
+      }
+
+      var textWrap = document.createElement('div');
+      textWrap.className = 'file-entry-text';
 
       var nameLink = document.createElement('a');
       nameLink.className = 'file-name-link';
@@ -2043,11 +2428,10 @@ table.file-table {
       nameLink.setAttribute('download', '');
       nameLink.title = file.name;
       nameLink.textContent = file.name;
-      tdFile.appendChild(nameLink);
+      textWrap.appendChild(nameLink);
 
       var sub = document.createElement('div');
       sub.className = 'file-sub';
-
       var extSpan = document.createElement('span');
       extSpan.className = 'file-ext';
       extSpan.textContent = String(file.ext || 'file').toUpperCase();
@@ -2065,7 +2449,10 @@ table.file-table {
       if (!file.isSource && !file.isChecksum && file.label && file.label.length < 48 && file.label.toLowerCase() !== file.name.toLowerCase()) {
         appendMetaPart(sub, file.label, false);
       }
-      tdFile.appendChild(sub);
+      textWrap.appendChild(sub);
+      entryWrap.appendChild(textWrap);
+      tdFile.appendChild(entryWrap);
+      tr.appendChild(tdFile);
 
       // Size cell
       var tdSize = document.createElement('td');
@@ -2074,8 +2461,6 @@ table.file-table {
       sizeSpan.className = 'num-val';
       sizeSpan.textContent = formatBytes(file.size);
       tdSize.appendChild(sizeSpan);
-
-      tr.appendChild(tdFile);
       tr.appendChild(tdSize);
 
       // Downloads cell (when available)
@@ -2098,7 +2483,7 @@ table.file-table {
       var copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'copy-icon-btn';
-      copyBtn.title = 'Copy download link';
+      copyBtn.title = 'Copy link';
       copyBtn.setAttribute('aria-label', 'Copy link for ' + file.name);
       var copyIcon = document.createElement('i');
       copyIcon.className = 'fa-regular fa-copy';
@@ -2132,20 +2517,25 @@ table.file-table {
     });
   }
 
-  // ---- Background size probing for non-GitHub sites ----
+  // ---- Background size probing ----
   function probeMissingSizes(files) {
     if (state.probeController) {
       try { state.probeController.abort(); } catch (e) {}
     }
     var targets = files
       .filter(function (f) { return !f.size && !f.isSource && !f.isChecksum; })
-      .slice(0, 16)
+      .slice(0, 40)
       .map(function (f) { return f.url; });
 
-    if (!targets.length) return;
+    if (!targets.length) {
+      state.probingSizes = false;
+      return;
+    }
 
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
     state.probeController = controller;
+    state.probingSizes = true;
+    renderResults();
 
     fetch('/api/probe-sizes', {
       method: 'POST',
@@ -2155,18 +2545,22 @@ table.file-table {
     })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (payload) {
-        if (!payload || !payload.sizes || !state.data) return;
-        var updated = false;
-        state.data.files.forEach(function (f) {
-          var info = payload.sizes[f.url];
-          if (info && info.size && !f.size) {
-            f.size = info.size;
-            updated = true;
-          }
-        });
-        if (updated) renderResults();
+        if (state.probeController !== controller) return;
+        state.probingSizes = false;
+        if (payload && payload.sizes && state.data) {
+          state.data.files.forEach(function (f) {
+            var info = payload.sizes[f.url];
+            if (info && info.size && !f.size) f.size = info.size;
+          });
+        }
+        renderResults();
       })
-      .catch(function () {});
+      .catch(function () {
+        if (state.probeController === controller) {
+          state.probingSizes = false;
+          renderResults();
+        }
+      });
   }
 
   // ---- Scan Action ----
@@ -2183,20 +2577,25 @@ table.file-table {
     }
 
     state.lastUrl = trimmed;
+    state.selected.clear();
+    state.lastCheckedIndex = -1;
+    state.probingSizes = false;
+
     els.errorBanner.hidden = true;
     els.idlePanel.hidden = true;
     els.resultsPanel.hidden = true;
     els.loadingPanel.hidden = false;
     els.scanBtn.disabled = true;
 
-    // Reflect in address bar for shareable links
     try {
       var shareUrl = new URL(window.location.href);
       shareUrl.searchParams.set('url', trimmed);
+      if (state.mode === 'media') shareUrl.searchParams.set('mode', 'media');
+      else shareUrl.searchParams.delete('mode');
       window.history.replaceState({}, '', shareUrl.pathname + shareUrl.search);
     } catch (e) {}
 
-    fetch('/api/fetch-files?url=' + encodeURIComponent(trimmed))
+    fetch('/api/fetch-files?mode=' + encodeURIComponent(state.mode) + '&url=' + encodeURIComponent(trimmed))
       .then(function (res) {
         return res.json().then(function (body) {
           return { ok: res.ok, body: body };
@@ -2222,17 +2621,19 @@ table.file-table {
         els.sortSelect.value = 'recommended';
         els.showExtras.checked = false;
 
-        if (out.body.releases && out.body.releases.length > 0) {
+        if (out.body.releases && out.body.releases.length > 0 && state.mode === 'files') {
           state.releaseTag = out.body.releases[0].tag;
         } else {
           state.releaseTag = '__all__';
         }
-        // Reset dropdown options so it rebuilds for new repo
         els.releaseSelect.innerHTML = '';
 
-        var primaryCount = (out.body.files || []).filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
+        var primaryCount = state.mode === 'media'
+          ? (out.body.files || []).length
+          : (out.body.files || []).filter(function (f) { return !f.isSource && !f.isChecksum; }).length;
         saveHistory({
           url: out.body.inputUrl || trimmed,
+          mode: state.mode,
           title: out.body.title || trimmed,
           count: primaryCount || (out.body.files || []).length,
         });
@@ -2249,9 +2650,10 @@ table.file-table {
       });
   }
 
-  // ---- Filter & Export Listeners ----
+  // ---- Toolbar Listeners ----
   els.fileFilter.addEventListener('input', function () {
     state.query = els.fileFilter.value;
+    state.lastCheckedIndex = -1;
     renderResults();
   });
 
@@ -2260,8 +2662,15 @@ table.file-table {
     renderResults();
   });
 
+  els.sizeSortHeader.addEventListener('click', function () {
+    state.sort = state.sort === 'size-desc' ? 'size-asc' : 'size-desc';
+    els.sortSelect.value = state.sort;
+    renderResults();
+  });
+
   els.releaseSelect.addEventListener('change', function () {
     state.releaseTag = els.releaseSelect.value;
+    state.selected.clear();
     renderResults();
     probeMissingSizes(getReleaseScopedFiles());
   });
@@ -2296,13 +2705,18 @@ table.file-table {
   // ---- Init ----
   renderHistory();
   try {
-    var initialUrl = new URLSearchParams(window.location.search).get('url');
+    var params = new URLSearchParams(window.location.search);
+    var initialMode = params.get('mode') === 'media' ? 'media' : 'files';
+    applyModeUI(initialMode);
+    var initialUrl = params.get('url');
     if (initialUrl) {
       els.urlInput.value = initialUrl;
       updateClearButton();
       runScan(initialUrl);
     }
-  } catch (e) {}
+  } catch (e) {
+    applyModeUI('files');
+  }
 })();
 </script>
 <script src="/load.js"></script>
