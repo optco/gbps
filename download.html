@@ -133,9 +133,25 @@ a.about-btn{text-decoration:none}
 .web-link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; color:#0a66c2; font-size:.92rem; font-weight:600; text-decoration:none}
 .web-link:hover{text-decoration:underline}
 
+.to-top{
+  position:fixed; right:22px; bottom:22px; z-index:40;
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--edge);
+  background:rgba(255,255,255,.88); color:var(--deep);
+  -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 8px 24px rgba(12,59,74,.18), inset 0 1px 0 rgba(255,255,255,.9);
+  display:grid; place-items:center; font-size:1rem; cursor:pointer;
+  opacity:0; pointer-events:none; transform:translateY(10px);
+  transition:opacity .2s, transform .2s, background .15s, color .15s, border-color .15s;
+}
+.to-top.show{opacity:1; pointer-events:auto; transform:translateY(0)}
+.to-top:hover{
+  background:linear-gradient(180deg,var(--amber-hi),var(--amber));
+  color:#2a1800; border-color:var(--amber); transform:translateY(-2px);
+}
+
 @media (max-width:640px){ .app-grid{grid-template-columns:1fr} }
-@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} }
-@media (prefers-reduced-motion:reduce){ .btn,.app-card{transition:none} html{scroll-behavior:auto} }
+@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} .to-top{right:16px; bottom:16px; width:42px; height:42px} }
+@media (prefers-reduced-motion:reduce){ .btn,.app-card,.to-top{transition:none} html{scroll-behavior:auto} }
 </style>
 <meta name="google-adsense-account" content="ca-pub-7287344098210114">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7287344098210114" crossorigin="anonymous"></script>
@@ -324,6 +340,10 @@ a.about-btn{text-decoration:none}
   <button class="btn" type="button" id="aboutClose">Close</button>
 </dialog>
 
+<button class="to-top" type="button" id="toTopBtn" aria-label="Back to top" title="Back to top">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
 <script>
 (function(){
   var d=document.getElementById('aboutDialog');
@@ -332,6 +352,15 @@ a.about-btn{text-decoration:none}
   d.addEventListener('click',function(e){
     var r=d.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+
+  var btn=document.getElementById('toTopBtn');
+  var toggle=function(){ btn.classList.toggle('show', window.scrollY > 260); };
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
 </script>
