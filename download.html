@@ -165,7 +165,7 @@ a.about-btn{text-decoration:none}
         <i class="fa-regular fa-images" aria-hidden="true"></i>
         <strong>Image Downloader</strong>
         <span>Paste a page address and save every image on it in one click.</span>
-        <small>Windows 10 &amp; 11</small>
+        <small>Windows &amp; Python</small>
       </a>
       <a class="app-card" href="#file-sorter">
         <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
@@ -217,20 +217,32 @@ a.about-btn{text-decoration:none}
 
   <section class="glass" id="image-downloader">
     <div class="section-head">
-      <span class="section-kicker">Windows App</span>
+      <span class="section-kicker">Webpage Images</span>
       <h2>gbps Image Downloader</h2>
       <p class="lead">Paste any web page address and save every image on it to your computer in one click.</p>
     </div>
-    <a class="btn" href="apps/gbpsid.zip" download><i class="fa-solid fa-download"></i> Download for Windows</a>
-    <p class="meta"><i class="fa-brands fa-windows"></i> Windows 10 and 11 &nbsp;|&nbsp; Free &nbsp;|&nbsp; Needs a Windows PC</p>
+    <div class="dl-row">
+      <div class="dl-item">
+        <a class="btn" href="apps/image_downloader_setup.bat" download><i class="fa-solid fa-download"></i> Download image_downloader_setup.bat</a>
+        <p class="meta"><i class="fa-brands fa-windows"></i> Windows installer &middot; Auto-sets up Python</p>
+      </div>
+      <div class="dl-item">
+        <a class="btn alt" href="apps/image_downloader.py" download><i class="fa-solid fa-download"></i> Download image_downloader.py</a>
+        <p class="meta"><i class="fa-brands fa-python"></i> Standalone Python 3 &middot; Win / Mac / Linux</p>
+      </div>
+    </div>
 
-    <h3 class="sub">Install in 5 steps</h3>
+    <div class="feat-line" aria-label="Key features">
+      <span><i class="fa-solid fa-images" aria-hidden="true"></i> Bulk image saving</span>
+      <span><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Silent desktop launch</span>
+      <span><i class="fa-solid fa-feather" aria-hidden="true"></i> Standard library only</span>
+    </div>
+
     <ol>
-      <li><div><strong>Download the ZIP</strong><span class="d">Click the button above and save <code>gbpsid.zip</code>.</span></div></li>
-      <li><div><strong>Unzip it</strong><span class="d">Right-click the ZIP, choose <b>Extract All</b>, then <b>Extract</b>. Don't run the installer from inside the ZIP.</span></div></li>
-      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>gbpsid setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first. Click <b>Yes</b> when Windows asks for permission.</span></div></li>
-      <li><div><strong>Wait for the installer</strong><span class="d">If your PC doesn't have Python, the installer adds it. This can take a few minutes. It's finished when the window says <b>All done</b>.</span></div></li>
-      <li><div><strong>Open the app</strong><span class="d">Double-click <b>gbps Image Downloader</b> on your Desktop, paste a page address, and click <b>Download</b>. Images are saved in <code>Downloads\gbps Images</code>.</span></div></li>
+      <li><div><strong>Download <code>image_downloader_setup.bat</code></strong><span class="d">Click the main button above to save the Windows installer.</span></div></li>
+      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>image_downloader_setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first, then click <b>Yes</b>.</span></div></li>
+      <li><div><strong>Wait for setup to finish</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically, sets up the minimum required environment, and saves the app to <code>C:\Program Files\gbps Image Downloader</code>.</span></div></li>
+      <li><div><strong>Open from your Desktop</strong><span class="d">Double-click <b>gbps Image Downloader</b> on your Desktop or Start menu. It opens silently without a console window. Images are saved in <code>Downloads\gbps Images</code>.</span></div></li>
     </ol>
   </section>
 
@@ -287,7 +299,7 @@ a.about-btn{text-decoration:none}
     </details>
     <details>
       <summary>What do the installers change on my PC?</summary>
-      <p>They install Python 3.12 (with Tkinter) only if you don't already have it, copy the app into <code>C:\Program Files\gbps Fetch</code> or <code>C:\Program Files\gbps Image Downloader</code>, and add shortcuts to your Desktop and Start menu. <code>gbps Fetch</code> needs no extra pip packages.</p>
+      <p>They install Python 3.12 (with Tkinter) only if you don't already have it, save the app as a <code>.pyw</code> file inside <code>C:\Program Files\gbps Fetch</code> or <code>C:\Program Files\gbps Image Downloader</code>, and add Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code> (no console window). Neither app needs extra pip packages.</p>
     </details>
     <details>
       <summary>How do I uninstall an app?</summary>
@@ -295,7 +307,7 @@ a.about-btn{text-decoration:none}
     </details>
     <details>
       <summary>Do they work on Mac or Linux?</summary>
-      <p>The <code>.bat</code> installers are Windows-only, but <code>fetch.py</code> and <code>sortfiles.py</code> run on macOS and Linux with Python 3 (and Tkinter for Fetch).</p>
+      <p>The <code>.bat</code> installers are Windows-only, but <code>fetch.py</code>, <code>image_downloader.py</code>, and <code>sortfiles.py</code> run on macOS and Linux with Python 3 (and Tkinter for Fetch and Image Downloader).</p>
     </details>
   </section>
 

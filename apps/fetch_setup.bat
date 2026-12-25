@@ -4,7 +4,7 @@ title gbps Fetch - Installer
 
 rem ============================ SETTINGS ============================
 set "APP_NAME=gbps Fetch"
-set "APP_FILE=fetch.py"
+set "APP_FILE=fetch.pyw"
 set "ICON_FILE=gbpsfetch.ico"
 set "APPDIR=%ProgramFiles%\%APP_NAME%"
 rem Used only if winget is not available on this PC.
@@ -66,6 +66,7 @@ rem ---------- Step 3: App files ----------
 echo [3/5] Installing app files to:
 echo       %APPDIR%
 if not exist "%APPDIR%" mkdir "%APPDIR%"
+if exist "%APPDIR%\fetch.py" del /q "%APPDIR%\fetch.py" >nul 2>&1
 set "FETCH_SELF=%~f0"
 set "FETCH_OUT=%APPDIR%\%APP_FILE%"
 set "FETCH_ICO=%APPDIR%\%ICON_FILE%"
@@ -79,9 +80,10 @@ echo       Done.
 echo.
 
 rem ---------- Step 4: Shortcuts ----------
-echo [4/5] Creating shortcuts...
+echo [4/5] Creating shortcuts (silent launch, no console window)...
 set "PYW="
 for %%F in ("%PYEXE%") do if exist "%%~dpFpythonw.exe" set "PYW=%%~dpFpythonw.exe"
+if not defined PYW for /f "delims=" %%I in ('where pyw 2^>nul') do if not defined PYW set "PYW=%%I"
 if not defined PYW set "PYW=%PYEXE%"
 set "ICONLOC=%PYW%,0"
 if exist "%APPDIR%\%ICON_FILE%" set "ICONLOC=%APPDIR%\%ICON_FILE%"
@@ -96,6 +98,7 @@ rem ---------- Step 5: Finish ----------
 echo [5/5] All done!
 echo.
 echo   Open "%APP_NAME%" from your Desktop or the Start menu.
+echo   It launches silently without a console window.
 echo   Downloads are saved to: Downloads\gbps Fetch
 echo   To uninstall: delete the Desktop shortcut and this folder:
 echo   %APPDIR%
@@ -141,7 +144,7 @@ goto :eof
 :mkshortcut
 set "FETCH_LNK=%~1"
 set "FETCH_TARGET_PY=%APPDIR%\%APP_FILE%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[char]34; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:FETCH_LNK); $s.TargetPath=$env:PYW; $s.Arguments=$q+$env:FETCH_TARGET_PY+$q; $s.WorkingDirectory=$env:APPDIR; $s.IconLocation=$env:ICONLOC; $s.Description=$env:APP_NAME; $s.Save()"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$q=[char]34; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:FETCH_LNK); $s.TargetPath=$env:PYW; $s.Arguments=$q+$env:FETCH_TARGET_PY+$q; $s.WorkingDirectory=$env:APPDIR; $s.IconLocation=$env:ICONLOC; $s.WindowStyle=1; $s.Description=$env:APP_NAME; $s.Save()"
 goto :eof
 
 :fail_python
