@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OSINT Tools · gbps.me</title>
-<meta name="description" content="Searchable OSINT tools directory: search engines, domain and IP lookups, username and email tools, geolocation, archives, metadata, frameworks and verification.">
+<title>Free Resources · gbps.me</title>
+<meta name="description" content="Searchable free resources directory: open-source Rust apps for Windows, OSINT tools, search engines, domain and IP lookups, username and email tools, geolocation, archives, metadata, frameworks and verification.">
 <meta name="theme-color" content="#0056b3">
-<link rel="canonical" href="https://gbps.me/osint.html">
+<link rel="canonical" href="https://gbps.me/resources.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,12 +78,12 @@ h1{margin:1.6rem 0 .3rem;font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95;font
 <div class="grid-bg" aria-hidden="true"></div>
 <script src="/header.js" data-max-width="960px"></script>
 
-<h1>OSINT Tools</h1>
-<p class="sub">A reference list of open-source intelligence tools, grouped by what they help you find. Open a folder or search by name, purpose or category.</p>
+<h1>Free Resources</h1>
+<p class="sub">A curated directory of free resources, open-source Windows apps, and OSINT tools, grouped by category. Open a folder or search by name, purpose, or category.</p>
 
 <div class="search">
   <i class="fas fa-magnifying-glass si" aria-hidden="true"></i>
-  <input type="search" id="q" placeholder="Search tools (e.g. subdomains, username, EXIF)" autocomplete="off" aria-label="Search tools">
+  <input type="search" id="q" placeholder="Search resources (e.g. rust, windows, subdomains, EXIF)" autocomplete="off" aria-label="Search resources">
   <button type="button" class="clr" id="clr" aria-label="Clear search" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
 </div>
 <div class="bar">
@@ -96,6 +96,8 @@ h1{margin:1.6rem 0 .3rem;font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95;font
 
 <script>
 const T = {
+rustwin_repo:["Awesome Rust Apps for Windows","https://github.com/shrink-glitch/Awesome-Rust-Apps-for-Windows","Curated GitHub list of actively maintained, open-source Rust desktop apps with real Windows builds (.exe, .msi, winget, Scoop, Chocolatey) across Tools & Utilities, Development, AI, Video & Audio, Graphics, Notes, Communication, Cloud Storage, Databases, Finance, Reading & Research, and Games."],
+rustwin_site:["Awesome Rust Apps (Searchable Site)","https://shrink-glitch.github.io/Awesome-Rust-Apps-for-Windows/","Live searchable web directory for browsing verified open-source Rust desktop apps for Windows by category, maintenance status, and GitHub stars."],
 dorks:["Google Dorks","https://www.exploit-db.com/google-hacking-database","Advanced Google operators such as site:, filetype: and inurl: that surface exposed files and pages. The Google Hacking Database lists ready-made queries."],
 bing:["Bing","https://www.bing.com","Independent index that often returns different results from Google. Supports the ip: operator to find sites on one address."],
 yandex:["Yandex","https://yandex.com","Strong for regional content (Russia and CIS) and for matching faces and places in images."],
@@ -176,6 +178,7 @@ leakcheck:["LeakCheck","https://leakcheck.io","Breach search by email, username 
 amnesty:["Amnesty YouTube Dataviewer","https://citizenevidence.org/2014/07/01/youtube-dataviewer/","Shows a YouTube video's exact upload time and thumbnails for reverse image search."]
 };
 const C = [
+["Open-Source Windows Apps (Rust)","fa-brands fa-rust",["rustwin_repo","rustwin_site"]],
 ["Search Engines","fa-magnifying-glass",["dorks","bing","yandex","brave","ddg","startpage"]],
 ["Domain & DNS","fa-globe",["whois","dnsdumpster","sectrails","crtsh","subfinder","amass","viewdns"]],
 ["IP & Infrastructure","fa-server",["shodan","censys","zoomeye","fofa","greynoise","hebgp"]],
@@ -199,7 +202,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
 const folders=C.map(([name,icon,keys])=>{
   const el=document.createElement('section');el.className='folder';
-  el.innerHTML=`<button type="button" class="fh" aria-expanded="false"><span class="ic"><i class="fas ${icon}" aria-hidden="true"></i></span><span class="n">${esc(name)}</span><span class="num"></span><i class="fas fa-chevron-right chev" aria-hidden="true"></i></button><div class="fb"></div>`;
+  el.innerHTML=`<button type="button" class="fh" aria-expanded="false"><span class="ic"><i class="${icon.includes(' ')?icon:'fas '+icon}" aria-hidden="true"></i></span><span class="n">${esc(name)}</span><span class="num"></span><i class="fas fa-chevron-right chev" aria-hidden="true"></i></button><div class="fb"></div>`;
   const body=el.querySelector('.fb');
   const tools=keys.map(k=>{const t=T[k];const a=document.createElement('a');a.className='tool';a.href=t[1];a.target='_blank';a.rel='noopener noreferrer';
     a.innerHTML=`<b>${esc(t[0])}<i class="fas fa-arrow-up-right-from-square" aria-label="Opens in a new tab"></i></b><p>${esc(t[2])}</p><small>${esc(host(t[1]))}</small>`;
@@ -209,7 +212,7 @@ const folders=C.map(([name,icon,keys])=>{
   list.appendChild(el);return{el,tools,btn,num:el.querySelector('.num'),total:keys.length};
 });
 function setOpen(el,o){el.classList.toggle('open',o);el.querySelector('.fh').setAttribute('aria-expanded',String(o));}
-const none=document.createElement('p');none.className='empty';none.hidden=true;none.textContent='No tools match your search. Try a shorter or different term.';list.appendChild(none);
+const none=document.createElement('p');none.className='empty';none.hidden=true;none.textContent='No resources match your search. Try a shorter or different term.';list.appendChild(none);
 function filter(){
   const term=q.value.trim().toLowerCase(),words=term.split(/\s+/).filter(Boolean);
   clr.hidden=!term;let shown=0;
@@ -221,7 +224,7 @@ function filter(){
     if(term&&m)setOpen(f.el,true);
   });
   none.hidden=shown>0;
-  count.textContent=term?shown+' result'+(shown===1?'':'s'):folders.reduce((s,f)=>s+f.total,0)+' tools · '+folders.length+' folders';
+  count.textContent=term?shown+' result'+(shown===1?'':'s'):folders.reduce((s,f)=>s+f.total,0)+' resources · '+folders.length+' folders';
 }
 q.addEventListener('input',filter);
 clr.addEventListener('click',()=>{q.value='';filter();folders.forEach(f=>setOpen(f.el,false));q.focus();});
