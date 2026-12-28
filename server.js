@@ -176,6 +176,10 @@ app.post('/api/download-zip', zipLimit, async (req, res) => {
   res.end(zipBuf);
 });
 
+app.get(['/apps', '/apps/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'apps.html'));
+});
+
 app.use(express.static(__dirname, { extensions: ['html'] }));
 
 app.use((req, res) => {

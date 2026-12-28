@@ -10,7 +10,7 @@
 - [Map](https://gbps.me/map): Interactive weather and location map tool.
 - [More Tools](https://gbps.me/more): Directory of all tools and calculators on gbps.me.
 - [Search](https://gbps.me/search): Multi-source file and repository meta-search launcher.
-- [Download](https://gbps.me/download): Windows desktop utilities from gbps.me.
+- [Apps](https://gbps.me/apps): Windows desktop toolkit (Fetch, Images & Sort Files) and portable script.
 
 ## Policies
 

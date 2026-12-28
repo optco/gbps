@@ -35,7 +35,7 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 | `/profit` | `profit.html` | SA e-commerce profit & markup calculator |
 | `/search` | `search.html` | attn:Search page |
 | `/resources` | `resources.html` | Free resources directory (Rust apps for Windows & OSINT tools) |
-| `/download` | `download.html` | gbps Image Downloader & file-sorter companion downloads |
+| `/apps` | `apps.html` | gbps Apps desktop toolkit & portable Sort Files script |
 | `/more` | `more.html` | Tools & resources hub with contact form (Web3Forms) |
 | `/about` | `about.html` | About & contact overview |
 | `/privacy` | `privacy.html` | Privacy Policy (local storage, third-party APIs, AdSense disclosure) |
