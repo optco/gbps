@@ -3525,7 +3525,7 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
 
         const n = v.length;
         const X = i => i / (n - 1) * 100;
-        const Y = p => 94 - p * 0.76;
+        const Y = p => 94 - p * 0.66;
         const line = 'M' + v.map((p, i) => X(i).toFixed(2) + ',' + Y(p).toFixed(2)).join(' L');
         const area = line + ' L100,115 L0,115 Z';
 
@@ -3544,8 +3544,8 @@ button, .chip, .day-card, .prayer-pill, .hour, .tm, .stat, .hero-cam-btn, .loc-b
             '<path class="rc-area" d="' + area + '"/><path class="rc-line" d="' + line + '"/></svg>' +
             '<div class="rc-dot" style="left:' + nx + '%;top:' + ny + '%"></div>' +
             '</div>' +
-            '<div class="rc-t dim" style="right:0;top:' + Y(50) + '%;transform:translateY(-120%)">50%</div>' +
-            '<div class="rc-t dim" style="right:0;top:' + Y(100) + '%;transform:translateY(-120%)">100%</div>' +
+            '<div class="rc-t dim" style="right:0;top:calc(' + Y(50) + '% - 2px);transform:translateY(-100%)">50%</div>' +
+            '<div class="rc-t dim" style="right:0;top:calc(' + Y(100) + '% - 2px);transform:translateY(-100%)">100%</div>' +
             '</div><div class="rc-hours">';
             
         [0, 6, 12, 18].forEach(hr => {
