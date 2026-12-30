@@ -23,6 +23,15 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 - **Antipode** and **Compare A–B** modes with city search (Nominatim), GPS location, swap, shareable URL hashes, true great-circle arcs (split at the antimeridian), UTC offsets, time differences, compass bearing, and flight-time estimates.
 - Mobile-only right-edge draggable scroll rail and **Map / Globe / Details** jump bar so touch scrolling never gets trapped in map or globe gestures.
 
+### gbps Fastpad (`/fastpad` · Windows Desktop App)
+- Lightweight Python 3 + Tkinter desktop Notes & Tasks utility (standard library only, no `pip` installs) that lives locally at `%APPDATA%\gbps\Fastpad\data.json`.
+- Docks as a half-hidden rounded pill on the top-right desktop edge with a continuous grey rounded border (Win11 DWM + Win10 fallback); opens on click, collapses automatically when clicking anywhere else, stays off the taskbar, and stays on top only when pinned.
+- **Notes** appear as cards with a priority-colored left accent bar (High / Medium / Low), optional bold title, creation timestamp, and no checkbox or Completed section.
+- **Tasks** include checkboxes, both creation and completion timestamps under a collapsible **Completed** section, and an optional due date/time (`Today`, `Tmr`, `+1h`, or `YYYY-MM-DD HH:MM`) with overdue highlighting and a quiet reminder popup (`Done` / `+15 min` snooze).
+- Hovering any note or task reveals **Copy**, **Pin** (stays subtly visible when pinned and keeps items at the top), and **`−` Delete** (with Undo). Double-clicking opens any entry in the composer for editing.
+- Self-contained Windows installer (`apps/fastpad_setup.bat`) checks for Python 3.7+ and Tkinter, installs Python 3.12 if missing, verifies the embedded payloads, prompts whether to start automatically with Windows, and launches silently via `pythonw.exe`.
+- `/fastpad` hosts an interactive browser preview and source inspector for `fastpad.pyw` and `fastpad_setup.bat`.
+
 ## Additional Tools & Pages
 
 | Route | File | Description |
@@ -35,7 +44,8 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 | `/profit` | `profit.html` | SA e-commerce profit & markup calculator |
 | `/search` | `search.html` | attn:Search page |
 | `/resources` | `resources.html` | Free resources directory (Rust apps for Windows & OSINT tools) |
-| `/apps` | `apps.html` | gbps Apps desktop toolkit & portable Sort Files script |
+| `/apps` | `apps.html` | gbps Apps desktop toolkit, Fastpad & portable Sort Files script |
+| `/fastpad` | `fastpad.html` | Interactive Fastpad preview, Windows `.bat` installer & source inspector |
 | `/more` | `more.html` | Tools & resources hub with contact form (Web3Forms) |
 | `/about` | `about.html` | About & contact overview |
 | `/privacy` | `privacy.html` | Privacy Policy (local storage, third-party APIs, AdSense disclosure) |
@@ -48,6 +58,11 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 ├── index.html          # Weather & Prayer Times (homepage)
 ├── speed.html          # Internet Speed Test
 ├── map.html            # Antipode & Timezone Explorer
+├── fastpad.html        # Fastpad interactive preview & download page
+├── apps/
+│   ├── fastpad.pyw     # Standalone Python/Tkinter desktop Notes & Tasks app
+│   ├── fastpad_setup.bat # Self-contained Windows installer (auto-checks Python + startup prompt)
+│   └── gbpsfastpad.ico # Multi-resolution Fastpad app icon
 ├── footer.js           # Shared bottom navigation & site links
 ├── test.js             # Speed test measurement logic
 ├── uvlayer.js          # UV / weather map layer support
