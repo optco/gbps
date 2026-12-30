@@ -18,6 +18,7 @@ from __future__ import annotations
 import ctypes
 from datetime import datetime, timedelta
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -322,6 +323,433 @@ def _hex_to_colorref(hex_color: str) -> int:
     return (b << 16) | (g << 8) | r
 
 
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    h = hex_color.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _clamp01(v: float) -> float:
+    return 0.0 if v <= 0.0 else (1.0 if v >= 1.0 else v)
+
+
+def _sd_segment(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+    vx, vy = bx - ax, by - ay
+    wx, wy = px - ax, py - ay
+    denom = vx * vx + vy * vy
+    t = _clamp01((wx * vx + wy * vy) / denom) if denom > 0 else 0.0
+    return math.hypot(wx - vx * t, wy - vy * t)
+
+
+def _blend_over(
+    dst_r: float,
+    dst_g: float,
+    dst_b: float,
+    dst_a: float,
+    src_r: float,
+    src_g: float,
+    src_b: float,
+    src_a: float,
+) -> tuple[float, float, float, float]:
+    """Straight-alpha Porter-Duff source-over blend."""
+    out_a = src_a + dst_a * (1.0 - src_a)
+    if out_a <= 1e-6:
+        return 0.0, 0.0, 0.0, 0.0
+    out_r = (src_r * src_a + dst_r * dst_a * (1.0 - src_a)) / out_a
+    out_g = (src_g * src_a + dst_g * dst_a * (1.0 - src_a)) / out_a
+    out_b = (src_b * src_a + dst_b * dst_a * (1.0 - src_a)) / out_a
+    return out_r, out_g, out_b, out_a
+
+
+def _render_text_alpha_win32(text: str, box_w: int, box_h: int, font_px: int) -> list[float] | None:
+    """Render anti-aliased text alpha (0..1) via 4x supersampled Win32 GDI DrawTextW."""
+    if sys.platform != "win32" or not text:
+        return None
+    ss = 4
+    sw, sh = box_w * ss, box_h * ss
+
+    class BITMAPINFOHEADER(ctypes.Structure):
+        _fields_ = [
+            ("biSize", ctypes.c_uint32),
+            ("biWidth", ctypes.c_int32),
+            ("biHeight", ctypes.c_int32),
+            ("biPlanes", ctypes.c_uint16),
+            ("biBitCount", ctypes.c_uint16),
+            ("biCompression", ctypes.c_uint32),
+            ("biSizeImage", ctypes.c_uint32),
+            ("biXPelsPerMeter", ctypes.c_int32),
+            ("biYPelsPerMeter", ctypes.c_int32),
+            ("biClrUsed", ctypes.c_uint32),
+            ("biClrImportant", ctypes.c_uint32),
+        ]
+
+    class BITMAPINFO(ctypes.Structure):
+        _fields_ = [("bmiHeader", BITMAPINFOHEADER), ("bmiColors", ctypes.c_uint32 * 1)]
+
+    class RECT(ctypes.Structure):
+        _fields_ = [
+            ("left", ctypes.c_int32),
+            ("top", ctypes.c_int32),
+            ("right", ctypes.c_int32),
+            ("bottom", ctypes.c_int32),
+        ]
+
+    user32 = ctypes.windll.user32
+    gdi32 = ctypes.windll.gdi32
+
+    user32.GetDC.argtypes = [ctypes.c_void_p]
+    user32.GetDC.restype = ctypes.c_void_p
+    user32.ReleaseDC.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    user32.ReleaseDC.restype = ctypes.c_int
+    user32.DrawTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int, ctypes.POINTER(RECT), ctypes.c_uint]
+    user32.DrawTextW.restype = ctypes.c_int
+
+    gdi32.CreateCompatibleDC.argtypes = [ctypes.c_void_p]
+    gdi32.CreateCompatibleDC.restype = ctypes.c_void_p
+    gdi32.DeleteDC.argtypes = [ctypes.c_void_p]
+    gdi32.DeleteDC.restype = ctypes.c_int
+    gdi32.CreateDIBSection.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(BITMAPINFO),
+        ctypes.c_uint,
+        ctypes.POINTER(ctypes.c_void_p),
+        ctypes.c_void_p,
+        ctypes.c_uint32,
+    ]
+    gdi32.CreateDIBSection.restype = ctypes.c_void_p
+    gdi32.SelectObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    gdi32.SelectObject.restype = ctypes.c_void_p
+    gdi32.DeleteObject.argtypes = [ctypes.c_void_p]
+    gdi32.DeleteObject.restype = ctypes.c_int
+    gdi32.SetBkMode.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    gdi32.SetTextColor.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    gdi32.GdiFlush.argtypes = []
+    gdi32.CreateFontW.argtypes = [
+        ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_wchar_p,
+    ]
+    gdi32.CreateFontW.restype = ctypes.c_void_p
+
+    screen_dc = None
+    mem_dc = None
+    hbmp = None
+    old_bmp = None
+    hfont = None
+    old_font = None
+    try:
+        screen_dc = user32.GetDC(None)
+        if not screen_dc:
+            return None
+        mem_dc = gdi32.CreateCompatibleDC(screen_dc)
+        if not mem_dc:
+            return None
+
+        bmi = BITMAPINFO()
+        bmi.bmiHeader.biSize = ctypes.sizeof(BITMAPINFOHEADER)
+        bmi.bmiHeader.biWidth = sw
+        bmi.bmiHeader.biHeight = -sh  # top-down DIB
+        bmi.bmiHeader.biPlanes = 1
+        bmi.bmiHeader.biBitCount = 32
+        bmi.bmiHeader.biCompression = 0  # BI_RGB
+
+        bits = ctypes.c_void_p()
+        hbmp = gdi32.CreateDIBSection(mem_dc, ctypes.byref(bmi), 0, ctypes.byref(bits), None, 0)
+        if not hbmp or not bits.value:
+            return None
+        old_bmp = gdi32.SelectObject(mem_dc, hbmp)
+
+        # ANTIALIASED_QUALITY = 4, FW_BOLD = 700, TRANSPARENT = 1
+        hfont = gdi32.CreateFontW(-font_px * ss, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 4, 0, FONT_FAMILY)
+        if not hfont:
+            return None
+        old_font = gdi32.SelectObject(mem_dc, hfont)
+        gdi32.SetBkMode(mem_dc, 1)
+        gdi32.SetTextColor(mem_dc, 0x00FFFFFF)
+
+        rc = RECT(0, 0, sw, sh)
+        # DT_LEFT (0) | DT_VCENTER (4) | DT_SINGLELINE (32) | DT_NOCLIP (256)
+        user32.DrawTextW(mem_dc, text, -1, ctypes.byref(rc), 0x0124)
+        gdi32.GdiFlush()
+
+        raw = ctypes.string_at(bits.value, sw * sh * 4)
+        out = [0.0] * (box_w * box_h)
+        inv = 1.0 / (ss * ss * 3.0 * 255.0)
+        stride = sw * 4
+        for y in range(box_h):
+            base_y = y * ss
+            row_off = y * box_w
+            for x in range(box_w):
+                base_x = x * ss
+                acc = 0
+                for sy in range(ss):
+                    srow = (base_y + sy) * stride
+                    for sx in range(ss):
+                        p = srow + (base_x + sx) * 4
+                        acc += raw[p] + raw[p + 1] + raw[p + 2]
+                out[row_off + x] = _clamp01(acc * inv)
+        return out
+    except Exception:
+        return None
+    finally:
+        if old_font and mem_dc:
+            gdi32.SelectObject(mem_dc, old_font)
+        if hfont:
+            gdi32.DeleteObject(hfont)
+        if old_bmp and mem_dc:
+            gdi32.SelectObject(mem_dc, old_bmp)
+        if hbmp:
+            gdi32.DeleteObject(hbmp)
+        if mem_dc:
+            gdi32.DeleteDC(mem_dc)
+        if screen_dc:
+            user32.ReleaseDC(None, screen_dc)
+
+
+def render_pill_bgra(
+    width: int,
+    height: int,
+    fill_hex: str,
+    border_hex: str,
+    dot_hex: str,
+    count_text: str,
+) -> bytes:
+    """Render the tucked rounded pill as premultiplied BGRA with SDF anti-aliasing."""
+    fr, fg, fb = _hex_to_rgb(fill_hex)
+    br, bg, bb = _hex_to_rgb(border_hex)
+    ar, ag, ab = _hex_to_rgb(AMBER)
+    dr, dg, db = _hex_to_rgb(dot_hex)
+    lr, lg, lb = (42, 24, 0)  # dark amber badge glyph lines
+
+    cy = (height - 1) / 2.0
+    r_outer = (height - 3) / 2.0  # 1px AA margin top/bottom/left
+    cx0 = r_outer + 1.0
+    cx1 = width + 24.0  # extends past right edge so right side stays tucked off-screen
+    border_w = 1.0
+
+    badge_cx, badge_cy, badge_r = 22.0, cy, 12.0
+    dot_cx, dot_cy, dot_r = 44.0, cy, 4.0
+
+    txt_x0 = 53
+    txt_w = max(1, width - txt_x0)
+    txt_h = height
+    txt_alpha = _render_text_alpha_win32(count_text, txt_w, txt_h, font_px=12)
+
+    buf = bytearray(width * height * 4)
+    idx = 0
+    for y in range(height):
+        py = y + 0.5
+        t_row = y * txt_w
+        for x in range(width):
+            px = x + 0.5
+
+            # Outer rounded capsule + continuous 1px grey border
+            cpx = cx0 if px < cx0 else (cx1 if px > cx1 else px)
+            sd_cap = math.hypot(px - cpx, py - cy) - r_outer
+            cov_outer = _clamp01(0.5 - sd_cap)
+
+            if cov_outer <= 0.0:
+                idx += 4
+                continue
+
+            cov_inner = _clamp01(0.5 - (sd_cap + border_w))
+            cr, cg, cb, ca = float(br), float(bg), float(bb), cov_outer
+            if cov_inner > 0.0:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, fr, fg, fb, cov_inner * cov_outer)
+
+            # Left amber circular badge
+            sd_badge = math.hypot(px - badge_cx, py - badge_cy) - badge_r
+            cov_badge = _clamp01(0.5 - sd_badge)
+            if cov_badge > 0.0:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
+                # 3 rounded-cap lines inside badge
+                sd_l1 = _sd_segment(px, py, badge_cx - 5.0, badge_cy - 4.0, badge_cx + 5.0, badge_cy - 4.0) - 0.95
+                sd_l2 = _sd_segment(px, py, badge_cx - 5.0, badge_cy, badge_cx + 5.0, badge_cy) - 0.95
+                sd_l3 = _sd_segment(px, py, badge_cx - 5.0, badge_cy + 4.0, badge_cx + 1.0, badge_cy + 4.0) - 0.95
+                cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
+                if cov_line > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, lr, lg, lb, cov_line)
+
+            # Status dot
+            sd_dot = math.hypot(px - dot_cx, py - dot_cy) - dot_r
+            cov_dot = _clamp01(0.5 - sd_dot)
+            if cov_dot > 0.0:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, dr, dg, db, cov_dot)
+
+            # Supersampled count text
+            if txt_alpha is not None and x >= txt_x0:
+                ta = txt_alpha[t_row + (x - txt_x0)]
+                if ta > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, 255.0, 255.0, 255.0, ta * cov_inner)
+
+            a_i = max(0, min(255, int(round(ca * 255.0))))
+            if a_i == 0:
+                idx += 4
+                continue
+            scale = a_i / 255.0
+            pb = min(a_i, max(0, int(round(cb * scale))))
+            pg = min(a_i, max(0, int(round(cg * scale))))
+            pr = min(a_i, max(0, int(round(cr * scale))))
+            buf[idx] = pb
+            buf[idx + 1] = pg
+            buf[idx + 2] = pr
+            buf[idx + 3] = a_i
+            idx += 4
+    return bytes(buf)
+
+
+def update_layered_pill(
+    win: tk.Misc,
+    width: int,
+    height: int,
+    pos_x: int,
+    pos_y: int,
+    bgra: bytes,
+) -> bool:
+    """Push a premultiplied BGRA bitmap to a Win32 layered window via UpdateLayeredWindow."""
+    if sys.platform != "win32":
+        return False
+
+    class POINT(ctypes.Structure):
+        _fields_ = [("x", ctypes.c_int32), ("y", ctypes.c_int32)]
+
+    class SIZE(ctypes.Structure):
+        _fields_ = [("cx", ctypes.c_int32), ("cy", ctypes.c_int32)]
+
+    class BLENDFUNCTION(ctypes.Structure):
+        _fields_ = [
+            ("BlendOp", ctypes.c_ubyte),
+            ("BlendFlags", ctypes.c_ubyte),
+            ("SourceConstantAlpha", ctypes.c_ubyte),
+            ("AlphaFormat", ctypes.c_ubyte),
+        ]
+
+    class BITMAPINFOHEADER(ctypes.Structure):
+        _fields_ = [
+            ("biSize", ctypes.c_uint32),
+            ("biWidth", ctypes.c_int32),
+            ("biHeight", ctypes.c_int32),
+            ("biPlanes", ctypes.c_uint16),
+            ("biBitCount", ctypes.c_uint16),
+            ("biCompression", ctypes.c_uint32),
+            ("biSizeImage", ctypes.c_uint32),
+            ("biXPelsPerMeter", ctypes.c_int32),
+            ("biYPelsPerMeter", ctypes.c_int32),
+            ("biClrUsed", ctypes.c_uint32),
+            ("biClrImportant", ctypes.c_uint32),
+        ]
+
+    class BITMAPINFO(ctypes.Structure):
+        _fields_ = [("bmiHeader", BITMAPINFOHEADER), ("bmiColors", ctypes.c_uint32 * 1)]
+
+    user32 = ctypes.windll.user32
+    gdi32 = ctypes.windll.gdi32
+    is_64 = ctypes.sizeof(ctypes.c_void_p) == 8
+    get_long = user32.GetWindowLongPtrW if is_64 else user32.GetWindowLongW
+    set_long = user32.SetWindowLongPtrW if is_64 else user32.SetWindowLongW
+
+    user32.GetDC.argtypes = [ctypes.c_void_p]
+    user32.GetDC.restype = ctypes.c_void_p
+    user32.ReleaseDC.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    user32.ReleaseDC.restype = ctypes.c_int
+    user32.UpdateLayeredWindow.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+        ctypes.POINTER(POINT),
+        ctypes.POINTER(SIZE),
+        ctypes.c_void_p,
+        ctypes.POINTER(POINT),
+        ctypes.c_uint32,
+        ctypes.POINTER(BLENDFUNCTION),
+        ctypes.c_uint32,
+    ]
+    user32.UpdateLayeredWindow.restype = ctypes.c_int
+
+    gdi32.CreateCompatibleDC.argtypes = [ctypes.c_void_p]
+    gdi32.CreateCompatibleDC.restype = ctypes.c_void_p
+    gdi32.DeleteDC.argtypes = [ctypes.c_void_p]
+    gdi32.DeleteDC.restype = ctypes.c_int
+    gdi32.CreateDIBSection.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(BITMAPINFO),
+        ctypes.c_uint,
+        ctypes.POINTER(ctypes.c_void_p),
+        ctypes.c_void_p,
+        ctypes.c_uint32,
+    ]
+    gdi32.CreateDIBSection.restype = ctypes.c_void_p
+    gdi32.SelectObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    gdi32.SelectObject.restype = ctypes.c_void_p
+    gdi32.DeleteObject.argtypes = [ctypes.c_void_p]
+    gdi32.DeleteObject.restype = ctypes.c_int
+
+    screen_dc = None
+    mem_dc = None
+    hbmp = None
+    old_bmp = None
+    try:
+        win.update_idletasks()
+        hwnd = _get_hwnd(win)
+        GWL_EXSTYLE = -20
+        WS_EX_LAYERED = 0x00080000
+        WS_EX_TOOLWINDOW = 0x00000080
+        WS_EX_APPWINDOW = 0x00040000
+        style = get_long(hwnd, GWL_EXSTYLE)
+        new_style = (style | WS_EX_LAYERED | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW
+        if new_style != style:
+            set_long(hwnd, GWL_EXSTYLE, new_style)
+
+        screen_dc = user32.GetDC(None)
+        if not screen_dc:
+            return False
+        mem_dc = gdi32.CreateCompatibleDC(screen_dc)
+        if not mem_dc:
+            return False
+
+        bmi = BITMAPINFO()
+        bmi.bmiHeader.biSize = ctypes.sizeof(BITMAPINFOHEADER)
+        bmi.bmiHeader.biWidth = width
+        bmi.bmiHeader.biHeight = -height  # top-down DIB
+        bmi.bmiHeader.biPlanes = 1
+        bmi.bmiHeader.biBitCount = 32
+        bmi.bmiHeader.biCompression = 0  # BI_RGB
+
+        bits = ctypes.c_void_p()
+        hbmp = gdi32.CreateDIBSection(mem_dc, ctypes.byref(bmi), 0, ctypes.byref(bits), None, 0)
+        if not hbmp or not bits.value:
+            return False
+        ctypes.memmove(bits.value, bgra, len(bgra))
+        old_bmp = gdi32.SelectObject(mem_dc, hbmp)
+
+        pt_dst = POINT(pos_x, pos_y)
+        pt_src = POINT(0, 0)
+        sz = SIZE(width, height)
+        blend = BLENDFUNCTION(0, 0, 255, 1)  # AC_SRC_OVER, AC_SRC_ALPHA
+        ok = user32.UpdateLayeredWindow(
+            hwnd,
+            screen_dc,
+            ctypes.byref(pt_dst),
+            ctypes.byref(sz),
+            mem_dc,
+            ctypes.byref(pt_src),
+            0,
+            ctypes.byref(blend),
+            2,  # ULW_ALPHA
+        )
+        return bool(ok)
+    except Exception:
+        return False
+    finally:
+        if old_bmp and mem_dc:
+            gdi32.SelectObject(mem_dc, old_bmp)
+        if hbmp:
+            gdi32.DeleteObject(hbmp)
+        if mem_dc:
+            gdi32.DeleteDC(mem_dc)
+        if screen_dc:
+            user32.ReleaseDC(None, screen_dc)
+
+
 def enable_windows_dpi_awareness() -> None:
     if sys.platform != "win32":
         return
@@ -532,6 +960,8 @@ class FastpadApp:
         self._prev_mouse_down = False
         self._pill_hover = False
         self._use_dwm_border = False
+        self._use_layered_pill = False
+        self.pill_canvas: tk.Canvas | None = None
         self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self._drag_start_y = 0
         self._drag_start_top = 0
@@ -543,14 +973,9 @@ class FastpadApp:
         # Pill window (only on top of all windows when pinned!)
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", self.pinned)
-        self.root.configure(bg=KEY_COLOR if sys.platform == "win32" else DEEP)
-        if sys.platform == "win32":
-            try:
-                self.root.attributes("-transparentcolor", KEY_COLOR)
-            except tk.TclError:
-                pass
-
+        self.root.configure(bg=DEEP)
         self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
+
         self._build_pill()
         self._build_panel()
         self._build_context_menus()
@@ -580,8 +1005,9 @@ class FastpadApp:
 
     def _style_pill_window(self) -> None:
         hide_from_taskbar(self.root)
-        # On Windows, -transparentcolor clips corners cleanly while keeping the 1px grey border intact
-        if sys.platform != "win32":
+        if self._use_layered_pill:
+            self._draw_pill()
+        elif sys.platform != "win32":
             apply_rounded_window_region(self.root, PILL_W, PILL_H, PILL_H // 2)
 
     # ---------------- Single-instance socket listener ----------------
@@ -606,7 +1032,36 @@ class FastpadApp:
         threading.Thread(target=server, daemon=True).start()
 
     # ---------------- Top-right half-hidden rounded pill (click to open) ----------------
+    def _bind_pill_events(self, widget: tk.Misc) -> None:
+        widget.bind("<Enter>", lambda _e: self._set_pill_hover(True))
+        widget.bind("<Leave>", lambda _e: self._set_pill_hover(False))
+        widget.bind("<ButtonPress-1>", self._on_pill_press)
+        widget.bind("<B1-Motion>", self._on_pill_drag)
+        widget.bind("<ButtonRelease-1>", self._on_pill_release)
+        widget.bind("<Button-3>", self._show_pill_menu)
+
     def _build_pill(self) -> None:
+        # Try Win32 per-pixel alpha layered rendering first (true smooth anti-aliased edge)
+        if sys.platform == "win32":
+            try:
+                counts = self._counts()
+                dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
+                bgra = render_pill_bgra(PILL_W, PILL_H, DEEP, EDGE_STRONG, dot_color, str(counts["total"]))
+                if update_layered_pill(self.root, PILL_W, PILL_H, self._pill_x, self.top_y, bgra):
+                    self._use_layered_pill = True
+                    self.root.configure(cursor="hand2")
+                    self._bind_pill_events(self.root)
+                    return
+            except Exception:
+                self._use_layered_pill = False
+
+        # Fallback: standard tk.Canvas pill (chroma-key on Windows, rounded region elsewhere)
+        if sys.platform == "win32":
+            self.root.configure(bg=KEY_COLOR)
+            try:
+                self.root.attributes("-transparentcolor", KEY_COLOR)
+            except tk.TclError:
+                pass
         bg_outer = KEY_COLOR if sys.platform == "win32" else DEEP
         self.pill_canvas = tk.Canvas(
             self.root,
@@ -619,14 +1074,7 @@ class FastpadApp:
         )
         self.pill_canvas.pack(fill="both", expand=True)
         self._draw_pill()
-
-        # Subtle highlight only — stays tucked until clicked!
-        self.pill_canvas.bind("<Enter>", lambda _e: self._set_pill_hover(True))
-        self.pill_canvas.bind("<Leave>", lambda _e: self._set_pill_hover(False))
-        self.pill_canvas.bind("<ButtonPress-1>", self._on_pill_press)
-        self.pill_canvas.bind("<B1-Motion>", self._on_pill_drag)
-        self.pill_canvas.bind("<ButtonRelease-1>", self._on_pill_release)
-        self.pill_canvas.bind("<Button-3>", self._show_pill_menu)
+        self._bind_pill_events(self.pill_canvas)
 
     def _set_pill_hover(self, hovering: bool) -> None:
         if self._pill_hover != hovering:
@@ -659,10 +1107,19 @@ class FastpadApp:
         }
 
     def _draw_pill(self) -> None:
-        c = self.pill_canvas
-        c.delete("all")
         counts = self._counts()
         fill = DEEP_HOVER if self._pill_hover else DEEP
+        dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
+
+        if self._use_layered_pill:
+            bgra = render_pill_bgra(PILL_W, PILL_H, fill, EDGE_STRONG, dot_color, str(counts["total"]))
+            if update_layered_pill(self.root, PILL_W, PILL_H, self._pill_x, self.top_y, bgra):
+                return
+
+        if self.pill_canvas is None:
+            return
+        c = self.pill_canvas
+        c.delete("all")
 
         # Rounded pill extending slightly past right edge, with crisp grey border
         draw_rounded_outline(c, 1, 1, PILL_W + 22, PILL_H - 2, (PILL_H - 3) // 2, EDGE_STRONG, fill, width=1)
@@ -675,7 +1132,6 @@ class FastpadApp:
         c.create_line(cx - 5, cy + 4, cx + 1, cy + 4, fill="#2a1800", width=2, capstyle="round")
 
         # Priority dot + open count peeking inside visible rounded pill
-        dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
         c.create_oval(40, cy - 4, 48, cy + 4, fill=dot_color, outline=fill, width=1)
         c.create_text(
             53,

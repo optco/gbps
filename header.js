@@ -1,4 +1,4 @@
-// Shared top navigation header for gbps.me (logo -> Weather home, Speed, Map, Fetch, day/night switch)
+// Shared top navigation header for gbps.me (logo -> Weather home, Speed, Map, Apps, day/night switch)
 (function () {
     'use strict';
 
@@ -11,7 +11,7 @@
     var navItems = [
         { key: 'speed', path: '/speed', label: 'Speed', match: /^\/speed(\.html|\/)?$/i },
         { key: 'map', path: '/map', label: 'Map', match: /^\/map(\.html|\/)?$/i },
-        { key: 'fetch', path: '/fetch', label: 'Fetch', match: /^\/fetch(\.html|\/)?$/i }
+        { key: 'apps', path: '/apps', label: 'Apps', match: /^\/apps(\.html|\/index\.html|\/)?$/i }
     ];
 
     var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
@@ -279,7 +279,7 @@
         logoImg.height = 26;
         logoLink.appendChild(logoImg);
 
-        // Right: Speed, Map, Fetch + day/night switch
+        // Right: Speed, Map, Apps + day/night switch
         var right = document.createElement('div');
         right.className = 'gbpsm3h-right';
 
