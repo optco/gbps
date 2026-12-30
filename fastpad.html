@@ -359,7 +359,7 @@ h1 {
   right: 0;
   width: 152px;
   height: 46px;
-  border: 1px solid #246a80;
+  border: 1px solid #bac5d0;
   border-right: 0;
   border-radius: 999px 0 0 999px;
   background: var(--deep);
@@ -370,13 +370,12 @@ h1 {
   padding: 0 14px 0 10px;
   cursor: pointer;
   transform: translateX(74px);
-  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+  transition: background-color 160ms ease, opacity 160ms ease;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
   z-index: 10;
 }
 .fp-pill:hover,
 .fp-pill:focus-visible {
-  transform: translateX(0);
   background: var(--deep-hover);
 }
 .fp-pill.is-hidden {
@@ -1072,8 +1071,8 @@ code {
         <h1>Fastpad stays tucked on the top-right edge until you need it.</h1>
         <p class="lead">
           A lightweight desktop Notes and Tasks pill written in pure Python and Tkinter.
-          Hover to peek, click to open, set High / Medium / Low priorities, track creation and
-          completion timestamps, and store everything locally on your PC.
+          Click to open, click anywhere outside to collapse, stays off the taskbar,
+          and only stays on top when pinned. Set High / Medium / Low priorities and store everything locally on your PC.
         </p>
         <div class="hero-actions">
           <a class="btn-amber" href="/apps/fastpad_setup.bat" download>Download fastpad_setup.bat</a>
@@ -1113,7 +1112,7 @@ code {
         </div>
 
         <p class="desktop-hint">
-          <strong>Try it live:</strong> hover the half-hidden pill at the top-right edge to peek, then click to open Notes &amp; Tasks.
+          <strong>Try it live:</strong> click the half-hidden pill at the top-right edge to open Notes &amp; Tasks. Click anywhere outside to collapse it back.
         </p>
 
         <!-- Half-hidden top-right rounded pill -->
@@ -1266,8 +1265,8 @@ code {
           <li>
             <div class="step-num">4</div>
             <div>
-              <strong>Launch silently onto your desktop</strong>
-              <span>Fastpad installs to <code>C:\Program Files\gbps Fastpad</code> and launches with <code>pythonw.exe</code> (no black console window). Right-click the pill anytime to toggle <b>Start with Windows</b> or open your data folder.</span>
+              <strong>Choose startup &amp; launch silently</strong>
+              <span>During setup, choose whether Fastpad should start automatically with Windows. It installs to <code>C:\Program Files\gbps Fastpad</code>, runs via <code>pythonw.exe</code> with no taskbar icon, and only stays on top when pinned.</span>
             </div>
           </li>
         </ol>
@@ -1470,6 +1469,12 @@ code {
   pill.addEventListener('click', () => setOpen(true));
   hideBtn.addEventListener('click', () => setOpen(false));
   toggleOpenBtn.addEventListener('click', () => setOpen(!isOpen));
+
+  document.addEventListener('mousedown', (e) => {
+    if (!isOpen || state.pinned) return;
+    if (drawer.contains(e.target) || pill.contains(e.target) || toggleOpenBtn.contains(e.target)) return;
+    setOpen(false);
+  });
 
   pinBtn.addEventListener('click', () => {
     state.pinned = !state.pinned;

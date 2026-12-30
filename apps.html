@@ -239,7 +239,7 @@ a.about-btn{text-decoration:none}
     <div class="section-head">
       <span class="section-kicker">Desktop Notes &amp; Tasks</span>
       <h2>gbps Fastpad</h2>
-      <p class="lead">Stays half-hidden on the top-right edge of your Windows desktop as a rounded pill. Hover to peek, click to open Notes &amp; Tasks with High/Medium/Low priorities, creation &amp; completion timestamps, and hover minus delete.</p>
+      <p class="lead">Stays half-hidden on the top-right edge of your Windows desktop as a rounded pill. Click to open Notes &amp; Tasks, click anywhere outside to collapse, stays off the taskbar, and only stays on top when pinned.</p>
     </div>
     <div class="dl-row">
       <div class="dl-item">
@@ -263,8 +263,8 @@ a.about-btn{text-decoration:none}
     <ol>
       <li><div><strong>Download <code>fastpad_setup.bat</code></strong><span class="d">Click the button above to save the self-contained Windows installer.</span></div></li>
       <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>fastpad_setup.bat</code> and choose <b>Run as administrator</b> (on Windows 11, click <b>Show more options</b> first), then click <b>Yes</b>.</span></div></li>
-      <li><div><strong>Automatic Python environment check</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically via <code>winget</code> or <code>python.org</code> and saves Fastpad into <code>C:\Program Files\gbps Fastpad</code>.</span></div></li>
-      <li><div><strong>Click the top-right pill</strong><span class="d">Fastpad launches silently with no console window and sits tucked on the top-right corner. Your notes and tasks stay strictly local in <code>%APPDATA%\gbps\Fastpad\data.json</code>.</span></div></li>
+      <li><div><strong>Automatic Python check &amp; startup choice</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically via <code>winget</code> or <code>python.org</code>, saves Fastpad into <code>C:\Program Files\gbps Fastpad</code>, and asks if you want it to start automatically with Windows.</span></div></li>
+      <li><div><strong>Click the top-right pill</strong><span class="d">Fastpad launches silently with no console or taskbar icon, opens on click, and collapses when you click anywhere else (unless pinned). Your notes and tasks stay strictly local in <code>%APPDATA%\gbps\Fastpad\data.json</code>.</span></div></li>
     </ol>
     <a class="web-link" href="/fastpad"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Try the interactive preview on gbps.me/fastpad</a>
   </section>

@@ -4,9 +4,10 @@ Fastpad - Lightweight top-right desktop Notes & Tasks pill for Windows
 Part of gbps Apps (https://gbps.me/apps)
 
 Stays docked on the top-right edge of the desktop as a half-hidden rounded pill.
-Hover to peek, click to expand into Notes / Tasks with priorities (High, Medium, Low),
-creation & completion timestamps, checkboxes that move completed items to the bottom,
-and a hover minus button to delete any entry.
+Click to open into Notes / Tasks with priorities (High, Medium, Low), creation and
+completion timestamps, checkboxes that move completed items to the bottom, and a
+hover minus button to delete any entry. Clicking anywhere outside collapses it
+back to the pill unless pinned.
 
 Uses only the Python 3 standard library + Tkinter + ctypes (no pip installs).
 Data is stored entirely locally on your PC at %APPDATA%\\gbps\\Fastpad\\data.json.
@@ -32,7 +33,7 @@ import webbrowser
 
 APP_NAME = "Fastpad"
 APP_FULL_NAME = "gbps Fastpad"
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 WEBSITE_URL = "https://gbps.me/apps"
 INSTANCE_PORT = 47931
 
@@ -42,14 +43,13 @@ BG = "#f6f8fa"
 SURFACE = "#ffffff"
 SURFACE_SUBTLE = "#eef2f6"
 EDGE = "#d5dde5"
-EDGE_STRONG = "#bac5d0"
+EDGE_STRONG = "#b8c4d0"
 TEXT = "#14212b"
 MUTED = "#5a6b79"
 MUTED_SOFT = "#83929e"
 DEEP = "#0c3b4a"
-DEEP_HOVER = "#114e61"
+DEEP_HOVER = "#124e61"
 AMBER = "#f5a02e"
-AMBER_DARK = "#c2740a"
 AMBER_SOFT = "#fff4e2"
 DANGER = "#dc2626"
 DANGER_SOFT = "#fef2f2"
@@ -62,15 +62,14 @@ PRIORITY_META = {
     "low": {"label": "Low", "color": "#16a34a", "soft": "#f0fdf4", "text": "#166534"},
 }
 
-PILL_W = 148
+PILL_W = 84
 PILL_H = 44
-PILL_VISIBLE_RATIO = 0.50  # half-hidden at rest
-PILL_PEEK_W = int(PILL_W * PILL_VISIBLE_RATIO)
+PILL_TUCK = 10  # right edge tucked slightly past screen edge
 PANEL_W = 376
-PANEL_H = 548
+PANEL_H = 556
 PANEL_MARGIN_RIGHT = 12
 DEFAULT_TOP_Y = 28
-CORNER_R = 18
+CORNER_R = 14
 
 FONT_FAMILY = "Segoe UI" if sys.platform == "win32" else "DejaVu Sans"
 MONO_FAMILY = "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
@@ -183,7 +182,6 @@ def load_store() -> dict:
                 raw[key] = []
         return raw
     except Exception:
-        # Preserve corrupted file as backup before resetting
         try:
             backup = path.with_suffix(f".backup-{datetime.now().strftime('%Y%m%d%H%M%S')}.json")
             path.rename(backup)
@@ -210,6 +208,14 @@ def save_store(data: dict) -> None:
             pass
 
 
+def _hex_to_colorref(hex_color: str) -> int:
+    h = hex_color.lstrip("#")
+    r = int(h[0:2], 16)
+    g = int(h[2:4], 16)
+    b = int(h[4:6], 16)
+    return (b << 16) | (g << 8) | r
+
+
 def enable_windows_dpi_awareness() -> None:
     if sys.platform != "win32":
         return
@@ -222,18 +228,114 @@ def enable_windows_dpi_awareness() -> None:
             pass
 
 
-def apply_rounded_window_region(win: tk.Misc, width: int, height: int, radius: int) -> None:
-    """Apply a native Win32 rounded-rectangle region for crisp corners with no border."""
+def _get_hwnd(win: tk.Misc) -> int:
+    return ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
+
+
+def hide_from_taskbar(win: tk.Misc) -> None:
+    """Apply WS_EX_TOOLWINDOW and clear WS_EX_APPWINDOW so no taskbar button appears."""
     if sys.platform != "win32":
         return
     try:
         win.update_idletasks()
-        hwnd = ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
+        user32 = ctypes.windll.user32
+        hwnd = _get_hwnd(win)
+        GWL_EXSTYLE = -20
+        WS_EX_TOOLWINDOW = 0x00000080
+        WS_EX_APPWINDOW = 0x00040000
+        SWP_NOMOVE = 0x0002
+        SWP_NOSIZE = 0x0001
+        SWP_NOZORDER = 0x0004
+        SWP_FRAMECHANGED = 0x0020
+        SWP_NOACTIVATE = 0x0010
+
+        is_64 = ctypes.sizeof(ctypes.c_void_p) == 8
+        get_long = user32.GetWindowLongPtrW if is_64 else user32.GetWindowLongW
+        set_long = user32.SetWindowLongPtrW if is_64 else user32.SetWindowLongW
+
+        style = get_long(hwnd, GWL_EXSTYLE)
+        new_style = (style | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW
+        if new_style != style:
+            set_long(hwnd, GWL_EXSTYLE, new_style)
+            user32.SetWindowPos(
+                hwnd, 0, 0, 0, 0, 0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_NOACTIVATE,
+            )
+    except Exception:
+        pass
+
+
+def try_apply_dwm_rounded_border(win: tk.Misc, border_hex: str) -> bool:
+    """Use native Windows 11 DWM rounded corners + crisp 1px border when supported."""
+    if sys.platform != "win32":
+        return False
+    try:
+        win.update_idletasks()
+        hwnd = _get_hwnd(win)
+        dwmapi = ctypes.windll.dwmapi
+        # DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2
+        pref = ctypes.c_int(2)
+        hr_corner = dwmapi.DwmSetWindowAttribute(hwnd, 33, ctypes.byref(pref), ctypes.sizeof(pref))
+        # DWMWA_BORDER_COLOR = 34 (COLORREF 0x00BBGGRR)
+        color = ctypes.c_int(_hex_to_colorref(border_hex))
+        hr_border = dwmapi.DwmSetWindowAttribute(hwnd, 34, ctypes.byref(color), ctypes.sizeof(color))
+        return hr_corner == 0 and hr_border == 0
+    except Exception:
+        return False
+
+
+def clear_window_region(win: tk.Misc) -> None:
+    if sys.platform != "win32":
+        return
+    try:
+        ctypes.windll.user32.SetWindowRgn(_get_hwnd(win), 0, True)
+    except Exception:
+        pass
+
+
+def apply_rounded_window_region(win: tk.Misc, width: int, height: int, radius: int) -> None:
+    if sys.platform != "win32":
+        return
+    try:
+        win.update_idletasks()
+        hwnd = _get_hwnd(win)
         rgn = ctypes.windll.gdi32.CreateRoundRectRgn(0, 0, width + 1, height + 1, radius * 2, radius * 2)
         if rgn:
             ctypes.windll.user32.SetWindowRgn(hwnd, rgn, True)
     except Exception:
         pass
+
+
+def draw_rounded_outline(
+    canvas: tk.Canvas,
+    x1: int,
+    y1: int,
+    x2: int,
+    y2: int,
+    r: int,
+    outline: str,
+    fill: str,
+    width: int = 1,
+    tags: str = "",
+) -> None:
+    """Draw an exact geometric rounded rectangle with unbroken border around all 4 corners."""
+    d = r * 2
+    if fill:
+        canvas.create_rectangle(x1 + r, y1, x2 - r, y2, fill=fill, outline="", tags=tags)
+        canvas.create_rectangle(x1, y1 + r, x2, y2 - r, fill=fill, outline="", tags=tags)
+        canvas.create_oval(x1, y1, x1 + d, y1 + d, fill=fill, outline="", tags=tags)
+        canvas.create_oval(x2 - d, y1, x2, y1 + d, fill=fill, outline="", tags=tags)
+        canvas.create_oval(x1, y2 - d, x1 + d, y2, fill=fill, outline="", tags=tags)
+        canvas.create_oval(x2 - d, y2 - d, x2, y2, fill=fill, outline="", tags=tags)
+    if outline:
+        canvas.create_arc(x1, y1, x1 + d, y1 + d, start=90, extent=90, style="arc", outline=outline, width=width, tags=tags)
+        canvas.create_arc(x2 - d, y1, x2, y1 + d, start=0, extent=90, style="arc", outline=outline, width=width, tags=tags)
+        canvas.create_arc(x2 - d, y2 - d, x2, y2, start=270, extent=90, style="arc", outline=outline, width=width, tags=tags)
+        canvas.create_arc(x1, y2 - d, x1 + d, y2, start=180, extent=90, style="arc", outline=outline, width=width, tags=tags)
+        canvas.create_line(x1 + r, y1, x2 - r, y1, fill=outline, width=width, tags=tags)
+        canvas.create_line(x1 + r, y2, x2 - r, y2, fill=outline, width=width, tags=tags)
+        canvas.create_line(x1, y1 + r, x1, y2 - r, fill=outline, width=width, tags=tags)
+        canvas.create_line(x2, y1 + r, x2, y2 - r, fill=outline, width=width, tags=tags)
 
 
 def open_folder(folder: Path) -> None:
@@ -295,24 +397,6 @@ def set_autostart(enabled: bool) -> bool:
         return False
 
 
-def rounded_rect_points(x1: float, y1: float, x2: float, y2: float, r: float) -> list[float]:
-    r = min(r, (x2 - x1) / 2.0, (y2 - y1) / 2.0)
-    return [
-        x1 + r, y1,
-        x2 - r, y1,
-        x2, y1,
-        x2, y1 + r,
-        x2, y2 - r,
-        x2, y2,
-        x2 - r, y2,
-        x1 + r, y2,
-        x1, y2,
-        x1, y2 - r,
-        x1, y1 + r,
-        x1, y1,
-    ]
-
-
 class FastpadApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -330,15 +414,17 @@ class FastpadApp:
             self.active_tab = "tasks"
         self.priority_filter = "all"
         self.is_open = False
-        self.is_peeking = False
         self.composer_open = False
         self.composer_priority = "medium"
         self.editing_id: str | None = None
         self.undo_payload: tuple[str, dict, int] | None = None
         self._undo_job: str | None = None
-        self._hide_job: str | None = None
-        self._slide_job: str | None = None
-        self._pill_x = self.screen_w - PILL_PEEK_W
+        self._outside_poll_job: str | None = None
+        self._menu_open = False
+        self._prev_mouse_down = False
+        self._pill_hover = False
+        self._use_dwm_border = False
+        self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self._drag_start_y = 0
         self._drag_start_top = 0
         self._drag_moved = False
@@ -346,9 +432,9 @@ class FastpadApp:
         self._load_fonts()
         self._load_icon()
 
-        # Root acts as the hidden controller + hosts the pill window directly
+        # Pill window (only on top of all windows when pinned!)
         self.root.overrideredirect(True)
-        self.root.attributes("-topmost", True)
+        self.root.attributes("-topmost", self.pinned)
         self.root.configure(bg=KEY_COLOR if sys.platform == "win32" else DEEP)
         if sys.platform == "win32":
             try:
@@ -359,14 +445,14 @@ class FastpadApp:
         self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
         self._build_pill()
         self._build_panel()
-        self._build_context_menu()
+        self._build_context_menus()
         self._start_single_instance_listener()
 
-        self.root.after(40, self._apply_pill_region)
+        self.root.after(40, self._style_pill_window)
         self.root.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def _load_fonts(self) -> None:
-        self.f_title = tkfont.Font(family=FONT_FAMILY, size=12, weight="bold")
+        self.f_title = tkfont.Font(family=FONT_FAMILY, size=11, weight="bold")
         self.f_pill = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
         self.f_tab = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
         self.f_body = tkfont.Font(family=FONT_FAMILY, size=9)
@@ -374,7 +460,6 @@ class FastpadApp:
         self.f_done = tkfont.Font(family=FONT_FAMILY, size=9, overstrike=True)
         self.f_small = tkfont.Font(family=FONT_FAMILY, size=8)
         self.f_stamp = tkfont.Font(family=MONO_FAMILY, size=7)
-        self.f_btn = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
 
     def _load_icon(self) -> None:
         ico = get_script_dir() / "gbpsfastpad.ico"
@@ -383,6 +468,12 @@ class FastpadApp:
                 self.root.iconbitmap(str(ico))
             except Exception:
                 pass
+
+    def _style_pill_window(self) -> None:
+        hide_from_taskbar(self.root)
+        # On Windows, -transparentcolor clips corners cleanly while keeping the 1px grey border intact
+        if sys.platform != "win32":
+            apply_rounded_window_region(self.root, PILL_W, PILL_H, PILL_H // 2)
 
     # ---------------- Single-instance socket listener ----------------
     def _start_single_instance_listener(self) -> None:
@@ -405,7 +496,7 @@ class FastpadApp:
 
         threading.Thread(target=server, daemon=True).start()
 
-    # ---------------- Half-hidden rounded pill ----------------
+    # ---------------- Top-right half-hidden rounded pill (click to open) ----------------
     def _build_pill(self) -> None:
         bg_outer = KEY_COLOR if sys.platform == "win32" else DEEP
         self.pill_canvas = tk.Canvas(
@@ -420,15 +511,18 @@ class FastpadApp:
         self.pill_canvas.pack(fill="both", expand=True)
         self._draw_pill()
 
-        self.pill_canvas.bind("<Enter>", self._on_pill_enter)
-        self.pill_canvas.bind("<Leave>", self._on_pill_leave)
+        # Subtle highlight only — stays tucked until clicked!
+        self.pill_canvas.bind("<Enter>", lambda _e: self._set_pill_hover(True))
+        self.pill_canvas.bind("<Leave>", lambda _e: self._set_pill_hover(False))
         self.pill_canvas.bind("<ButtonPress-1>", self._on_pill_press)
         self.pill_canvas.bind("<B1-Motion>", self._on_pill_drag)
         self.pill_canvas.bind("<ButtonRelease-1>", self._on_pill_release)
-        self.pill_canvas.bind("<Button-3>", self._show_context_menu)
+        self.pill_canvas.bind("<Button-3>", self._show_pill_menu)
 
-    def _apply_pill_region(self) -> None:
-        apply_rounded_window_region(self.root, PILL_W, PILL_H, PILL_H // 2)
+    def _set_pill_hover(self, hovering: bool) -> None:
+        if self._pill_hover != hovering:
+            self._pill_hover = hovering
+            self._draw_pill()
 
     def _counts(self) -> dict:
         open_notes = sum(1 for n in self.data["notes"] if not n.get("completed"))
@@ -450,83 +544,29 @@ class FastpadApp:
         c = self.pill_canvas
         c.delete("all")
         counts = self._counts()
+        fill = DEEP_HOVER if self._pill_hover else DEEP
 
-        # Full rounded pill extending slightly past the right edge
-        c.create_polygon(
-            rounded_rect_points(1, 1, PILL_W + 24, PILL_H - 1, (PILL_H - 2) / 2),
-            smooth=True,
-            fill=DEEP,
-            outline="#1c5c70",
-            width=1,
-        )
+        # Rounded pill extending slightly past right edge, with crisp grey border
+        draw_rounded_outline(c, 1, 1, PILL_W + 22, PILL_H - 2, (PILL_H - 3) // 2, EDGE_STRONG, fill, width=1)
 
-        # Left circular Fastpad badge
+        # Left circular amber Fastpad badge
         cx, cy = 22, PILL_H // 2
         c.create_oval(cx - 12, cy - 12, cx + 12, cy + 12, fill=AMBER, outline="")
-        # Minimal note/check lines inside amber badge
         c.create_line(cx - 5, cy - 4, cx + 5, cy - 4, fill="#2a1800", width=2, capstyle="round")
         c.create_line(cx - 5, cy, cx + 5, cy, fill="#2a1800", width=2, capstyle="round")
         c.create_line(cx - 5, cy + 4, cx + 1, cy + 4, fill="#2a1800", width=2, capstyle="round")
 
-        # Count / high-priority indicator tucked in the visible half
+        # Priority dot + open count peeking inside visible rounded pill
         dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
-        c.create_oval(40, cy - 4, 48, cy + 4, fill=dot_color, outline=DEEP, width=1)
+        c.create_oval(40, cy - 4, 48, cy + 4, fill=dot_color, outline=fill, width=1)
         c.create_text(
-            54,
+            53,
             cy,
             text=str(counts["total"]),
             fill="#ffffff",
             font=self.f_pill,
             anchor="w",
         )
-
-        # Brand label visible when hovering / peeking out
-        c.create_text(
-            82,
-            cy,
-            text="Fastpad",
-            fill="#e8f3f6",
-            font=self.f_pill,
-            anchor="w",
-        )
-
-    def _animate_pill_to(self, target_x: int) -> None:
-        if self._slide_job:
-            self.root.after_cancel(self._slide_job)
-            self._slide_job = None
-
-        def step() -> None:
-            diff = target_x - self._pill_x
-            if abs(diff) <= 2:
-                self._pill_x = target_x
-                self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
-                self._slide_job = None
-                return
-            self._pill_x += int(diff * 0.36) or (1 if diff > 0 else -1)
-            self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
-            self._slide_job = self.root.after(14, step)
-
-        step()
-
-    def _on_pill_enter(self, _e=None) -> None:
-        if self._hide_job:
-            self.root.after_cancel(self._hide_job)
-            self._hide_job = None
-        if not self.is_open:
-            self.is_peeking = True
-            self._animate_pill_to(self.screen_w - PILL_W + 6)
-
-    def _on_pill_leave(self, _e=None) -> None:
-        if not self.is_open:
-            if self._hide_job:
-                self.root.after_cancel(self._hide_job)
-            self._hide_job = self.root.after(160, self._tuck_pill)
-
-    def _tuck_pill(self) -> None:
-        self._hide_job = None
-        if not self.is_open:
-            self.is_peeking = False
-            self._animate_pill_to(self.screen_w - PILL_PEEK_W)
 
     def _on_pill_press(self, event) -> None:
         self._drag_start_y = event.y_root
@@ -547,31 +587,68 @@ class FastpadApp:
             return
         self.open_panel()
 
-    def _build_context_menu(self) -> None:
-        self.ctx_menu = tk.Menu(self.root, tearoff=0, bg=SURFACE, fg=TEXT, activebackground=SURFACE_SUBTLE, activeforeground=DEEP)
-        self.ctx_menu.add_command(label="Open Fastpad", command=self.open_panel)
-        self.ctx_menu.add_command(label="New Note", command=lambda: self._quick_new("notes"))
-        self.ctx_menu.add_command(label="New Task", command=lambda: self._quick_new("tasks"))
-        self.ctx_menu.add_separator()
+    # ---------------- Context menus (separate pill menu vs in-app menu) ----------------
+    def _build_context_menus(self) -> None:
+        menu_opts = dict(
+            tearoff=0,
+            bg=SURFACE,
+            fg=TEXT,
+            activebackground=SURFACE_SUBTLE,
+            activeforeground=DEEP,
+        )
+        self._autostart_var = tk.BooleanVar(value=is_autostart_enabled())
+
+        # Collapsed pill right-click menu (includes Open Fastpad)
+        self.pill_menu = tk.Menu(self.root, **menu_opts)
+        self.pill_menu.add_command(label="Open Fastpad", command=self.open_panel)
+        self.pill_menu.add_command(label="New Note", command=lambda: self._quick_new("notes"))
+        self.pill_menu.add_command(label="New Task", command=lambda: self._quick_new("tasks"))
+        self.pill_menu.add_separator()
         if sys.platform == "win32":
-            self._autostart_var = tk.BooleanVar(value=is_autostart_enabled())
-            self.ctx_menu.add_checkbutton(
+            self.pill_menu.add_checkbutton(
                 label="Start with Windows",
                 variable=self._autostart_var,
                 command=self._toggle_autostart,
             )
-        self.ctx_menu.add_command(label="Open Data Folder", command=lambda: open_folder(get_data_dir()))
-        self.ctx_menu.add_command(label="gbps Apps", command=lambda: webbrowser.open(WEBSITE_URL))
-        self.ctx_menu.add_separator()
-        self.ctx_menu.add_command(label="Quit Fastpad", command=self.quit_app)
+        self.pill_menu.add_command(label="Open Data Folder", command=lambda: open_folder(get_data_dir()))
+        self.pill_menu.add_command(label="gbps Apps", command=lambda: webbrowser.open(WEBSITE_URL))
+        self.pill_menu.add_separator()
+        self.pill_menu.add_command(label="Quit Fastpad", command=self.quit_app)
 
-    def _show_context_menu(self, event) -> None:
+        # In-app ⋯ menu (NO redundant "Open Fastpad" option)
+        self.app_menu = tk.Menu(self.panel, **menu_opts)
+        self.app_menu.add_command(label="New Note", command=lambda: self._quick_new("notes"))
+        self.app_menu.add_command(label="New Task", command=lambda: self._quick_new("tasks"))
+        self.app_menu.add_separator()
+        if sys.platform == "win32":
+            self.app_menu.add_checkbutton(
+                label="Start with Windows",
+                variable=self._autostart_var,
+                command=self._toggle_autostart,
+            )
+        self.app_menu.add_command(label="Open Data Folder", command=lambda: open_folder(get_data_dir()))
+        self.app_menu.add_command(label="gbps Apps", command=lambda: webbrowser.open(WEBSITE_URL))
+        self.app_menu.add_separator()
+        self.app_menu.add_command(label="Quit Fastpad", command=self.quit_app)
+
+    def _popup_menu(self, menu: tk.Menu, x: int, y: int) -> None:
         if sys.platform == "win32":
             self._autostart_var.set(is_autostart_enabled())
+        self._menu_open = True
         try:
-            self.ctx_menu.tk_popup(event.x_root, event.y_root)
+            menu.tk_popup(x, y)
         finally:
-            self.ctx_menu.grab_release()
+            menu.grab_release()
+            self.root.after(180, self._clear_menu_flag)
+
+    def _clear_menu_flag(self) -> None:
+        self._menu_open = False
+
+    def _show_pill_menu(self, event) -> None:
+        self._popup_menu(self.pill_menu, event.x_root, event.y_root)
+
+    def _show_app_menu(self, event) -> None:
+        self._popup_menu(self.app_menu, event.x_root, event.y_root)
 
     def _toggle_autostart(self) -> None:
         desired = self._autostart_var.get()
@@ -581,7 +658,9 @@ class FastpadApp:
 
     def _quick_new(self, tab: str) -> None:
         self.active_tab = tab
-        self.open_panel()
+        if not self.is_open:
+            self.open_panel()
+        self._render_all()
         self.show_composer()
 
     # ---------------- Expandable top-right drawer panel ----------------
@@ -589,43 +668,62 @@ class FastpadApp:
         self.panel = tk.Toplevel(self.root)
         self.panel.withdraw()
         self.panel.overrideredirect(True)
-        self.panel.attributes("-topmost", True)
-        self.panel.configure(bg=EDGE_STRONG)
+        self.panel.attributes("-topmost", self.pinned)
+        self.panel.configure(bg=KEY_COLOR if sys.platform == "win32" else BG)
+        if sys.platform == "win32":
+            try:
+                self.panel.attributes("-transparentcolor", KEY_COLOR)
+            except tk.TclError:
+                pass
+
         self.panel.bind("<Escape>", lambda _e: self._on_escape())
         self.panel.bind("<Control-n>", lambda _e: self.show_composer())
         self.panel.bind("<Control-N>", lambda _e: self.show_composer())
+        self.panel.bind("<FocusOut>", self._on_panel_focus_out)
 
-        # Crisp 1px outer frame container
-        self.card = tk.Frame(self.panel, bg=BG, bd=0, highlightthickness=0)
-        self.card.pack(fill="both", expand=True, padx=1, pady=1)
+        # Outer canvas paints an unbroken grey rounded border on Windows 10 / fallback
+        self.shell_canvas = tk.Canvas(
+            self.panel,
+            width=PANEL_W,
+            height=PANEL_H,
+            bg=KEY_COLOR if sys.platform == "win32" else BG,
+            highlightthickness=0,
+            bd=0,
+        )
+        self.shell_canvas.pack(fill="both", expand=True)
 
-        # ---- Header ----
-        hdr = tk.Frame(self.card, bg=DEEP, height=52)
+        # Inner content card sits neatly inside the rounded frame
+        self.card = tk.Frame(self.shell_canvas, bg=BG, bd=0, highlightthickness=0)
+        self._card_win_id = self.shell_canvas.create_window(1, 1, window=self.card, anchor="nw")
+
+        # ---- Header (auto height — no clipping at any DPI!) ----
+        hdr = tk.Frame(self.card, bg=DEEP)
         hdr.pack(fill="x")
-        hdr.pack_propagate(False)
 
         brand_wrap = tk.Frame(hdr, bg=DEEP)
-        brand_wrap.pack(side="left", padx=(14, 6), pady=8)
+        brand_wrap.pack(side="left", padx=(14, 8), pady=10)
 
         badge = tk.Canvas(brand_wrap, width=26, height=26, bg=DEEP, highlightthickness=0, bd=0)
-        badge.pack(side="left", padx=(0, 8))
+        badge.pack(side="left", padx=(0, 9), anchor="center")
         badge.create_oval(1, 1, 25, 25, fill=AMBER, outline="")
         badge.create_line(8, 9, 18, 9, fill="#2a1800", width=2, capstyle="round")
         badge.create_line(8, 13, 18, 13, fill="#2a1800", width=2, capstyle="round")
         badge.create_line(8, 17, 14, 17, fill="#2a1800", width=2, capstyle="round")
 
         title_stack = tk.Frame(brand_wrap, bg=DEEP)
-        title_stack.pack(side="left")
-        tk.Label(title_stack, text="Fastpad", bg=DEEP, fg="#ffffff", font=self.f_title).pack(anchor="w")
-        tk.Label(title_stack, text="gbps apps · local only", bg=DEEP, fg="#a9c7d1", font=self.f_stamp).pack(anchor="w")
+        title_stack.pack(side="left", anchor="center")
+        tk.Label(title_stack, text="Fastpad", bg=DEEP, fg="#ffffff", font=self.f_title, bd=0, pady=0).pack(anchor="w")
+        tk.Label(title_stack, text="gbps apps · local only", bg=DEEP, fg="#a9c7d1", font=self.f_stamp, bd=0, pady=0).pack(
+            anchor="w", pady=(1, 0)
+        )
 
         # Header controls
         hdr_btns = tk.Frame(hdr, bg=DEEP)
-        hdr_btns.pack(side="right", padx=(4, 10))
+        hdr_btns.pack(side="right", padx=(4, 10), pady=8)
 
         self.pin_btn = tk.Label(
             hdr_btns,
-            text="Pin" if not self.pinned else "Pinned",
+            text="Pinned" if self.pinned else "Pin",
             bg="#155367" if self.pinned else DEEP,
             fg="#ffd089" if self.pinned else "#cbe0e6",
             font=self.f_small,
@@ -647,7 +745,7 @@ class FastpadApp:
             cursor="hand2",
         )
         menu_btn.pack(side="left", padx=(0, 2))
-        menu_btn.bind("<Button-1>", self._show_context_menu)
+        menu_btn.bind("<Button-1>", self._show_app_menu)
         menu_btn.bind("<Enter>", lambda _e: menu_btn.configure(fg="#ffffff", bg=DEEP_HOVER))
         menu_btn.bind("<Leave>", lambda _e: menu_btn.configure(fg="#cbe0e6", bg=DEEP))
 
@@ -727,11 +825,11 @@ class FastpadApp:
         self._build_composer()
 
         # ---- Scrollable list viewport ----
-        list_wrap = tk.Frame(self.card, bg=BG)
-        list_wrap.pack(fill="both", expand=True)
+        self.list_wrap = tk.Frame(self.card, bg=BG)
+        self.list_wrap.pack(fill="both", expand=True)
 
-        self.list_canvas = tk.Canvas(list_wrap, bg=BG, highlightthickness=0, bd=0)
-        self.scrollbar = tk.Scrollbar(list_wrap, orient="vertical", command=self.list_canvas.yview, width=8)
+        self.list_canvas = tk.Canvas(self.list_wrap, bg=BG, highlightthickness=0, bd=0)
+        self.scrollbar = tk.Scrollbar(self.list_wrap, orient="vertical", command=self.list_canvas.yview, width=8)
         self.list_canvas.configure(yscrollcommand=self.scrollbar.set)
 
         self.items_frame = tk.Frame(self.list_canvas, bg=BG)
@@ -742,7 +840,6 @@ class FastpadApp:
         self.list_canvas.pack(side="left", fill="both", expand=True)
         self.scrollbar.pack(side="right", fill="y")
 
-        # Mouse wheel scrolling anywhere inside the list
         self.panel.bind("<MouseWheel>", self._on_mousewheel)
         self.panel.bind("<Button-4>", lambda _e: self.list_canvas.yview_scroll(-2, "units"))
         self.panel.bind("<Button-5>", lambda _e: self.list_canvas.yview_scroll(2, "units"))
@@ -756,18 +853,65 @@ class FastpadApp:
         undo_btn.bind("<Button-1>", lambda _e: self.undo_delete())
 
         # ---- Subtle footer ----
-        tk.Frame(self.card, bg=EDGE, height=1).pack(fill="x")
-        foot = tk.Frame(self.card, bg=SURFACE, height=28)
+        self.foot_sep = tk.Frame(self.card, bg=EDGE, height=1)
+        self.foot_sep.pack(fill="x")
+        foot = tk.Frame(self.card, bg=SURFACE)
         foot.pack(fill="x")
-        foot.pack_propagate(False)
         tk.Label(foot, text="Saved locally · %APPDATA%\\gbps\\Fastpad", bg=SURFACE, fg=MUTED_SOFT, font=self.f_stamp).pack(
-            side="left", padx=12
+            side="left", padx=12, pady=6
         )
         folder_link = tk.Label(foot, text="Folder", bg=SURFACE, fg=DEEP, font=self.f_stamp, cursor="hand2")
-        folder_link.pack(side="right", padx=12)
+        folder_link.pack(side="right", padx=12, pady=6)
         folder_link.bind("<Button-1>", lambda _e: open_folder(get_data_dir()))
 
         self._render_all()
+
+    def _layout_panel_chrome(self, ph: int) -> None:
+        """Apply rounded corners with a continuous 1px grey border on Win11 and Win10."""
+        self.shell_canvas.delete("frame")
+        self.shell_canvas.configure(width=PANEL_W, height=ph)
+
+        if self._use_dwm_border:
+            # Windows 11 DWM handles hardware-antialiased rounded corners + 1px grey border
+            clear_window_region(self.panel)
+            self.shell_canvas.configure(bg=BG)
+            self.shell_canvas.coords(self._card_win_id, 0, 0)
+            self.shell_canvas.itemconfigure(self._card_win_id, width=PANEL_W, height=ph)
+        else:
+            # Draw exact unbroken rounded grey border + inner rounded background
+            r = CORNER_R
+            d = r * 2
+            self.shell_canvas.configure(bg=KEY_COLOR if sys.platform == "win32" else BG)
+            self.shell_canvas.create_rectangle(
+                0, 0, PANEL_W, ph,
+                fill=KEY_COLOR if sys.platform == "win32" else BG,
+                outline="",
+                tags="frame",
+            )
+            # Fill whole rounded body with BG first
+            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, "", BG, width=1, tags="frame")
+
+            # Match top rounded cap to DEEP header (strictly inside the rounded contour)
+            self.shell_canvas.create_rectangle(r, 1, PANEL_W - 1 - r, r, fill=DEEP, outline="", tags="frame")
+            self.shell_canvas.create_rectangle(1, r, PANEL_W - 2, r + 8, fill=DEEP, outline="", tags="frame")
+            self.shell_canvas.create_oval(1, 1, d, d, fill=DEEP, outline="", tags="frame")
+            self.shell_canvas.create_oval(PANEL_W - 1 - d, 1, PANEL_W - 2, d, fill=DEEP, outline="", tags="frame")
+
+            # Match bottom rounded cap to SURFACE footer (strictly inside the rounded contour)
+            self.shell_canvas.create_rectangle(1, ph - r - 8, PANEL_W - 2, ph - 1 - r, fill=SURFACE, outline="", tags="frame")
+            self.shell_canvas.create_rectangle(r, ph - 1 - r, PANEL_W - 1 - r, ph - 2, fill=SURFACE, outline="", tags="frame")
+            self.shell_canvas.create_oval(1, ph - 1 - d, d, ph - 2, fill=SURFACE, outline="", tags="frame")
+            self.shell_canvas.create_oval(PANEL_W - 1 - d, ph - 1 - d, PANEL_W - 2, ph - 2, fill=SURFACE, outline="", tags="frame")
+
+            # Keep inner Tk frame strictly inside the rounded arcs on all 4 corners
+            pad_y = max(1, r - int((2 * r - 1) ** 0.5) + 1)
+            self.shell_canvas.coords(self._card_win_id, 1, pad_y)
+            self.shell_canvas.itemconfigure(self._card_win_id, width=PANEL_W - 2, height=ph - pad_y * 2)
+
+            # Stroke continuous outer 1px grey border on all 4 corners and all 4 sides
+            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, EDGE_STRONG, "", width=1, tags="frame")
+            self.shell_canvas.itemconfigure("frame", state="normal")
+            clear_window_region(self.panel)
 
     def _build_composer(self) -> None:
         self.composer_title = tk.Label(
@@ -857,16 +1001,75 @@ class FastpadApp:
         if event.delta:
             self.list_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
+    # ---------------- Auto-collapse when clicking anywhere outside ----------------
+    def _on_panel_focus_out(self, _e=None) -> None:
+        if not self.is_open or self.pinned or self._menu_open:
+            return
+        self.root.after(140, self._check_focus_left)
+
+    def _check_focus_left(self) -> None:
+        if not self.is_open or self.pinned or self._menu_open:
+            return
+        try:
+            focused = self.panel.focus_displayof()
+            if focused is not None and str(focused).startswith(str(self.panel)):
+                return
+        except Exception:
+            pass
+        if sys.platform == "win32":
+            try:
+                fg = ctypes.windll.user32.GetForegroundWindow()
+                if fg == _get_hwnd(self.panel):
+                    return
+            except Exception:
+                pass
+        self.close_panel()
+
+    def _start_outside_click_watcher(self) -> None:
+        self._stop_outside_click_watcher()
+        self._prev_mouse_down = False
+        if sys.platform != "win32":
+            return
+
+        def poll() -> None:
+            if not self.is_open:
+                self._outside_poll_job = None
+                return
+            if not self.pinned and not self._menu_open:
+                try:
+                    user32 = ctypes.windll.user32
+                    l_down = bool(user32.GetAsyncKeyState(0x01) & 0x8000)
+                    r_down = bool(user32.GetAsyncKeyState(0x02) & 0x8000)
+                    is_down = l_down or r_down
+                    if is_down and not self._prev_mouse_down:
+                        px, py = self.panel.winfo_pointerxy()
+                        x1 = self.panel.winfo_rootx()
+                        y1 = self.panel.winfo_rooty()
+                        x2 = x1 + self.panel.winfo_width()
+                        y2 = y1 + self.panel.winfo_height()
+                        if not (x1 <= px <= x2 and y1 <= py <= y2):
+                            self._prev_mouse_down = is_down
+                            self.close_panel()
+                            return
+                    self._prev_mouse_down = is_down
+                except Exception:
+                    pass
+            self._outside_poll_job = self.root.after(65, poll)
+
+        self._outside_poll_job = self.root.after(120, poll)
+
+    def _stop_outside_click_watcher(self) -> None:
+        if self._outside_poll_job:
+            try:
+                self.root.after_cancel(self._outside_poll_job)
+            except Exception:
+                pass
+            self._outside_poll_job = None
+
     # ---------------- Panel open / close ----------------
     def open_panel(self) -> None:
-        if self._hide_job:
-            self.root.after_cancel(self._hide_job)
-            self._hide_job = None
-        if self._slide_job:
-            self.root.after_cancel(self._slide_job)
-            self._slide_job = None
-
         self.is_open = True
+        self._pill_hover = False
         self.root.withdraw()
 
         ph = min(PANEL_H, self.screen_h - 64)
@@ -874,23 +1077,29 @@ class FastpadApp:
         py = max(12, min(self.top_y, self.screen_h - ph - 48))
 
         self.panel.geometry(f"{PANEL_W}x{ph}+{px}+{py}")
+        self.panel.attributes("-topmost", self.pinned)
         self.panel.deiconify()
         self.panel.lift()
         self.panel.focus_force()
-        apply_rounded_window_region(self.panel, PANEL_W, ph, CORNER_R)
+
+        hide_from_taskbar(self.panel)
+        self._use_dwm_border = try_apply_dwm_rounded_border(self.panel, EDGE_STRONG)
+        self._layout_panel_chrome(ph)
         self._render_all()
+        self._start_outside_click_watcher()
 
     def close_panel(self) -> None:
+        self._stop_outside_click_watcher()
         self.editing_id = None
         self.hide_composer()
         self.is_open = False
         self.panel.withdraw()
-        self._pill_x = self.screen_w - PILL_PEEK_W
+        self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
+        self.root.attributes("-topmost", self.pinned)
         self.root.deiconify()
-        self.root.lift()
         self._draw_pill()
-        self.root.after(20, self._apply_pill_region)
+        self.root.after(20, self._style_pill_window)
 
     def _on_escape(self) -> None:
         if self.editing_id is not None:
@@ -905,6 +1114,8 @@ class FastpadApp:
         self.pinned = not self.pinned
         self.data["settings"]["pinned"] = self.pinned
         save_store(self.data)
+        self.panel.attributes("-topmost", self.pinned)
+        self.root.attributes("-topmost", self.pinned)
         self.pin_btn.configure(
             text="Pinned" if self.pinned else "Pin",
             bg="#155367" if self.pinned else DEEP,
@@ -937,7 +1148,7 @@ class FastpadApp:
         self.composer_title.configure(text="New note" if self.active_tab == "notes" else "New task")
         if not self.composer_open:
             self.composer_open = True
-            self.composer_frame.pack(fill="x", before=self.list_canvas.master)
+            self.composer_frame.pack(fill="x", before=self.list_wrap)
         self.composer_text.focus_set()
 
     def hide_composer(self) -> None:
@@ -959,7 +1170,6 @@ class FastpadApp:
                 lbl.configure(bg=SURFACE, fg=meta["text"])
 
     def _on_composer_return(self, event) -> str | None:
-        # Allow Shift+Enter for newlines inside notes
         if event.state & 0x0001:
             return None
         self.commit_composer()
@@ -1022,7 +1232,7 @@ class FastpadApp:
             self.root.after_cancel(self._undo_job)
         label = "Note deleted" if self.active_tab == "notes" else "Task deleted"
         self.undo_msg.configure(text=label)
-        self.undo_bar.pack(fill="x", side="bottom", before=self.card.winfo_children()[-1])
+        self.undo_bar.pack(fill="x", before=self.foot_sep)
         self._undo_job = self.root.after(4500, self._hide_undo_toast)
 
     def _hide_undo_toast(self) -> None:
@@ -1072,21 +1282,17 @@ class FastpadApp:
         counts = self._counts()
         self._draw_pill()
 
-        # Tab active states
-        notes_text = f"Notes ({counts['notes']})"
-        tasks_text = f"Tasks ({counts['tasks']})"
         self.tab_notes_btn.configure(
-            text=notes_text,
+            text=f"Notes ({counts['notes']})",
             bg=SURFACE if self.active_tab == "notes" else SURFACE_SUBTLE,
             fg=DEEP if self.active_tab == "notes" else MUTED,
         )
         self.tab_tasks_btn.configure(
-            text=tasks_text,
+            text=f"Tasks ({counts['tasks']})",
             bg=SURFACE if self.active_tab == "tasks" else SURFACE_SUBTLE,
             fg=DEEP if self.active_tab == "tasks" else MUTED,
         )
 
-        # Priority filters
         for key, btn in self.filter_btns.items():
             if key == self.priority_filter:
                 bg = DEEP if key == "all" else PRIORITY_META[key]["color"]
@@ -1110,7 +1316,6 @@ class FastpadApp:
         active = [i for i in filtered if not i.get("completed")]
         completed = [i for i in filtered if i.get("completed")]
 
-        # Sort active by priority (High -> Medium -> Low), then newest first
         active.sort(
             key=lambda x: (
                 PRIORITY_ORDER.get(x.get("priority", "medium"), 1),
@@ -1198,7 +1403,6 @@ class FastpadApp:
         )
         row.pack(fill="x", pady=(0, 6))
 
-        # Checkbox on the left
         cb = tk.Canvas(row, width=18, height=18, bg=row_bg, highlightthickness=0, bd=0, cursor="hand2")
         cb.pack(side="left", anchor="n", padx=(0, 9), pady=(1, 0))
         if is_done:
@@ -1208,7 +1412,6 @@ class FastpadApp:
             cb.create_rectangle(2, 2, 16, 16, fill=SURFACE, outline=EDGE_STRONG, width=1.5)
         cb.bind("<Button-1>", lambda _e, i=item_id: self.toggle_complete(i))
 
-        # Content middle column
         mid = tk.Frame(row, bg=row_bg)
         mid.pack(side="left", fill="x", expand=True)
 
@@ -1244,7 +1447,6 @@ class FastpadApp:
             txt_lbl.pack(fill="x", anchor="w")
             txt_lbl.bind("<Double-Button-1>", lambda _e, i=item_id: self._start_edit(i))
 
-        # Metadata row: priority dot + label + creation & completion timestamps
         meta_row = tk.Frame(mid, bg=row_bg)
         meta_row.pack(fill="x", anchor="w", pady=(4, 0))
 
@@ -1274,7 +1476,7 @@ class FastpadApp:
         )
         stamp_lbl.pack(side="left", fill="x")
 
-        # Minus (−) delete button — hidden until hover over this row!
+        # Minus (−) delete button — hidden until hover over this row
         del_btn = tk.Canvas(row, width=22, height=22, bg=row_bg, highlightthickness=0, bd=0, cursor="hand2")
         del_btn.pack(side="right", anchor="n", padx=(6, 0), pady=(0, 0))
         del_btn.bind("<Button-1>", lambda _e, i=item_id: self.delete_item(i))
@@ -1305,7 +1507,6 @@ class FastpadApp:
             set_row_hover(True)
 
         def on_leave(_e=None) -> None:
-            # Verify pointer truly left the row bounding box (prevents flicker across child widgets)
             px, py = row.winfo_pointerxy()
             rx = row.winfo_rootx()
             ry = row.winfo_rooty()
@@ -1325,6 +1526,7 @@ class FastpadApp:
         self._render_items()
 
     def quit_app(self) -> None:
+        self._stop_outside_click_watcher()
         try:
             self.panel.destroy()
         except Exception:
