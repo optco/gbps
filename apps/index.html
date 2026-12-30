@@ -3,387 +3,1093 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="icon" type="image/x-icon" href="/fav/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
-    <link rel="manifest" href="/fav/site.webmanifest">
-<title>gbps Apps - Fetch Files, Media &amp; Sort Files</title>
-<meta name="description" content="Free lightweight Windows desktop toolkit from gbps.me: fetch files and media with type and size filters, plus tidy messy folders in one app.">
+<link rel="icon" type="image/x-icon" href="/fav/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
+<link rel="manifest" href="/fav/site.webmanifest">
+<title>gbps Apps - Fetch Files, Fastpad, Images &amp; Sort Files</title>
+<meta name="description" content="Free lightweight Windows desktop utilities from gbps.me: fetch files and media with type and size filters, quick local Notes &amp; Tasks pill, image fetcher, and portable folder sorter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-:root{
-  --bg:#fff; --ink:#071a2b; --deep:#0c3b4a; --lagoon:#14524f;
-  --text:#14212b; --muted:#4a5a66; --amber:#f5a02e; --amber-hi:#ffc56b; --aqua:#2fb6b0;
-  --glass:rgba(12,59,74,.05); --edge:rgba(12,59,74,.16);
-  --surface:#fff; --code-bg:rgba(12,59,74,.09); --code-ink:#7a3e00;
-  --link:#0a66c2; --kicker:#7a3e00; --warn-ink:#b36b00;
-  --top-bg:rgba(255,255,255,.88); --glass-hi:rgba(255,255,255,.9);
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --subtle: #edf1f5;
+  --edge: #d7dfe7;
+  --edge-strong: #b9c5d1;
+  --ink: #12202b;
+  --muted: #526372;
+  --muted-soft: #758695;
+  --deep: #0c3b4a;
+  --deep-hover: #124f63;
+  --deep-ink: #0c3b4a;
+  --amber: #f5a02e;
+  --amber-hi: #ffbe63;
+  --amber-ink: #2a1800;
+  --warn-ink: #92400e;
+  --ok-ink: #166534;
+  --link: #0c3b4a;
+  --top-bg: rgba(255, 255, 255, 0.94);
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e151b; --ink:#e6ecf7; --deep:#9ec5ff;
-    --text:#e6ecf7; --muted:#a8b6ce;
-    --glass:rgba(255,255,255,.04); --edge:rgba(230,236,247,.14);
-    --surface:#16202a; --code-bg:rgba(255,255,255,.09); --code-ink:#ffc56b;
-    --link:#7cc4ff; --kicker:#ffc56b; --warn-ink:#ffc56b;
-    --top-bg:rgba(22,32,42,.92); --glass-hi:rgba(255,255,255,.06);
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c141a;
+    --surface: #131e26;
+    --subtle: #1a2833;
+    --edge: #243542;
+    --edge-strong: #354b5c;
+    --ink: #e8eff5;
+    --muted: #a4b5c4;
+    --muted-soft: #7e92a3;
+    --deep: #155366;
+    --deep-hover: #1b6880;
+    --deep-ink: #8fd3e6;
+    --amber: #f5a02e;
+    --amber-hi: #ffc46e;
+    --amber-ink: #2a1800;
+    --warn-ink: #ffc46e;
+    --ok-ink: #6ee7a8;
+    --link: #8fd3e6;
+    --top-bg: rgba(19, 30, 38, 0.92);
   }
 }
-:root[data-theme="dark"]{
-  --bg:#0e151b; --ink:#e6ecf7; --deep:#9ec5ff;
-  --text:#e6ecf7; --muted:#a8b6ce;
-  --glass:rgba(255,255,255,.04); --edge:rgba(230,236,247,.14);
-  --surface:#16202a; --code-bg:rgba(255,255,255,.09); --code-ink:#ffc56b;
-  --link:#7cc4ff; --kicker:#ffc56b; --warn-ink:#ffc56b;
-  --top-bg:rgba(22,32,42,.92); --glass-hi:rgba(255,255,255,.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth; background:var(--bg)}
-body{
-  margin:0; min-height:100vh; color:var(--text);
-  font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  background:var(--bg);
-}
-main{max-width:720px; margin:0 auto; padding:28px 20px 64px; display:flex; flex-direction:column; gap:22px; text-align:center}
-.glass{
-  background:var(--glass); border:1px solid var(--edge); border-radius:22px;
-  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:inset 0 1px 0 var(--glass-hi), 0 10px 30px rgba(12,59,74,.10);
-  padding:28px 26px;
-}
-.hero{border-radius:32px; padding:40px 26px 34px}
-h1{margin:0 0 10px; font-size:clamp(1.9rem,5.5vw,2.6rem); line-height:1.15; font-weight:700; letter-spacing:-.02em}
-h2{margin:0 0 18px; font-size:1.35rem; font-weight:650}
-p{margin:0}
-.lead{color:var(--muted); max-width:46ch; margin:0 auto 26px; font-size:1.05rem}
 
-.hero-logo{display:block; width:min(240px,70%); height:auto; margin:0 auto 26px}
-
-.btn{
-  display:inline-flex; align-items:center; gap:12px; padding:16px 34px; border-radius:999px;
-  background:linear-gradient(180deg,var(--amber-hi),var(--amber)); color:#2a1800;
-  font-weight:650; font-size:1.08rem; text-decoration:none;
-  box-shadow:0 10px 28px rgba(245,160,46,.38), inset 0 1px 0 rgba(255,255,255,.6);
-  transition:transform .15s, box-shadow .15s;
-}
-.btn:hover{transform:translateY(-2px); box-shadow:0 14px 34px rgba(245,160,46,.5), inset 0 1px 0 rgba(255,255,255,.6)}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #0c3b4a; outline-offset:3px; border-radius:12px}
-.meta{margin-top:16px; color:var(--muted); font-size:.92rem}
-
-ol{list-style:none; counter-reset:s; margin:0; padding:0; display:flex; flex-direction:column; gap:20px; text-align:left}
-ol>li{counter-increment:s; display:grid; grid-template-columns:42px 1fr; gap:16px; align-items:start}
-ol>li::before{
-  content:counter(s); width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
-  font-weight:700; background:rgba(12,59,74,.08); border:1px solid var(--edge);
-}
-li strong{display:block; font-size:1.05rem; margin-bottom:2px}
-li span.d{color:var(--muted)}
-code{background:var(--code-bg); padding:2px 8px; border-radius:8px; font:.9em Consolas,"Cascadia Mono",monospace; color:var(--code-ink); word-break:break-all}
-
-.menu{margin-top:12px; max-width:280px; border-radius:12px; overflow:hidden; background:var(--surface); border:1px solid var(--edge); font-size:.95rem}
-.menu div{padding:9px 14px; display:flex; align-items:center; gap:10px; color:var(--muted)}
-.menu .hit{background:rgba(245,160,46,.22); color:var(--text); font-weight:600; box-shadow:inset 3px 0 0 var(--amber)}
-.menu .hit i{color:var(--warn-ink)}
-
-.warn{text-align:left; border-color:rgba(245,160,46,.4)}
-.warn h2 i{color:var(--warn-ink); margin-right:8px}
-.warn p+p{margin-top:10px}
-.warn .d, .faq .d{color:var(--muted)}
-
-.faq{text-align:left; padding:10px 26px}
-details{border-bottom:1px solid var(--edge); padding:14px 0}
-details:last-child{border-bottom:0}
-summary{cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"\f078"; font-family:"Font Awesome 6 Free"; font-weight:900; font-size:.8rem; color:var(--muted); transition:transform .2s}
-details[open] summary::after{transform:rotate(180deg)}
-details p{margin-top:8px; color:var(--muted)}
-footer{color:var(--muted); font-size:.88rem}
-
-.topbar{display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap}
-.about-btn{font:inherit; font-weight:600; color:var(--text); background:var(--glass); border:1px solid var(--edge); border-radius:999px; padding:8px 18px; cursor:pointer; display:inline-flex; align-items:center; gap:8px}
-.about-btn:hover{background:rgba(12,59,74,.1)}
-dialog{border:1px solid var(--edge); border-radius:22px; padding:30px 34px; width:min(380px,calc(100vw - 32px)); background:var(--surface); color:var(--text); text-align:center; box-shadow:0 24px 60px rgba(12,59,74,.28)}
-dialog::backdrop{background:rgba(12,59,74,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
-dialog img{width:220px; max-width:100%; height:auto; margin-bottom:14px}
-dialog h2{margin:0 0 4px; font-size:1.2rem}
-dialog .meta{margin:0}
-dialog .links{display:flex; flex-direction:column; gap:6px; margin:16px 0 22px}
-dialog .links a{color:var(--link); font-weight:600; text-decoration:none}
-dialog .links a:hover{text-decoration:underline}
-dialog .btn{border:0; cursor:pointer; font-family:inherit; padding:11px 30px; font-size:1rem}
-
-a.about-btn{text-decoration:none}
-.dl-row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px}
-.dl-item{display:flex; flex-direction:column; align-items:center; gap:8px}
-.dl-item .meta{margin:0}
-.btn.alt{background:var(--surface); color:var(--text); border:1px solid var(--edge); box-shadow:0 6px 18px rgba(12,59,74,.12)}
-.btn.alt:hover{box-shadow:0 10px 24px rgba(12,59,74,.2)}
-.chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 0 26px}
-.chip{padding:5px 14px; border-radius:999px; background:var(--glass); border:1px solid var(--edge); font-size:.9rem}
-.sub{margin:30px 0 14px; font-size:1.05rem; font-weight:650; text-align:left}
-.rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; text-align:left}
-.rules li{display:grid; grid-template-columns:22px 1fr; gap:10px; color:var(--muted)}
-.rules i{color:#2f8f5b; margin-top:5px}
-
-.app-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:22px; text-align:left}
-.app-card{
-  display:flex; flex-direction:column; gap:5px; padding:16px 15px; border-radius:16px;
-  background:var(--surface); border:1px solid var(--edge); color:var(--text); text-decoration:none;
-  transition:transform .15s, border-color .15s, box-shadow .15s;
-}
-.app-card:hover{transform:translateY(-2px); border-color:var(--amber); box-shadow:0 10px 22px rgba(12,59,74,.12)}
-.app-card i{font-size:1.15rem; color:var(--deep); margin-bottom:2px}
-.app-card strong{font-size:1rem; line-height:1.25}
-.app-card span{color:var(--muted); font-size:.86rem; line-height:1.35}
-.app-card small{color:var(--kicker); font-size:.78rem; font-weight:600; margin-top:auto; padding-top:4px}
-
-.section-head{display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:18px}
-.section-kicker{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--kicker)}
-.section-head h2{margin:0; font-size:clamp(1.45rem,4vw,1.85rem); font-weight:700; letter-spacing:-.015em}
-.section-head .lead{margin:0 auto}
-
-.feat-line{
-  display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px;
-  margin:18px 0 24px; color:var(--muted); font-size:.9rem;
-}
-.feat-line span{display:inline-flex; align-items:center; gap:6px}
-.feat-line i{color:var(--deep); font-size:.85rem}
-
-.web-link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; color:var(--link); font-size:.92rem; font-weight:600; text-decoration:none}
-.web-link:hover{text-decoration:underline}
-
-.to-top{
-  position:fixed; right:22px; bottom:calc(44px + 18px + env(safe-area-inset-bottom, 0px)); z-index:99997;
-  width:46px; height:46px; border-radius:50%; border:1px solid var(--edge);
-  background:var(--top-bg); color:var(--deep);
-  -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
-  box-shadow:0 8px 24px rgba(12,59,74,.18), inset 0 1px 0 var(--glass-hi);
-  display:grid; place-items:center; font-size:1rem; cursor:pointer;
-  opacity:0; pointer-events:none; transform:translateY(10px);
-  transition:opacity .2s, transform .2s, background .15s, color .15s, border-color .15s;
-}
-.to-top.show{opacity:1; pointer-events:auto; transform:translateY(0)}
-.to-top:hover{
-  background:linear-gradient(180deg,var(--amber-hi),var(--amber));
-  color:#2a1800; border-color:var(--amber); transform:translateY(-2px);
+:root[data-theme="dark"] {
+  --bg: #0c141a;
+  --surface: #131e26;
+  --subtle: #1a2833;
+  --edge: #243542;
+  --edge-strong: #354b5c;
+  --ink: #e8eff5;
+  --muted: #a4b5c4;
+  --muted-soft: #7e92a3;
+  --deep: #155366;
+  --deep-hover: #1b6880;
+  --deep-ink: #8fd3e6;
+  --amber: #f5a02e;
+  --amber-hi: #ffc46e;
+  --amber-ink: #2a1800;
+  --warn-ink: #ffc46e;
+  --ok-ink: #6ee7a8;
+  --link: #8fd3e6;
+  --top-bg: rgba(19, 30, 38, 0.92);
 }
 
-@media (max-width:640px){ .app-grid{grid-template-columns:1fr} }
-@media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} .to-top{right:16px; bottom:calc(44px + 14px + env(safe-area-inset-bottom, 0px)); width:42px; height:42px} }
-@media (prefers-reduced-motion:reduce){ .btn,.app-card,.to-top{transition:none} html{scroll-behavior:auto} }
+/* Sync shared header variables with Fastpad palette */
+#gbpsm3-header {
+  --gbpsm3h-ink: var(--ink);
+  --gbpsm3h-muted: var(--muted);
+  --gbpsm3h-primary: var(--deep-ink);
+  --gbpsm3h-outline: var(--edge-strong);
+  --gbpsm3h-surface-hover: var(--subtle);
+  --gbpsm3h-font: var(--font-sans);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--deep-ink); outline-offset: 2px; }
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ---- Buttons (matched to Fastpad) ---- */
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+.btn-amber:hover { background: var(--amber-hi); }
+.btn-amber:active { transform: translateY(1px); }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--deep);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+.btn-primary:hover { background: var(--deep-hover); }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--edge-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.btn-ghost:hover {
+  background: var(--subtle);
+  border-color: var(--deep-ink);
+}
+
+/* ---- Hero ---- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 68ch;
+}
+.kicker {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.5vw, 3.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding-bottom: 4px;
+}
+.jump-nav a,
+.jump-nav button {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.jump-nav a:hover,
+.jump-nav button:hover {
+  color: var(--ink);
+  border-bottom-color: var(--amber);
+}
+
+/* ---- Catalog Cards ---- */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.app-card:hover {
+  border-color: var(--deep-ink);
+  transform: translateY(-2px);
+}
+.app-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--deep-ink);
+}
+.app-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--subtle);
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  color: var(--deep-ink);
+}
+.app-card.featured {
+  border-color: var(--edge-strong);
+}
+.app-card.featured .app-card-icon {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--amber-hi);
+}
+.app-card-arrow {
+  font-size: 0.78rem;
+  color: var(--muted-soft);
+}
+.app-card strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+.app-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.app-card-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 4-Column Spec Strip (matched to Fastpad) ---- */
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+.spec-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--edge);
+}
+.spec-cell:last-child { border-right: 0; }
+.spec-label {
+  font-size: 0.76rem;
+  color: var(--muted-soft);
+  margin-bottom: 3px;
+}
+.spec-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Sections & 2-Column Install Grids (matched to Fastpad) ---- */
+.app-section {
+  scroll-margin-top: 24px;
+}
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted-soft);
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.panel h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.dl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.dl-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted-soft);
+  margin: -10px 0 0;
+}
+
+/* ---- Steps ---- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--subtle);
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--deep-ink);
+}
+.steps strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.steps span {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background: var(--subtle);
+  color: var(--deep-ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-word;
+}
+
+/* ---- Hairline Feature / Check Lists ---- */
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.check-list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.check-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.check-list strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.inline-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted-soft);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---- Right-click Menu Demo ---- */
+.menu-demo {
+  max-width: 260px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  font-size: 0.86rem;
+}
+.menu-demo div {
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.menu-demo .hit {
+  background: rgba(245, 160, 46, 0.2);
+  color: var(--ink);
+  font-weight: 600;
+}
+.menu-demo .hit i { color: var(--warn-ink); }
+
+.panel-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  align-self: flex-start;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color 160ms ease;
+}
+.panel-link:hover { border-bottom-color: var(--amber); }
+
+/* ---- Warnings & FAQ ---- */
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 20px;
+  align-items: start;
+}
+.warn-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.warn-copy p { margin: 0; }
+.warn-copy strong, .warn-copy b { color: var(--ink); }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+details {
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+}
+details:first-child { padding-top: 0; }
+details:last-child { border-bottom: 0; padding-bottom: 0; }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "\f078";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.74rem;
+  color: var(--muted-soft);
+  transition: transform 180ms ease;
+}
+details[open] summary::after { transform: rotate(180deg); }
+details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+/* ---- Footer (matched to Fastpad) ---- */
+.site-footer {
+  border-top: 1px solid var(--edge);
+  padding: 24px 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.site-footer a {
+  text-decoration: none;
+  color: var(--deep-ink);
+  font-weight: 600;
+}
+.site-footer a:hover { text-decoration: underline; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---- About Dialog ---- */
+dialog {
+  border: 1px solid var(--edge-strong);
+  border-radius: 14px;
+  padding: 30px 32px;
+  width: min(380px, calc(100vw - 32px));
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+dialog::backdrop {
+  background: rgba(9, 24, 34, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+dialog img { width: 140px; max-width: 100%; height: auto; margin-bottom: 14px; }
+dialog h2 { margin: 0 0 4px; font-size: 1.2rem; letter-spacing: -0.02em; }
+dialog .dialog-meta { margin: 0; color: var(--muted-soft); font-family: var(--font-mono); font-size: 0.78rem; }
+dialog .dialog-links { display: flex; flex-direction: column; gap: 6px; margin: 18px 0 22px; }
+dialog .dialog-links a { color: var(--link); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+dialog .dialog-links a:hover { text-decoration: underline; }
+
+/* ---- Back to Top ---- */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 99;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--edge-strong);
+  background: var(--top-bg);
+  color: var(--deep-ink);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(12, 59, 74, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 180ms ease, transform 180ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover {
+  background: var(--amber);
+  color: var(--amber-ink);
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 980px) {
+  .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .install-grid, .info-grid { grid-template-columns: 1fr; }
+  .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-cell:nth-child(2) { border-right: 0; }
+  .spec-cell:nth-child(1), .spec-cell:nth-child(2) { border-bottom: 1px solid var(--edge); }
+}
+@media (max-width: 680px) {
+  main { padding: 20px 16px 72px; gap: 40px; }
+  .panel { padding: 20px; }
+  .app-grid, .spec-strip { grid-template-columns: 1fr; }
+  .spec-cell { border-right: 0; border-bottom: 1px solid var(--edge); }
+  .spec-cell:last-child { border-bottom: 0; }
+  .to-top { right: 16px; bottom: 18px; width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
 </style>
-<script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-7287344098210114">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7287344098210114" crossorigin="anonymous"></script>
 </head>
 <body>
-<script src="/header.js" data-max-width="1240px"></script>
+<script src="/header.js" data-max-width="1200px"></script>
+
 <main>
-  <div class="topbar">
-    <a class="about-btn" href="#fetch"><i class="fa-solid fa-layer-group"></i> gbps Apps</a>
-    <a class="about-btn" href="#fastpad"><i class="fa-solid fa-note-sticky"></i> Fastpad</a>
-    <a class="about-btn" href="#image-downloader"><i class="fa-solid fa-images"></i> Image Fetcher</a>
-    <a class="about-btn" href="#file-sorter"><i class="fa-solid fa-folder-tree"></i> Portable Sort</a>
-    <button class="about-btn" type="button" id="aboutBtn"><i class="fa-solid fa-circle-info"></i> About</button>
-  </div>
-
-  <section class="glass hero">
-    <h1>gbps Apps</h1>
-    <p class="lead">One lightweight Windows app for fetching files and webpage images with type and size filters, plus sorting messy folders.</p>
-    <nav class="app-grid" aria-label="Available downloads">
-      <a class="app-card" href="#fetch">
-        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-        <strong>gbps Apps (All-in-One)</strong>
-        <span>Fetch Files &amp; Media with extension and size filters, plus a Sort Files tab with preview &amp; undo.</span>
-        <small>Windows installer (.bat)</small>
-      </a>
-      <a class="app-card" href="#fastpad">
-        <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
-        <strong>gbps Fastpad</strong>
-        <span>Half-hidden top-right rounded pill for quick local Notes &amp; Tasks with priorities and timestamps.</span>
-        <small>Windows installer (.bat)</small>
-      </a>
-      <a class="app-card" href="#image-downloader">
-        <i class="fa-solid fa-images" aria-hidden="true"></i>
-        <strong>gbps Image Fetcher</strong>
-        <span>Standalone tool to grab full-size gallery photos from any webpage with a minimum KB filter.</span>
-        <small>Windows installer (.bat)</small>
-      </a>
-      <a class="app-card" href="#file-sorter">
-        <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
-        <strong>Sort Files (Portable)</strong>
-        <span>Standalone batch script to tidy a messy folder into clean categories with nothing to install.</span>
-        <small>Portable script (.bat)</small>
-      </a>
-    </nav>
-  </section>
-
-  <section class="glass" id="fetch">
-    <div class="section-head">
-      <span class="section-kicker">All-in-One Desktop App</span>
-      <h2>gbps Apps</h2>
-      <p class="lead">Fetch Files &amp; Media and Image Downloader merged into one app — with include/skip file type filters, min/max size filters, and a built-in Sort Files tab with preview and undo.</p>
+  <!-- Hero + App Catalog -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="kicker">gbps.me · Windows desktop utilities</div>
+        <h1>Lightweight tools built to run cleanly on your PC.</h1>
+        <p class="lead">Self-contained Windows installers and scripts with no extra pip packages. Fetch files and webpage photos with filters, keep quick local notes in Fastpad, or tidy messy folders offline.</p>
+      </div>
+      <nav class="jump-nav" aria-label="Jump to app">
+        <a href="#fetch">All-in-One</a>
+        <a href="#fastpad">Fastpad</a>
+        <a href="#image-downloader">Image Fetcher</a>
+        <a href="#file-sorter">Sort Files</a>
+        <button type="button" id="aboutBtn">About</button>
+      </nav>
     </div>
-    <div class="dl-row">
-      <div class="dl-item">
-        <a class="btn" href="/apps/gbps_apps_setup.bat" download><i class="fa-solid fa-download"></i> Download gbps_apps_setup.bat</a>
-        <p class="meta"><i class="fa-brands fa-windows"></i> Windows installer &middot; Auto-sets up Python</p>
+
+    <div class="app-grid" aria-label="Available downloads">
+      <a class="app-card featured" href="#fetch">
+        <div class="app-card-head">
+          <div class="app-card-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+          <i class="fa-solid fa-arrow-down app-card-arrow" aria-hidden="true"></i>
+        </div>
+        <strong>gbps Apps (All-in-One)</strong>
+        <p>Fetch Files &amp; Media with type and size filters, plus Sort Files with preview and undo.</p>
+        <div class="app-card-meta">Windows installer · .bat</div>
+      </a>
+
+      <a class="app-card featured" href="#fastpad">
+        <div class="app-card-head">
+          <div class="app-card-icon"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></div>
+          <i class="fa-solid fa-arrow-down app-card-arrow" aria-hidden="true"></i>
+        </div>
+        <strong>gbps Fastpad</strong>
+        <p>Half-hidden top-right rounded pill for local Notes &amp; Tasks with due dates and priorities.</p>
+        <div class="app-card-meta">Windows installer · .bat / .pyw</div>
+      </a>
+
+      <a class="app-card" href="#image-downloader">
+        <div class="app-card-head">
+          <div class="app-card-icon"><i class="fa-solid fa-images" aria-hidden="true"></i></div>
+          <i class="fa-solid fa-arrow-down app-card-arrow" aria-hidden="true"></i>
+        </div>
+        <strong>gbps Image Fetcher</strong>
+        <p>Standalone tool to grab full-size gallery photos from any webpage with a minimum KB filter.</p>
+        <div class="app-card-meta">Windows installer · .bat</div>
+      </a>
+
+      <a class="app-card" href="#file-sorter">
+        <div class="app-card-head">
+          <div class="app-card-icon"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i></div>
+          <i class="fa-solid fa-arrow-down app-card-arrow" aria-hidden="true"></i>
+        </div>
+        <strong>Sort Files (Portable)</strong>
+        <p>Zero-install batch script to organize loose files inside a folder into clean categories.</p>
+        <div class="app-card-meta">Portable script · .bat</div>
+      </a>
+    </div>
+
+    <div class="spec-strip">
+      <div class="spec-cell">
+        <div class="spec-label">Platform</div>
+        <div class="spec-val">Windows 10 &amp; 11</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Dependencies</div>
+        <div class="spec-val">Python 3 stdlib + Tkinter</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Privacy</div>
+        <div class="spec-val">100% local · no telemetry</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Install format</div>
+        <div class="spec-val">Inspectable .bat scripts</div>
       </div>
     </div>
+  </section>
 
-    <div class="feat-line" aria-label="Key features">
-      <span><i class="fa-solid fa-images" aria-hidden="true"></i> Files &amp; Media / Images</span>
-      <span><i class="fa-solid fa-filter" aria-hidden="true"></i> Only &amp; skip file types</span>
-      <span><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> Min / max size filter</span>
-      <span><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Sort Files tab + Undo</span>
-      <span><i class="fa-solid fa-feather" aria-hidden="true"></i> Standard library only</span>
+  <!-- gbps Apps (All-in-One) -->
+  <section class="app-section" id="fetch">
+    <div class="section-head">
+      <div class="section-kicker">All-in-One Desktop App</div>
+      <h2>gbps Apps</h2>
+      <p>Fetch Files &amp; Media and Image Downloader merged into one app — with include/skip file type filters, min/max size filters, and a built-in Sort Files tab with preview and undo.</p>
     </div>
 
-    <ol>
-      <li><div><strong>Download <code>gbps_apps_setup.bat</code></strong><span class="d">Click the main button above to save the unified Windows installer.</span></div></li>
-      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>gbps_apps_setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first, then click <b>Yes</b>.</span>
-        <div class="menu" aria-hidden="true">
+    <div class="install-grid">
+      <div class="panel">
+        <div class="dl-bar">
+          <a class="btn-amber" href="/apps/gbps_apps_setup.bat" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download gbps_apps_setup.bat</a>
+        </div>
+        <p class="dl-note">Windows installer · Auto-sets up Python 3.12 if missing</p>
+
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Download <code>gbps_apps_setup.bat</code></strong>
+              <span>Save the unified Windows installer from the button above.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Run as administrator</strong>
+              <span>Right-click <code>gbps_apps_setup.bat</code> and choose <b>Run as administrator</b>. On Windows 11, click <b>Show more options</b> first, then click <b>Yes</b>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Automatic Python check</strong>
+              <span>If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically and saves the app into <code>C:\Program Files\gbps Apps</code>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>
+              <strong>Open from your Desktop</strong>
+              <span>Double-click <b>gbps Apps</b> on your Desktop or Start menu. It launches silently with no console window and saves downloads to <code>Downloads\gbps Fetch</code> or <code>Downloads\gbps Images</code>.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>Included tools &amp; admin menu</h3>
+        <ul class="check-list">
+          <li>
+            <strong>Files &amp; Media + Images</strong>
+            Filter webpages by extension (include or skip) and min/max size before bulk downloading.
+          </li>
+          <li>
+            <strong>Sort Files tab with undo</strong>
+            Preview where loose files will move before sorting. You can also drop a folder right onto the Desktop shortcut.
+          </li>
+          <li>
+            <strong>Standard library only</strong>
+            No pip installs, no hidden background services, and silent launch via <code>pythonw.exe</code>.
+          </li>
+        </ul>
+
+        <div class="menu-demo" aria-hidden="true">
           <div><i class="fa-regular fa-folder-open"></i> Open</div>
           <div><i class="fa-regular fa-pen-to-square"></i> Edit</div>
           <div class="hit"><i class="fa-solid fa-shield-halved"></i> Run as administrator</div>
           <div><i class="fa-regular fa-clipboard"></i> Properties</div>
-        </div></div></li>
-      <li><div><strong>Wait for setup to finish</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically, sets up the environment, and saves the app into <code>C:\Program Files\gbps Apps</code>.</span></div></li>
-      <li><div><strong>Open from your Desktop</strong><span class="d">Double-click <b>gbps Apps</b> on your Desktop or Start menu. It launches silently with no console window. Use <b>Fetch Files &amp; Media</b> to filter and bulk-download (<code>Downloads\gbps Fetch</code> or <code>Downloads\gbps Images</code>), or switch to <b>Sort Files</b> to tidy any pasted folder path (you can also drop a folder right onto the Desktop shortcut).</span></div></li>
-    </ol>
-    <a class="web-link" href="/fetch"><i class="fa-solid fa-globe" aria-hidden="true"></i> Try the web version on gbps.me/fetch</a>
+        </div>
+
+        <a class="panel-link" href="/fetch">Try the web version on gbps.me/fetch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
   </section>
 
-  <section class="glass" id="fastpad">
+  <!-- gbps Fastpad -->
+  <section class="app-section" id="fastpad">
     <div class="section-head">
-      <span class="section-kicker">Desktop Notes &amp; Tasks</span>
+      <div class="section-kicker">Desktop Notes &amp; Tasks</div>
       <h2>gbps Fastpad</h2>
-      <p class="lead">Stays half-hidden on the top-right edge of your Windows desktop as a rounded pill. Click to open Notes &amp; Tasks, click anywhere outside to collapse, stays off the taskbar, and only stays on top when pinned.</p>
-    </div>
-    <div class="dl-row">
-      <div class="dl-item">
-        <a class="btn" href="/apps/fastpad_setup.bat" download><i class="fa-solid fa-download"></i> Download fastpad_setup.bat</a>
-        <p class="meta"><i class="fa-brands fa-windows"></i> Windows installer &middot; Auto-sets up Python</p>
-      </div>
-      <div class="dl-item">
-        <a class="btn alt" href="/apps/fastpad.pyw" download><i class="fa-brands fa-python"></i> Download fastpad.pyw</a>
-        <p class="meta">Standalone Python source</p>
-      </div>
+      <p>Stays half-hidden on the top-right edge of your Windows desktop as a smooth rounded pill. Click to open Notes &amp; Tasks, click anywhere outside to collapse, stays off the taskbar, and only stays on top when pinned.</p>
     </div>
 
-    <div class="feat-line" aria-label="Key features">
-      <span><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Note cards (no checkbox)</span>
-      <span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Task due dates &amp; reminders</span>
-      <span><i class="fa-solid fa-copy" aria-hidden="true"></i> Hover Copy, Pin &amp; Delete</span>
-      <span><i class="fa-solid fa-flag" aria-hidden="true"></i> High / Medium / Low priority</span>
-      <span><i class="fa-solid fa-lock" aria-hidden="true"></i> 100% local JSON</span>
-    </div>
+    <div class="install-grid">
+      <div class="panel">
+        <div class="dl-bar">
+          <a class="btn-amber" href="/apps/fastpad_setup.bat" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download fastpad_setup.bat</a>
+          <a class="btn-ghost" href="/apps/fastpad.pyw" download><i class="fa-brands fa-python" aria-hidden="true"></i> Get fastpad.pyw</a>
+        </div>
+        <p class="dl-note">Windows installer · Smooth anti-aliased pill · Zero pip installs</p>
 
-    <ol>
-      <li><div><strong>Download <code>fastpad_setup.bat</code></strong><span class="d">Click the button above to save the self-contained Windows installer.</span></div></li>
-      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>fastpad_setup.bat</code> and choose <b>Run as administrator</b> (on Windows 11, click <b>Show more options</b> first), then click <b>Yes</b>.</span></div></li>
-      <li><div><strong>Automatic Python check &amp; startup choice</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically via <code>winget</code> or <code>python.org</code>, saves Fastpad into <code>C:\Program Files\gbps Fastpad</code>, and asks if you want it to start automatically with Windows.</span></div></li>
-      <li><div><strong>Click the top-right pill</strong><span class="d">Fastpad launches silently with no console or taskbar icon, opens on click, and collapses when you click anywhere else (unless pinned). Your notes and tasks stay strictly local in <code>%APPDATA%\gbps\Fastpad\data.json</code>.</span></div></li>
-    </ol>
-    <a class="web-link" href="/fastpad"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Try the interactive preview on gbps.me/fastpad</a>
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Download <code>fastpad_setup.bat</code></strong>
+              <span>Save the self-contained Windows installer. No zip extraction required.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Run as administrator</strong>
+              <span>Right-click <code>fastpad_setup.bat</code> and choose <b>Run as administrator</b> (on Windows 11, click <b>Show more options</b> first), then click <b>Yes</b>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Python check &amp; startup choice</strong>
+              <span>Installs Python 3.12 via <code>winget</code> or <code>python.org</code> only if missing, saves Fastpad into <code>C:\Program Files\gbps Fastpad</code>, and asks if you want it to start with Windows.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>
+              <strong>Click the top-right pill</strong>
+              <span>Launches silently with no console or taskbar icon, opens on click, and collapses when you click anywhere else unless pinned.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>Key Fastpad features</h3>
+        <ul class="check-list">
+          <li>
+            <strong>Note cards &amp; Task checkboxes</strong>
+            Notes show clean titled cards with no checkbox; Tasks add checkboxes, completion timestamps, and a collapsible Completed list.
+          </li>
+          <li>
+            <strong>Due dates &amp; quiet reminders</strong>
+            Set optional times like <code>Today 18:00</code>, <code>Tomorrow 09:00</code>, or <code>+1h</code> with overdue highlights and snoozeable popups.
+          </li>
+          <li>
+            <strong>Hover Copy, Pin &amp; Delete</strong>
+            Reveal quick actions on hover to copy text, pin important items to the top, or delete with instant undo.
+          </li>
+          <li>
+            <strong>100% local JSON storage</strong>
+            Everything lives safely on your PC in <code>%APPDATA%\gbps\Fastpad\data.json</code>.
+          </li>
+        </ul>
+
+        <a class="panel-link" href="/fastpad">Open interactive preview &amp; source inspector <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
   </section>
 
-  <section class="glass" id="image-downloader">
+  <!-- gbps Image Fetcher -->
+  <section class="app-section" id="image-downloader">
     <div class="section-head">
-      <span class="section-kicker">Standalone Desktop App</span>
+      <div class="section-kicker">Standalone Desktop App</div>
       <h2>gbps Image Fetcher</h2>
-      <p class="lead">Just need to grab images from a webpage? Paste any URL to download full-size gallery photos into their own folder — no extra packages required.</p>
+      <p>Just need to grab images from a webpage? Paste any URL to download full-size gallery photos into their own folder — no extra packages required.</p>
     </div>
-    <div class="dl-row">
-      <div class="dl-item">
-        <a class="btn alt" href="/apps/image_fetcher_setup.bat" download><i class="fa-solid fa-download"></i> Download image_fetcher_setup.bat</a>
-        <p class="meta"><i class="fa-brands fa-windows"></i> Windows installer &middot; Auto-sets up Python</p>
+
+    <div class="install-grid">
+      <div class="panel">
+        <div class="dl-bar">
+          <a class="btn-ghost" href="/apps/image_fetcher_setup.bat" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download image_fetcher_setup.bat</a>
+        </div>
+        <p class="dl-note">Standalone Windows installer · Auto-sets up Python</p>
+
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Download <code>image_fetcher_setup.bat</code></strong>
+              <span>Save the standalone Windows installer.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Run as administrator</strong>
+              <span>Right-click the file and choose <b>Run as administrator</b> (on Windows 11 click <b>Show more options</b> first), then click <b>Yes</b>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Wait for setup to finish</strong>
+              <span>Installs Python 3.12 with Tkinter if missing and saves the app into <code>C:\Program Files\gbps Image Fetcher</code>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>
+              <strong>Open from your Desktop</strong>
+              <span>Double-click <b>gbps Image Fetcher</b>. Saves photos cleanly into <code>Downloads\gbps Images</code> with no console window.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>Focused gallery capture</h3>
+        <ul class="check-list">
+          <li>
+            <strong>Gallery photos only</strong>
+            Skips tiny icons and layout graphics automatically using your minimum KB filter.
+          </li>
+          <li>
+            <strong>Auto page subfolder</strong>
+            Keeps each webpage's downloaded images organized in its own named folder.
+          </li>
+          <li>
+            <strong>Standard library only</strong>
+            Runs purely on built-in Python modules with silent <code>pythonw.exe</code> startup.
+          </li>
+        </ul>
       </div>
     </div>
-
-    <div class="feat-line" aria-label="Key features">
-      <span><i class="fa-solid fa-images" aria-hidden="true"></i> Gallery photos only</span>
-      <span><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> Min KB size filter</span>
-      <span><i class="fa-solid fa-folder" aria-hidden="true"></i> Auto page subfolder</span>
-      <span><i class="fa-solid fa-feather" aria-hidden="true"></i> Standard library only</span>
-      <span><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Silent launch</span>
-    </div>
-
-    <ol>
-      <li><div><strong>Download <code>image_fetcher_setup.bat</code></strong><span class="d">Click the button above to save the standalone Windows installer.</span></div></li>
-      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>image_fetcher_setup.bat</code> and choose <b>Run as administrator</b> (on Windows 11, click <b>Show more options</b> first), then click <b>Yes</b>.</span></div></li>
-      <li><div><strong>Wait for setup to finish</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically and saves the app into <code>C:\Program Files\gbps Image Fetcher</code>.</span></div></li>
-      <li><div><strong>Open from your Desktop</strong><span class="d">Double-click <b>gbps Image Fetcher</b> on your Desktop or Start menu. It launches silently with no console window and saves photos into <code>Downloads\gbps Images</code>.</span></div></li>
-    </ol>
   </section>
 
-  <section class="glass" id="file-sorter">
+  <!-- Portable Sort Files -->
+  <section class="app-section" id="file-sorter">
     <div class="section-head">
-      <span class="section-kicker">Zero-Install Script</span>
+      <div class="section-kicker">Zero-Install Script</div>
       <h2>Portable Sort Files</h2>
-      <p class="lead">Just want a quick standalone script with nothing to install? Drop <code>sortfiles.bat</code> into a messy folder and run it to sort files into category folders.</p>
+      <p>Drop <code>sortfiles.bat</code> into a messy folder and run it to sort files into category folders with nothing to install.</p>
     </div>
-    <div class="dl-row">
-      <div class="dl-item">
-        <a class="btn alt" href="/apps/sortfiles.bat" download><i class="fa-solid fa-download"></i> Download sortfiles.bat</a>
-        <p class="meta">Portable batch file &middot; Nothing to install</p>
+
+    <div class="install-grid">
+      <div class="panel">
+        <div class="dl-bar">
+          <a class="btn-ghost" href="/apps/sortfiles.bat" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download sortfiles.bat</a>
+        </div>
+        <p class="dl-note">Portable batch script · Nothing to install</p>
+
+        <div>
+          <h3 style="margin-bottom:10px;">Folders it sorts into</h3>
+          <p class="inline-meta">Images · Videos · Audio · Documents · Spreadsheets · Presentations · Archives · Programs · Code · Fonts · Other</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Safe by design</h3>
+        <ul class="check-list">
+          <li>
+            <strong>Top-level files only</strong>
+            Only files directly inside the chosen folder are touched, never subfolders.
+          </li>
+          <li>
+            <strong>Leaves shortcuts alone</strong>
+            Desktop shortcuts (<code>.lnk</code>, <code>.url</code>) and <code>desktop.ini</code> are skipped.
+          </li>
+          <li>
+            <strong>Never overwrites</strong>
+            Matching filenames are renamed <code>name (1).ext</code>, <code>name (2).ext</code>, and unknown types go into <b>Other</b>.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warnings + FAQ -->
+  <section class="info-grid">
+    <div class="panel">
+      <h3>If Windows shows a warning</h3>
+      <div class="warn-copy">
+        <p>Because these scripts aren't digitally signed, Windows or your browser may ask you to confirm.</p>
+        <p><b>Browser:</b> choose <b>Keep</b> if it says the file isn't commonly downloaded.</p>
+        <p><b>Windows protected your PC:</b> click <b>More info</b>, then <b>Run anyway</b>.</p>
       </div>
     </div>
 
-    <div class="chips" aria-label="Folders it sorts into">
-      <span class="chip">Images</span><span class="chip">Videos</span><span class="chip">Audio</span><span class="chip">Documents</span>
-      <span class="chip">Spreadsheets</span><span class="chip">Presentations</span><span class="chip">Archives</span><span class="chip">Programs</span>
-      <span class="chip">Code</span><span class="chip">Fonts</span><span class="chip">Other</span>
+    <div class="panel">
+      <h3>Frequently asked questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Why a .bat installer and not an .exe?</summary>
+          <p>Windows Smart App Control blocks unsigned .exe programs with no way to override it. A script installer isn't blocked and lets you inspect every line it runs.</p>
+        </details>
+        <details>
+          <summary>What does the installer change on my PC?</summary>
+          <p>It checks for Python 3 and Tkinter, installs Python 3.12 only if missing, saves the app as a <code>.pyw</code> file under <code>C:\Program Files\gbps Apps</code> (or <code>gbps Fastpad</code> / <code>gbps Image Fetcher</code>), and adds Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code>.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall an app?</summary>
+          <p>Delete the <b>gbps Apps</b>, <b>Fastpad</b>, or <b>gbps Image Fetcher</b> Desktop and Start menu shortcuts and remove its folder from <code>C:\Program Files</code>. Any older standalone shortcuts can be removed the same way.</p>
+        </details>
+        <details>
+          <summary>Do they work on Mac or Linux?</summary>
+          <p>These self-contained <code>.bat</code> installers are Windows-only. You can still use the web version of Fetch at <code>gbps.me/fetch</code> or try the Fastpad preview at <code>gbps.me/fastpad</code> on any device.</p>
+        </details>
+      </div>
     </div>
-
-    <h3 class="sub">Safe by design</h3>
-    <ul class="rules">
-      <li><i class="fa-solid fa-check"></i><span>Only files directly inside the chosen folder are touched, not subfolders.</span></li>
-      <li><i class="fa-solid fa-check"></i><span>Shortcuts (<code>.lnk</code>, <code>.url</code>) and <code>desktop.ini</code> are left alone.</span></li>
-      <li><i class="fa-solid fa-check"></i><span>If a file with the same name already exists in the target folder, the moved file is renamed <code>name (1).ext</code>, <code>name (2).ext</code> and so on. Nothing is ever overwritten.</span></li>
-      <li><i class="fa-solid fa-check"></i><span>Files with an unknown type go into an <b>Other</b> folder.</span></li>
-    </ul>
   </section>
 
-  <section class="glass warn">
-    <h2><i class="fa-solid fa-triangle-exclamation"></i>If Windows shows a warning</h2>
-    <p class="d">Because the installers aren't digitally signed, Windows or your browser may ask you to confirm.</p>
-    <p><b>Browser:</b> choose <b>Keep</b> when it says the file isn't commonly downloaded.</p>
-    <p><b>Windows protected your PC:</b> click <b>More info</b>, then <b>Run anyway</b>.</p>
-  </section>
-
-  <section class="glass faq">
-    <details>
-      <summary>Why a .bat installer and not an .exe?</summary>
-      <p>Windows Smart App Control blocks unsigned .exe programs with no way to override it. A script installer isn't blocked and lets you inspect what it runs.</p>
-    </details>
-    <details>
-      <summary>What does the installer change on my PC?</summary>
-      <p>It shows a console window during setup, installs Python 3.12 (with Tkinter) only if you don't already have it, saves the app as a <code>.pyw</code> file inside <code>C:\Program Files\gbps Apps</code> (or <code>C:\Program Files\gbps Fastpad</code> / <code>C:\Program Files\gbps Image Fetcher</code>), and creates Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code> with no console window. No extra pip packages are needed.</p>
-    </details>
-    <details>
-      <summary>How do I uninstall it?</summary>
-      <p>Delete the <b>gbps Apps</b>, <b>Fastpad</b>, or <b>gbps Image Fetcher</b> Desktop and Start menu shortcuts and remove its folder from <code>C:\Program Files</code>. If you previously installed an older standalone app (<code>gbps Fetch</code>, <code>gbps Image Downloader</code>, or <code>gbps Sort Files</code>), you can delete its shortcut and folder from <code>C:\Program Files</code> too.</p>
-    </details>
-    <details>
-      <summary>Do they work on Mac or Linux?</summary>
-      <p>These self-contained <code>.bat</code> installers are Windows-only. You can still use the web version of Fetch at <code>gbps.me/fetch</code> or try the Fastpad preview at <code>gbps.me/fastpad</code> on any device.</p>
-    </details>
-  </section>
-
-  <footer>Only download files and images you have the right to use. Content on websites belongs to its owners.</footer>
+  <footer class="site-footer">
+    <span><strong>gbps Apps</strong> — lightweight offline-first Windows utilities. Only download files you have the right to use.</span>
+    <div class="footer-links">
+      <a href="/fastpad">Fastpad Preview</a>
+      <a href="/fetch">Web Fetch</a>
+      <a href="/">Home</a>
+    </div>
+  </footer>
 </main>
 
 <dialog id="aboutDialog" aria-labelledby="aboutTitle">
-  <img id="aboutLogo" src="/gbps.png" alt="gbps.me logo" width="220" height="42">
+  <img id="aboutLogo" src="/gbps.png" alt="gbps.me logo" width="140" height="48">
   <h2 id="aboutTitle">gbps Apps</h2>
-  <p class="meta">Fetch &middot; Fastpad &middot; Images &middot; Sort Files</p>
-  <div class="links">
-    <a href="https://gbps.me/apps"><i class="fa-solid fa-layer-group"></i> gbps.me/apps</a>
+  <p class="dialog-meta">Fetch · Fastpad · Images · Sort Files</p>
+  <div class="dialog-links">
+    <a href="https://gbps.me/apps">gbps.me/apps</a>
   </div>
-  <button class="btn" type="button" id="aboutClose">Close</button>
+  <button class="btn-amber" type="button" id="aboutClose" style="padding:10px 26px;">Close</button>
 </dialog>
 
 <button class="to-top" type="button" id="toTopBtn" aria-label="Back to top" title="Back to top">
@@ -391,20 +1097,20 @@ a.about-btn{text-decoration:none}
 </button>
 
 <script>
-(function(){
-  var d=document.getElementById('aboutDialog');
-  document.getElementById('aboutBtn').addEventListener('click',function(){d.showModal();});
-  document.getElementById('aboutClose').addEventListener('click',function(){d.close();});
-  d.addEventListener('click',function(e){
-    var r=d.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+(function () {
+  var d = document.getElementById('aboutDialog');
+  document.getElementById('aboutBtn').addEventListener('click', function () { d.showModal(); });
+  document.getElementById('aboutClose').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) {
+    var r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
   });
 
-  var btn=document.getElementById('toTopBtn');
-  var toggle=function(){ btn.classList.toggle('show', window.scrollY > 260); };
+  var btn = document.getElementById('toTopBtn');
+  var toggle = function () { btn.classList.toggle('show', window.scrollY > 260); };
   window.addEventListener('scroll', toggle, { passive: true });
   toggle();
-  btn.addEventListener('click', function(){
+  btn.addEventListener('click', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
