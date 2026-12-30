@@ -180,6 +180,10 @@ app.get(['/apps', '/apps/'], (req, res) => {
   res.sendFile(path.join(__dirname, 'apps.html'));
 });
 
+app.get(['/fastpad', '/fastpad/'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'fastpad.html'));
+});
+
 app.use(express.static(__dirname, { extensions: ['html'] }));
 
 app.use((req, res) => {

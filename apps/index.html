@@ -106,7 +106,7 @@ a.about-btn{text-decoration:none}
 .rules li{display:grid; grid-template-columns:22px 1fr; gap:10px; color:var(--muted)}
 .rules i{color:#2f8f5b; margin-top:5px}
 
-.app-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; text-align:left}
+.app-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:22px; text-align:left}
 .app-card{
   display:flex; flex-direction:column; gap:5px; padding:16px 15px; border-radius:16px;
   background:#fff; border:1px solid var(--edge); color:var(--text); text-decoration:none;
@@ -161,6 +161,7 @@ a.about-btn{text-decoration:none}
 
   <div class="topbar">
     <a class="about-btn" href="#fetch"><i class="fa-solid fa-layer-group"></i> gbps Apps</a>
+    <a class="about-btn" href="#fastpad"><i class="fa-solid fa-note-sticky"></i> Fastpad</a>
     <a class="about-btn" href="#image-downloader"><i class="fa-solid fa-images"></i> Image Fetcher</a>
     <a class="about-btn" href="#file-sorter"><i class="fa-solid fa-folder-tree"></i> Portable Sort</a>
     <button class="about-btn" type="button" id="aboutBtn"><i class="fa-solid fa-circle-info"></i> About</button>
@@ -175,6 +176,12 @@ a.about-btn{text-decoration:none}
         <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
         <strong>gbps Apps (All-in-One)</strong>
         <span>Fetch Files &amp; Media with extension and size filters, plus a Sort Files tab with preview &amp; undo.</span>
+        <small>Windows installer (.bat)</small>
+      </a>
+      <a class="app-card" href="#fastpad">
+        <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
+        <strong>gbps Fastpad</strong>
+        <span>Half-hidden top-right rounded pill for quick local Notes &amp; Tasks with priorities and timestamps.</span>
         <small>Windows installer (.bat)</small>
       </a>
       <a class="app-card" href="#image-downloader">
@@ -226,6 +233,40 @@ a.about-btn{text-decoration:none}
       <li><div><strong>Open from your Desktop</strong><span class="d">Double-click <b>gbps Apps</b> on your Desktop or Start menu. It launches silently with no console window. Use <b>Fetch Files &amp; Media</b> to filter and bulk-download (<code>Downloads\gbps Fetch</code> or <code>Downloads\gbps Images</code>), or switch to <b>Sort Files</b> to tidy any pasted folder path (you can also drop a folder right onto the Desktop shortcut).</span></div></li>
     </ol>
     <a class="web-link" href="/fetch"><i class="fa-solid fa-globe" aria-hidden="true"></i> Try the web version on gbps.me/fetch</a>
+  </section>
+
+  <section class="glass" id="fastpad">
+    <div class="section-head">
+      <span class="section-kicker">Desktop Notes &amp; Tasks</span>
+      <h2>gbps Fastpad</h2>
+      <p class="lead">Stays half-hidden on the top-right edge of your Windows desktop as a rounded pill. Hover to peek, click to open Notes &amp; Tasks with High/Medium/Low priorities, creation &amp; completion timestamps, and hover minus delete.</p>
+    </div>
+    <div class="dl-row">
+      <div class="dl-item">
+        <a class="btn" href="/apps/fastpad_setup.bat" download><i class="fa-solid fa-download"></i> Download fastpad_setup.bat</a>
+        <p class="meta"><i class="fa-brands fa-windows"></i> Windows installer &middot; Auto-sets up Python</p>
+      </div>
+      <div class="dl-item">
+        <a class="btn alt" href="/apps/fastpad.pyw" download><i class="fa-brands fa-python"></i> Download fastpad.pyw</a>
+        <p class="meta">Standalone Python source</p>
+      </div>
+    </div>
+
+    <div class="feat-line" aria-label="Key features">
+      <span><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Notes &amp; Tasks tabs</span>
+      <span><i class="fa-solid fa-flag" aria-hidden="true"></i> High / Medium / Low priority</span>
+      <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Created &amp; done timestamps</span>
+      <span><i class="fa-solid fa-minus" aria-hidden="true"></i> Hover delete + Undo</span>
+      <span><i class="fa-solid fa-lock" aria-hidden="true"></i> 100% local JSON</span>
+    </div>
+
+    <ol>
+      <li><div><strong>Download <code>fastpad_setup.bat</code></strong><span class="d">Click the button above to save the self-contained Windows installer.</span></div></li>
+      <li><div><strong>Run as administrator</strong><span class="d">Right-click <code>fastpad_setup.bat</code> and choose <b>Run as administrator</b> (on Windows 11, click <b>Show more options</b> first), then click <b>Yes</b>.</span></div></li>
+      <li><div><strong>Automatic Python environment check</strong><span class="d">If Python 3 or Tkinter is missing, the installer installs Python 3.12 automatically via <code>winget</code> or <code>python.org</code> and saves Fastpad into <code>C:\Program Files\gbps Fastpad</code>.</span></div></li>
+      <li><div><strong>Click the top-right pill</strong><span class="d">Fastpad launches silently with no console window and sits tucked on the top-right corner. Your notes and tasks stay strictly local in <code>%APPDATA%\gbps\Fastpad\data.json</code>.</span></div></li>
+    </ol>
+    <a class="web-link" href="/fastpad"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Try the interactive preview on gbps.me/fastpad</a>
   </section>
 
   <section class="glass" id="image-downloader">
@@ -299,15 +340,15 @@ a.about-btn{text-decoration:none}
     </details>
     <details>
       <summary>What does the installer change on my PC?</summary>
-      <p>It shows a console window during setup, installs Python 3.12 (with Tkinter) only if you don't already have it, saves the app as a <code>.pyw</code> file inside <code>C:\Program Files\gbps Apps</code> (or <code>C:\Program Files\gbps Image Fetcher</code>), and creates Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code> with no console window. No extra pip packages are needed.</p>
+      <p>It shows a console window during setup, installs Python 3.12 (with Tkinter) only if you don't already have it, saves the app as a <code>.pyw</code> file inside <code>C:\Program Files\gbps Apps</code> (or <code>C:\Program Files\gbps Fastpad</code> / <code>C:\Program Files\gbps Image Fetcher</code>), and creates Desktop and Start menu shortcuts that launch silently via <code>pythonw.exe</code> with no console window. No extra pip packages are needed.</p>
     </details>
     <details>
       <summary>How do I uninstall it?</summary>
-      <p>Delete the <b>gbps Apps</b> or <b>gbps Image Fetcher</b> Desktop and Start menu shortcuts and remove its folder from <code>C:\Program Files</code>. If you previously installed an older standalone app (<code>gbps Fetch</code>, <code>gbps Image Downloader</code>, or <code>gbps Sort Files</code>), you can delete its shortcut and folder from <code>C:\Program Files</code> too.</p>
+      <p>Delete the <b>gbps Apps</b>, <b>Fastpad</b>, or <b>gbps Image Fetcher</b> Desktop and Start menu shortcuts and remove its folder from <code>C:\Program Files</code>. If you previously installed an older standalone app (<code>gbps Fetch</code>, <code>gbps Image Downloader</code>, or <code>gbps Sort Files</code>), you can delete its shortcut and folder from <code>C:\Program Files</code> too.</p>
     </details>
     <details>
       <summary>Do they work on Mac or Linux?</summary>
-      <p>These self-contained <code>.bat</code> installers are Windows-only. You can still use the web version of Fetch at <code>gbps.me/fetch</code> on any device.</p>
+      <p>These self-contained <code>.bat</code> installers are Windows-only. You can still use the web version of Fetch at <code>gbps.me/fetch</code> or try the Fastpad preview at <code>gbps.me/fastpad</code> on any device.</p>
     </details>
   </section>
 
@@ -317,7 +358,7 @@ a.about-btn{text-decoration:none}
 <dialog id="aboutDialog" aria-labelledby="aboutTitle">
   <img id="aboutLogo" alt="gbps.me logo" width="220" height="42">
   <h2 id="aboutTitle">gbps Apps</h2>
-  <p class="meta">Fetch &middot; Images &middot; Sort Files</p>
+  <p class="meta">Fetch &middot; Fastpad &middot; Images &middot; Sort Files</p>
   <div class="links">
     <a href="https://gbps.me/apps"><i class="fa-solid fa-layer-group"></i> gbps.me/apps</a>
   </div>

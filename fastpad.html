@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/x-icon" href="/fav/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/fav/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
+<title>Fastpad - gbps Apps Desktop Notes &amp; Tasks</title>
+<meta name="description" content="Fastpad is a lightweight Python notes and tasks app for Windows by gbps Apps. Docks half-hidden in the top-right corner as a rounded pill with priorities, timestamps, and a self-contained .bat installer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --subtle: #edf1f5;
+  --edge: #d7dfe7;
+  --edge-strong: #b9c5d1;
+  --ink: #12202b;
+  --muted: #526372;
+  --muted-soft: #758695;
+  --deep: #0c3b4a;
+  --deep-hover: #124f63;
+  --amber: #f5a02e;
+  --amber-hi: #ffbe63;
+  --amber-ink: #2a1800;
+  --high: #dc2626;
+  --high-soft: #fef2f2;
+  --high-ink: #991b1b;
+  --med: #d97706;
+  --med-soft: #fffbeb;
+  --med-ink: #92400e;
+  --low: #16a34a;
+  --low-soft: #f0fdf4;
+  --low-ink: #166534;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+button, input, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+
+/* ---- Top Bar Contract (3 zones, single line) ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--edge);
+  backdrop-filter: blur(12px);
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.brand {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--amber);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--deep);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+.btn-primary:hover { background: var(--deep-hover); }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+.btn-amber:hover { background: var(--amber-hi); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--edge-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.btn-ghost:hover {
+  background: var(--subtle);
+  border-color: var(--deep);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ---- Hero + Interactive Windows Desktop Stage ---- */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 36px;
+  align-items: stretch;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.kicker {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead {
+  margin: 0;
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 0.82rem;
+  color: var(--muted-soft);
+  font-family: var(--font-mono);
+}
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+.spec-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--edge);
+}
+.spec-cell:last-child { border-right: 0; }
+.spec-label {
+  font-size: 0.78rem;
+  color: var(--muted-soft);
+  margin-bottom: 4px;
+}
+.spec-val {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Interactive Windows Desktop Canvas ---- */
+.desktop-frame {
+  position: relative;
+  min-height: 560px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--edge-strong);
+  background:
+    radial-gradient(120% 80% at 15% 18%, #21576c 0%, rgba(33, 87, 108, 0) 58%),
+    radial-gradient(100% 70% at 88% 82%, #183d50 0%, rgba(24, 61, 80, 0) 60%),
+    linear-gradient(145deg, #0d2433 0%, #103242 50%, #091b27 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.desktop-icons {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 96px;
+}
+.d-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.74rem;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.d-glyph {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+.d-glyph.fp {
+  background: var(--deep);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.desktop-hint {
+  position: absolute;
+  left: 24px;
+  bottom: 58px;
+  max-width: 240px;
+  color: rgba(226, 238, 244, 0.82);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.desktop-hint strong { color: #fff; font-weight: 600; }
+
+/* Simulated Windows Taskbar */
+.taskbar {
+  height: 40px;
+  background: rgba(11, 23, 33, 0.82);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.75rem;
+}
+.taskbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.taskbar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf2f6;
+  font-size: 0.73rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.taskbar-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.taskbar-clock {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---- Half-hidden top-right rounded pill ---- */
+.fp-pill {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  width: 152px;
+  height: 46px;
+  border: 1px solid #246a80;
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  background: var(--deep);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px 0 10px;
+  cursor: pointer;
+  transform: translateX(74px);
+  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  z-index: 10;
+}
+.fp-pill:hover,
+.fp-pill:focus-visible {
+  transform: translateX(0);
+  background: var(--deep-hover);
+}
+.fp-pill.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+}
+.fp-pill-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--amber-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.fp-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 16px;
+}
+.fp-pill-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #eaf4f7;
+  white-space: nowrap;
+}
+
+/* ---- Expanded Fastpad Drawer ---- */
+.fp-drawer {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: min(368px, calc(100% - 28px));
+  height: calc(100% - 68px);
+  background: var(--bg);
+  border: 1px solid var(--edge-strong);
+  border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: top right;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(20px) scale(0.96);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+  user-select: text;
+}
+.fp-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.fp-hdr {
+  background: var(--deep);
+  color: #fff;
+  padding: 11px 12px 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fp-hdr-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fp-hdr-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.fp-hdr-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #a9c7d1;
+}
+.fp-hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fp-icon-btn {
+  border: 0;
+  background: transparent;
+  color: #cbe0e6;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.fp-icon-btn:hover { background: var(--deep-hover); color: #fff; }
+.fp-icon-btn.is-pinned { background: #16566a; color: #ffd089; }
+
+.fp-tabs-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fp-tabs-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fp-seg {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--subtle);
+  padding: 3px;
+  border-radius: 8px;
+}
+.fp-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.fp-tab.active {
+  background: var(--surface);
+  color: var(--deep);
+  box-shadow: 0 1px 3px rgba(12, 59, 74, 0.12);
+}
+.fp-add-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+.fp-add-btn:hover { background: var(--amber-hi); }
+
+.fp-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fp-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.fp-filter {
+  border: 0;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fp-filter[data-prio="high"] { color: var(--high-ink); }
+.fp-filter[data-prio="medium"] { color: var(--med-ink); }
+.fp-filter[data-prio="low"] { color: var(--low-ink); }
+.fp-filter.active { background: var(--deep); color: #fff; }
+.fp-filter.active[data-prio="high"] { background: var(--high); color: #fff; }
+.fp-filter.active[data-prio="medium"] { background: var(--med); color: #fff; }
+.fp-filter.active[data-prio="low"] { background: var(--low); color: #fff; }
+.fp-summary {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Composer */
+.fp-composer {
+  display: none;
+  background: #fff5e3;
+  border-bottom: 1px solid #f0d7a9;
+  padding: 10px 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+.fp-composer.is-open { display: flex; }
+.fp-composer textarea {
+  width: 100%;
+  min-height: 54px;
+  max-height: 110px;
+  resize: vertical;
+  border: 1px solid var(--edge-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+.fp-composer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fp-prio-picker {
+  display: flex;
+  gap: 4px;
+}
+.fp-prio-btn {
+  border: 1px solid transparent;
+  background: var(--surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fp-prio-btn[data-prio="high"] { color: var(--high-ink); }
+.fp-prio-btn[data-prio="medium"] { color: var(--med-ink); }
+.fp-prio-btn[data-prio="low"] { color: var(--low-ink); }
+.fp-prio-btn.active[data-prio="high"] { background: var(--high); color: #fff; }
+.fp-prio-btn.active[data-prio="medium"] { background: var(--med); color: #fff; }
+.fp-prio-btn.active[data-prio="low"] { background: var(--low); color: #fff; }
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: currentColor;
+}
+.fp-composer-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fp-save-btn {
+  border: 0;
+  background: var(--deep);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.fp-cancel-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+/* Items List */
+.fp-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.fp-item:hover {
+  background: #fbfdfe;
+  border-color: var(--edge-strong);
+}
+.fp-item.is-done {
+  background: #f8fafc;
+}
+.fp-check {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.5px solid var(--edge-strong);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.fp-item.is-done .fp-check {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+}
+.fp-item-body {
+  flex: 1;
+  min-width: 0;
+}
+.fp-item-text {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--ink);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.fp-item.is-done .fp-item-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.fp-edit-input {
+  width: 100%;
+  border: 1px solid var(--deep);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 0.83rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+.fp-item-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted-soft);
+  font-variant-numeric: tabular-nums;
+}
+.fp-prio-tag {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.fp-prio-tag[data-prio="high"] { color: var(--high); }
+.fp-prio-tag[data-prio="medium"] { color: var(--med); }
+.fp-prio-tag[data-prio="low"] { color: var(--low); }
+.fp-item.is-done .fp-prio-tag { color: var(--muted-soft); }
+
+/* Hover Minus Delete Button */
+.fp-del {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #fecaca;
+  background: var(--high-soft);
+  color: var(--high);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.fp-item:hover .fp-del,
+.fp-item:focus-within .fp-del {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fp-del:hover {
+  background: var(--high);
+  border-color: var(--high);
+  color: #fff;
+}
+
+.fp-completed-hdr {
+  margin-top: 8px;
+  padding: 4px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fp-completed-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fp-clear-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted-soft);
+  font-size: 0.73rem;
+  cursor: pointer;
+  padding: 0;
+}
+.fp-clear-btn:hover { color: var(--high); }
+
+.fp-empty {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.fp-empty strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.fp-undo {
+  display: none;
+  background: var(--deep);
+  color: #eaf4f7;
+  padding: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+.fp-undo.is-open { display: flex; }
+.fp-undo button {
+  border: 0;
+  background: transparent;
+  color: #ffd089;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.fp-foot {
+  background: var(--surface);
+  border-top: 1px solid var(--edge);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted-soft);
+}
+.fp-foot button {
+  border: 0;
+  background: transparent;
+  color: var(--deep);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---- Sections ---- */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 26px;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--subtle);
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--deep);
+}
+.steps strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 3px;
+}
+.steps span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--subtle);
+  color: var(--deep);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.check-list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.check-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.check-list strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+/* ---- Source Inspector ---- */
+.code-card {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--subtle);
+}
+.code-tabs {
+  display: flex;
+  gap: 4px;
+}
+.code-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.code-tab.active {
+  background: var(--surface);
+  color: var(--deep);
+}
+.code-pre {
+  margin: 0;
+  padding: 18px 20px;
+  max-height: 360px;
+  overflow: auto;
+  background: #0f1b24;
+  color: #dce7ef;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.site-footer {
+  border-top: 1px solid var(--edge);
+  padding: 24px 0 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.site-footer a { text-decoration: none; color: var(--deep); font-weight: 600; }
+.site-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 980px) {
+  .hero-grid, .install-grid { grid-template-columns: 1fr; }
+  .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-cell:nth-child(2) { border-right: 0; }
+  .spec-cell:nth-child(1), .spec-cell:nth-child(2) { border-bottom: 1px solid var(--edge); }
+  .desktop-frame { min-height: 580px; }
+}
+@media (max-width: 680px) {
+  .nav { display: none; }
+  .topbar-inner { padding: 12px 16px; }
+  main { padding: 24px 16px 76px; gap: 40px; }
+  .spec-strip { grid-template-columns: 1fr; }
+  .spec-cell { border-right: 0; border-bottom: 1px solid var(--edge); }
+  .spec-cell:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/apps">gbps Apps</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#preview">Try Preview</a>
+      <a href="#install">Windows Setup</a>
+      <a href="#source">Inspect Source</a>
+      <a href="/apps">All Apps</a>
+    </nav>
+    <a class="btn-primary" href="/apps/fastpad_setup.bat" download>Download Installer</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero + Interactive Windows Desktop -->
+  <section id="preview">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">gbps Apps · Windows Python utility</div>
+        <h1>Fastpad stays tucked on the top-right edge until you need it.</h1>
+        <p class="lead">
+          A lightweight desktop Notes and Tasks pill written in pure Python and Tkinter.
+          Hover to peek, click to open, set High / Medium / Low priorities, track creation and
+          completion timestamps, and store everything locally on your PC.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-amber" href="/apps/fastpad_setup.bat" download>Download fastpad_setup.bat</a>
+          <a class="btn-ghost" href="/apps/fastpad.pyw" download>Get fastpad.pyw</a>
+        </div>
+        <div class="hero-meta">
+          <span>Python 3.7+ stdlib</span>
+          <span aria-hidden="true">·</span>
+          <span>No pip installs</span>
+          <span aria-hidden="true">·</span>
+          <span>Offline local JSON</span>
+        </div>
+      </div>
+
+      <!-- Interactive Windows Desktop Stage -->
+      <div class="desktop-frame" id="desktopStage" aria-label="Interactive Fastpad desktop preview">
+        <div class="desktop-icons" aria-hidden="true">
+          <div class="d-icon">
+            <div class="d-glyph">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <span>Projects</span>
+          </div>
+          <div class="d-icon">
+            <div class="d-glyph fp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="5" rx="2.5" fill="#f5a02e"/>
+                <rect x="4" y="10.5" width="16" height="9.5" rx="2.5" fill="#ffffff"/>
+                <circle cx="7.5" cy="13.5" r="1.2" fill="#dc2626"/>
+                <circle cx="7.5" cy="17" r="1.2" fill="#16a34a"/>
+                <rect x="10.2" y="12.7" width="7.2" height="1.5" rx="0.75" fill="#1e3a46"/>
+                <rect x="10.2" y="16.2" width="5.4" height="1.5" rx="0.75" fill="#1e3a46"/>
+              </svg>
+            </div>
+            <span>Fastpad</span>
+          </div>
+        </div>
+
+        <p class="desktop-hint">
+          <strong>Try it live:</strong> hover the half-hidden pill at the top-right edge to peek, then click to open Notes &amp; Tasks.
+        </p>
+
+        <!-- Half-hidden top-right rounded pill -->
+        <button class="fp-pill" id="fpPill" type="button" aria-label="Open Fastpad">
+          <span class="fp-pill-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="5" y1="7" x2="19" y2="7"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <line x1="5" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          <span class="fp-pill-count" id="fpPillCount">0</span>
+          <span class="fp-pill-name">Fastpad</span>
+        </button>
+
+        <!-- Expanded Fastpad Panel -->
+        <section class="fp-drawer" id="fpDrawer" aria-label="Fastpad window">
+          <div class="fp-hdr">
+            <div class="fp-hdr-brand">
+              <span class="fp-pill-badge" style="width:24px;height:24px;" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+                  <line x1="5" y1="7" x2="19" y2="7"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <line x1="5" y1="17" x2="13" y2="17"/>
+                </svg>
+              </span>
+              <div>
+                <div class="fp-hdr-title">Fastpad</div>
+                <div class="fp-hdr-sub">gbps apps · local only</div>
+              </div>
+            </div>
+            <div class="fp-hdr-actions">
+              <button type="button" class="fp-icon-btn" id="fpPinBtn" title="Keep open">Pin</button>
+              <button type="button" class="fp-icon-btn" id="fpHideBtn" title="Hide to pill" style="font-size:1.1rem;padding:1px 8px;">›</button>
+            </div>
+          </div>
+
+          <div class="fp-tabs-bar">
+            <div class="fp-tabs-top">
+              <div class="fp-seg" role="tablist" aria-label="Fastpad tabs">
+                <button type="button" class="fp-tab" role="tab" id="tabNotes" data-tab="notes">Notes (0)</button>
+                <button type="button" class="fp-tab active" role="tab" id="tabTasks" data-tab="tasks">Tasks (0)</button>
+              </div>
+              <button type="button" class="fp-add-btn" id="fpAddToggle" title="Add new item" aria-label="Add new item">+</button>
+            </div>
+            <div class="fp-filters">
+              <div class="fp-filter-group" aria-label="Filter by priority">
+                <button type="button" class="fp-filter active" data-prio="all">All</button>
+                <button type="button" class="fp-filter" data-prio="high">High</button>
+                <button type="button" class="fp-filter" data-prio="medium">Medium</button>
+                <button type="button" class="fp-filter" data-prio="low">Low</button>
+              </div>
+              <span class="fp-summary" id="fpSummary">0 open · 0 done</span>
+            </div>
+          </div>
+
+          <!-- Inline Composer -->
+          <form class="fp-composer" id="fpComposer">
+            <textarea id="fpInput" placeholder="Write a task… (Enter to add, Shift+Enter for new line)"></textarea>
+            <div class="fp-composer-row">
+              <div class="fp-prio-picker" aria-label="Priority">
+                <button type="button" class="fp-prio-btn" data-prio="high"><span class="dot"></span>High</button>
+                <button type="button" class="fp-prio-btn active" data-prio="medium"><span class="dot"></span>Medium</button>
+                <button type="button" class="fp-prio-btn" data-prio="low"><span class="dot"></span>Low</button>
+              </div>
+              <div class="fp-composer-btns">
+                <button type="button" class="fp-cancel-btn" id="fpCancelBtn">Cancel</button>
+                <button type="submit" class="fp-save-btn">Add</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Scrollable List -->
+          <div class="fp-list" id="fpList"></div>
+
+          <!-- Undo Bar -->
+          <div class="fp-undo" id="fpUndo">
+            <span id="fpUndoMsg">Item deleted</span>
+            <button type="button" id="fpUndoBtn">Undo</button>
+          </div>
+
+          <div class="fp-foot">
+            <span>Saved in browser preview</span>
+            <button type="button" id="fpExportBtn">Export JSON</button>
+          </div>
+        </section>
+
+        <!-- Simulated Taskbar -->
+        <div class="taskbar">
+          <div class="taskbar-controls">
+            <button type="button" class="taskbar-btn" id="toggleOpenBtn">Open Fastpad</button>
+            <button type="button" class="taskbar-btn" id="resetDemoBtn">Reset Demo</button>
+          </div>
+          <span class="taskbar-clock" id="winClock">01:50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-strip" style="margin-top:24px;">
+      <div class="spec-cell">
+        <div class="spec-label">Docking behavior</div>
+        <div class="spec-val">Top-right half-hidden pill</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Priorities</div>
+        <div class="spec-val">High · Medium · Low</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Storage location</div>
+        <div class="spec-val">%APPDATA%\gbps\Fastpad</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Dependencies</div>
+        <div class="spec-val">Python 3 stdlib + Tkinter</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Guide -->
+  <section id="install">
+    <div class="section-head">
+      <h2>Install Fastpad on Windows</h2>
+      <p>The self-contained <code>fastpad_setup.bat</code> installer checks for Python and Tkinter, installs what is missing automatically, and sets up silent Desktop and Start menu shortcuts.</p>
+    </div>
+
+    <div class="install-grid">
+      <div class="panel">
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div>
+              <strong>Download <code>fastpad_setup.bat</code></strong>
+              <span>Save the installer from the button above. No zip extraction or extra files needed.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>
+              <strong>Run as administrator</strong>
+              <span>Right-click <code>fastpad_setup.bat</code> and select <b>Run as administrator</b> (on Windows 11 click <b>Show more options</b> first). If SmartScreen warns about an unsigned script, click <b>More info</b> then <b>Run anyway</b>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>
+              <strong>Automatic Python environment check</strong>
+              <span>If Python 3.7+ or Tkinter is missing, the script installs Python 3.12 via <code>winget</code> or directly from <code>python.org</code> with Tcl/Tk enabled.</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>
+              <strong>Launch silently onto your desktop</strong>
+              <span>Fastpad installs to <code>C:\Program Files\gbps Fastpad</code> and launches with <code>pythonw.exe</code> (no black console window). Right-click the pill anytime to toggle <b>Start with Windows</b> or open your data folder.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0;font-size:1.05rem;">What the installer checks &amp; keeps local</h3>
+        <ul class="check-list">
+          <li>
+            <strong>Python 3.7+ and Tkinter</strong>
+            Verifies real Python executables and ignores the Microsoft Store <code>WindowsApps</code> stub.
+          </li>
+          <li>
+            <strong>Standard library verification</strong>
+            Checks <code>ctypes</code>, <code>datetime</code>, <code>json</code>, <code>socket</code>, <code>tempfile</code>, <code>tkinter</code>, and <code>uuid</code> before writing files.
+          </li>
+          <li>
+            <strong>Payload integrity check</strong>
+            Extracts embedded <code>fastpad.pyw</code> and <code>gbpsfastpad.ico</code> and validates syntax with Python's <code>ast.parse</code>.
+          </li>
+          <li>
+            <strong>Safe local data file</strong>
+            Notes and tasks live in <code>%APPDATA%\gbps\Fastpad\data.json</code> with atomic writes so reinstalling never wipes your data.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Source Inspector -->
+  <section id="source">
+    <div class="section-head">
+      <h2>Inspect the exact scripts before running</h2>
+      <p>Both files are plain text and served straight from <code>/apps/</code> with zero tracking or external API calls.</p>
+    </div>
+
+    <div class="code-card">
+      <div class="code-bar">
+        <div class="code-tabs">
+          <button type="button" class="code-tab active" data-src="/apps/fastpad.pyw">fastpad.pyw</button>
+          <button type="button" class="code-tab" data-src="/apps/fastpad_setup.bat">fastpad_setup.bat (installer header)</button>
+        </div>
+        <button type="button" class="btn-ghost" id="copyCodeBtn" style="padding:6px 12px;font-size:0.78rem;">Copy</button>
+      </div>
+      <pre class="code-pre" id="codeViewer">Loading source...</pre>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Fastpad is part of <strong>gbps Apps</strong> — offline-first Windows utilities.</span>
+    <a href="/apps">Back to gbps Apps</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'gbps_fastpad_preview_v1';
+  const PRIO_ORDER = { high: 0, medium: 1, low: 2 };
+  const PRIO_CYCLE = { high: 'medium', medium: 'low', low: 'high' };
+  const PRIO_LABEL = { high: 'High', medium: 'Medium', low: 'Low' };
+
+  function nowIso() {
+    return new Date().toISOString();
+  }
+
+  function formatStamp(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const day = String(d.getDate()).padStart(2, '0');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const mon = months[d.getMonth()];
+    const yr = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return day + ' ' + mon + ' ' + yr + ' · ' + hh + ':' + mm;
+  }
+
+  function seedData() {
+    const t0 = nowIso();
+    const earlier = new Date(Date.now() - 48 * 60 * 1000).toISOString();
+    const doneAt = new Date(Date.now() - 11 * 60 * 1000).toISOString();
+    return {
+      tab: 'tasks',
+      pinned: false,
+      completedCollapsed: { notes: false, tasks: false },
+      notes: [
+        {
+          id: 'n1',
+          text: 'Hover any row to reveal the minus (−) button on the right to delete it.',
+          priority: 'medium',
+          createdAt: earlier,
+          completed: false,
+          completedAt: null
+        },
+        {
+          id: 'n2',
+          text: 'Double-click any note or task text to edit it inline without losing the timestamp.',
+          priority: 'low',
+          createdAt: t0,
+          completed: false,
+          completedAt: null
+        }
+      ],
+      tasks: [
+        {
+          id: 't1',
+          text: 'Click + above to add a task with High, Medium, or Low priority.',
+          priority: 'high',
+          createdAt: t0,
+          completed: false,
+          completedAt: null
+        },
+        {
+          id: 't2',
+          text: 'Click the priority label on any item to cycle Red / Orange / Green.',
+          priority: 'medium',
+          createdAt: earlier,
+          completed: false,
+          completedAt: null
+        },
+        {
+          id: 't3',
+          text: 'Check the box to move items under Completed with a timestamp.',
+          priority: 'low',
+          createdAt: earlier,
+          completed: true,
+          completedAt: doneAt
+        }
+      ]
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.notes) && Array.isArray(parsed.tasks)) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return seedData();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  let state = loadState();
+  let filter = 'all';
+  let composerPrio = 'medium';
+  let isOpen = false;
+  let editingId = null;
+  let undoPayload = null;
+  let undoTimer = null;
+
+  const pill = document.getElementById('fpPill');
+  const pillCount = document.getElementById('fpPillCount');
+  const drawer = document.getElementById('fpDrawer');
+  const toggleOpenBtn = document.getElementById('toggleOpenBtn');
+  const resetDemoBtn = document.getElementById('resetDemoBtn');
+  const pinBtn = document.getElementById('fpPinBtn');
+  const hideBtn = document.getElementById('fpHideBtn');
+  const tabNotes = document.getElementById('tabNotes');
+  const tabTasks = document.getElementById('tabTasks');
+  const addToggle = document.getElementById('fpAddToggle');
+  const composer = document.getElementById('fpComposer');
+  const input = document.getElementById('fpInput');
+  const cancelBtn = document.getElementById('fpCancelBtn');
+  const listEl = document.getElementById('fpList');
+  const summaryEl = document.getElementById('fpSummary');
+  const undoEl = document.getElementById('fpUndo');
+  const undoMsg = document.getElementById('fpUndoMsg');
+  const undoBtn = document.getElementById('fpUndoBtn');
+  const exportBtn = document.getElementById('fpExportBtn');
+  const winClock = document.getElementById('winClock');
+
+  function updateClock() {
+    const d = new Date();
+    winClock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  function setOpen(next) {
+    isOpen = next;
+    drawer.classList.toggle('is-open', isOpen);
+    pill.classList.toggle('is-hidden', isOpen);
+    toggleOpenBtn.textContent = isOpen ? 'Hide to Pill' : 'Open Fastpad';
+    if (!isOpen) {
+      editingId = null;
+      composer.classList.remove('is-open');
+    }
+  }
+
+  pill.addEventListener('click', () => setOpen(true));
+  hideBtn.addEventListener('click', () => setOpen(false));
+  toggleOpenBtn.addEventListener('click', () => setOpen(!isOpen));
+
+  pinBtn.addEventListener('click', () => {
+    state.pinned = !state.pinned;
+    saveState();
+    render();
+  });
+
+  resetDemoBtn.addEventListener('click', () => {
+    state = seedData();
+    filter = 'all';
+    saveState();
+    render();
+  });
+
+  [tabNotes, tabTasks].forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      editingId = null;
+      saveState();
+      input.placeholder = state.tab === 'notes'
+        ? 'Write a note… (Enter to add, Shift+Enter for new line)'
+        : 'Write a task… (Enter to add, Shift+Enter for new line)';
+      render();
+    });
+  });
+
+  document.querySelectorAll('.fp-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.prio;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.fp-prio-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      composerPrio = btn.dataset.prio;
+      document.querySelectorAll('.fp-prio-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.prio === composerPrio);
+      });
+    });
+  });
+
+  addToggle.addEventListener('click', () => {
+    const opening = !composer.classList.contains('is-open');
+    composer.classList.toggle('is-open', opening);
+    if (opening) {
+      input.placeholder = state.tab === 'notes'
+        ? 'Write a note… (Enter to add, Shift+Enter for new line)'
+        : 'Write a task… (Enter to add, Shift+Enter for new line)';
+      input.focus();
+    }
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    composer.classList.remove('is-open');
+    input.value = '';
+  });
+
+  function submitItem() {
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+    state[state.tab].unshift({
+      id: Math.random().toString(36).slice(2, 10),
+      text,
+      priority: composerPrio,
+      createdAt: nowIso(),
+      completed: false,
+      completedAt: null
+    });
+    input.value = '';
+    composer.classList.remove('is-open');
+    saveState();
+    render();
+  }
+
+  composer.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitItem();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      submitItem();
+    } else if (e.key === 'Escape') {
+      composer.classList.remove('is-open');
+    }
+  });
+
+  function showUndo(tab, item, idx) {
+    if (undoTimer) clearTimeout(undoTimer);
+    undoPayload = { tab, item, idx };
+    undoMsg.textContent = tab === 'notes' ? 'Note deleted' : 'Task deleted';
+    undoEl.classList.add('is-open');
+    undoTimer = setTimeout(() => {
+      undoEl.classList.remove('is-open');
+      undoPayload = null;
+    }, 4500);
+  }
+
+  undoBtn.addEventListener('click', () => {
+    if (!undoPayload) return;
+    const { tab, item, idx } = undoPayload;
+    state[tab].splice(Math.min(idx, state[tab].length), 0, item);
+    state.tab = tab;
+    undoEl.classList.remove('is-open');
+    undoPayload = null;
+    if (undoTimer) clearTimeout(undoTimer);
+    saveState();
+    render();
+  });
+
+  exportBtn.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fastpad-data.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  function createItemRow(item) {
+    const row = document.createElement('div');
+    row.className = 'fp-item' + (item.completed ? ' is-done' : '');
+
+    const cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'fp-check';
+    cb.setAttribute('aria-label', item.completed ? 'Mark incomplete' : 'Mark complete');
+    cb.innerHTML = '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>';
+    cb.addEventListener('click', () => {
+      item.completed = !item.completed;
+      item.completedAt = item.completed ? nowIso() : null;
+      saveState();
+      render();
+    });
+
+    const body = document.createElement('div');
+    body.className = 'fp-item-body';
+
+    if (editingId === item.id) {
+      const edit = document.createElement('input');
+      edit.type = 'text';
+      edit.className = 'fp-edit-input';
+      edit.value = item.text;
+      const commit = () => {
+        const next = edit.value.trim();
+        if (next) item.text = next;
+        editingId = null;
+        saveState();
+        render();
+      };
+      edit.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') commit();
+        else if (e.key === 'Escape') {
+          editingId = null;
+          render();
+        }
+      });
+      edit.addEventListener('blur', commit);
+      body.appendChild(edit);
+      setTimeout(() => { edit.focus(); edit.select(); }, 0);
+    } else {
+      const txt = document.createElement('div');
+      txt.className = 'fp-item-text';
+      txt.textContent = item.text;
+      txt.title = 'Double-click to edit';
+      txt.addEventListener('dblclick', () => {
+        editingId = item.id;
+        render();
+      });
+      body.appendChild(txt);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'fp-item-meta';
+
+    const prioBtn = document.createElement('button');
+    prioBtn.type = 'button';
+    prioBtn.className = 'fp-prio-tag';
+    prioBtn.dataset.prio = item.priority;
+    prioBtn.title = 'Click to change priority';
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    prioBtn.appendChild(dot);
+    prioBtn.appendChild(document.createTextNode(PRIO_LABEL[item.priority] || 'Medium'));
+    prioBtn.addEventListener('click', () => {
+      item.priority = PRIO_CYCLE[item.priority] || 'medium';
+      saveState();
+      render();
+    });
+    meta.appendChild(prioBtn);
+
+    const created = document.createElement('span');
+    created.textContent = '· ' + formatStamp(item.createdAt);
+    meta.appendChild(created);
+
+    if (item.completed && item.completedAt) {
+      const done = document.createElement('span');
+      done.textContent = '· Done ' + formatStamp(item.completedAt);
+      meta.appendChild(done);
+    }
+
+    body.appendChild(meta);
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'fp-del';
+    del.title = 'Delete';
+    del.setAttribute('aria-label', 'Delete item');
+    del.textContent = '−';
+    del.addEventListener('click', () => {
+      const bucket = state[state.tab];
+      const idx = bucket.findIndex((x) => x.id === item.id);
+      if (idx >= 0) {
+        const removed = bucket.splice(idx, 1)[0];
+        saveState();
+        showUndo(state.tab, removed, idx);
+        render();
+      }
+    });
+
+    row.appendChild(cb);
+    row.appendChild(body);
+    row.appendChild(del);
+    return row;
+  }
+
+  function render() {
+    const openNotes = state.notes.filter((i) => !i.completed).length;
+    const openTasks = state.tasks.filter((i) => !i.completed).length;
+    pillCount.textContent = String(openNotes + openTasks);
+
+    tabNotes.textContent = 'Notes (' + openNotes + ')';
+    tabTasks.textContent = 'Tasks (' + openTasks + ')';
+    tabNotes.classList.toggle('active', state.tab === 'notes');
+    tabTasks.classList.toggle('active', state.tab === 'tasks');
+
+    pinBtn.textContent = state.pinned ? 'Pinned' : 'Pin';
+    pinBtn.classList.toggle('is-pinned', state.pinned);
+
+    document.querySelectorAll('.fp-filter').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.prio === filter);
+    });
+
+    const bucket = state[state.tab];
+    const filtered = filter === 'all' ? bucket.slice() : bucket.filter((i) => i.priority === filter);
+    const active = filtered.filter((i) => !i.completed).sort((a, b) => {
+      const p = (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1);
+      if (p !== 0) return p;
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+    const completed = filtered.filter((i) => i.completed).sort((a, b) => {
+      return new Date(b.completedAt || 0) - new Date(a.completedAt || 0);
+    });
+
+    summaryEl.textContent = active.length + ' open · ' + completed.length + ' done';
+    listEl.innerHTML = '';
+
+    if (active.length === 0 && completed.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'fp-empty';
+      const strong = document.createElement('strong');
+      strong.textContent = filter === 'all'
+        ? 'No ' + state.tab + ' yet.'
+        : 'No ' + filter + '-priority ' + state.tab + '.';
+      empty.appendChild(strong);
+      empty.appendChild(document.createTextNode('Click + above to add one with a timestamp and priority.'));
+      listEl.appendChild(empty);
+      return;
+    }
+
+    active.forEach((item) => listEl.appendChild(createItemRow(item)));
+
+    if (completed.length > 0) {
+      const collapsed = !!state.completedCollapsed?.[state.tab];
+      const hdr = document.createElement('div');
+      hdr.className = 'fp-completed-hdr';
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'fp-completed-toggle';
+      toggle.textContent = (collapsed ? '▸' : '▾') + ' Completed (' + completed.length + ')';
+      toggle.addEventListener('click', () => {
+        if (!state.completedCollapsed) state.completedCollapsed = { notes: false, tasks: false };
+        state.completedCollapsed[state.tab] = !collapsed;
+        saveState();
+        render();
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'fp-clear-btn';
+      clearBtn.textContent = 'Clear';
+      clearBtn.addEventListener('click', () => {
+        state[state.tab] = state[state.tab].filter((i) => !i.completed);
+        saveState();
+        render();
+      });
+
+      hdr.appendChild(toggle);
+      hdr.appendChild(clearBtn);
+      listEl.appendChild(hdr);
+
+      if (!collapsed) {
+        completed.forEach((item) => listEl.appendChild(createItemRow(item)));
+      }
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen && !state.pinned && editingId === null && !composer.classList.contains('is-open')) {
+      setOpen(false);
+    }
+  });
+
+  render();
+
+  // ---- Source code inspector ----
+  const viewer = document.getElementById('codeViewer');
+  const copyBtn = document.getElementById('copyCodeBtn');
+  const cache = {};
+  let activeSrc = '/apps/fastpad.pyw';
+
+  async function loadSource(url) {
+    activeSrc = url;
+    document.querySelectorAll('.code-tab').forEach((t) => {
+      t.classList.toggle('active', t.dataset.src === url);
+    });
+    if (cache[url]) {
+      viewer.textContent = cache[url];
+      return;
+    }
+    viewer.textContent = 'Loading ' + url + '...';
+    try {
+      const res = await fetch(url);
+      let text = await res.text();
+      if (url.endsWith('.bat')) {
+        const idx = text.indexOf('###B64-START###');
+        if (idx > 0) {
+          text = text.slice(0, idx) + '# [Base64-encoded fastpad.pyw & gbpsfastpad.ico payloads omitted in preview]';
+        }
+      }
+      cache[url] = text;
+      viewer.textContent = text;
+    } catch (_) {
+      viewer.textContent = 'Could not load preview. Use the download buttons above to inspect locally.';
+    }
+  }
+
+  document.querySelectorAll('.code-tab').forEach((tab) => {
+    tab.addEventListener('click', () => loadSource(tab.dataset.src));
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(viewer.textContent);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+    } catch (_) {}
+  });
+
+  loadSource('/apps/fastpad.pyw');
+})();
+</script>
+<script src="/load.js"></script>
+</body>
+</html>
