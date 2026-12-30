@@ -585,6 +585,48 @@ h1 {
   gap: 8px;
 }
 .fp-composer.is-open { display: flex; }
+.fp-composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fp-composer-field[hidden] { display: none; }
+.fp-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fp-field-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.fp-due-chips {
+  display: flex;
+  gap: 3px;
+}
+.fp-due-chip {
+  border: 0;
+  background: var(--surface);
+  color: var(--deep);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.fp-due-chip:hover { background: var(--subtle); }
+.fp-composer-input {
+  width: 100%;
+  border: 1px solid var(--edge-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  padding: 6px 9px;
+}
 .fp-composer textarea {
   width: 100%;
   min-height: 54px;
@@ -684,6 +726,52 @@ h1 {
 .fp-item.is-done {
   background: #f8fafc;
 }
+.fp-item.is-pinned {
+  background: #fffdf7;
+  border-color: #ecd29f;
+}
+.fp-item.is-pinned:hover {
+  background: #fff8ea;
+  border-color: #e0bd79;
+}
+.fp-note-card {
+  position: relative;
+  border-left: 4px solid var(--med);
+  padding: 10px 10px 10px 11px;
+}
+.fp-note-card[data-prio="high"] { border-left-color: var(--high); }
+.fp-note-card[data-prio="medium"] { border-left-color: var(--med); }
+.fp-note-card[data-prio="low"] { border-left-color: var(--low); }
+.fp-note-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.32;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+.fp-due-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eef7f9;
+  color: var(--deep);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fp-due-badge.is-overdue {
+  background: var(--high-soft);
+  color: var(--high);
+}
+.fp-done-stamp {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--deep);
+}
 .fp-check {
   width: 17px;
   height: 17px;
@@ -715,18 +803,12 @@ h1 {
   word-break: break-word;
   white-space: pre-wrap;
 }
+.fp-note-card .fp-item-text.has-title {
+  color: #334155;
+}
 .fp-item.is-done .fp-item-text {
   color: var(--muted);
   text-decoration: line-through;
-}
-.fp-edit-input {
-  width: 100%;
-  border: 1px solid var(--deep);
-  border-radius: 5px;
-  padding: 3px 6px;
-  font-size: 0.83rem;
-  color: var(--ink);
-  background: var(--surface);
 }
 .fp-item-meta {
   margin-top: 4px;
@@ -756,32 +838,53 @@ h1 {
 .fp-prio-tag[data-prio="low"] { color: var(--low); }
 .fp-item.is-done .fp-prio-tag { color: var(--muted-soft); }
 
-/* Hover Minus Delete Button */
-.fp-del {
-  width: 22px;
-  height: 22px;
+/* Hover Action Strip: Copy, Pin, Delete (−) */
+.fp-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.fp-act-btn {
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  border: 1px solid #fecaca;
-  background: var(--high-soft);
-  color: var(--high);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   cursor: pointer;
   padding: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease;
+  transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
-.fp-item:hover .fp-del,
-.fp-item:focus-within .fp-del {
+.fp-item:hover .fp-act-btn,
+.fp-item:focus-within .fp-act-btn {
   opacity: 1;
   pointer-events: auto;
 }
-.fp-del:hover {
+.fp-act-btn:hover {
+  background: var(--subtle);
+  color: var(--deep);
+}
+.fp-act-btn.is-pinned {
+  opacity: 1;
+  pointer-events: auto;
+  background: #fff4e2;
+  border-color: #f3d9a4;
+  color: #b45309;
+}
+.fp-act-btn.fp-del {
+  border-color: #fecaca;
+  background: var(--high-soft);
+  color: var(--high);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.fp-act-btn.fp-del:hover {
   background: var(--high);
   border-color: var(--high);
   color: #fff;
@@ -1171,7 +1274,23 @@ code {
 
           <!-- Inline Composer -->
           <form class="fp-composer" id="fpComposer">
+            <div class="fp-composer-field" id="fpTitleWrap" hidden>
+              <label class="fp-field-label" for="fpNoteTitle">Title (optional)</label>
+              <input type="text" class="fp-composer-input" id="fpNoteTitle" placeholder="Short note title…" style="font-weight:600;">
+            </div>
             <textarea id="fpInput" placeholder="Write a task… (Enter to add, Shift+Enter for new line)"></textarea>
+            <div class="fp-composer-field" id="fpDueWrap">
+              <div class="fp-field-top">
+                <label class="fp-field-label" for="fpDueInput">Due (optional)</label>
+                <div class="fp-due-chips">
+                  <button type="button" class="fp-due-chip" data-due="Today 18:00">Today</button>
+                  <button type="button" class="fp-due-chip" data-due="Tomorrow 09:00">Tmr</button>
+                  <button type="button" class="fp-due-chip" data-due="+1h">+1h</button>
+                  <button type="button" class="fp-due-chip" data-due="">Clear</button>
+                </div>
+              </div>
+              <input type="text" class="fp-composer-input" id="fpDueInput" placeholder="Today 17:00, Tomorrow 09:00, +30m…">
+            </div>
             <div class="fp-composer-row">
               <div class="fp-prio-picker" aria-label="Priority">
                 <button type="button" class="fp-prio-btn" data-prio="high"><span class="dot"></span>High</button>
@@ -1180,7 +1299,7 @@ code {
               </div>
               <div class="fp-composer-btns">
                 <button type="button" class="fp-cancel-btn" id="fpCancelBtn">Cancel</button>
-                <button type="submit" class="fp-save-btn">Add</button>
+                <button type="submit" class="fp-save-btn" id="fpSaveBtn">Add</button>
               </div>
             </div>
           </form>
@@ -1323,7 +1442,7 @@ code {
 
 <script>
 (function () {
-  const STORAGE_KEY = 'gbps_fastpad_preview_v1';
+  const STORAGE_KEY = 'gbps_fastpad_preview_v2';
   const PRIO_ORDER = { high: 0, medium: 1, low: 2 };
   const PRIO_CYCLE = { high: 'medium', medium: 'low', low: 'high' };
   const PRIO_LABEL = { high: 'High', medium: 'Medium', low: 'Low' };
@@ -1338,60 +1457,137 @@ code {
     if (Number.isNaN(d.getTime())) return '';
     const day = String(d.getDate()).padStart(2, '0');
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const mon = months[d.getMonth()];
-    const yr = d.getFullYear();
     const hh = String(d.getHours()).padStart(2, '0');
     const mm = String(d.getMinutes()).padStart(2, '0');
-    return day + ' ' + mon + ' ' + yr + ' · ' + hh + ':' + mm;
+    return day + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + hh + ':' + mm;
+  }
+
+  function parseDue(raw) {
+    const s = (raw || '').trim().toLowerCase();
+    if (!s || s === 'none' || s === 'clear') return null;
+    const now = new Date();
+    const rel = s.match(/^\+(\d+)\s*([mhd])$/);
+    if (rel) {
+      const n = Number(rel[1]);
+      const d = new Date(now.getTime());
+      if (rel[2] === 'm') d.setMinutes(d.getMinutes() + n);
+      else if (rel[2] === 'h') d.setHours(d.getHours() + n);
+      else d.setDate(d.getDate() + n);
+      d.setSeconds(0, 0);
+      return d.toISOString();
+    }
+    const tod = s.match(/^today(?:\s+(\d{1,2}):(\d{2}))?$/);
+    if (tod) {
+      const d = new Date(now);
+      d.setHours(tod[1] ? Number(tod[1]) : 18, tod[2] ? Number(tod[2]) : 0, 0, 0);
+      return d.toISOString();
+    }
+    const tmr = s.match(/^(?:tomorrow|tmr)(?:\s+(\d{1,2}):(\d{2}))?$/);
+    if (tmr) {
+      const d = new Date(now);
+      d.setDate(d.getDate() + 1);
+      d.setHours(tmr[1] ? Number(tmr[1]) : 9, tmr[2] ? Number(tmr[2]) : 0, 0, 0);
+      return d.toISOString();
+    }
+    const hm = s.match(/^(\d{1,2}):(\d{2})$/);
+    if (hm) {
+      const d = new Date(now);
+      d.setHours(Number(hm[1]), Number(hm[2]), 0, 0);
+      return d.toISOString();
+    }
+    const parsed = new Date(s.replace(' ', 'T'));
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+    return null;
+  }
+
+  function formatDue(iso) {
+    if (!iso) return { text: '', overdue: false };
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return { text: '', overdue: false };
+    const now = new Date();
+    const overdue = d.getTime() < now.getTime();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const tmr = new Date(now);
+    tmr.setDate(tmr.getDate() + 1);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    let when = String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + hh + ':' + mm;
+    if (sameDay(d, now)) when = 'Today ' + hh + ':' + mm;
+    else if (sameDay(d, tmr)) when = 'Tomorrow ' + hh + ':' + mm;
+    return { text: (overdue ? 'Overdue · ' : 'Due ') + when, overdue };
+  }
+
+  function formatDueInput(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const now = new Date();
+    const tmr = new Date(now);
+    tmr.setDate(tmr.getDate() + 1);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    if (sameDay(d, now)) return 'Today ' + hh + ':' + mm;
+    if (sameDay(d, tmr)) return 'Tomorrow ' + hh + ':' + mm;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + hh + ':' + mm;
   }
 
   function seedData() {
     const t0 = nowIso();
     const earlier = new Date(Date.now() - 48 * 60 * 1000).toISOString();
     const doneAt = new Date(Date.now() - 11 * 60 * 1000).toISOString();
+    const dueSoon = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
+    const overdueAt = new Date(Date.now() - 35 * 60 * 1000).toISOString();
     return {
       tab: 'tasks',
       pinned: false,
-      completedCollapsed: { notes: false, tasks: false },
+      completedCollapsed: { tasks: false },
       notes: [
         {
           id: 'n1',
-          text: 'Hover any row to reveal the minus (−) button on the right to delete it.',
+          title: 'Notes look like cards',
+          text: 'No checkboxes here — just a priority accent bar, optional title, pin to top, and quick copy on hover.',
           priority: 'medium',
-          createdAt: earlier,
-          completed: false,
-          completedAt: null
+          pinned: true,
+          createdAt: earlier
         },
         {
           id: 'n2',
-          text: 'Double-click any note or task text to edit it inline without losing the timestamp.',
+          title: 'Edit anytime',
+          text: 'Double-click any note card to update its title, text, or priority.',
           priority: 'low',
-          createdAt: t0,
-          completed: false,
-          completedAt: null
+          pinned: false,
+          createdAt: t0
         }
       ],
       tasks: [
         {
           id: 't1',
-          text: 'Click + above to add a task with High, Medium, or Low priority.',
+          text: 'Click + to add a task with optional due date/time and priority.',
           priority: 'high',
+          pinned: false,
+          dueAt: dueSoon,
           createdAt: t0,
           completed: false,
           completedAt: null
         },
         {
           id: 't2',
-          text: 'Click the priority label on any item to cycle Red / Orange / Green.',
+          text: 'Overdue tasks highlight quietly so you spot them right away.',
           priority: 'medium',
+          pinned: false,
+          dueAt: overdueAt,
           createdAt: earlier,
           completed: false,
           completedAt: null
         },
         {
           id: 't3',
-          text: 'Check the box to move items under Completed with a timestamp.',
+          text: 'Check the box to move items under Completed with both timestamps.',
           priority: 'low',
+          pinned: false,
+          dueAt: null,
           createdAt: earlier,
           completed: true,
           completedAt: doneAt
@@ -1438,7 +1634,12 @@ code {
   const tabTasks = document.getElementById('tabTasks');
   const addToggle = document.getElementById('fpAddToggle');
   const composer = document.getElementById('fpComposer');
+  const titleWrap = document.getElementById('fpTitleWrap');
+  const noteTitleInput = document.getElementById('fpNoteTitle');
   const input = document.getElementById('fpInput');
+  const dueWrap = document.getElementById('fpDueWrap');
+  const dueInput = document.getElementById('fpDueInput');
+  const saveBtn = document.getElementById('fpSaveBtn');
   const cancelBtn = document.getElementById('fpCancelBtn');
   const listEl = document.getElementById('fpList');
   const summaryEl = document.getElementById('fpSummary');
@@ -1460,10 +1661,48 @@ code {
     drawer.classList.toggle('is-open', isOpen);
     pill.classList.toggle('is-hidden', isOpen);
     toggleOpenBtn.textContent = isOpen ? 'Hide to Pill' : 'Open Fastpad';
-    if (!isOpen) {
+    if (!isOpen) closeComposer();
+  }
+
+  function syncComposerMode() {
+    const isNote = state.tab === 'notes';
+    titleWrap.hidden = !isNote;
+    dueWrap.hidden = isNote;
+    input.placeholder = isNote
+      ? 'Write a note…'
+      : 'Write a task… (Enter to add, Shift+Enter for new line)';
+    saveBtn.textContent = editingId ? 'Save' : 'Add';
+    document.querySelectorAll('.fp-prio-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.prio === composerPrio);
+    });
+  }
+
+  function openComposer(editItem) {
+    noteTitleInput.value = '';
+    input.value = '';
+    dueInput.value = '';
+    if (editItem) {
+      editingId = editItem.id;
+      composerPrio = editItem.priority || 'medium';
+      if (state.tab === 'notes') noteTitleInput.value = editItem.title || '';
+      else dueInput.value = formatDueInput(editItem.dueAt);
+      input.value = editItem.text || '';
+    } else {
       editingId = null;
-      composer.classList.remove('is-open');
+      composerPrio = 'medium';
     }
+    syncComposerMode();
+    composer.classList.add('is-open');
+    if (state.tab === 'notes' && !editItem) noteTitleInput.focus();
+    else input.focus();
+  }
+
+  function closeComposer() {
+    editingId = null;
+    composer.classList.remove('is-open');
+    noteTitleInput.value = '';
+    input.value = '';
+    dueInput.value = '';
   }
 
   pill.addEventListener('click', () => setOpen(true));
@@ -1485,6 +1724,7 @@ code {
   resetDemoBtn.addEventListener('click', () => {
     state = seedData();
     filter = 'all';
+    closeComposer();
     saveState();
     render();
   });
@@ -1492,11 +1732,8 @@ code {
   [tabNotes, tabTasks].forEach((btn) => {
     btn.addEventListener('click', () => {
       state.tab = btn.dataset.tab;
-      editingId = null;
+      closeComposer();
       saveState();
-      input.placeholder = state.tab === 'notes'
-        ? 'Write a note… (Enter to add, Shift+Enter for new line)'
-        : 'Write a task… (Enter to add, Shift+Enter for new line)';
       render();
     });
   });
@@ -1505,6 +1742,13 @@ code {
     btn.addEventListener('click', () => {
       filter = btn.dataset.prio;
       render();
+    });
+  });
+
+  document.querySelectorAll('.fp-due-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dueInput.value = btn.dataset.due;
+      dueInput.focus();
     });
   });
 
@@ -1518,37 +1762,52 @@ code {
   });
 
   addToggle.addEventListener('click', () => {
-    const opening = !composer.classList.contains('is-open');
-    composer.classList.toggle('is-open', opening);
-    if (opening) {
-      input.placeholder = state.tab === 'notes'
-        ? 'Write a note… (Enter to add, Shift+Enter for new line)'
-        : 'Write a task… (Enter to add, Shift+Enter for new line)';
-      input.focus();
-    }
+    if (composer.classList.contains('is-open') && !editingId) closeComposer();
+    else openComposer(null);
   });
 
-  cancelBtn.addEventListener('click', () => {
-    composer.classList.remove('is-open');
-    input.value = '';
-  });
+  cancelBtn.addEventListener('click', closeComposer);
 
   function submitItem() {
     const text = input.value.trim();
-    if (!text) {
-      input.focus();
-      return;
+    const title = state.tab === 'notes' ? noteTitleInput.value.trim() : '';
+    if (state.tab === 'notes') {
+      if (!text && !title) { input.focus(); return; }
+      if (editingId) {
+        const target = state.notes.find((x) => x.id === editingId);
+        if (target) { target.title = title; target.text = text; target.priority = composerPrio; }
+      } else {
+        state.notes.unshift({
+          id: Math.random().toString(36).slice(2, 10),
+          title,
+          text,
+          priority: composerPrio,
+          pinned: false,
+          createdAt: nowIso()
+        });
+      }
+    } else {
+      if (!text) { input.focus(); return; }
+      const rawDue = dueInput.value.trim();
+      const dueAt = rawDue ? parseDue(rawDue) : null;
+      if (rawDue && !dueAt) { dueInput.focus(); showToast('Try: Today 17:00, Tomorrow 09:00, or +1h', false); return; }
+      if (editingId) {
+        const target = state.tasks.find((x) => x.id === editingId);
+        if (target) { target.text = text; target.priority = composerPrio; target.dueAt = dueAt; }
+      } else {
+        state.tasks.unshift({
+          id: Math.random().toString(36).slice(2, 10),
+          text,
+          priority: composerPrio,
+          pinned: false,
+          dueAt,
+          createdAt: nowIso(),
+          completed: false,
+          completedAt: null
+        });
+      }
     }
-    state[state.tab].unshift({
-      id: Math.random().toString(36).slice(2, 10),
-      text,
-      priority: composerPrio,
-      createdAt: nowIso(),
-      completed: false,
-      completedAt: null
-    });
-    input.value = '';
-    composer.classList.remove('is-open');
+    closeComposer();
     saveState();
     render();
   }
@@ -1559,23 +1818,28 @@ code {
   });
 
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (state.tab === 'tasks' && e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       submitItem();
     } else if (e.key === 'Escape') {
-      composer.classList.remove('is-open');
+      closeComposer();
     }
   });
 
-  function showUndo(tab, item, idx) {
+  function showToast(msg, withUndo) {
     if (undoTimer) clearTimeout(undoTimer);
-    undoPayload = { tab, item, idx };
-    undoMsg.textContent = tab === 'notes' ? 'Note deleted' : 'Task deleted';
+    undoMsg.textContent = msg;
+    undoBtn.style.display = withUndo ? '' : 'none';
     undoEl.classList.add('is-open');
     undoTimer = setTimeout(() => {
       undoEl.classList.remove('is-open');
       undoPayload = null;
-    }, 4500);
+    }, withUndo ? 4500 : 1800);
+  }
+
+  function showUndo(tab, item, idx) {
+    undoPayload = { tab, item, idx };
+    showToast(tab === 'notes' ? 'Note deleted' : 'Task deleted', true);
   }
 
   undoBtn.addEventListener('click', () => {
@@ -1600,9 +1864,113 @@ code {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  function createItemRow(item) {
+  function createActionStrip(item, tab) {
+    const strip = document.createElement('div');
+    strip.className = 'fp-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'fp-act-btn';
+    copyBtn.title = 'Copy';
+    copyBtn.setAttribute('aria-label', 'Copy');
+    copyBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    copyBtn.addEventListener('click', async () => {
+      const content = tab === 'notes'
+        ? [item.title, item.text].filter(Boolean).join('\n')
+        : (item.text || '');
+      try { await navigator.clipboard.writeText(content); } catch (_) {}
+      undoPayload = null;
+      showToast(tab === 'notes' ? 'Note copied' : 'Task copied', false);
+    });
+
+    const pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.className = 'fp-act-btn' + (item.pinned ? ' is-pinned' : '');
+    pBtn.title = item.pinned ? 'Unpin' : 'Pin to top';
+    pBtn.setAttribute('aria-label', item.pinned ? 'Unpin' : 'Pin to top');
+    pBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="' + (item.pinned ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M8 3h8l-1 7 3 3H6l3-3z"/></svg>';
+    pBtn.addEventListener('click', () => {
+      item.pinned = !item.pinned;
+      saveState();
+      render();
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'fp-act-btn fp-del';
+    delBtn.title = 'Delete';
+    delBtn.setAttribute('aria-label', 'Delete');
+    delBtn.textContent = '−';
+    delBtn.addEventListener('click', () => {
+      const bucket = state[tab];
+      const idx = bucket.findIndex((x) => x.id === item.id);
+      if (idx >= 0) {
+        const removed = bucket.splice(idx, 1)[0];
+        saveState();
+        showUndo(tab, removed, idx);
+        render();
+      }
+    });
+
+    strip.appendChild(copyBtn);
+    strip.appendChild(pBtn);
+    strip.appendChild(delBtn);
+    return strip;
+  }
+
+  function createNoteCard(item) {
     const row = document.createElement('div');
-    row.className = 'fp-item' + (item.completed ? ' is-done' : '');
+    row.className = 'fp-item fp-note-card' + (item.pinned ? ' is-pinned' : '');
+    row.dataset.prio = item.priority || 'medium';
+
+    const body = document.createElement('div');
+    body.className = 'fp-item-body';
+
+    if (item.title) {
+      const t = document.createElement('div');
+      t.className = 'fp-note-title';
+      t.textContent = item.title;
+      t.title = 'Double-click to edit';
+      t.addEventListener('dblclick', () => openComposer(item));
+      body.appendChild(t);
+    }
+
+    if (item.text) {
+      const txt = document.createElement('div');
+      txt.className = 'fp-item-text' + (item.title ? ' has-title' : '');
+      txt.textContent = item.text;
+      txt.title = 'Double-click to edit';
+      txt.addEventListener('dblclick', () => openComposer(item));
+      body.appendChild(txt);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'fp-item-meta';
+    const prioBtn = document.createElement('button');
+    prioBtn.type = 'button';
+    prioBtn.className = 'fp-prio-tag';
+    prioBtn.dataset.prio = item.priority;
+    prioBtn.innerHTML = '<span class="dot"></span>';
+    prioBtn.appendChild(document.createTextNode(PRIO_LABEL[item.priority] || 'Medium'));
+    prioBtn.addEventListener('click', () => {
+      item.priority = PRIO_CYCLE[item.priority] || 'medium';
+      saveState();
+      render();
+    });
+    meta.appendChild(prioBtn);
+    const created = document.createElement('span');
+    created.textContent = '· ' + formatStamp(item.createdAt);
+    meta.appendChild(created);
+    body.appendChild(meta);
+
+    row.appendChild(body);
+    row.appendChild(createActionStrip(item, 'notes'));
+    return row;
+  }
+
+  function createTaskRow(item) {
+    const row = document.createElement('div');
+    row.className = 'fp-item' + (item.completed ? ' is-done' : '') + (!item.completed && item.pinned ? ' is-pinned' : '');
 
     const cb = document.createElement('button');
     cb.type = 'button';
@@ -1619,51 +1987,20 @@ code {
     const body = document.createElement('div');
     body.className = 'fp-item-body';
 
-    if (editingId === item.id) {
-      const edit = document.createElement('input');
-      edit.type = 'text';
-      edit.className = 'fp-edit-input';
-      edit.value = item.text;
-      const commit = () => {
-        const next = edit.value.trim();
-        if (next) item.text = next;
-        editingId = null;
-        saveState();
-        render();
-      };
-      edit.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') commit();
-        else if (e.key === 'Escape') {
-          editingId = null;
-          render();
-        }
-      });
-      edit.addEventListener('blur', commit);
-      body.appendChild(edit);
-      setTimeout(() => { edit.focus(); edit.select(); }, 0);
-    } else {
-      const txt = document.createElement('div');
-      txt.className = 'fp-item-text';
-      txt.textContent = item.text;
-      txt.title = 'Double-click to edit';
-      txt.addEventListener('dblclick', () => {
-        editingId = item.id;
-        render();
-      });
-      body.appendChild(txt);
-    }
+    const txt = document.createElement('div');
+    txt.className = 'fp-item-text';
+    txt.textContent = item.text;
+    txt.title = 'Double-click to edit';
+    txt.addEventListener('dblclick', () => openComposer(item));
+    body.appendChild(txt);
 
     const meta = document.createElement('div');
     meta.className = 'fp-item-meta';
-
     const prioBtn = document.createElement('button');
     prioBtn.type = 'button';
     prioBtn.className = 'fp-prio-tag';
     prioBtn.dataset.prio = item.priority;
-    prioBtn.title = 'Click to change priority';
-    const dot = document.createElement('span');
-    dot.className = 'dot';
-    prioBtn.appendChild(dot);
+    prioBtn.innerHTML = '<span class="dot"></span>';
     prioBtn.appendChild(document.createTextNode(PRIO_LABEL[item.priority] || 'Medium'));
     prioBtn.addEventListener('click', () => {
       item.priority = PRIO_CYCLE[item.priority] || 'medium';
@@ -1671,48 +2008,40 @@ code {
       render();
     });
     meta.appendChild(prioBtn);
-
     const created = document.createElement('span');
     created.textContent = '· ' + formatStamp(item.createdAt);
     meta.appendChild(created);
-
-    if (item.completed && item.completedAt) {
-      const done = document.createElement('span');
-      done.textContent = '· Done ' + formatStamp(item.completedAt);
-      meta.appendChild(done);
-    }
-
     body.appendChild(meta);
 
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'fp-del';
-    del.title = 'Delete';
-    del.setAttribute('aria-label', 'Delete item');
-    del.textContent = '−';
-    del.addEventListener('click', () => {
-      const bucket = state[state.tab];
-      const idx = bucket.findIndex((x) => x.id === item.id);
-      if (idx >= 0) {
-        const removed = bucket.splice(idx, 1)[0];
-        saveState();
-        showUndo(state.tab, removed, idx);
-        render();
+    if (item.completed && item.completedAt) {
+      const doneEl = document.createElement('div');
+      doneEl.className = 'fp-done-stamp';
+      doneEl.textContent = 'Done ' + formatStamp(item.completedAt);
+      body.appendChild(doneEl);
+    } else if (item.dueAt) {
+      const dueInfo = formatDue(item.dueAt);
+      if (dueInfo.text) {
+        const badge = document.createElement('span');
+        badge.className = 'fp-due-badge' + (dueInfo.overdue ? ' is-overdue' : '');
+        badge.textContent = dueInfo.text;
+        badge.title = 'Click to edit due date';
+        badge.addEventListener('click', () => openComposer(item));
+        body.appendChild(badge);
       }
-    });
+    }
 
     row.appendChild(cb);
     row.appendChild(body);
-    row.appendChild(del);
+    row.appendChild(createActionStrip(item, 'tasks'));
     return row;
   }
 
   function render() {
-    const openNotes = state.notes.filter((i) => !i.completed).length;
+    const noteCount = state.notes.length;
     const openTasks = state.tasks.filter((i) => !i.completed).length;
-    pillCount.textContent = String(openNotes + openTasks);
+    pillCount.textContent = String(noteCount + openTasks);
 
-    tabNotes.textContent = 'Notes (' + openNotes + ')';
+    tabNotes.textContent = 'Notes (' + noteCount + ')';
     tabTasks.textContent = 'Tasks (' + openTasks + ')';
     tabNotes.classList.toggle('active', state.tab === 'notes');
     tabTasks.classList.toggle('active', state.tab === 'tasks');
@@ -1724,73 +2053,81 @@ code {
       btn.classList.toggle('active', btn.dataset.prio === filter);
     });
 
-    const bucket = state[state.tab];
-    const filtered = filter === 'all' ? bucket.slice() : bucket.filter((i) => i.priority === filter);
+    listEl.innerHTML = '';
+
+    if (state.tab === 'notes') {
+      const filtered = (filter === 'all' ? state.notes.slice() : state.notes.filter((i) => i.priority === filter))
+        .sort((a, b) => {
+          const pin = (a.pinned ? 0 : 1) - (b.pinned ? 0 : 1);
+          if (pin !== 0) return pin;
+          const p = (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1);
+          if (p !== 0) return p;
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+      const pinnedN = filtered.filter((i) => i.pinned).length;
+      summaryEl.textContent = filtered.length + (filtered.length === 1 ? ' note' : ' notes') + (pinnedN ? ' · ' + pinnedN + ' pinned' : '');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="fp-empty"><strong>No notes yet.</strong>Click + above to add a note card with optional title, priority, and timestamp.</div>';
+        return;
+      }
+      filtered.forEach((item) => listEl.appendChild(createNoteCard(item)));
+      return;
+    }
+
+    const filtered = filter === 'all' ? state.tasks.slice() : state.tasks.filter((i) => i.priority === filter);
     const active = filtered.filter((i) => !i.completed).sort((a, b) => {
+      const pin = (a.pinned ? 0 : 1) - (b.pinned ? 0 : 1);
+      if (pin !== 0) return pin;
+      const ao = a.dueAt && formatDue(a.dueAt).overdue ? 0 : 1;
+      const bo = b.dueAt && formatDue(b.dueAt).overdue ? 0 : 1;
+      if (ao !== bo) return ao - bo;
       const p = (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1);
       if (p !== 0) return p;
       return new Date(b.createdAt) - new Date(a.createdAt);
     });
-    const completed = filtered.filter((i) => i.completed).sort((a, b) => {
-      return new Date(b.completedAt || 0) - new Date(a.completedAt || 0);
-    });
-
-    summaryEl.textContent = active.length + ' open · ' + completed.length + ' done';
-    listEl.innerHTML = '';
+    const completed = filtered.filter((i) => i.completed).sort((a, b) => new Date(b.completedAt || 0) - new Date(a.completedAt || 0));
+    const overdueN = active.filter((i) => i.dueAt && formatDue(i.dueAt).overdue).length;
+    summaryEl.textContent = active.length + ' open · ' + completed.length + ' done' + (overdueN ? ' · ' + overdueN + ' late' : '');
 
     if (active.length === 0 && completed.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'fp-empty';
-      const strong = document.createElement('strong');
-      strong.textContent = filter === 'all'
-        ? 'No ' + state.tab + ' yet.'
-        : 'No ' + filter + '-priority ' + state.tab + '.';
-      empty.appendChild(strong);
-      empty.appendChild(document.createTextNode('Click + above to add one with a timestamp and priority.'));
-      listEl.appendChild(empty);
+      listEl.innerHTML = '<div class="fp-empty"><strong>No tasks yet.</strong>Click + above to add a task with optional due time and priority.</div>';
       return;
     }
 
-    active.forEach((item) => listEl.appendChild(createItemRow(item)));
+    active.forEach((item) => listEl.appendChild(createTaskRow(item)));
 
     if (completed.length > 0) {
-      const collapsed = !!state.completedCollapsed?.[state.tab];
+      const collapsed = !!state.completedCollapsed?.tasks;
       const hdr = document.createElement('div');
       hdr.className = 'fp-completed-hdr';
-
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'fp-completed-toggle';
       toggle.textContent = (collapsed ? '▸' : '▾') + ' Completed (' + completed.length + ')';
       toggle.addEventListener('click', () => {
-        if (!state.completedCollapsed) state.completedCollapsed = { notes: false, tasks: false };
-        state.completedCollapsed[state.tab] = !collapsed;
+        if (!state.completedCollapsed) state.completedCollapsed = { tasks: false };
+        state.completedCollapsed.tasks = !collapsed;
         saveState();
         render();
       });
-
       const clearBtn = document.createElement('button');
       clearBtn.type = 'button';
       clearBtn.className = 'fp-clear-btn';
       clearBtn.textContent = 'Clear';
       clearBtn.addEventListener('click', () => {
-        state[state.tab] = state[state.tab].filter((i) => !i.completed);
+        state.tasks = state.tasks.filter((i) => !i.completed);
         saveState();
         render();
       });
-
       hdr.appendChild(toggle);
       hdr.appendChild(clearBtn);
       listEl.appendChild(hdr);
-
-      if (!collapsed) {
-        completed.forEach((item) => listEl.appendChild(createItemRow(item)));
-      }
+      if (!collapsed) completed.forEach((item) => listEl.appendChild(createTaskRow(item)));
     }
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen && !state.pinned && editingId === null && !composer.classList.contains('is-open')) {
+    if (e.key === 'Escape' && isOpen && !state.pinned && !composer.classList.contains('is-open')) {
       setOpen(false);
     }
   });
