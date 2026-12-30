@@ -13,22 +13,43 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
-  --ink:#071a2b; --deep:#0c3b4a; --lagoon:#14524f;
+  --bg:#fff; --ink:#071a2b; --deep:#0c3b4a; --lagoon:#14524f;
   --text:#14212b; --muted:#4a5a66; --amber:#f5a02e; --amber-hi:#ffc56b; --aqua:#2fb6b0;
   --glass:rgba(12,59,74,.05); --edge:rgba(12,59,74,.16);
+  --surface:#fff; --code-bg:rgba(12,59,74,.09); --code-ink:#7a3e00;
+  --link:#0a66c2; --kicker:#7a3e00; --warn-ink:#b36b00;
+  --top-bg:rgba(255,255,255,.88); --glass-hi:rgba(255,255,255,.9);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e151b; --ink:#e6ecf7; --deep:#9ec5ff;
+    --text:#e6ecf7; --muted:#a8b6ce;
+    --glass:rgba(255,255,255,.04); --edge:rgba(230,236,247,.14);
+    --surface:#16202a; --code-bg:rgba(255,255,255,.09); --code-ink:#ffc56b;
+    --link:#7cc4ff; --kicker:#ffc56b; --warn-ink:#ffc56b;
+    --top-bg:rgba(22,32,42,.92); --glass-hi:rgba(255,255,255,.06);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e151b; --ink:#e6ecf7; --deep:#9ec5ff;
+  --text:#e6ecf7; --muted:#a8b6ce;
+  --glass:rgba(255,255,255,.04); --edge:rgba(230,236,247,.14);
+  --surface:#16202a; --code-bg:rgba(255,255,255,.09); --code-ink:#ffc56b;
+  --link:#7cc4ff; --kicker:#ffc56b; --warn-ink:#ffc56b;
+  --top-bg:rgba(22,32,42,.92); --glass-hi:rgba(255,255,255,.06);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; background:var(--bg)}
 body{
   margin:0; min-height:100vh; color:var(--text);
   font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  background:#fff;
+  background:var(--bg);
 }
-main{max-width:720px; margin:0 auto; padding:48px 20px 64px; display:flex; flex-direction:column; gap:22px; text-align:center}
+main{max-width:720px; margin:0 auto; padding:28px 20px 64px; display:flex; flex-direction:column; gap:22px; text-align:center}
 .glass{
   background:var(--glass); border:1px solid var(--edge); border-radius:22px;
   -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(12,59,74,.10);
+  box-shadow:inset 0 1px 0 var(--glass-hi), 0 10px 30px rgba(12,59,74,.10);
   padding:28px 26px;
 }
 .hero{border-radius:32px; padding:40px 26px 34px}
@@ -58,15 +79,15 @@ ol>li::before{
 }
 li strong{display:block; font-size:1.05rem; margin-bottom:2px}
 li span.d{color:var(--muted)}
-code{background:rgba(12,59,74,.09); padding:2px 8px; border-radius:8px; font:.9em Consolas,"Cascadia Mono",monospace; color:#7a3e00; word-break:break-all}
+code{background:var(--code-bg); padding:2px 8px; border-radius:8px; font:.9em Consolas,"Cascadia Mono",monospace; color:var(--code-ink); word-break:break-all}
 
-.menu{margin-top:12px; max-width:280px; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--edge); font-size:.95rem}
+.menu{margin-top:12px; max-width:280px; border-radius:12px; overflow:hidden; background:var(--surface); border:1px solid var(--edge); font-size:.95rem}
 .menu div{padding:9px 14px; display:flex; align-items:center; gap:10px; color:var(--muted)}
 .menu .hit{background:rgba(245,160,46,.22); color:var(--text); font-weight:600; box-shadow:inset 3px 0 0 var(--amber)}
-.menu .hit i{color:#b36b00}
+.menu .hit i{color:var(--warn-ink)}
 
 .warn{text-align:left; border-color:rgba(245,160,46,.4)}
-.warn h2 i{color:#b36b00; margin-right:8px}
+.warn h2 i{color:var(--warn-ink); margin-right:8px}
 .warn p+p{margin-top:10px}
 .warn .d, .faq .d{color:var(--muted)}
 
@@ -83,13 +104,13 @@ footer{color:var(--muted); font-size:.88rem}
 .topbar{display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap}
 .about-btn{font:inherit; font-weight:600; color:var(--text); background:var(--glass); border:1px solid var(--edge); border-radius:999px; padding:8px 18px; cursor:pointer; display:inline-flex; align-items:center; gap:8px}
 .about-btn:hover{background:rgba(12,59,74,.1)}
-dialog{border:1px solid var(--edge); border-radius:22px; padding:30px 34px; width:min(380px,calc(100vw - 32px)); background:#fff; color:var(--text); text-align:center; box-shadow:0 24px 60px rgba(12,59,74,.28)}
+dialog{border:1px solid var(--edge); border-radius:22px; padding:30px 34px; width:min(380px,calc(100vw - 32px)); background:var(--surface); color:var(--text); text-align:center; box-shadow:0 24px 60px rgba(12,59,74,.28)}
 dialog::backdrop{background:rgba(12,59,74,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 dialog img{width:220px; max-width:100%; height:auto; margin-bottom:14px}
 dialog h2{margin:0 0 4px; font-size:1.2rem}
 dialog .meta{margin:0}
 dialog .links{display:flex; flex-direction:column; gap:6px; margin:16px 0 22px}
-dialog .links a{color:#0a66c2; font-weight:600; text-decoration:none}
+dialog .links a{color:var(--link); font-weight:600; text-decoration:none}
 dialog .links a:hover{text-decoration:underline}
 dialog .btn{border:0; cursor:pointer; font-family:inherit; padding:11px 30px; font-size:1rem}
 
@@ -97,10 +118,10 @@ a.about-btn{text-decoration:none}
 .dl-row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px}
 .dl-item{display:flex; flex-direction:column; align-items:center; gap:8px}
 .dl-item .meta{margin:0}
-.btn.alt{background:#fff; color:var(--text); border:1px solid var(--edge); box-shadow:0 6px 18px rgba(12,59,74,.12)}
+.btn.alt{background:var(--surface); color:var(--text); border:1px solid var(--edge); box-shadow:0 6px 18px rgba(12,59,74,.12)}
 .btn.alt:hover{box-shadow:0 10px 24px rgba(12,59,74,.2)}
 .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 0 26px}
-.chip{padding:5px 14px; border-radius:999px; background:rgba(12,59,74,.07); border:1px solid var(--edge); font-size:.9rem}
+.chip{padding:5px 14px; border-radius:999px; background:var(--glass); border:1px solid var(--edge); font-size:.9rem}
 .sub{margin:30px 0 14px; font-size:1.05rem; font-weight:650; text-align:left}
 .rules{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; text-align:left}
 .rules li{display:grid; grid-template-columns:22px 1fr; gap:10px; color:var(--muted)}
@@ -109,17 +130,17 @@ a.about-btn{text-decoration:none}
 .app-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:22px; text-align:left}
 .app-card{
   display:flex; flex-direction:column; gap:5px; padding:16px 15px; border-radius:16px;
-  background:#fff; border:1px solid var(--edge); color:var(--text); text-decoration:none;
+  background:var(--surface); border:1px solid var(--edge); color:var(--text); text-decoration:none;
   transition:transform .15s, border-color .15s, box-shadow .15s;
 }
 .app-card:hover{transform:translateY(-2px); border-color:var(--amber); box-shadow:0 10px 22px rgba(12,59,74,.12)}
 .app-card i{font-size:1.15rem; color:var(--deep); margin-bottom:2px}
 .app-card strong{font-size:1rem; line-height:1.25}
 .app-card span{color:var(--muted); font-size:.86rem; line-height:1.35}
-.app-card small{color:#7a3e00; font-size:.78rem; font-weight:600; margin-top:auto; padding-top:4px}
+.app-card small{color:var(--kicker); font-size:.78rem; font-weight:600; margin-top:auto; padding-top:4px}
 
 .section-head{display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:18px}
-.section-kicker{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#7a3e00}
+.section-kicker{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--kicker)}
 .section-head h2{margin:0; font-size:clamp(1.45rem,4vw,1.85rem); font-weight:700; letter-spacing:-.015em}
 .section-head .lead{margin:0 auto}
 
@@ -130,15 +151,15 @@ a.about-btn{text-decoration:none}
 .feat-line span{display:inline-flex; align-items:center; gap:6px}
 .feat-line i{color:var(--deep); font-size:.85rem}
 
-.web-link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; color:#0a66c2; font-size:.92rem; font-weight:600; text-decoration:none}
+.web-link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; color:var(--link); font-size:.92rem; font-weight:600; text-decoration:none}
 .web-link:hover{text-decoration:underline}
 
 .to-top{
   position:fixed; right:22px; bottom:calc(44px + 18px + env(safe-area-inset-bottom, 0px)); z-index:99997;
   width:46px; height:46px; border-radius:50%; border:1px solid var(--edge);
-  background:rgba(255,255,255,.88); color:var(--deep);
+  background:var(--top-bg); color:var(--deep);
   -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
-  box-shadow:0 8px 24px rgba(12,59,74,.18), inset 0 1px 0 rgba(255,255,255,.9);
+  box-shadow:0 8px 24px rgba(12,59,74,.18), inset 0 1px 0 var(--glass-hi);
   display:grid; place-items:center; font-size:1rem; cursor:pointer;
   opacity:0; pointer-events:none; transform:translateY(10px);
   transition:opacity .2s, transform .2s, background .15s, color .15s, border-color .15s;
@@ -153,14 +174,13 @@ a.about-btn{text-decoration:none}
 @media (max-width:520px){ main{padding-top:28px} .glass{padding:22px 18px} ol>li{grid-template-columns:36px 1fr; gap:12px} ol>li::before{width:36px;height:36px} .to-top{right:16px; bottom:calc(44px + 14px + env(safe-area-inset-bottom, 0px)); width:42px; height:42px} }
 @media (prefers-reduced-motion:reduce){ .btn,.app-card,.to-top{transition:none} html{scroll-behavior:auto} }
 </style>
+<script>try{var t=localStorage.getItem("themePref");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-7287344098210114">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7287344098210114" crossorigin="anonymous"></script>
 </head>
 <body>
-<main>
 <script src="/header.js" data-max-width="1240px"></script>
-   <header id="gbpsm3-header" class="gbpsm3h-bar"><a class="gbpsm3h-logo" href="/" aria-label="gbps.me home (Weather)" title="Weather (Home)"><img src="https://gbps.me/gbps.png" alt="gbps.me" width="76" height="26"></a><div class="gbpsm3h-right"><nav class="gbpsm3h-nav" aria-label="Primary navigation"><a class="gbpsm3h-link" href="/speed">Speed</a><a class="gbpsm3h-link" href="/map">Map</a><a class="gbpsm3h-link" href="/apps">Apps</a></nav><button type="button" class="gbpsm3h-theme" id="gbpsm3h-theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></header>
-   <a class="gbpsm3h-logo" href="/" aria-label="gbps.me home (Weather)" title="Weather (Home)"><img src="https://gbps.me/gbps.png" alt="gbps.me" width="76" height="26"></a>
+<main>
   <div class="topbar">
     <a class="about-btn" href="#fetch"><i class="fa-solid fa-layer-group"></i> gbps Apps</a>
     <a class="about-btn" href="#fastpad"><i class="fa-solid fa-note-sticky"></i> Fastpad</a>
@@ -357,7 +377,7 @@ a.about-btn{text-decoration:none}
 </main>
 
 <dialog id="aboutDialog" aria-labelledby="aboutTitle">
-  <img id="aboutLogo" alt="gbps.me logo" width="220" height="42">
+  <img id="aboutLogo" src="/gbps.png" alt="gbps.me logo" width="220" height="42">
   <h2 id="aboutTitle">gbps Apps</h2>
   <p class="meta">Fetch &middot; Fastpad &middot; Images &middot; Sort Files</p>
   <div class="links">
@@ -373,7 +393,7 @@ a.about-btn{text-decoration:none}
 <script>
 (function(){
   var d=document.getElementById('aboutDialog');
-  document.getElementById('aboutBtn').addEventListener('click',function(){document.getElementById('aboutLogo').src=document.getElementById('heroLogo').src; d.showModal();});
+  document.getElementById('aboutBtn').addEventListener('click',function(){d.showModal();});
   document.getElementById('aboutClose').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){
     var r=d.getBoundingClientRect();
