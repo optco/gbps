@@ -38,7 +38,6 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 | --- | --- | --- |
 | `/chromia` | `chromia.html` | Golden ratio UI color palette generator |
 | `/invoice` | `invoice.html` | Document & invoice maker |
-| `/xinvoice` | `xinvoice.html` | Professional invoice maker |
 | `/poster` | `poster.html` | Quick poster maker |
 | `/ad` | `ad.html` | attn:AdStudio property ad maker |
 | `/profit` | `profit.html` | SA e-commerce profit & markup calculator |
@@ -59,10 +58,17 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 ├── speed.html          # Internet Speed Test
 ├── map.html            # Antipode & Timezone Explorer
 ├── fastpad.html        # Fastpad interactive preview & download page
+├── apps.html           # gbps Apps catalog & Windows installer downloads
 ├── apps/
 │   ├── fastpad.pyw     # Standalone Python/Tkinter desktop Notes & Tasks app
 │   ├── fastpad_setup.bat # Self-contained Windows installer (auto-checks Python + startup prompt)
-│   └── gbpsfastpad.ico # Multi-resolution Fastpad app icon
+│   ├── gbps_apps_setup.bat # All-in-one Fetch & Sort Windows installer
+│   ├── image_fetcher_setup.bat # Standalone Image Fetcher Windows installer
+│   ├── sortfiles.bat   # Portable folder sorter script
+│   ├── gbpsapps.ico    # Multi-resolution gbps Apps icon
+│   ├── gbpsfastpad.ico # Multi-resolution Fastpad app icon
+│   └── index.html      # Static-host mirror of apps.html
+├── header.js           # Shared top navigation & theme toggle
 ├── footer.js           # Shared bottom navigation & site links
 ├── test.js             # Speed test measurement logic
 ├── uvlayer.js          # UV / weather map layer support
@@ -74,8 +80,6 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 ├── sitemap.xml         # XML sitemap for primary public routes
 └── fav/                # Icons & web app manifest
 ```
-
-*(Legacy/variant pages such as `chromiaV1.html`, `indexGlass.html`, and `simple.html` remain in the repo but are excluded from `sitemap.xml`.)*
 
 ## Tech Stack
 
