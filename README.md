@@ -66,8 +66,7 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 │   ├── image_fetcher_setup.bat # Standalone Image Fetcher Windows installer
 │   ├── sortfiles.bat   # Portable folder sorter script
 │   ├── gbpsapps.ico    # Multi-resolution gbps Apps icon
-│   ├── gbpsfastpad.ico # Multi-resolution Fastpad app icon
-│   └── index.html      # Static-host mirror of apps.html
+│   └── gbpsfastpad.ico # Multi-resolution Fastpad app icon
 ├── header.js           # Shared top navigation & theme toggle
 ├── footer.js           # Shared bottom navigation & site links
 ├── test.js             # Speed test measurement logic
