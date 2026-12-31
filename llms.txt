@@ -6,11 +6,11 @@
 
 - [Fetch](https://gbps.me/fetch): Paste any website URL, directory listing, GitHub repository (`github.com/owner/repo`), or GitLab project link to list installable files (`.exe`, `.msi`, `.msix`, `.dmg`, `.pkg`, `.AppImage`, `.deb`, `.rpm`, `.apk`, `.ipa`, `.zip`, `.7z`, `.tar.gz`, `.iso`, `.whl`, `.jar`, `.vsix`, and optional checksums) or toggle to Media mode for images, video, and audio. Supports sorting by size (largest or smallest first), platform/media filtering, OS-matched installer suggestions, image thumbnail previews, and selecting multiple items to download together as a ZIP archive. Shareable scan URLs follow `https://gbps.me/fetch?url=<encoded-url>&mode=files|media`.
 - [Speed Test](https://gbps.me/speed): Browser-based internet download, upload, ping, and jitter test.
-- [Weather & Prayer](https://gbps.me/): Global 14-day weather forecasts, hourly graphs, maps, UV index, and prayer times.
+- [Weather & Prayer](https://gbps.me/weather.html): Global 14-day weather forecasts, hourly graphs, maps, UV index, and prayer times.
 - [Map](https://gbps.me/map): Interactive weather and location map tool.
 - [More Tools](https://gbps.me/more): Directory of all tools and calculators on gbps.me.
 - [Search](https://gbps.me/search): Multi-source file and repository meta-search launcher.
-- [Apps](https://gbps.me/apps): Windows desktop toolkit (Fetch, Images & Sort Files) and portable script.
+- [Apps](https://gbps.me/): Windows desktop toolkit (Fetch, Images & Sort Files) and portable script.
 
 ## Policies
 

@@ -6,7 +6,7 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 
 ## Core Apps
 
-### Weather & Prayer Times (`/`)
+### Weather & Prayer Times (`/weather.html`)
 - 14-day forecasts with daily highs/lows, hourly trends, precipitation probability, wind, UV, and air quality layers (`uvlayer.js`).
 - Dynamic solar sky arc and localized Islamic prayer times (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with Hijri date and Standard/Hanafi options.
 - Hero snapshot export (`html2canvas`) with light/dark and weather-seeded dynamic palettes.
@@ -43,7 +43,7 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 | `/profit` | `profit.html` | SA e-commerce profit & markup calculator |
 | `/search` | `search.html` | attn:Search page |
 | `/resources` | `resources.html` | Free resources directory (Rust apps for Windows & OSINT tools) |
-| `/apps` | `apps.html` | gbps Apps desktop toolkit, Fastpad & portable Sort Files script |
+| `/` | `index.html` | gbps Apps desktop toolkit, Fastpad & portable Sort Files script |
 | `/fastpad` | `fastpad.html` | Interactive Fastpad preview, Windows `.bat` installer & source inspector |
 | `/more` | `more.html` | Tools & resources hub with contact form (Web3Forms) |
 | `/about` | `about.html` | About & contact overview |
@@ -54,11 +54,11 @@ A fast, mobile-responsive collection of standalone web utilities built with HTML
 
 ```text
 .
-├── index.html          # Weather & Prayer Times (homepage)
+├── index.html          # gbps Apps catalog & Windows installer downloads (homepage)
+├── weather.html        # Weather & Prayer Times
 ├── speed.html          # Internet Speed Test
 ├── map.html            # Antipode & Timezone Explorer
 ├── fastpad.html        # Fastpad interactive preview & download page
-├── apps.html           # gbps Apps catalog & Windows installer downloads
 ├── apps/
 │   ├── fastpad.pyw     # Standalone Python/Tkinter desktop Notes & Tasks app
 │   ├── fastpad_setup.bat # Self-contained Windows installer (auto-checks Python + startup prompt)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fastpad - Lightweight top-right desktop Notes & Tasks pill for Windows
-Part of gbps Apps (https://gbps.me/apps)
+Part of gbps Apps (https://gbps.me/)
 
 Stays docked on the top-right edge of the desktop as a half-hidden rounded pill.
 Click to open into Notes (cards with optional title, priority bar, copy & pin)
@@ -33,6 +33,7 @@ import tkinter as tk
 from tkinter import filedialog
 from tkinter import font as tkfont
 from tkinter import messagebox
+import traceback
 import uuid
 import webbrowser
 import zlib
@@ -40,7 +41,7 @@ import zlib
 APP_NAME = "Fastpad"
 APP_FULL_NAME = "gbps Fastpad"
 APP_VERSION = "3.1"
-WEBSITE_URL = "https://gbps.me/apps"
+WEBSITE_URL = "https://gbps.me/"
 INSTANCE_PORT = 47931
 BACKUP_FILENAME = "fastpad-backup.json"
 
@@ -2101,7 +2102,7 @@ class FastpadApp:
         except Exception:
             pass
 
-        self.search_var = tk.StringVar(value=self.search_query)
+        self.search_var = tk.StringVar(master=self.panel, value=self.search_query)
         self.search_entry = tk.Entry(
             search_box,
             textvariable=self.search_var,
@@ -3576,10 +3577,31 @@ def notify_existing_instance() -> bool:
 def main() -> None:
     if notify_existing_instance():
         return
-    enable_windows_dpi_awareness()
-    root = tk.Tk()
-    FastpadApp(root)
-    root.mainloop()
+    try:
+        enable_windows_dpi_awareness()
+        root = tk.Tk()
+        FastpadApp(root)
+        root.mainloop()
+    except Exception:
+        tb = traceback.format_exc()
+        log_path = get_data_dir() / "last_error.log"
+        try:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            log_path.write_text(tb, encoding="utf-8")
+        except Exception:
+            pass
+        try:
+            err_root = tk.Tk()
+            err_root.withdraw()
+            messagebox.showerror(
+                APP_FULL_NAME,
+                f"Fastpad failed to start.\n\nDetails were saved to:\n{log_path}\n\n{tb.splitlines()[-1]}",
+                parent=err_root,
+            )
+            err_root.destroy()
+        except Exception:
+            pass
+        raise
 
 
 if __name__ == "__main__":
