@@ -1,6 +1,6 @@
 {
-  "name": "Weather & Prayer",
-  "short_name": "Weather",
+  "name": "Fastweather — Weather & Prayer",
+  "short_name": "Fastweather",
   "description": "Free weather forecast with hourly temperature graphs, interactive maps, UV levels, and local Islamic prayer times.",
   "id": "/weather",
   "start_url": "/weather",
