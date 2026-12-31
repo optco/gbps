@@ -176,8 +176,8 @@ app.post('/api/download-zip', zipLimit, async (req, res) => {
   res.end(zipBuf);
 });
 
-app.get(['/apps', '/apps/'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'apps.html'));
+app.get(['/apps', '/apps/', '/apps.html'], (req, res) => {
+  res.redirect(301, '/');
 });
 
 app.get(['/fastpad', '/fastpad/'], (req, res) => {

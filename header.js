@@ -11,7 +11,7 @@
     var navItems = [
         { key: 'speed', path: '/speed', label: 'Speed', match: /^\/speed(\.html|\/)?$/i },
         { key: 'map', path: '/map', label: 'Map', match: /^\/map(\.html|\/)?$/i },
-        { key: 'apps', path: '/apps', label: 'Apps', match: /^\/apps(\.html|\/index\.html|\/)?$/i },
+        { key: 'apps', path: '/', label: 'Apps', match: /^\/(index\.html)?$/i },
         { key: 'weather', path: '/weather.html', label: 'Weather', match: /^\/weather(\.html|\/)?$/i }
     ];
 
@@ -266,12 +266,12 @@
         header.id = HEADER_ID;
         header.className = 'gbpsm3h-bar';
 
-        // Left: logo only (links home to Weather)
+        // Left: logo only (links home to Apps)
         var logoLink = document.createElement('a');
         logoLink.className = 'gbpsm3h-logo';
         logoLink.href = resolveSiteUrl('/');
-        logoLink.setAttribute('aria-label', 'gbps.me home (Weather)');
-        logoLink.title = 'Weather (Home)';
+        logoLink.setAttribute('aria-label', 'gbps.me home (Apps)');
+        logoLink.title = 'Apps (Home)';
 
         var logoImg = document.createElement('img');
         logoImg.src = resolveAsset('gbps.png');
