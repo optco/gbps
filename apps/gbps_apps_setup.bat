@@ -12,7 +12,7 @@ set "PY_URL=https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe"
 rem ==================================================================
 
 echo ============================================================
-echo   %APP_NAME% - Installer (Fetch, Images ^& Sort Files)
+echo   %APP_NAME% - Installer (Fastfetch, Fastimages ^& Fastsort)
 echo ============================================================
 echo.
 
@@ -101,9 +101,9 @@ rem ---------- Step 5: Finish ----------
 echo [5/5] All done!
 echo.
 echo   Open "%APP_NAME%" from your Desktop or the Start menu.
-echo   Includes: Fetch Files ^& Media (with type ^& size filters) + Sort Files.
+echo   Includes: Fastfetch (files ^& media), Fastimages ^& Fastsort.
 echo   It launches silently without a console window.
-echo   Tip: You can also drop a folder onto the Desktop icon to open Sort Files.
+echo   Tip: You can also drop a folder onto the Desktop icon to open Fastsort.
 echo   Downloads are saved to: Downloads\gbps Fetch or Downloads\gbps Images
 echo   To uninstall: delete the Desktop shortcut and this folder:
 echo   %APPDIR%

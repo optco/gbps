@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title gbps Image Fetcher - Installer
+title Fastimages - Installer
 
 rem ============================ SETTINGS ============================
 set "APP_NAME=gbps Image Fetcher"
@@ -12,7 +12,7 @@ set "PY_URL=https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe"
 rem ==================================================================
 
 echo ============================================================
-echo   %APP_NAME% - Installer
+echo   Fastimages - Installer
 echo ============================================================
 echo.
 

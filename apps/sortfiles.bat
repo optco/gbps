@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions
-title gbps File Sorter
+title Fastsort - Portable File Sorter
 
 rem ===========================================================================
-rem  gbps File Sorter  - batch version, no Python needed
+rem  Fastsort (gbps File Sorter) - batch version, no Python needed
 rem
 rem  Save this file in any folder, for example your Desktop, and double-click it.
 rem  It sorts the files sitting next to it into category folders
@@ -42,7 +42,7 @@ set "X_lnk=@skip"
 set "X_url=@skip"
 
 echo ============================================================
-echo   gbps File Sorter
+echo   Fastsort - Portable File Sorter
 echo ============================================================
 echo.
 echo Folder: "%CD%"
