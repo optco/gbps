@@ -28,6 +28,7 @@ import sys
 import tempfile
 import threading
 import tkinter as tk
+from tkinter import filedialog
 from tkinter import font as tkfont
 from tkinter import messagebox
 import uuid
@@ -38,6 +39,7 @@ APP_FULL_NAME = "gbps Fastpad"
 APP_VERSION = "1.3"
 WEBSITE_URL = "https://gbps.me/apps"
 INSTANCE_PORT = 47931
+BACKUP_FILENAME = "fastpad-backup.json"
 
 # Windows 11 Fluent Design palettes (Light & Dark Mica tones + Fluent Blue accent)
 KEY_COLOR = "#010203"  # chroma-key background for fallback rounded edges on Windows
@@ -333,6 +335,8 @@ def default_data() -> dict:
             "active_tab": "tasks",
             "theme": "system",
             "completed_collapsed": {"tasks": False},
+            "backup_dir": "",
+            "last_backup_at": None,
         },
         "notes": [
             {
@@ -406,6 +410,8 @@ def load_store() -> dict:
         raw["settings"].setdefault("active_tab", "tasks")
         raw["settings"].setdefault("theme", "system")
         raw["settings"].setdefault("completed_collapsed", {"notes": False, "tasks": False})
+        raw["settings"].setdefault("backup_dir", "")
+        raw["settings"].setdefault("last_backup_at", None)
         for key in ("notes", "tasks"):
             if not isinstance(raw.get(key), list):
                 raw[key] = []
@@ -421,11 +427,8 @@ def load_store() -> dict:
         return data
 
 
-def save_store(data: dict) -> None:
-    folder = get_data_dir()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = get_data_file()
-    fd, tmp_name = tempfile.mkstemp(prefix="fastpad_", suffix=".tmp", dir=str(folder))
+def _atomic_write_json(folder: Path, target: Path, data: dict, prefix: str) -> None:
+    fd, tmp_name = tempfile.mkstemp(prefix=prefix, suffix=".tmp", dir=str(folder))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2, ensure_ascii=False)
@@ -435,6 +438,44 @@ def save_store(data: dict) -> None:
             os.unlink(tmp_name)
         except Exception:
             pass
+        raise
+
+
+def write_backup_copy(data: dict, *, allow_create: bool = False) -> bool:
+    """Mirror data.json atomically to the user's chosen backup folder, if available."""
+    settings = data.get("settings") or {}
+    raw_dir = str(settings.get("backup_dir") or "").strip()
+    if not raw_dir:
+        return False
+    folder = Path(raw_dir)
+    try:
+        if allow_create:
+            folder.mkdir(parents=True, exist_ok=True)
+        elif not folder.is_dir():
+            return False
+        ts = now_iso()
+        prev_ts = settings.get("last_backup_at")
+        settings["last_backup_at"] = ts
+        try:
+            _atomic_write_json(folder, folder / BACKUP_FILENAME, data, prefix="fastpad_bak_")
+            return True
+        except Exception:
+            settings["last_backup_at"] = prev_ts
+            return False
+    except Exception:
+        return False
+
+
+def save_store(data: dict, *, sync_backup: bool = True) -> None:
+    folder = get_data_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = get_data_file()
+    try:
+        _atomic_write_json(folder, target, data, prefix="fastpad_")
+    except Exception:
+        return
+    if sync_backup:
+        write_backup_copy(data)
 
 
 def _hex_to_colorref(hex_color: str) -> int:
@@ -741,6 +782,61 @@ def render_pill_bgra(
             buf[idx + 3] = a_i
             idx += 4
     return bytes(buf)
+
+
+def render_badge_photo(
+    size: int,
+    bg_hex: str,
+    accent_hex: str,
+    glyph_hex: str,
+) -> tk.PhotoImage:
+    """Render a smooth SDF anti-aliased Fastpad icon badge as a tk.PhotoImage (PPM)."""
+    bgr, bgg, bgb = _hex_to_rgb(bg_hex)
+    ar, ag, ab = _hex_to_rgb(accent_hex)
+    gr, gg, gb = _hex_to_rgb(glyph_hex)
+
+    cx = size / 2.0
+    cy = size / 2.0
+    half = size * 0.46
+    radius = size * 0.23
+    line_half_h = max(0.75, size * 0.036)
+    line_dy = size * 0.155
+    line_x0 = cx - size * 0.20
+    line_x1 = cx + size * 0.20
+    line_x1_short = cx + size * 0.05
+
+    # 2x2 supersampling on top of SDF coverage for silky-smooth edges at any DPI
+    offsets = (0.25, 0.75)
+    rgb = bytearray(size * size * 3)
+    idx = 0
+    for y in range(size):
+        for x in range(size):
+            tr = tg = tb = 0.0
+            for oy in offsets:
+                py = y + oy
+                for ox in offsets:
+                    px = x + ox
+                    cr, cg, cb, ca = float(bgr), float(bgg), float(bgb), 1.0
+                    sd_badge = _sd_round_box(px, py, cx, cy, half, half, radius)
+                    cov_badge = _clamp01(0.5 - sd_badge)
+                    if cov_badge > 0.0:
+                        cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
+                        sd_l1 = _sd_segment(px, py, line_x0, cy - line_dy, line_x1, cy - line_dy) - line_half_h
+                        sd_l2 = _sd_segment(px, py, line_x0, cy, line_x1, cy) - line_half_h
+                        sd_l3 = _sd_segment(px, py, line_x0, cy + line_dy, line_x1_short, cy + line_dy) - line_half_h
+                        cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
+                        if cov_line > 0.0:
+                            cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, gr, gg, gb, cov_line)
+                    tr += cr
+                    tg += cg
+                    tb += cb
+            rgb[idx] = max(0, min(255, int(round(tr * 0.25))))
+            rgb[idx + 1] = max(0, min(255, int(round(tg * 0.25))))
+            rgb[idx + 2] = max(0, min(255, int(round(tb * 0.25))))
+            idx += 3
+
+    header = f"P6\n{size} {size}\n255\n".encode("ascii")
+    return tk.PhotoImage(data=header + bytes(rgb), format="PPM")
 
 
 def update_layered_pill(
@@ -1123,6 +1219,9 @@ class FastpadApp:
         self.pill_canvas: tk.Canvas | None = None
         self.pill_menu: tk.Menu | None = None
         self.app_menu: tk.Menu | None = None
+        self._backup_menus: list[tk.Menu] = []
+        self._badge_photo: tk.PhotoImage | None = None
+        self.foot_lbl: tk.Label | None = None
         self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self._drag_start_y = 0
         self._drag_start_top = 0
@@ -1454,6 +1553,45 @@ class FastpadApp:
             )
             return sub
 
+        self._backup_menus = []
+
+        def populate_backup_menu(sub: tk.Menu) -> None:
+            sub.delete(0, "end")
+            raw_dir = str(self.data["settings"].get("backup_dir") or "").strip()
+            has_dir = bool(raw_dir)
+            if has_dir:
+                folder_name = Path(raw_dir).name or raw_dir
+                sub.add_command(label=f"Folder: {folder_name}", state="disabled")
+                last_ts = self.data["settings"].get("last_backup_at")
+                if last_ts:
+                    sub.add_command(label=f"Last saved: {format_stamp(last_ts)}", state="disabled")
+                sub.add_separator()
+            sub.add_command(
+                label="Change Backup Folder…" if has_dir else "Choose Backup Folder…",
+                command=self.choose_backup_folder,
+            )
+            sub.add_command(
+                label="Back Up Now",
+                state="normal" if has_dir else "disabled",
+                command=self.backup_now,
+            )
+            sub.add_command(
+                label="Open Backup Folder",
+                state="normal" if has_dir else "disabled",
+                command=self.open_backup_folder,
+            )
+            if has_dir:
+                sub.add_separator()
+                sub.add_command(label="Stop Auto-Backup", command=self.clear_backup_folder)
+
+        self._populate_backup_menu = populate_backup_menu
+
+        def build_backup_submenu(parent_menu: tk.Menu) -> tk.Menu:
+            sub = tk.Menu(parent_menu, **menu_opts)
+            populate_backup_menu(sub)
+            self._backup_menus.append(sub)
+            return sub
+
         # Collapsed pill right-click menu (includes Open Fastpad)
         self.pill_menu = tk.Menu(self.root, **menu_opts)
         self.pill_menu.add_command(label="Open Fastpad", command=self.open_panel)
@@ -1467,6 +1605,7 @@ class FastpadApp:
                 variable=self._autostart_var,
                 command=self._toggle_autostart,
             )
+        self.pill_menu.add_cascade(label="Backup", menu=build_backup_submenu(self.pill_menu))
         self.pill_menu.add_command(label="Open Data Folder", command=lambda: open_folder(get_data_dir()))
         self.pill_menu.add_command(label="gbps Apps", command=lambda: webbrowser.open(WEBSITE_URL))
         self.pill_menu.add_separator()
@@ -1484,15 +1623,100 @@ class FastpadApp:
                 variable=self._autostart_var,
                 command=self._toggle_autostart,
             )
+        self.app_menu.add_cascade(label="Backup", menu=build_backup_submenu(self.app_menu))
         self.app_menu.add_command(label="Open Data Folder", command=lambda: open_folder(get_data_dir()))
         self.app_menu.add_command(label="gbps Apps", command=lambda: webbrowser.open(WEBSITE_URL))
         self.app_menu.add_separator()
         self.app_menu.add_command(label="Quit Fastpad", command=self.quit_app)
 
+    def _refresh_backup_ui(self) -> None:
+        for sub in self._backup_menus:
+            try:
+                self._populate_backup_menu(sub)
+            except Exception:
+                pass
+        if self.foot_lbl is not None:
+            raw_dir = str(self.data["settings"].get("backup_dir") or "").strip()
+            if raw_dir:
+                folder_name = Path(raw_dir).name or raw_dir
+                self.foot_lbl.configure(text=f"Local + backup · {folder_name}")
+            else:
+                self.foot_lbl.configure(text="Saved locally · %APPDATA%\\gbps\\Fastpad")
+
+    def choose_backup_folder(self) -> None:
+        parent = self.panel if self.is_open else self.root
+        current_dir = str(self.data["settings"].get("backup_dir") or "").strip()
+        initial_dir = current_dir if current_dir and Path(current_dir).is_dir() else str(Path.home())
+        prev_menu_open = self._menu_open
+        self._menu_open = True
+        try:
+            if self.is_open and self.pinned:
+                self.panel.attributes("-topmost", False)
+            chosen = filedialog.askdirectory(
+                parent=parent,
+                title="Choose Fastpad Backup Folder (e.g. OneDrive, Google Drive, Dropbox)",
+                initialdir=initial_dir,
+                mustexist=True,
+            )
+        finally:
+            if self.is_open and self.pinned:
+                self.panel.attributes("-topmost", True)
+            self._menu_open = prev_menu_open
+        if not chosen:
+            return
+        self.data["settings"]["backup_dir"] = str(Path(chosen))
+        ok = write_backup_copy(self.data, allow_create=True)
+        save_store(self.data, sync_backup=False)
+        self._refresh_backup_ui()
+        folder_name = Path(chosen).name or chosen
+        if ok:
+            if self.is_open:
+                self._show_status_toast(f"Backup synced to {folder_name}")
+        else:
+            messagebox.showwarning(
+                APP_FULL_NAME,
+                f"Saved backup folder, but could not write {BACKUP_FILENAME} there right now.\n\nFastpad will keep saving locally and retry on the next change.",
+            )
+
+    def backup_now(self) -> None:
+        raw_dir = str(self.data["settings"].get("backup_dir") or "").strip()
+        if not raw_dir:
+            self.choose_backup_folder()
+            return
+        ok = write_backup_copy(self.data, allow_create=False)
+        if ok:
+            save_store(self.data, sync_backup=False)
+            self._refresh_backup_ui()
+            if self.is_open:
+                self._show_status_toast("Backup updated")
+        else:
+            messagebox.showwarning(
+                APP_FULL_NAME,
+                f"Could not write to the backup folder:\n{raw_dir}\n\nMake sure the drive or cloud folder is available.",
+            )
+
+    def open_backup_folder(self) -> None:
+        raw_dir = str(self.data["settings"].get("backup_dir") or "").strip()
+        if not raw_dir:
+            return
+        folder = Path(raw_dir)
+        if not folder.is_dir():
+            messagebox.showwarning(APP_FULL_NAME, f"Backup folder is not currently available:\n{raw_dir}")
+            return
+        open_folder(folder)
+
+    def clear_backup_folder(self) -> None:
+        self.data["settings"]["backup_dir"] = ""
+        save_store(self.data, sync_backup=False)
+        self._refresh_backup_ui()
+        if self.is_open:
+            self._show_status_toast("Auto-backup stopped")
+
     def _popup_menu(self, menu: tk.Menu, x: int, y: int) -> None:
         if sys.platform == "win32":
             self._autostart_var.set(is_autostart_enabled())
         self._theme_var.set(self.theme_pref)
+        self._refresh_backup_ui()
         self._menu_open = True
         try:
             menu.tk_popup(x, y)
@@ -1565,12 +1789,9 @@ class FastpadApp:
         brand_wrap = tk.Frame(hdr, bg=p["header"])
         brand_wrap.pack(side="left", padx=(14, 8), pady=(11, 8))
 
-        badge = tk.Canvas(brand_wrap, width=26, height=26, bg=p["header"], highlightthickness=0, bd=0)
+        self._badge_photo = render_badge_photo(26, p["header"], p["accent"], p["pill_glyph"])
+        badge = tk.Label(brand_wrap, image=self._badge_photo, bg=p["header"], bd=0, highlightthickness=0)
         badge.pack(side="left", padx=(0, 9), anchor="center")
-        draw_rounded_outline(badge, 1, 1, 25, 25, 6, "", p["accent"], width=1)
-        badge.create_line(8, 9, 18, 9, fill=p["pill_glyph"], width=2, capstyle="round")
-        badge.create_line(8, 13, 18, 13, fill=p["pill_glyph"], width=2, capstyle="round")
-        badge.create_line(8, 17, 14, 17, fill=p["pill_glyph"], width=2, capstyle="round")
 
         title_stack = tk.Frame(brand_wrap, bg=p["header"])
         title_stack.pack(side="left", anchor="center")
@@ -1780,17 +2001,19 @@ class FastpadApp:
         self.foot_sep.pack(fill="x")
         foot = tk.Frame(self.card, bg=p["header"])
         foot.pack(fill="x")
-        tk.Label(
+        self.foot_lbl = tk.Label(
             foot,
             text="Saved locally · %APPDATA%\\gbps\\Fastpad",
             bg=p["header"],
             fg=p["muted_soft"],
             font=self.f_stamp,
-        ).pack(side="left", padx=12, pady=7)
+        )
+        self.foot_lbl.pack(side="left", padx=12, pady=7)
         folder_link = tk.Label(foot, text="Folder", bg=p["header"], fg=p["accent"], font=self.f_stamp, cursor="hand2")
         folder_link.pack(side="right", padx=12, pady=7)
         folder_link.bind("<Button-1>", lambda _e: open_folder(get_data_dir()))
 
+        self._refresh_backup_ui()
         self._render_all()
 
     def _layout_panel_chrome(self, ph: int) -> None:
