@@ -15,6 +15,7 @@ Data is stored entirely locally on your PC at %APPDATA%\\gbps\\Fastpad\\data.jso
 
 from __future__ import annotations
 
+import base64
 import ctypes
 from datetime import datetime, timedelta
 import json
@@ -23,6 +24,7 @@ import os
 from pathlib import Path
 import re
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -33,6 +35,7 @@ from tkinter import font as tkfont
 from tkinter import messagebox
 import uuid
 import webbrowser
+import zlib
 
 APP_NAME = "Fastpad"
 APP_FULL_NAME = "gbps Fastpad"
@@ -784,13 +787,30 @@ def render_pill_bgra(
     return bytes(buf)
 
 
+def _encode_png_rgb(width: int, height: int, rgb: bytes) -> bytes:
+    """Encode raw RGB bytes into a minimal valid PNG using only the Python stdlib."""
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+    stride = width * 3
+    raw_rows = bytearray()
+    for y in range(height):
+        raw_rows.append(0)  # filter type 0 (None)
+        raw_rows.extend(rgb[y * stride : (y + 1) * stride])
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    idat = zlib.compress(bytes(raw_rows), level=9)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+
+
 def render_badge_photo(
     size: int,
     bg_hex: str,
     accent_hex: str,
     glyph_hex: str,
+    master: tk.Misc | None = None,
 ) -> tk.PhotoImage:
-    """Render a smooth SDF anti-aliased Fastpad icon badge as a tk.PhotoImage (PPM)."""
+    """Render a smooth SDF anti-aliased Fastpad icon badge as a tk.PhotoImage."""
     bgr, bgg, bgb = _hex_to_rgb(bg_hex)
     ar, ag, ab = _hex_to_rgb(accent_hex)
     gr, gg, gb = _hex_to_rgb(glyph_hex)
@@ -835,8 +855,19 @@ def render_badge_photo(
             rgb[idx + 2] = max(0, min(255, int(round(tb * 0.25))))
             idx += 3
 
-    header = f"P6\n{size} {size}\n255\n".encode("ascii")
-    return tk.PhotoImage(data=header + bytes(rgb), format="PPM")
+    # Pure-ASCII base64 PNG avoids raw binary / null-byte issues in Windows Tcl/Tk PhotoImage
+    try:
+        png_b64 = base64.b64encode(_encode_png_rgb(size, size, bytes(rgb))).decode("ascii")
+        return tk.PhotoImage(master=master, data=png_b64, format="png")
+    except Exception:
+        # Pure-ASCII P3 PPM fallback for older Tk builds
+        rows = []
+        stride = size * 3
+        for y in range(size):
+            row = [f"{rgb[y * stride + x * 3]} {rgb[y * stride + x * 3 + 1]} {rgb[y * stride + x * 3 + 2]}" for x in range(size)]
+            rows.append(" ".join(row))
+        ppm_text = f"P3\n{size} {size}\n255\n" + "\n".join(rows) + "\n"
+        return tk.PhotoImage(master=master, data=ppm_text, format="ppm")
 
 
 def update_layered_pill(
@@ -1789,9 +1820,17 @@ class FastpadApp:
         brand_wrap = tk.Frame(hdr, bg=p["header"])
         brand_wrap.pack(side="left", padx=(14, 8), pady=(11, 8))
 
-        self._badge_photo = render_badge_photo(26, p["header"], p["accent"], p["pill_glyph"])
-        badge = tk.Label(brand_wrap, image=self._badge_photo, bg=p["header"], bd=0, highlightthickness=0)
-        badge.pack(side="left", padx=(0, 9), anchor="center")
+        try:
+            self._badge_photo = render_badge_photo(26, p["header"], p["accent"], p["pill_glyph"], master=self.panel)
+            badge = tk.Label(brand_wrap, image=self._badge_photo, bg=p["header"], bd=0, highlightthickness=0)
+            badge.pack(side="left", padx=(0, 9), anchor="center")
+        except Exception:
+            badge = tk.Canvas(brand_wrap, width=26, height=26, bg=p["header"], highlightthickness=0, bd=0)
+            badge.pack(side="left", padx=(0, 9), anchor="center")
+            draw_rounded_outline(badge, 1, 1, 25, 25, 6, "", p["accent"], width=1)
+            badge.create_line(8, 9, 18, 9, fill=p["pill_glyph"], width=2, capstyle="round")
+            badge.create_line(8, 13, 18, 13, fill=p["pill_glyph"], width=2, capstyle="round")
+            badge.create_line(8, 17, 14, 17, fill=p["pill_glyph"], width=2, capstyle="round")
 
         title_stack = tk.Frame(brand_wrap, bg=p["header"])
         title_stack.pack(side="left", anchor="center")
