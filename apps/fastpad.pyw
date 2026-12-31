@@ -35,46 +35,166 @@ import webbrowser
 
 APP_NAME = "Fastpad"
 APP_FULL_NAME = "gbps Fastpad"
-APP_VERSION = "1.2"
+APP_VERSION = "1.3"
 WEBSITE_URL = "https://gbps.me/apps"
 INSTANCE_PORT = 47931
 
-# Palette matching gbps Apps (calm neutral surfaces + deep teal & amber accents)
-KEY_COLOR = "#010203"  # chroma-key background for crisp rounded edges on Windows
-BG = "#f6f8fa"
-SURFACE = "#ffffff"
-SURFACE_SUBTLE = "#eef2f6"
-EDGE = "#d5dde5"
-EDGE_STRONG = "#b8c4d0"
-TEXT = "#14212b"
-MUTED = "#5a6b79"
-MUTED_SOFT = "#83929e"
-DEEP = "#0c3b4a"
-DEEP_HOVER = "#124e61"
-AMBER = "#f5a02e"
-AMBER_SOFT = "#fff4e2"
-DANGER = "#dc2626"
-DANGER_SOFT = "#fef2f2"
+# Windows 11 Fluent Design palettes (Light & Dark Mica tones + Fluent Blue accent)
+KEY_COLOR = "#010203"  # chroma-key background for fallback rounded edges on Windows
 
-PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
-PRIORITY_CYCLE = {"high": "medium", "medium": "low", "low": "high"}
-PRIORITY_META = {
-    "high": {"label": "High", "color": "#dc2626", "soft": "#fef2f2", "text": "#991b1b"},
-    "medium": {"label": "Medium", "color": "#d97706", "soft": "#fffbeb", "text": "#92400e"},
-    "low": {"label": "Low", "color": "#16a34a", "soft": "#f0fdf4", "text": "#166534"},
+WIN11_THEMES = {
+    "light": {
+        "name": "light",
+        "bg": "#f3f3f3",              # Mica Base Light
+        "header": "#f3f3f3",          # Seamless titlebar
+        "header_sub": "#616161",
+        "header_btn_fg": "#1a1a1a",
+        "header_hover": "#e5e5e5",
+        "surface": "#ffffff",         # Layer Fill Default
+        "card_hover": "#f9f9f9",      # Layer Fill Hover
+        "card_done": "#f7f7f7",
+        "card_done_hover": "#efefef",
+        "subtle": "#e9e9e9",          # Control Fill Secondary / segmented track
+        "subtle_hover": "#dfdfdf",
+        "input_bg": "#fbfbfb",
+        "edge": "#e5e5e5",            # CardStrokeColorDefault
+        "edge_strong": "#d0d0d0",     # ControlStrokeColorDefault / window border
+        "text": "#1a1a1a",            # TextFillColorPrimary
+        "body_soft": "#3a3a3a",
+        "muted": "#5d5d5d",           # TextFillColorSecondary
+        "muted_soft": "#767676",      # TextFillColorTertiary
+        "accent": "#0067c0",          # AccentFillColorDefault
+        "accent_hover": "#1975c5",
+        "accent_fg": "#ffffff",
+        "accent_soft": "#e8f2fc",
+        "accent_soft_fg": "#005a9e",
+        "composer_bg": "#fafafa",
+        "pin_bg": "#fff9ee",
+        "pin_hover": "#fff3dc",
+        "pin_border": "#edd39e",
+        "pin_hover_border": "#e1be74",
+        "pin_icon_bg": "#fff1d6",
+        "pin_icon_fg": "#9d5d00",
+        "danger": "#c42b1c",          # SystemFillColorCritical
+        "danger_soft": "#fde7e9",
+        "danger_border": "#f4c2c5",
+        "toast_bg": "#242424",
+        "toast_fg": "#f5f5f5",
+        "toast_accent": "#60cdff",
+        "pill_bg": "#f3f3f3",
+        "pill_hover": "#ffffff",
+        "pill_border": "#cfcfcf",
+        "pill_text": "#1a1a1a",
+        "pill_glyph": "#ffffff",
+        "dot_high": "#c42b1c",
+        "dot_ok": "#0f7b0f",
+        "shadow_rgb": (0, 0, 0),
+        "shadow_alpha": 0.16,
+    },
+    "dark": {
+        "name": "dark",
+        "bg": "#202020",              # Mica Base Dark
+        "header": "#202020",          # Seamless titlebar
+        "header_sub": "#a3a3a3",
+        "header_btn_fg": "#f5f5f5",
+        "header_hover": "#333333",
+        "surface": "#2c2c2c",         # Layer Fill Default Dark
+        "card_hover": "#333333",
+        "card_done": "#262626",
+        "card_done_hover": "#2d2d2d",
+        "subtle": "#1a1a1a",
+        "subtle_hover": "#383838",
+        "input_bg": "#252525",
+        "edge": "#383838",            # CardStrokeColorDefault Dark
+        "edge_strong": "#4a4a4a",     # Outer border Dark
+        "text": "#ffffff",            # TextFillColorPrimary Dark
+        "body_soft": "#d4d4d4",
+        "muted": "#c2c2c2",           # TextFillColorSecondary Dark
+        "muted_soft": "#9a9a9a",      # TextFillColorTertiary Dark
+        "accent": "#4cc2ff",          # AccentFillColorDefault Dark
+        "accent_hover": "#64caff",
+        "accent_fg": "#001d2d",
+        "accent_soft": "#1b3444",
+        "accent_soft_fg": "#7fd4ff",
+        "composer_bg": "#262626",
+        "pin_bg": "#302b20",
+        "pin_hover": "#3a3325",
+        "pin_border": "#604f29",
+        "pin_hover_border": "#7a6434",
+        "pin_icon_bg": "#40341d",
+        "pin_icon_fg": "#ffd074",
+        "danger": "#ff99a4",
+        "danger_soft": "#442726",
+        "danger_border": "#6e3b3a",
+        "toast_bg": "#363636",
+        "toast_fg": "#ffffff",
+        "toast_accent": "#4cc2ff",
+        "pill_bg": "#2b2b2b",
+        "pill_hover": "#353535",
+        "pill_border": "#4d4d4d",
+        "pill_text": "#f5f5f5",
+        "pill_glyph": "#001d2d",
+        "dot_high": "#ff6b7a",
+        "dot_ok": "#6ccb5f",
+        "shadow_rgb": (0, 0, 0),
+        "shadow_alpha": 0.42,
+    },
 }
 
-PILL_W = 84
-PILL_H = 44
+WIN11_PRIORITY_META = {
+    "light": {
+        "high": {"label": "High", "color": "#c42b1c", "soft": "#fde7e9", "text": "#a12014", "active_fg": "#ffffff"},
+        "medium": {"label": "Medium", "color": "#c26a00", "soft": "#fff4ce", "text": "#8a4b00", "active_fg": "#ffffff"},
+        "low": {"label": "Low", "color": "#0f7b0f", "soft": "#dff6dd", "text": "#0b5e0b", "active_fg": "#ffffff"},
+    },
+    "dark": {
+        "high": {"label": "High", "color": "#ff99a4", "soft": "#442726", "text": "#ff99a4", "active_fg": "#380f12"},
+        "medium": {"label": "Medium", "color": "#f5c242", "soft": "#433519", "text": "#f5c242", "active_fg": "#2b1d00"},
+        "low": {"label": "Low", "color": "#6ccb5f", "soft": "#243b22", "text": "#6ccb5f", "active_fg": "#0d290a"},
+    },
+}
+
+# Fallback light tokens for default reference
+PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
+PRIORITY_CYCLE = {"high": "medium", "medium": "low", "low": "high"}
+PRIORITY_META = WIN11_PRIORITY_META["light"]
+
+PILL_W = 88
+PILL_H = 48
 PILL_TUCK = 10  # right edge tucked slightly past screen edge
-PANEL_W = 376
-PANEL_H = 556
+PANEL_W = 378
+PANEL_H = 564
 PANEL_MARGIN_RIGHT = 12
 DEFAULT_TOP_Y = 28
-CORNER_R = 14
+CORNER_R = 10  # Native Windows 11 rounded corner radius
 
 FONT_FAMILY = "Segoe UI" if sys.platform == "win32" else "DejaVu Sans"
 MONO_FAMILY = "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
+
+
+def detect_windows_theme() -> str:
+    """Read Windows 11 app light/dark preference from the registry."""
+    if sys.platform != "win32":
+        return "light"
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+            0,
+            winreg.KEY_READ,
+        ) as key:
+            val, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
+            return "light" if int(val) else "dark"
+    except Exception:
+        return "light"
+
+
+def resolve_theme_name(pref: str) -> str:
+    if pref in ("light", "dark"):
+        return pref
+    return detect_windows_theme()
 
 
 def get_script_dir() -> Path:
@@ -211,6 +331,7 @@ def default_data() -> dict:
             "top_y": DEFAULT_TOP_Y,
             "pinned": False,
             "active_tab": "tasks",
+            "theme": "system",
             "completed_collapsed": {"tasks": False},
         },
         "notes": [
@@ -283,6 +404,7 @@ def load_store() -> dict:
         raw["settings"].setdefault("top_y", DEFAULT_TOP_Y)
         raw["settings"].setdefault("pinned", False)
         raw["settings"].setdefault("active_tab", "tasks")
+        raw["settings"].setdefault("theme", "system")
         raw["settings"].setdefault("completed_collapsed", {"notes": False, "tasks": False})
         for key in ("notes", "tasks"):
             if not isinstance(raw.get(key), list):
@@ -506,6 +628,14 @@ def _render_text_alpha_win32(text: str, box_w: int, box_h: int, font_px: int) ->
             user32.ReleaseDC(None, screen_dc)
 
 
+def _sd_round_box(px: float, py: float, cx: float, cy: float, half_w: float, half_h: float, r: float) -> float:
+    dx = abs(px - cx) - (half_w - r)
+    dy = abs(py - cy) - (half_h - r)
+    outside = math.hypot(max(dx, 0.0), max(dy, 0.0))
+    inside = min(max(dx, dy), 0.0)
+    return outside + inside - r
+
+
 def render_pill_bgra(
     width: int,
     height: int,
@@ -513,24 +643,31 @@ def render_pill_bgra(
     border_hex: str,
     dot_hex: str,
     count_text: str,
+    accent_hex: str = "#0067c0",
+    glyph_hex: str = "#ffffff",
+    text_hex: str = "#1a1a1a",
+    shadow_alpha: float = 0.16,
 ) -> bytes:
-    """Render the tucked rounded pill as premultiplied BGRA with SDF anti-aliasing."""
+    """Render the tucked Windows 11 pill as premultiplied BGRA with SDF anti-aliasing and soft elevation."""
     fr, fg, fb = _hex_to_rgb(fill_hex)
     br, bg, bb = _hex_to_rgb(border_hex)
-    ar, ag, ab = _hex_to_rgb(AMBER)
+    ar, ag, ab = _hex_to_rgb(accent_hex)
+    gr, gg, gb = _hex_to_rgb(glyph_hex)
+    tr, tg, tb = _hex_to_rgb(text_hex)
     dr, dg, db = _hex_to_rgb(dot_hex)
-    lr, lg, lb = (42, 24, 0)  # dark amber badge glyph lines
 
     cy = (height - 1) / 2.0
-    r_outer = (height - 3) / 2.0  # 1px AA margin top/bottom/left
-    cx0 = r_outer + 1.0
+    pad_edge = 3.0  # room for soft outer elevation shadow + smooth AA curve
+    r_outer = (height - pad_edge * 2.0 - 1.0) / 2.0
+    cx0 = pad_edge + r_outer
     cx1 = width + 24.0  # extends past right edge so right side stays tucked off-screen
     border_w = 1.0
 
-    badge_cx, badge_cy, badge_r = 22.0, cy, 12.0
-    dot_cx, dot_cy, dot_r = 44.0, cy, 4.0
+    badge_cx, badge_cy = cx0 + 1.0, cy
+    badge_half, badge_r = 12.0, 5.5  # Fluent rounded-square app glyph
+    dot_cx, dot_cy, dot_r = badge_cx + 21.5, cy, 3.6
 
-    txt_x0 = 53
+    txt_x0 = int(round(dot_cx + 8.5))
     txt_w = max(1, width - txt_x0)
     txt_h = height
     txt_alpha = _render_text_alpha_win32(count_text, txt_w, txt_h, font_px=12)
@@ -543,56 +680,64 @@ def render_pill_bgra(
         for x in range(width):
             px = x + 0.5
 
-            # Outer rounded capsule + continuous 1px grey border
+            # Outer rounded capsule distance
             cpx = cx0 if px < cx0 else (cx1 if px > cx1 else px)
             sd_cap = math.hypot(px - cpx, py - cy) - r_outer
-            cov_outer = _clamp01(0.5 - sd_cap)
 
-            if cov_outer <= 0.0:
+            # Subtle soft Windows 11 flyout drop halo behind the pill
+            cpx_s = cx0 if px < cx0 else (cx1 if px > cx1 else px)
+            sd_shad = math.hypot(px - cpx_s, (py - 0.8) - cy) - r_outer
+            if sd_shad > 0.0:
+                shad_cov = _clamp01(1.0 - sd_shad / 2.6)
+                shad_a = (shad_cov * shad_cov) * shadow_alpha
+            else:
+                shad_a = shadow_alpha
+
+            cov_outer = _clamp01(0.5 - sd_cap)
+            if cov_outer <= 0.0 and shad_a <= 0.002:
                 idx += 4
                 continue
 
-            cov_inner = _clamp01(0.5 - (sd_cap + border_w))
-            cr, cg, cb, ca = float(br), float(bg), float(bb), cov_outer
-            if cov_inner > 0.0:
-                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, fr, fg, fb, cov_inner * cov_outer)
+            cr, cg, cb, ca = 0.0, 0.0, 0.0, shad_a
 
-            # Left amber circular badge
-            sd_badge = math.hypot(px - badge_cx, py - badge_cy) - badge_r
-            cov_badge = _clamp01(0.5 - sd_badge)
-            if cov_badge > 0.0:
-                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
-                # 3 rounded-cap lines inside badge
-                sd_l1 = _sd_segment(px, py, badge_cx - 5.0, badge_cy - 4.0, badge_cx + 5.0, badge_cy - 4.0) - 0.95
-                sd_l2 = _sd_segment(px, py, badge_cx - 5.0, badge_cy, badge_cx + 5.0, badge_cy) - 0.95
-                sd_l3 = _sd_segment(px, py, badge_cx - 5.0, badge_cy + 4.0, badge_cx + 1.0, badge_cy + 4.0) - 0.95
-                cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
-                if cov_line > 0.0:
-                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, lr, lg, lb, cov_line)
+            if cov_outer > 0.0:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, br, bg, bb, cov_outer)
+                cov_inner = _clamp01(0.5 - (sd_cap + border_w))
+                if cov_inner > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, fr, fg, fb, cov_inner * cov_outer)
 
-            # Status dot
-            sd_dot = math.hypot(px - dot_cx, py - dot_cy) - dot_r
-            cov_dot = _clamp01(0.5 - sd_dot)
-            if cov_dot > 0.0:
-                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, dr, dg, db, cov_dot)
+                # Fluent rounded-square accent badge with crisp list glyph
+                sd_badge = _sd_round_box(px, py, badge_cx, badge_cy, badge_half, badge_half, badge_r)
+                cov_badge = _clamp01(0.5 - sd_badge)
+                if cov_badge > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
+                    sd_l1 = _sd_segment(px, py, badge_cx - 5.2, badge_cy - 4.0, badge_cx + 5.2, badge_cy - 4.0) - 0.9
+                    sd_l2 = _sd_segment(px, py, badge_cx - 5.2, badge_cy, badge_cx + 5.2, badge_cy) - 0.9
+                    sd_l3 = _sd_segment(px, py, badge_cx - 5.2, badge_cy + 4.0, badge_cx + 1.2, badge_cy + 4.0) - 0.9
+                    cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
+                    if cov_line > 0.0:
+                        cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, gr, gg, gb, cov_line)
 
-            # Supersampled count text
-            if txt_alpha is not None and x >= txt_x0:
-                ta = txt_alpha[t_row + (x - txt_x0)]
-                if ta > 0.0:
-                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, 255.0, 255.0, 255.0, ta * cov_inner)
+                # Priority status dot
+                sd_dot = math.hypot(px - dot_cx, py - dot_cy) - dot_r
+                cov_dot = _clamp01(0.5 - sd_dot)
+                if cov_dot > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, dr, dg, db, cov_dot)
+
+                # Supersampled count text
+                if txt_alpha is not None and x >= txt_x0:
+                    ta = txt_alpha[t_row + (x - txt_x0)]
+                    if ta > 0.0:
+                        cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, tr, tg, tb, ta * cov_inner)
 
             a_i = max(0, min(255, int(round(ca * 255.0))))
             if a_i == 0:
                 idx += 4
                 continue
             scale = a_i / 255.0
-            pb = min(a_i, max(0, int(round(cb * scale))))
-            pg = min(a_i, max(0, int(round(cg * scale))))
-            pr = min(a_i, max(0, int(round(cr * scale))))
-            buf[idx] = pb
-            buf[idx + 1] = pg
-            buf[idx + 2] = pr
+            buf[idx] = min(a_i, max(0, int(round(cb * scale))))
+            buf[idx + 1] = min(a_i, max(0, int(round(cg * scale))))
+            buf[idx + 2] = min(a_i, max(0, int(round(cr * scale))))
             buf[idx + 3] = a_i
             idx += 4
     return bytes(buf)
@@ -799,20 +944,29 @@ def hide_from_taskbar(win: tk.Misc) -> None:
         pass
 
 
-def try_apply_dwm_rounded_border(win: tk.Misc, border_hex: str) -> bool:
-    """Use native Windows 11 DWM rounded corners + crisp 1px border when supported."""
+def try_apply_dwm_rounded_border(win: tk.Misc, border_hex: str, is_dark: bool = False) -> bool:
+    """Use native Windows 11 DWM rounded corners, crisp 1px border, dark-mode flag, and Mica backdrop hint."""
     if sys.platform != "win32":
         return False
     try:
         win.update_idletasks()
         hwnd = _get_hwnd(win)
         dwmapi = ctypes.windll.dwmapi
+        # DWMWA_USE_IMMERSIVE_DARK_MODE = 20
+        dark_val = ctypes.c_int(1 if is_dark else 0)
+        dwmapi.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(dark_val), ctypes.sizeof(dark_val))
         # DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2
         pref = ctypes.c_int(2)
         hr_corner = dwmapi.DwmSetWindowAttribute(hwnd, 33, ctypes.byref(pref), ctypes.sizeof(pref))
         # DWMWA_BORDER_COLOR = 34 (COLORREF 0x00BBGGRR)
         color = ctypes.c_int(_hex_to_colorref(border_hex))
         hr_border = dwmapi.DwmSetWindowAttribute(hwnd, 34, ctypes.byref(color), ctypes.sizeof(color))
+        # DWMWA_SYSTEMBACKDROP_TYPE = 38, DWMSBT_TRANSIENTWINDOW = 3 (optional Acrylic/Mica cue on Win11 22H2+)
+        try:
+            backdrop = ctypes.c_int(3)
+            dwmapi.DwmSetWindowAttribute(hwnd, 38, ctypes.byref(backdrop), ctypes.sizeof(backdrop))
+        except Exception:
+            pass
         return hr_corner == 0 and hr_border == 0
     except Exception:
         return False
@@ -946,6 +1100,11 @@ class FastpadApp:
         self.active_tab = settings.get("active_tab", "tasks")
         if self.active_tab not in ("notes", "tasks"):
             self.active_tab = "tasks"
+        self.theme_pref = settings.get("theme", "system")
+        if self.theme_pref not in ("system", "light", "dark"):
+            self.theme_pref = "system"
+        self._apply_theme_tokens()
+
         self.priority_filter = "all"
         self.is_open = False
         self.composer_open = False
@@ -962,6 +1121,8 @@ class FastpadApp:
         self._use_dwm_border = False
         self._use_layered_pill = False
         self.pill_canvas: tk.Canvas | None = None
+        self.pill_menu: tk.Menu | None = None
+        self.app_menu: tk.Menu | None = None
         self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self._drag_start_y = 0
         self._drag_start_top = 0
@@ -973,7 +1134,7 @@ class FastpadApp:
         # Pill window (only on top of all windows when pinned!)
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", self.pinned)
-        self.root.configure(bg=DEEP)
+        self.root.configure(bg=self.pal["pill_bg"])
         self.root.geometry(f"{PILL_W}x{PILL_H}+{self._pill_x}+{self.top_y}")
 
         self._build_pill()
@@ -985,15 +1146,85 @@ class FastpadApp:
         self._reminder_job = self.root.after(15000, self._check_due_reminders)
         self.root.protocol("WM_DELETE_WINDOW", self.quit_app)
 
+    def _apply_theme_tokens(self) -> None:
+        self.theme_mode = resolve_theme_name(self.theme_pref)
+        self.pal = WIN11_THEMES[self.theme_mode]
+        self.prio = WIN11_PRIORITY_META[self.theme_mode]
+
+    def set_theme(self, pref: str) -> None:
+        if pref not in ("system", "light", "dark"):
+            pref = "system"
+        self.theme_pref = pref
+        self.data["settings"]["theme"] = pref
+        save_store(self.data)
+        self._apply_theme_tokens()
+
+        was_open = self.is_open
+        scroll_pos = 0.0
+        if was_open:
+            try:
+                scroll_pos = self.list_canvas.yview()[0]
+            except Exception:
+                scroll_pos = 0.0
+
+        self._stop_outside_click_watcher()
+        self.composer_open = False
+        self.editing_id = None
+        if self._undo_job:
+            try:
+                self.root.after_cancel(self._undo_job)
+            except Exception:
+                pass
+            self._undo_job = None
+
+        for m in (self.pill_menu, self.app_menu):
+            if m is not None:
+                try:
+                    m.destroy()
+                except Exception:
+                    pass
+        try:
+            self.panel.destroy()
+        except Exception:
+            pass
+
+        if not self._use_layered_pill and self.pill_canvas is not None:
+            outer = KEY_COLOR if sys.platform == "win32" else self.pal["pill_bg"]
+            self.root.configure(bg=outer)
+            self.pill_canvas.configure(bg=outer)
+
+        self._build_panel()
+        self._build_context_menus()
+        self._draw_pill()
+
+        if was_open:
+            self.open_panel()
+            self.root.after(20, lambda: self.list_canvas.yview_moveto(scroll_pos))
+
     def _load_fonts(self) -> None:
-        self.f_title = tkfont.Font(family=FONT_FAMILY, size=11, weight="bold")
-        self.f_pill = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
-        self.f_tab = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
-        self.f_body = tkfont.Font(family=FONT_FAMILY, size=9)
-        self.f_body_bold = tkfont.Font(family=FONT_FAMILY, size=9, weight="bold")
-        self.f_done = tkfont.Font(family=FONT_FAMILY, size=9, overstrike=True)
-        self.f_small = tkfont.Font(family=FONT_FAMILY, size=8)
-        self.f_stamp = tkfont.Font(family=MONO_FAMILY, size=7)
+        try:
+            fams = set(tkfont.families())
+        except Exception:
+            fams = set()
+        self.font_ui = next(
+            (f for f in ("Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "DejaVu Sans") if f in fams),
+            FONT_FAMILY,
+        )
+        self.font_mono = next(
+            (f for f in ("Cascadia Mono", "Consolas", "DejaVu Sans Mono") if f in fams),
+            MONO_FAMILY,
+        )
+        self.f_title = tkfont.Font(family=self.font_ui, size=11, weight="bold")
+        self.f_pill = tkfont.Font(family=self.font_ui, size=9, weight="bold")
+        self.f_tab = tkfont.Font(family=self.font_ui, size=9, weight="bold")
+        self.f_tab_idle = tkfont.Font(family=self.font_ui, size=9)
+        self.f_body = tkfont.Font(family=self.font_ui, size=9)
+        self.f_body_bold = tkfont.Font(family=self.font_ui, size=9, weight="bold")
+        self.f_done = tkfont.Font(family=self.font_ui, size=9, overstrike=True)
+        self.f_small = tkfont.Font(family=self.font_ui, size=8)
+        self.f_stamp = tkfont.Font(family=self.font_mono, size=7)
+        self.f_icon_lg = tkfont.Font(family=self.font_ui, size=15)
+        self.f_plus = tkfont.Font(family=self.font_ui, size=13, weight="bold")
 
     def _load_icon(self) -> None:
         ico = get_script_dir() / "gbpsfastpad.ico"
@@ -1041,12 +1272,24 @@ class FastpadApp:
         widget.bind("<Button-3>", self._show_pill_menu)
 
     def _build_pill(self) -> None:
+        p = self.pal
         # Try Win32 per-pixel alpha layered rendering first (true smooth anti-aliased edge)
         if sys.platform == "win32":
             try:
                 counts = self._counts()
-                dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
-                bgra = render_pill_bgra(PILL_W, PILL_H, DEEP, EDGE_STRONG, dot_color, str(counts["total"]))
+                dot_color = p["dot_high"] if counts["high"] > 0 else p["dot_ok"]
+                bgra = render_pill_bgra(
+                    PILL_W,
+                    PILL_H,
+                    p["pill_bg"],
+                    p["pill_border"],
+                    dot_color,
+                    str(counts["total"]),
+                    accent_hex=p["accent"],
+                    glyph_hex=p["pill_glyph"],
+                    text_hex=p["pill_text"],
+                    shadow_alpha=p["shadow_alpha"],
+                )
                 if update_layered_pill(self.root, PILL_W, PILL_H, self._pill_x, self.top_y, bgra):
                     self._use_layered_pill = True
                     self.root.configure(cursor="hand2")
@@ -1062,7 +1305,7 @@ class FastpadApp:
                 self.root.attributes("-transparentcolor", KEY_COLOR)
             except tk.TclError:
                 pass
-        bg_outer = KEY_COLOR if sys.platform == "win32" else DEEP
+        bg_outer = KEY_COLOR if sys.platform == "win32" else p["pill_bg"]
         self.pill_canvas = tk.Canvas(
             self.root,
             width=PILL_W,
@@ -1107,12 +1350,24 @@ class FastpadApp:
         }
 
     def _draw_pill(self) -> None:
+        p = self.pal
         counts = self._counts()
-        fill = DEEP_HOVER if self._pill_hover else DEEP
-        dot_color = "#ef4444" if counts["high"] > 0 else "#34d399"
+        fill = p["pill_hover"] if self._pill_hover else p["pill_bg"]
+        dot_color = p["dot_high"] if counts["high"] > 0 else p["dot_ok"]
 
         if self._use_layered_pill:
-            bgra = render_pill_bgra(PILL_W, PILL_H, fill, EDGE_STRONG, dot_color, str(counts["total"]))
+            bgra = render_pill_bgra(
+                PILL_W,
+                PILL_H,
+                fill,
+                p["pill_border"],
+                dot_color,
+                str(counts["total"]),
+                accent_hex=p["accent"],
+                glyph_hex=p["pill_glyph"],
+                text_hex=p["pill_text"],
+                shadow_alpha=p["shadow_alpha"],
+            )
             if update_layered_pill(self.root, PILL_W, PILL_H, self._pill_x, self.top_y, bgra):
                 return
 
@@ -1121,23 +1376,23 @@ class FastpadApp:
         c = self.pill_canvas
         c.delete("all")
 
-        # Rounded pill extending slightly past right edge, with crisp grey border
-        draw_rounded_outline(c, 1, 1, PILL_W + 22, PILL_H - 2, (PILL_H - 3) // 2, EDGE_STRONG, fill, width=1)
+        # Rounded pill extending slightly past right edge, with crisp Win11 border
+        draw_rounded_outline(c, 2, 2, PILL_W + 22, PILL_H - 3, (PILL_H - 5) // 2, p["pill_border"], fill, width=1)
 
-        # Left circular amber Fastpad badge
-        cx, cy = 22, PILL_H // 2
-        c.create_oval(cx - 12, cy - 12, cx + 12, cy + 12, fill=AMBER, outline="")
-        c.create_line(cx - 5, cy - 4, cx + 5, cy - 4, fill="#2a1800", width=2, capstyle="round")
-        c.create_line(cx - 5, cy, cx + 5, cy, fill="#2a1800", width=2, capstyle="round")
-        c.create_line(cx - 5, cy + 4, cx + 1, cy + 4, fill="#2a1800", width=2, capstyle="round")
+        # Left Fluent rounded-square accent badge
+        cx, cy = 24, PILL_H // 2
+        draw_rounded_outline(c, cx - 12, cy - 12, cx + 12, cy + 12, 6, "", p["accent"], width=1)
+        c.create_line(cx - 5, cy - 4, cx + 5, cy - 4, fill=p["pill_glyph"], width=2, capstyle="round")
+        c.create_line(cx - 5, cy, cx + 5, cy, fill=p["pill_glyph"], width=2, capstyle="round")
+        c.create_line(cx - 5, cy + 4, cx + 1, cy + 4, fill=p["pill_glyph"], width=2, capstyle="round")
 
         # Priority dot + open count peeking inside visible rounded pill
-        c.create_oval(40, cy - 4, 48, cy + 4, fill=dot_color, outline=fill, width=1)
+        c.create_oval(42, cy - 4, 50, cy + 4, fill=dot_color, outline=fill, width=1)
         c.create_text(
-            53,
+            55,
             cy,
             text=str(counts["total"]),
-            fill="#ffffff",
+            fill=p["pill_text"],
             font=self.f_pill,
             anchor="w",
         )
@@ -1163,14 +1418,41 @@ class FastpadApp:
 
     # ---------------- Context menus (separate pill menu vs in-app menu) ----------------
     def _build_context_menus(self) -> None:
+        p = self.pal
         menu_opts = dict(
             tearoff=0,
-            bg=SURFACE,
-            fg=TEXT,
-            activebackground=SURFACE_SUBTLE,
-            activeforeground=DEEP,
+            bg=p["surface"],
+            fg=p["text"],
+            activebackground=p["subtle_hover"],
+            activeforeground=p["accent"],
+            selectcolor=p["accent"],
+            borderwidth=1,
+            relief="flat",
         )
         self._autostart_var = tk.BooleanVar(value=is_autostart_enabled())
+        self._theme_var = tk.StringVar(value=self.theme_pref)
+
+        def build_theme_submenu(parent_menu: tk.Menu) -> tk.Menu:
+            sub = tk.Menu(parent_menu, **menu_opts)
+            sub.add_radiobutton(
+                label="Match Windows",
+                value="system",
+                variable=self._theme_var,
+                command=lambda: self.set_theme("system"),
+            )
+            sub.add_radiobutton(
+                label="Light",
+                value="light",
+                variable=self._theme_var,
+                command=lambda: self.set_theme("light"),
+            )
+            sub.add_radiobutton(
+                label="Dark",
+                value="dark",
+                variable=self._theme_var,
+                command=lambda: self.set_theme("dark"),
+            )
+            return sub
 
         # Collapsed pill right-click menu (includes Open Fastpad)
         self.pill_menu = tk.Menu(self.root, **menu_opts)
@@ -1178,6 +1460,7 @@ class FastpadApp:
         self.pill_menu.add_command(label="New Note", command=lambda: self._quick_new("notes"))
         self.pill_menu.add_command(label="New Task", command=lambda: self._quick_new("tasks"))
         self.pill_menu.add_separator()
+        self.pill_menu.add_cascade(label="Theme", menu=build_theme_submenu(self.pill_menu))
         if sys.platform == "win32":
             self.pill_menu.add_checkbutton(
                 label="Start with Windows",
@@ -1194,6 +1477,7 @@ class FastpadApp:
         self.app_menu.add_command(label="New Note", command=lambda: self._quick_new("notes"))
         self.app_menu.add_command(label="New Task", command=lambda: self._quick_new("tasks"))
         self.app_menu.add_separator()
+        self.app_menu.add_cascade(label="Theme", menu=build_theme_submenu(self.app_menu))
         if sys.platform == "win32":
             self.app_menu.add_checkbutton(
                 label="Start with Windows",
@@ -1208,6 +1492,7 @@ class FastpadApp:
     def _popup_menu(self, menu: tk.Menu, x: int, y: int) -> None:
         if sys.platform == "win32":
             self._autostart_var.set(is_autostart_enabled())
+        self._theme_var.set(self.theme_pref)
         self._menu_open = True
         try:
             menu.tk_popup(x, y)
@@ -1219,10 +1504,12 @@ class FastpadApp:
         self._menu_open = False
 
     def _show_pill_menu(self, event) -> None:
-        self._popup_menu(self.pill_menu, event.x_root, event.y_root)
+        if self.pill_menu is not None:
+            self._popup_menu(self.pill_menu, event.x_root, event.y_root)
 
     def _show_app_menu(self, event) -> None:
-        self._popup_menu(self.app_menu, event.x_root, event.y_root)
+        if self.app_menu is not None:
+            self._popup_menu(self.app_menu, event.x_root, event.y_root)
 
     def _toggle_autostart(self) -> None:
         desired = self._autostart_var.get()
@@ -1237,13 +1524,14 @@ class FastpadApp:
         self._render_all()
         self.show_composer()
 
-    # ---------------- Expandable top-right drawer panel ----------------
+    # ---------------- Expandable top-right Windows 11 flyout panel ----------------
     def _build_panel(self) -> None:
+        p = self.pal
         self.panel = tk.Toplevel(self.root)
         self.panel.withdraw()
         self.panel.overrideredirect(True)
         self.panel.attributes("-topmost", self.pinned)
-        self.panel.configure(bg=KEY_COLOR if sys.platform == "win32" else BG)
+        self.panel.configure(bg=KEY_COLOR if sys.platform == "win32" else p["bg"])
         if sys.platform == "win32":
             try:
                 self.panel.attributes("-transparentcolor", KEY_COLOR)
@@ -1255,125 +1543,164 @@ class FastpadApp:
         self.panel.bind("<Control-N>", lambda _e: self.show_composer())
         self.panel.bind("<FocusOut>", self._on_panel_focus_out)
 
-        # Outer canvas paints an unbroken grey rounded border on Windows 10 / fallback
+        # Outer canvas paints an unbroken rounded border on Windows 10 / fallback
         self.shell_canvas = tk.Canvas(
             self.panel,
             width=PANEL_W,
             height=PANEL_H,
-            bg=KEY_COLOR if sys.platform == "win32" else BG,
+            bg=KEY_COLOR if sys.platform == "win32" else p["bg"],
             highlightthickness=0,
             bd=0,
         )
         self.shell_canvas.pack(fill="both", expand=True)
 
         # Inner content card sits neatly inside the rounded frame
-        self.card = tk.Frame(self.shell_canvas, bg=BG, bd=0, highlightthickness=0)
+        self.card = tk.Frame(self.shell_canvas, bg=p["bg"], bd=0, highlightthickness=0)
         self._card_win_id = self.shell_canvas.create_window(1, 1, window=self.card, anchor="nw")
 
-        # ---- Header (auto height — no clipping at any DPI!) ----
-        hdr = tk.Frame(self.card, bg=DEEP)
+        # ---- Seamless Mica titlebar ----
+        hdr = tk.Frame(self.card, bg=p["header"])
         hdr.pack(fill="x")
 
-        brand_wrap = tk.Frame(hdr, bg=DEEP)
-        brand_wrap.pack(side="left", padx=(14, 8), pady=10)
+        brand_wrap = tk.Frame(hdr, bg=p["header"])
+        brand_wrap.pack(side="left", padx=(14, 8), pady=(11, 8))
 
-        badge = tk.Canvas(brand_wrap, width=26, height=26, bg=DEEP, highlightthickness=0, bd=0)
+        badge = tk.Canvas(brand_wrap, width=26, height=26, bg=p["header"], highlightthickness=0, bd=0)
         badge.pack(side="left", padx=(0, 9), anchor="center")
-        badge.create_oval(1, 1, 25, 25, fill=AMBER, outline="")
-        badge.create_line(8, 9, 18, 9, fill="#2a1800", width=2, capstyle="round")
-        badge.create_line(8, 13, 18, 13, fill="#2a1800", width=2, capstyle="round")
-        badge.create_line(8, 17, 14, 17, fill="#2a1800", width=2, capstyle="round")
+        draw_rounded_outline(badge, 1, 1, 25, 25, 6, "", p["accent"], width=1)
+        badge.create_line(8, 9, 18, 9, fill=p["pill_glyph"], width=2, capstyle="round")
+        badge.create_line(8, 13, 18, 13, fill=p["pill_glyph"], width=2, capstyle="round")
+        badge.create_line(8, 17, 14, 17, fill=p["pill_glyph"], width=2, capstyle="round")
 
-        title_stack = tk.Frame(brand_wrap, bg=DEEP)
+        title_stack = tk.Frame(brand_wrap, bg=p["header"])
         title_stack.pack(side="left", anchor="center")
-        tk.Label(title_stack, text="Fastpad", bg=DEEP, fg="#ffffff", font=self.f_title, bd=0, pady=0).pack(anchor="w")
-        tk.Label(title_stack, text="gbps apps · local only", bg=DEEP, fg="#a9c7d1", font=self.f_stamp, bd=0, pady=0).pack(
-            anchor="w", pady=(1, 0)
+        tk.Label(title_stack, text="Fastpad", bg=p["header"], fg=p["text"], font=self.f_title, bd=0, pady=0).pack(
+            anchor="w"
         )
+        tk.Label(
+            title_stack,
+            text="Local · Windows 11",
+            bg=p["header"],
+            fg=p["header_sub"],
+            font=self.f_stamp,
+            bd=0,
+            pady=0,
+        ).pack(anchor="w", pady=(1, 0))
 
-        # Header controls
-        hdr_btns = tk.Frame(hdr, bg=DEEP)
-        hdr_btns.pack(side="right", padx=(4, 10), pady=8)
+        # Titlebar controls
+        hdr_btns = tk.Frame(hdr, bg=p["header"])
+        hdr_btns.pack(side="right", padx=(4, 10), pady=(9, 6))
 
         self.pin_btn = tk.Label(
             hdr_btns,
             text="Pinned" if self.pinned else "Pin",
-            bg="#155367" if self.pinned else DEEP,
-            fg="#ffd089" if self.pinned else "#cbe0e6",
+            bg=p["accent_soft"] if self.pinned else p["header"],
+            fg=p["accent_soft_fg"] if self.pinned else p["header_btn_fg"],
             font=self.f_small,
             padx=8,
             pady=3,
             cursor="hand2",
         )
-        self.pin_btn.pack(side="left", padx=(0, 4))
+        self.pin_btn.pack(side="left", padx=(0, 3))
         self.pin_btn.bind("<Button-1>", lambda _e: self.toggle_pin())
+        self.pin_btn.bind(
+            "<Enter>",
+            lambda _e: self.pin_btn.configure(bg=p["accent_soft"] if self.pinned else p["header_hover"]),
+        )
+        self.pin_btn.bind(
+            "<Leave>",
+            lambda _e: self.pin_btn.configure(bg=p["accent_soft"] if self.pinned else p["header"]),
+        )
 
         menu_btn = tk.Label(
             hdr_btns,
             text="⋯",
-            bg=DEEP,
-            fg="#cbe0e6",
+            bg=p["header"],
+            fg=p["header_btn_fg"],
             font=self.f_title,
-            padx=6,
+            padx=7,
             pady=1,
             cursor="hand2",
         )
         menu_btn.pack(side="left", padx=(0, 2))
         menu_btn.bind("<Button-1>", self._show_app_menu)
-        menu_btn.bind("<Enter>", lambda _e: menu_btn.configure(fg="#ffffff", bg=DEEP_HOVER))
-        menu_btn.bind("<Leave>", lambda _e: menu_btn.configure(fg="#cbe0e6", bg=DEEP))
+        menu_btn.bind("<Enter>", lambda _e: menu_btn.configure(bg=p["header_hover"]))
+        menu_btn.bind("<Leave>", lambda _e: menu_btn.configure(bg=p["header"]))
 
         hide_btn = tk.Label(
             hdr_btns,
             text="›",
-            bg=DEEP,
-            fg="#cbe0e6",
-            font=tkfont.Font(family=FONT_FAMILY, size=16, weight="bold"),
+            bg=p["header"],
+            fg=p["header_btn_fg"],
+            font=self.f_icon_lg,
             padx=8,
             pady=0,
             cursor="hand2",
         )
         hide_btn.pack(side="left")
         hide_btn.bind("<Button-1>", lambda _e: self.close_panel())
-        hide_btn.bind("<Enter>", lambda _e: hide_btn.configure(fg="#ffffff", bg=DEEP_HOVER))
-        hide_btn.bind("<Leave>", lambda _e: hide_btn.configure(fg="#cbe0e6", bg=DEEP))
+        hide_btn.bind("<Enter>", lambda _e: hide_btn.configure(bg=p["header_hover"]))
+        hide_btn.bind("<Leave>", lambda _e: hide_btn.configure(bg=p["header"]))
 
-        # ---- Tabs row + Plus button ----
-        tabs_bar = tk.Frame(self.card, bg=SURFACE, highlightthickness=0)
+        # ---- Windows 11 Pivot tabs row + Fluent accent + button ----
+        tabs_bar = tk.Frame(self.card, bg=p["header"], highlightthickness=0)
         tabs_bar.pack(fill="x")
 
-        tabs_inner = tk.Frame(tabs_bar, bg=SURFACE)
-        tabs_inner.pack(fill="x", padx=12, pady=(10, 8))
+        tabs_inner = tk.Frame(tabs_bar, bg=p["header"])
+        tabs_inner.pack(fill="x", padx=14, pady=(2, 0))
 
-        seg = tk.Frame(tabs_inner, bg=SURFACE_SUBTLE, padx=3, pady=3)
-        seg.pack(side="left", fill="x", expand=True)
-
-        self.tab_notes_btn = tk.Label(seg, text="Notes", font=self.f_tab, pady=6, cursor="hand2", anchor="center")
-        self.tab_notes_btn.pack(side="left", fill="x", expand=True)
+        notes_wrap = tk.Frame(tabs_inner, bg=p["header"])
+        notes_wrap.pack(side="left", padx=(0, 16))
+        self.tab_notes_btn = tk.Label(
+            notes_wrap,
+            text="Notes",
+            bg=p["header"],
+            fg=p["text"],
+            font=self.f_tab,
+            pady=7,
+            cursor="hand2",
+        )
+        self.tab_notes_btn.pack(anchor="w")
+        self.tab_notes_bar = tk.Frame(notes_wrap, bg=p["accent"], height=2)
+        self.tab_notes_bar.pack(fill="x")
         self.tab_notes_btn.bind("<Button-1>", lambda _e: self.switch_tab("notes"))
 
-        self.tab_tasks_btn = tk.Label(seg, text="Tasks", font=self.f_tab, pady=6, cursor="hand2", anchor="center")
-        self.tab_tasks_btn.pack(side="left", fill="x", expand=True, padx=(2, 0))
+        tasks_wrap = tk.Frame(tabs_inner, bg=p["header"])
+        tasks_wrap.pack(side="left")
+        self.tab_tasks_btn = tk.Label(
+            tasks_wrap,
+            text="Tasks",
+            bg=p["header"],
+            fg=p["muted"],
+            font=self.f_tab_idle,
+            pady=7,
+            cursor="hand2",
+        )
+        self.tab_tasks_btn.pack(anchor="w")
+        self.tab_tasks_bar = tk.Frame(tasks_wrap, bg=p["header"], height=2)
+        self.tab_tasks_bar.pack(fill="x")
         self.tab_tasks_btn.bind("<Button-1>", lambda _e: self.switch_tab("tasks"))
 
         self.add_btn = tk.Label(
             tabs_inner,
             text="+",
-            bg=AMBER,
-            fg="#2a1800",
-            font=tkfont.Font(family=FONT_FAMILY, size=14, weight="bold"),
+            bg=p["accent"],
+            fg=p["accent_fg"],
+            font=self.f_plus,
             width=3,
-            pady=2,
+            pady=1,
             cursor="hand2",
         )
-        self.add_btn.pack(side="right", padx=(10, 0))
+        self.add_btn.pack(side="right", pady=(0, 6))
         self.add_btn.bind("<Button-1>", lambda _e: self.toggle_composer())
-        self.add_btn.bind("<Enter>", lambda _e: self.add_btn.configure(bg="#ffb54d"))
-        self.add_btn.bind("<Leave>", lambda _e: self.add_btn.configure(bg=AMBER))
+        self.add_btn.bind("<Enter>", lambda _e: self.add_btn.configure(bg=p["accent_hover"]))
+        self.add_btn.bind("<Leave>", lambda _e: self.add_btn.configure(bg=p["accent"]))
+
+        tk.Frame(self.card, bg=p["edge"], height=1).pack(fill="x")
 
         # ---- Priority filter row ----
-        filter_row = tk.Frame(tabs_bar, bg=SURFACE)
-        filter_row.pack(fill="x", padx=12, pady=(0, 8))
+        filter_row = tk.Frame(self.card, bg=p["bg"])
+        filter_row.pack(fill="x", padx=12, pady=(9, 4))
 
         self.filter_btns: dict[str, tk.Label] = {}
         for key, label in (("all", "All"), ("high", "High"), ("medium", "Medium"), ("low", "Low")):
@@ -1389,24 +1716,38 @@ class FastpadApp:
             btn.bind("<Button-1>", lambda _e, k=key: self.set_filter(k))
             self.filter_btns[key] = btn
 
-        self.summary_lbl = tk.Label(filter_row, text="", bg=SURFACE, fg=MUTED_SOFT, font=self.f_stamp)
+        self.summary_lbl = tk.Label(filter_row, text="", bg=p["bg"], fg=p["muted_soft"], font=self.f_stamp)
         self.summary_lbl.pack(side="right")
 
-        tk.Frame(self.card, bg=EDGE, height=1).pack(fill="x")
-
         # ---- Inline composer (toggled via + button) ----
-        self.composer_frame = tk.Frame(self.card, bg=AMBER_SOFT, padx=12, pady=10)
+        self.composer_frame = tk.Frame(
+            self.card,
+            bg=p["composer_bg"],
+            highlightbackground=p["edge"],
+            highlightthickness=1,
+            padx=12,
+            pady=10,
+        )
         self._build_composer()
 
         # ---- Scrollable list viewport ----
-        self.list_wrap = tk.Frame(self.card, bg=BG)
+        self.list_wrap = tk.Frame(self.card, bg=p["bg"])
         self.list_wrap.pack(fill="both", expand=True)
 
-        self.list_canvas = tk.Canvas(self.list_wrap, bg=BG, highlightthickness=0, bd=0)
-        self.scrollbar = tk.Scrollbar(self.list_wrap, orient="vertical", command=self.list_canvas.yview, width=8)
+        self.list_canvas = tk.Canvas(self.list_wrap, bg=p["bg"], highlightthickness=0, bd=0)
+        self.scrollbar = tk.Scrollbar(
+            self.list_wrap,
+            orient="vertical",
+            command=self.list_canvas.yview,
+            width=8,
+            bg=p["bg"],
+            troughcolor=p["bg"],
+            highlightthickness=0,
+            bd=0,
+        )
         self.list_canvas.configure(yscrollcommand=self.scrollbar.set)
 
-        self.items_frame = tk.Frame(self.list_canvas, bg=BG)
+        self.items_frame = tk.Frame(self.list_canvas, bg=p["bg"])
         self.items_window = self.list_canvas.create_window((0, 0), window=self.items_frame, anchor="nw")
 
         self.items_frame.bind("<Configure>", self._on_items_configure)
@@ -1419,105 +1760,117 @@ class FastpadApp:
         self.panel.bind("<Button-5>", lambda _e: self.list_canvas.yview_scroll(2, "units"))
 
         # ---- Toast bar (Undo delete / Copy confirmation) ----
-        self.undo_bar = tk.Frame(self.card, bg=DEEP, padx=12, pady=7)
-        self.undo_msg = tk.Label(self.undo_bar, text="Deleted item", bg=DEEP, fg="#e8f3f6", font=self.f_small)
+        self.undo_bar = tk.Frame(self.card, bg=p["toast_bg"], padx=12, pady=8)
+        self.undo_msg = tk.Label(self.undo_bar, text="Deleted item", bg=p["toast_bg"], fg=p["toast_fg"], font=self.f_small)
         self.undo_msg.pack(side="left")
-        self.undo_btn = tk.Label(self.undo_bar, text="Undo", bg=DEEP, fg="#ffd089", font=self.f_tab, cursor="hand2", padx=6)
+        self.undo_btn = tk.Label(
+            self.undo_bar,
+            text="Undo",
+            bg=p["toast_bg"],
+            fg=p["toast_accent"],
+            font=self.f_tab,
+            cursor="hand2",
+            padx=6,
+        )
         self.undo_btn.pack(side="right")
         self.undo_btn.bind("<Button-1>", lambda _e: self.undo_delete())
 
-        # ---- Subtle footer ----
-        self.foot_sep = tk.Frame(self.card, bg=EDGE, height=1)
+        # ---- Subtle Windows 11 footer ----
+        self.foot_sep = tk.Frame(self.card, bg=p["edge"], height=1)
         self.foot_sep.pack(fill="x")
-        foot = tk.Frame(self.card, bg=SURFACE)
+        foot = tk.Frame(self.card, bg=p["header"])
         foot.pack(fill="x")
-        tk.Label(foot, text="Saved locally · %APPDATA%\\gbps\\Fastpad", bg=SURFACE, fg=MUTED_SOFT, font=self.f_stamp).pack(
-            side="left", padx=12, pady=6
-        )
-        folder_link = tk.Label(foot, text="Folder", bg=SURFACE, fg=DEEP, font=self.f_stamp, cursor="hand2")
-        folder_link.pack(side="right", padx=12, pady=6)
+        tk.Label(
+            foot,
+            text="Saved locally · %APPDATA%\\gbps\\Fastpad",
+            bg=p["header"],
+            fg=p["muted_soft"],
+            font=self.f_stamp,
+        ).pack(side="left", padx=12, pady=7)
+        folder_link = tk.Label(foot, text="Folder", bg=p["header"], fg=p["accent"], font=self.f_stamp, cursor="hand2")
+        folder_link.pack(side="right", padx=12, pady=7)
         folder_link.bind("<Button-1>", lambda _e: open_folder(get_data_dir()))
 
         self._render_all()
 
     def _layout_panel_chrome(self, ph: int) -> None:
-        """Apply rounded corners with a continuous 1px grey border on Win11 and Win10."""
+        """Apply rounded corners with a continuous 1px border on Win11 and Win10."""
+        p = self.pal
         self.shell_canvas.delete("frame")
         self.shell_canvas.configure(width=PANEL_W, height=ph)
 
         if self._use_dwm_border:
-            # Windows 11 DWM handles hardware-antialiased rounded corners + 1px grey border
             clear_window_region(self.panel)
-            self.shell_canvas.configure(bg=BG)
+            self.shell_canvas.configure(bg=p["bg"])
             self.shell_canvas.coords(self._card_win_id, 0, 0)
             self.shell_canvas.itemconfigure(self._card_win_id, width=PANEL_W, height=ph)
         else:
-            # Draw exact unbroken rounded grey border + inner rounded background
             r = CORNER_R
             d = r * 2
-            self.shell_canvas.configure(bg=KEY_COLOR if sys.platform == "win32" else BG)
+            self.shell_canvas.configure(bg=KEY_COLOR if sys.platform == "win32" else p["bg"])
             self.shell_canvas.create_rectangle(
-                0, 0, PANEL_W, ph,
-                fill=KEY_COLOR if sys.platform == "win32" else BG,
+                0,
+                0,
+                PANEL_W,
+                ph,
+                fill=KEY_COLOR if sys.platform == "win32" else p["bg"],
                 outline="",
                 tags="frame",
             )
-            # Fill whole rounded body with BG first
-            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, "", BG, width=1, tags="frame")
+            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, "", p["bg"], width=1, tags="frame")
 
-            # Match top rounded cap to DEEP header (strictly inside the rounded contour)
-            self.shell_canvas.create_rectangle(r, 1, PANEL_W - 1 - r, r, fill=DEEP, outline="", tags="frame")
-            self.shell_canvas.create_rectangle(1, r, PANEL_W - 2, r + 8, fill=DEEP, outline="", tags="frame")
-            self.shell_canvas.create_oval(1, 1, d, d, fill=DEEP, outline="", tags="frame")
-            self.shell_canvas.create_oval(PANEL_W - 1 - d, 1, PANEL_W - 2, d, fill=DEEP, outline="", tags="frame")
+            # Match top rounded cap to seamless Mica header
+            self.shell_canvas.create_rectangle(r, 1, PANEL_W - 1 - r, r, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_rectangle(1, r, PANEL_W - 2, r + 8, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_oval(1, 1, d, d, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_oval(PANEL_W - 1 - d, 1, PANEL_W - 2, d, fill=p["header"], outline="", tags="frame")
 
-            # Match bottom rounded cap to SURFACE footer (strictly inside the rounded contour)
-            self.shell_canvas.create_rectangle(1, ph - r - 8, PANEL_W - 2, ph - 1 - r, fill=SURFACE, outline="", tags="frame")
-            self.shell_canvas.create_rectangle(r, ph - 1 - r, PANEL_W - 1 - r, ph - 2, fill=SURFACE, outline="", tags="frame")
-            self.shell_canvas.create_oval(1, ph - 1 - d, d, ph - 2, fill=SURFACE, outline="", tags="frame")
-            self.shell_canvas.create_oval(PANEL_W - 1 - d, ph - 1 - d, PANEL_W - 2, ph - 2, fill=SURFACE, outline="", tags="frame")
+            # Match bottom rounded cap to seamless footer
+            self.shell_canvas.create_rectangle(1, ph - r - 8, PANEL_W - 2, ph - 1 - r, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_rectangle(r, ph - 1 - r, PANEL_W - 1 - r, ph - 2, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_oval(1, ph - 1 - d, d, ph - 2, fill=p["header"], outline="", tags="frame")
+            self.shell_canvas.create_oval(PANEL_W - 1 - d, ph - 1 - d, PANEL_W - 2, ph - 2, fill=p["header"], outline="", tags="frame")
 
-            # Keep inner Tk frame strictly inside the rounded arcs on all 4 corners
             pad_y = max(1, r - int((2 * r - 1) ** 0.5) + 1)
             self.shell_canvas.coords(self._card_win_id, 1, pad_y)
             self.shell_canvas.itemconfigure(self._card_win_id, width=PANEL_W - 2, height=ph - pad_y * 2)
 
-            # Stroke continuous outer 1px grey border on all 4 corners and all 4 sides
-            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, EDGE_STRONG, "", width=1, tags="frame")
+            draw_rounded_outline(self.shell_canvas, 0, 0, PANEL_W - 1, ph - 1, r, p["edge_strong"], "", width=1, tags="frame")
             self.shell_canvas.itemconfigure("frame", state="normal")
             clear_window_region(self.panel)
 
     def _build_composer(self) -> None:
+        p = self.pal
         self.composer_title = tk.Label(
             self.composer_frame,
             text="New task",
-            bg=AMBER_SOFT,
-            fg=DEEP,
+            bg=p["composer_bg"],
+            fg=p["text"],
             font=self.f_tab,
         )
         self.composer_title.pack(anchor="w", pady=(0, 5))
 
         # Optional Note title row (shown only on Notes tab)
-        self.note_title_wrap = tk.Frame(self.composer_frame, bg=AMBER_SOFT)
-        tk.Label(self.note_title_wrap, text="Title (optional)", bg=AMBER_SOFT, fg=MUTED, font=self.f_stamp).pack(
+        self.note_title_wrap = tk.Frame(self.composer_frame, bg=p["composer_bg"])
+        tk.Label(self.note_title_wrap, text="Title (optional)", bg=p["composer_bg"], fg=p["muted"], font=self.f_stamp).pack(
             anchor="w", pady=(0, 2)
         )
-        title_border = tk.Frame(self.note_title_wrap, bg=EDGE_STRONG, padx=1, pady=1)
+        title_border = tk.Frame(self.note_title_wrap, bg=p["edge_strong"], padx=1, pady=1)
         title_border.pack(fill="x", pady=(0, 6))
         self.composer_note_title = tk.Entry(
             title_border,
             font=self.f_body_bold,
-            bg=SURFACE,
-            fg=TEXT,
+            bg=p["input_bg"],
+            fg=p["text"],
             relief="flat",
             bd=0,
-            insertbackground=DEEP,
+            insertbackground=p["accent"],
         )
         self.composer_note_title.pack(fill="x", padx=7, pady=4)
         self.composer_note_title.bind("<Escape>", lambda _e: self.hide_composer())
         self.composer_note_title.bind("<Return>", lambda _e: self.composer_text.focus_set())
 
-        self.input_border = tk.Frame(self.composer_frame, bg=EDGE_STRONG, padx=1, pady=1)
+        self.input_border = tk.Frame(self.composer_frame, bg=p["edge_strong"], padx=1, pady=1)
         self.input_border.pack(fill="x")
 
         self.composer_text = tk.Text(
@@ -1525,30 +1878,30 @@ class FastpadApp:
             height=2,
             wrap="word",
             font=self.f_body,
-            bg=SURFACE,
-            fg=TEXT,
+            bg=p["input_bg"],
+            fg=p["text"],
             relief="flat",
             bd=0,
             padx=8,
             pady=6,
-            insertbackground=DEEP,
+            insertbackground=p["accent"],
         )
         self.composer_text.pack(fill="x")
         self.composer_text.bind("<Return>", self._on_composer_return)
         self.composer_text.bind("<Escape>", lambda _e: self.hide_composer())
 
         # Optional Task due date/time row (shown only on Tasks tab)
-        self.task_due_wrap = tk.Frame(self.composer_frame, bg=AMBER_SOFT)
-        due_top = tk.Frame(self.task_due_wrap, bg=AMBER_SOFT)
+        self.task_due_wrap = tk.Frame(self.composer_frame, bg=p["composer_bg"])
+        due_top = tk.Frame(self.task_due_wrap, bg=p["composer_bg"])
         due_top.pack(fill="x", pady=(6, 2))
-        tk.Label(due_top, text="Due (optional)", bg=AMBER_SOFT, fg=MUTED, font=self.f_stamp).pack(side="left")
+        tk.Label(due_top, text="Due (optional)", bg=p["composer_bg"], fg=p["muted"], font=self.f_stamp).pack(side="left")
 
         for label, val in (("Today", "Today 18:00"), ("Tmr", "Tomorrow 09:00"), ("+1h", "+1h"), ("Clear", "")):
             chip = tk.Label(
                 due_top,
                 text=label,
-                bg=SURFACE,
-                fg=DEEP if label != "Clear" else MUTED,
+                bg=p["surface"],
+                fg=p["accent"] if label != "Clear" else p["muted"],
                 font=self.f_stamp,
                 padx=5,
                 pady=1,
@@ -1557,16 +1910,16 @@ class FastpadApp:
             chip.pack(side="right", padx=(3, 0))
             chip.bind("<Button-1>", lambda _e, v=val: self._set_due_preset(v))
 
-        due_border = tk.Frame(self.task_due_wrap, bg=EDGE_STRONG, padx=1, pady=1)
+        due_border = tk.Frame(self.task_due_wrap, bg=p["edge_strong"], padx=1, pady=1)
         due_border.pack(fill="x")
         self.composer_due = tk.Entry(
             due_border,
             font=self.f_small,
-            bg=SURFACE,
-            fg=TEXT,
+            bg=p["input_bg"],
+            fg=p["text"],
             relief="flat",
             bd=0,
-            insertbackground=DEEP,
+            insertbackground=p["accent"],
         )
         self.composer_due.pack(fill="x", padx=7, pady=3)
         self.composer_due.bind("<Escape>", lambda _e: self.hide_composer())
@@ -1575,18 +1928,18 @@ class FastpadApp:
         self.due_hint_lbl = tk.Label(
             self.task_due_wrap,
             text="e.g. Today 17:00, Tomorrow 09:00, +30m, or 2026-12-31 15:00",
-            bg=AMBER_SOFT,
-            fg=MUTED_SOFT,
+            bg=p["composer_bg"],
+            fg=p["muted_soft"],
             font=self.f_stamp,
         )
         self.due_hint_lbl.pack(anchor="w", pady=(2, 0))
 
-        bottom = tk.Frame(self.composer_frame, bg=AMBER_SOFT)
+        bottom = tk.Frame(self.composer_frame, bg=p["composer_bg"])
         bottom.pack(fill="x", pady=(8, 0))
 
         self.prio_picker_btns: dict[str, tk.Label] = {}
         for key in ("high", "medium", "low"):
-            meta = PRIORITY_META[key]
+            meta = self.prio[key]
             lbl = tk.Label(
                 bottom,
                 text=f"● {meta['label']}",
@@ -1602,8 +1955,8 @@ class FastpadApp:
         self.composer_save_btn = tk.Label(
             bottom,
             text="Add",
-            bg=DEEP,
-            fg="#ffffff",
+            bg=p["accent"],
+            fg=p["accent_fg"],
             font=self.f_tab,
             padx=12,
             pady=3,
@@ -1611,14 +1964,14 @@ class FastpadApp:
         )
         self.composer_save_btn.pack(side="right")
         self.composer_save_btn.bind("<Button-1>", lambda _e: self.commit_composer())
-        self.composer_save_btn.bind("<Enter>", lambda _e: self.composer_save_btn.configure(bg=DEEP_HOVER))
-        self.composer_save_btn.bind("<Leave>", lambda _e: self.composer_save_btn.configure(bg=DEEP))
+        self.composer_save_btn.bind("<Enter>", lambda _e: self.composer_save_btn.configure(bg=p["accent_hover"]))
+        self.composer_save_btn.bind("<Leave>", lambda _e: self.composer_save_btn.configure(bg=p["accent"]))
 
         cancel_btn = tk.Label(
             bottom,
             text="Cancel",
-            bg=AMBER_SOFT,
-            fg=MUTED,
+            bg=p["composer_bg"],
+            fg=p["muted"],
             font=self.f_small,
             padx=8,
             pady=3,
@@ -1635,7 +1988,7 @@ class FastpadApp:
             self.composer_due.insert(0, val)
         self.due_hint_lbl.configure(
             text="e.g. Today 17:00, Tomorrow 09:00, +30m, or 2026-12-31 15:00",
-            fg=MUTED_SOFT,
+            fg=self.pal["muted_soft"],
         )
 
     def _on_items_configure(self, _e=None) -> None:
@@ -1739,7 +2092,11 @@ class FastpadApp:
         self.panel.focus_force()
 
         hide_from_taskbar(self.panel)
-        self._use_dwm_border = try_apply_dwm_rounded_border(self.panel, EDGE_STRONG)
+        self._use_dwm_border = try_apply_dwm_rounded_border(
+            self.panel,
+            self.pal["edge_strong"],
+            is_dark=(self.theme_mode == "dark"),
+        )
         self._layout_panel_chrome(ph)
         self._render_all()
         self._start_outside_click_watcher()
@@ -1767,6 +2124,7 @@ class FastpadApp:
             self.close_panel()
 
     def toggle_pin(self) -> None:
+        p = self.pal
         self.pinned = not self.pinned
         self.data["settings"]["pinned"] = self.pinned
         save_store(self.data)
@@ -1774,8 +2132,8 @@ class FastpadApp:
         self.root.attributes("-topmost", self.pinned)
         self.pin_btn.configure(
             text="Pinned" if self.pinned else "Pin",
-            bg="#155367" if self.pinned else DEEP,
-            fg="#ffd089" if self.pinned else "#cbe0e6",
+            bg=p["accent_soft"] if self.pinned else p["header"],
+            fg=p["accent_soft_fg"] if self.pinned else p["header_btn_fg"],
         )
 
     # ---------------- Tabs, filter & composer ----------------
@@ -1811,7 +2169,7 @@ class FastpadApp:
         self.composer_save_btn.configure(text="Save" if is_edit else "Add")
         self.due_hint_lbl.configure(
             text="e.g. Today 17:00, Tomorrow 09:00, +30m, or 2026-12-31 15:00",
-            fg=MUTED_SOFT,
+            fg=self.pal["muted_soft"],
         )
         self._refresh_composer_priority()
 
@@ -1841,7 +2199,7 @@ class FastpadApp:
         self._sync_composer_mode()
         if not self.composer_open:
             self.composer_open = True
-            self.composer_frame.pack(fill="x", before=self.list_wrap)
+            self.composer_frame.pack(fill="x", padx=12, pady=(4, 6), before=self.list_wrap)
 
         if self.active_tab == "notes" and edit_item is None:
             self.composer_note_title.focus_set()
@@ -1862,12 +2220,13 @@ class FastpadApp:
         self._refresh_composer_priority()
 
     def _refresh_composer_priority(self) -> None:
+        p = self.pal
         for key, lbl in self.prio_picker_btns.items():
-            meta = PRIORITY_META[key]
+            meta = self.prio[key]
             if key == self.composer_priority:
-                lbl.configure(bg=meta["color"], fg="#ffffff")
+                lbl.configure(bg=meta["color"], fg=meta["active_fg"])
             else:
-                lbl.configure(bg=SURFACE, fg=meta["text"])
+                lbl.configure(bg=p["surface"], fg=meta["text"])
 
     def _on_composer_return(self, event) -> str | None:
         if self.active_tab == "notes" or (event.state & 0x0001):
@@ -1911,7 +2270,7 @@ class FastpadApp:
             if raw_due and due_at is None:
                 self.due_hint_lbl.configure(
                     text="Try: Today 17:00, Tomorrow 09:00, +30m, or YYYY-MM-DD HH:MM",
-                    fg=DANGER,
+                    fg=self.pal["danger"],
                 )
                 self.composer_due.focus_set()
                 return
@@ -2053,7 +2412,7 @@ class FastpadApp:
         save_store(self.data)
         self._render_items()
 
-    # ---------------- Due reminder toast ----------------
+    # ---------------- Due reminder toast (Windows 11 style) ----------------
     def _check_due_reminders(self) -> None:
         now = datetime.now()
         due_task = None
@@ -2082,6 +2441,7 @@ class FastpadApp:
             self._reminder_win = None
 
     def _show_reminder_toast(self, task: dict) -> None:
+        p = self.pal
         self._dismiss_reminder_toast()
         try:
             self.root.bell()
@@ -2090,30 +2450,30 @@ class FastpadApp:
         tw = tk.Toplevel(self.root)
         tw.overrideredirect(True)
         tw.attributes("-topmost", True)
-        tw.configure(bg=EDGE_STRONG)
-        tw_w = 296
-        tw_h = 104
+        tw.configure(bg=p["edge_strong"])
+        tw_w = 304
+        tw_h = 108
         tx = self.screen_w - tw_w - PANEL_MARGIN_RIGHT
         ty = min(self.top_y + PILL_H + 10, self.screen_h - tw_h - 56)
         tw.geometry(f"{tw_w}x{tw_h}+{tx}+{ty}")
         self._reminder_win = tw
 
-        inner = tk.Frame(tw, bg=DEEP, padx=12, pady=10)
+        inner = tk.Frame(tw, bg=p["toast_bg"], padx=14, pady=11)
         inner.pack(fill="both", expand=True, padx=1, pady=1)
 
-        tk.Label(inner, text="Task due now", bg=DEEP, fg="#ffd089", font=self.f_stamp).pack(anchor="w")
+        tk.Label(inner, text="Task due now", bg=p["toast_bg"], fg=p["toast_accent"], font=self.f_stamp).pack(anchor="w")
         tk.Label(
             inner,
             text=task.get("text", "")[:90],
-            bg=DEEP,
-            fg="#ffffff",
+            bg=p["toast_bg"],
+            fg=p["toast_fg"],
             font=self.f_small,
-            wraplength=266,
+            wraplength=272,
             justify="left",
             anchor="w",
-        ).pack(fill="x", pady=(3, 8))
+        ).pack(fill="x", pady=(3, 9))
 
-        btns = tk.Frame(inner, bg=DEEP)
+        btns = tk.Frame(inner, bg=p["toast_bg"])
         btns.pack(fill="x")
 
         def mark_done() -> None:
@@ -2129,44 +2489,79 @@ class FastpadApp:
             self._dismiss_reminder_toast()
             self._render_all()
 
-        done_b = tk.Label(btns, text="Done", bg=AMBER, fg="#2a1800", font=self.f_stamp, padx=9, pady=2, cursor="hand2")
+        done_b = tk.Label(
+            btns,
+            text="Done",
+            bg=p["accent"],
+            fg=p["accent_fg"],
+            font=self.f_stamp,
+            padx=10,
+            pady=3,
+            cursor="hand2",
+        )
         done_b.pack(side="left", padx=(0, 6))
         done_b.bind("<Button-1>", lambda _e: mark_done())
 
-        snooze_b = tk.Label(btns, text="+15 min", bg="#155367", fg="#eaf4f7", font=self.f_stamp, padx=8, pady=2, cursor="hand2")
+        snooze_b = tk.Label(
+            btns,
+            text="+15 min",
+            bg="#3f3f3f",
+            fg="#f5f5f5",
+            font=self.f_stamp,
+            padx=9,
+            pady=3,
+            cursor="hand2",
+        )
         snooze_b.pack(side="left")
         snooze_b.bind("<Button-1>", lambda _e: snooze_15m())
 
-        close_b = tk.Label(btns, text="Dismiss", bg=DEEP, fg="#a9c7d1", font=self.f_stamp, padx=4, pady=2, cursor="hand2")
+        close_b = tk.Label(
+            btns,
+            text="Dismiss",
+            bg=p["toast_bg"],
+            fg="#c2c2c2",
+            font=self.f_stamp,
+            padx=4,
+            pady=3,
+            cursor="hand2",
+        )
         close_b.pack(side="right")
         close_b.bind("<Button-1>", lambda _e: self._dismiss_reminder_toast())
 
         hide_from_taskbar(tw)
-        try_apply_dwm_rounded_border(tw, EDGE_STRONG)
+        try_apply_dwm_rounded_border(tw, p["edge_strong"], is_dark=(self.theme_mode == "dark"))
 
     # ---------------- Rendering ----------------
     def _render_all(self) -> None:
+        p = self.pal
         counts = self._counts()
         self._draw_pill()
 
+        notes_active = self.active_tab == "notes"
         self.tab_notes_btn.configure(
             text=f"Notes ({counts['notes']})",
-            bg=SURFACE if self.active_tab == "notes" else SURFACE_SUBTLE,
-            fg=DEEP if self.active_tab == "notes" else MUTED,
+            fg=p["text"] if notes_active else p["muted"],
+            font=self.f_tab if notes_active else self.f_tab_idle,
         )
+        self.tab_notes_bar.configure(bg=p["accent"] if notes_active else p["header"])
+
+        tasks_active = self.active_tab == "tasks"
         self.tab_tasks_btn.configure(
             text=f"Tasks ({counts['tasks']})",
-            bg=SURFACE if self.active_tab == "tasks" else SURFACE_SUBTLE,
-            fg=DEEP if self.active_tab == "tasks" else MUTED,
+            fg=p["text"] if tasks_active else p["muted"],
+            font=self.f_tab if tasks_active else self.f_tab_idle,
         )
+        self.tab_tasks_bar.configure(bg=p["accent"] if tasks_active else p["header"])
 
         for key, btn in self.filter_btns.items():
             if key == self.priority_filter:
-                bg = DEEP if key == "all" else PRIORITY_META[key]["color"]
-                btn.configure(bg=bg, fg="#ffffff")
+                if key == "all":
+                    btn.configure(bg=p["accent"], fg=p["accent_fg"])
+                else:
+                    btn.configure(bg=self.prio[key]["color"], fg=self.prio[key]["active_fg"])
             else:
-                fg = MUTED if key == "all" else PRIORITY_META[key]["text"]
-                btn.configure(bg=SURFACE_SUBTLE, fg=fg)
+                fg = p["muted"] if key == "all" else self.prio[key]["text"]
+                btn.configure(bg=p["subtle"], fg=fg)
 
         self._render_items()
 
@@ -2174,8 +2569,8 @@ class FastpadApp:
         for child in self.items_frame.winfo_children():
             child.destroy()
 
-        pad = tk.Frame(self.items_frame, bg=BG)
-        pad.pack(fill="x", padx=12, pady=(10, 12))
+        pad = tk.Frame(self.items_frame, bg=self.pal["bg"])
+        pad.pack(fill="x", padx=12, pady=(6, 12))
 
         if self.active_tab == "notes":
             self._render_notes_list(pad)
@@ -2210,6 +2605,7 @@ class FastpadApp:
             self._build_note_card(pad, item)
 
     def _render_tasks_list(self, pad: tk.Frame) -> None:
+        p = self.pal
         bucket = self.data["tasks"]
         filtered = (
             [i for i in bucket if i.get("priority", "medium") == self.priority_filter]
@@ -2265,15 +2661,15 @@ class FastpadApp:
 
         if completed:
             collapsed = bool(self.data["settings"].get("completed_collapsed", {}).get("tasks", False))
-            comp_hdr = tk.Frame(pad, bg=BG)
+            comp_hdr = tk.Frame(pad, bg=p["bg"])
             comp_hdr.pack(fill="x", pady=(12, 6))
 
             arrow = "▸" if collapsed else "▾"
             toggle_lbl = tk.Label(
                 comp_hdr,
                 text=f"{arrow}  Completed ({len(completed)})",
-                bg=BG,
-                fg=MUTED,
+                bg=p["bg"],
+                fg=p["muted"],
                 font=self.f_tab,
                 cursor="hand2",
             )
@@ -2283,26 +2679,27 @@ class FastpadApp:
             clear_lbl = tk.Label(
                 comp_hdr,
                 text="Clear",
-                bg=BG,
-                fg=MUTED_SOFT,
+                bg=p["bg"],
+                fg=p["muted_soft"],
                 font=self.f_small,
                 cursor="hand2",
             )
             clear_lbl.pack(side="right")
             clear_lbl.bind("<Button-1>", lambda _e: self.clear_completed())
-            clear_lbl.bind("<Enter>", lambda _e: clear_lbl.configure(fg=DANGER))
-            clear_lbl.bind("<Leave>", lambda _e: clear_lbl.configure(fg=MUTED_SOFT))
+            clear_lbl.bind("<Enter>", lambda _e: clear_lbl.configure(fg=p["danger"]))
+            clear_lbl.bind("<Leave>", lambda _e: clear_lbl.configure(fg=p["muted_soft"]))
 
             if not collapsed:
                 for item in completed:
                     self._build_task_row(pad, item, is_done=True)
 
     def _build_empty_state(self, pad: tk.Frame, noun: str, hint: str) -> None:
-        empty = tk.Frame(pad, bg=SURFACE, highlightbackground=EDGE, highlightthickness=1, padx=16, pady=24)
+        p = self.pal
+        empty = tk.Frame(pad, bg=p["surface"], highlightbackground=p["edge"], highlightthickness=1, padx=16, pady=24)
         empty.pack(fill="x", pady=(6, 0))
         msg = f"No {noun} yet." if self.priority_filter == "all" else f"No {self.priority_filter}-priority {noun}."
-        tk.Label(empty, text=msg, bg=SURFACE, fg=TEXT, font=self.f_body_bold).pack()
-        tk.Label(empty, text=hint, bg=SURFACE, fg=MUTED, font=self.f_small, wraplength=280).pack(pady=(4, 0))
+        tk.Label(empty, text=msg, bg=p["surface"], fg=p["text"], font=self.f_body_bold).pack()
+        tk.Label(empty, text=hint, bg=p["surface"], fg=p["muted"], font=self.f_small, wraplength=280).pack(pady=(4, 0))
 
     def _build_action_strip(
         self,
@@ -2313,6 +2710,7 @@ class FastpadApp:
         hover_bg: str,
     ) -> tuple[tk.Frame, list[tk.Widget], object]:
         """Create hover Copy, Pin (visible when pinned), and Delete (−) vector controls."""
+        p = self.pal
         strip = tk.Frame(parent, bg=base_bg)
         strip.pack(side="right", anchor="n", padx=(4, 0))
 
@@ -2331,52 +2729,62 @@ class FastpadApp:
         def paint(active_hover: bool, over: str = "") -> None:
             copy_btn.delete("all")
             if active_hover:
-                c_bg = SURFACE_SUBTLE if over == "copy" else hover_bg
-                c_fg = DEEP if over == "copy" else MUTED
-                copy_btn.create_oval(1, 1, 19, 19, fill=c_bg, outline="")
+                c_bg = p["subtle_hover"] if over == "copy" else hover_bg
+                c_fg = p["accent"] if over == "copy" else p["muted"]
+                draw_rounded_outline(copy_btn, 1, 1, 19, 19, 5, "", c_bg, width=1)
                 copy_btn.create_rectangle(6, 5, 12, 12, outline=c_fg, width=1.2)
                 copy_btn.create_rectangle(8, 8, 14, 15, fill=c_bg, outline=c_fg, width=1.2)
 
             pin_btn.delete("all")
             if active_hover or is_pinned:
-                p_bg = AMBER_SOFT if (over == "pin" or is_pinned) else hover_bg
-                p_fg = "#b45309" if is_pinned else (DEEP if over == "pin" else MUTED)
+                p_bg = p["pin_icon_bg"] if (over == "pin" or is_pinned) else hover_bg
+                p_fg = p["pin_icon_fg"] if is_pinned else (p["accent"] if over == "pin" else p["muted"])
                 if active_hover or is_pinned:
-                    pin_btn.create_oval(1, 1, 19, 19, fill=p_bg, outline="#f3d9a4" if is_pinned else "")
-                # Crisp vector thumbtack
+                    draw_rounded_outline(
+                        pin_btn,
+                        1,
+                        1,
+                        19,
+                        19,
+                        5,
+                        p["pin_border"] if is_pinned else "",
+                        p_bg,
+                        width=1,
+                    )
                 pin_btn.create_line(7, 6, 13, 6, fill=p_fg, width=1.8, capstyle="round")
                 pin_btn.create_polygon(8, 6, 12, 6, 11, 11, 9, 11, fill=p_fg if is_pinned else "", outline=p_fg, width=1.2)
                 pin_btn.create_line(10, 11, 10, 15, fill=p_fg, width=1.5, capstyle="round")
 
             del_btn.delete("all")
             if active_hover:
-                d_fill = DANGER if over == "del" else DANGER_SOFT
-                d_fg = "#ffffff" if over == "del" else DANGER
-                d_out = DANGER if over == "del" else "#fecaca"
-                del_btn.create_oval(1, 1, 19, 19, fill=d_fill, outline=d_out, width=1)
+                d_fill = p["danger"] if over == "del" else p["danger_soft"]
+                d_fg = "#1a1a1a" if (over == "del" and self.theme_mode == "dark") else ("#ffffff" if over == "del" else p["danger"])
+                d_out = p["danger"] if over == "del" else p["danger_border"]
+                draw_rounded_outline(del_btn, 1, 1, 19, 19, 5, d_out, d_fill, width=1)
                 del_btn.create_line(6, 10, 14, 10, fill=d_fg, width=2, capstyle="round")
 
         paint(False)
         return strip, [strip, copy_btn, pin_btn, del_btn], paint
 
     def _build_note_card(self, parent: tk.Frame, item: dict) -> None:
+        p = self.pal
         item_id = item["id"]
         is_pinned = bool(item.get("pinned"))
         prio_key = item.get("priority", "medium")
-        if prio_key not in PRIORITY_META:
+        if prio_key not in self.prio:
             prio_key = "medium"
-        meta = PRIORITY_META[prio_key]
+        meta = self.prio[prio_key]
 
-        card_bg = "#fffdf7" if is_pinned else SURFACE
-        hover_bg = "#fff8ea" if is_pinned else "#fbfdfe"
-        border_col = "#ecd29f" if is_pinned else EDGE
-        hover_border = "#e0bd79" if is_pinned else EDGE_STRONG
+        card_bg = p["pin_bg"] if is_pinned else p["surface"]
+        hover_bg = p["pin_hover"] if is_pinned else p["card_hover"]
+        border_col = p["pin_border"] if is_pinned else p["edge"]
+        hover_border = p["pin_hover_border"] if is_pinned else p["edge_strong"]
 
         outer = tk.Frame(parent, bg=card_bg, highlightbackground=border_col, highlightthickness=1)
-        outer.pack(fill="x", pady=(0, 8))
+        outer.pack(fill="x", pady=(0, 7))
 
-        # 3px priority-colored left accent bar — immediately distinguishes Notes from Tasks
-        accent = tk.Frame(outer, bg=meta["color"], width=4)
+        # 3px priority-colored left accent bar — distinguishes Notes from Tasks
+        accent = tk.Frame(outer, bg=meta["color"], width=3)
         accent.pack(side="left", fill="y")
 
         row = tk.Frame(outer, bg=card_bg, padx=10, pady=9)
@@ -2395,7 +2803,7 @@ class FastpadApp:
                 mid,
                 text=title,
                 bg=card_bg,
-                fg=TEXT,
+                fg=p["text"],
                 font=self.f_body_bold,
                 wraplength=228,
                 justify="left",
@@ -2409,7 +2817,7 @@ class FastpadApp:
                 mid,
                 text=body,
                 bg=card_bg,
-                fg="#334155" if title else TEXT,
+                fg=p["body_soft"] if title else p["text"],
                 font=self.f_body,
                 wraplength=228,
                 justify="left",
@@ -2436,7 +2844,7 @@ class FastpadApp:
             meta_row,
             text=f"· {format_stamp(item.get('created_at'))}",
             bg=card_bg,
-            fg=MUTED_SOFT,
+            fg=p["muted_soft"],
             font=self.f_stamp,
             anchor="w",
         )
@@ -2472,24 +2880,25 @@ class FastpadApp:
         action_widgets[3].bind("<Enter>", lambda _e: set_hover(True, "del"))
 
     def _build_task_row(self, parent: tk.Frame, item: dict, is_done: bool) -> None:
+        p = self.pal
         item_id = item["id"]
         is_pinned = bool(item.get("pinned"))
         prio_key = item.get("priority", "medium")
-        if prio_key not in PRIORITY_META:
+        if prio_key not in self.prio:
             prio_key = "medium"
-        meta = PRIORITY_META[prio_key]
+        meta = self.prio[prio_key]
 
         due_txt, is_overdue = format_due(item.get("due_at")) if not is_done else ("", False)
 
         if is_done:
-            row_bg, hover_bg = "#f8fafc", "#f1f5f9"
-            border_col, hover_border = EDGE, EDGE_STRONG
+            row_bg, hover_bg = p["card_done"], p["card_done_hover"]
+            border_col, hover_border = p["edge"], p["edge_strong"]
         elif is_pinned:
-            row_bg, hover_bg = "#fffdf7", "#fff8ea"
-            border_col, hover_border = "#ecd29f", "#e0bd79"
+            row_bg, hover_bg = p["pin_bg"], p["pin_hover"]
+            border_col, hover_border = p["pin_border"], p["pin_hover_border"]
         else:
-            row_bg, hover_bg = SURFACE, "#fbfdfe"
-            border_col, hover_border = EDGE, EDGE_STRONG
+            row_bg, hover_bg = p["surface"], p["card_hover"]
+            border_col, hover_border = p["edge"], p["edge_strong"]
 
         row = tk.Frame(
             parent,
@@ -2497,17 +2906,17 @@ class FastpadApp:
             highlightbackground=border_col,
             highlightthickness=1,
             padx=9,
-            pady=7,
+            pady=8,
         )
         row.pack(fill="x", pady=(0, 5))
 
         cb = tk.Canvas(row, width=18, height=18, bg=row_bg, highlightthickness=0, bd=0, cursor="hand2")
         cb.pack(side="left", anchor="n", padx=(0, 8), pady=(1, 0))
         if is_done:
-            cb.create_rectangle(2, 2, 16, 16, fill=DEEP, outline=DEEP, width=1)
-            cb.create_line(5, 9, 8, 12, 13, 6, fill="#ffffff", width=2, capstyle="round", joinstyle="round")
+            draw_rounded_outline(cb, 1, 1, 16, 16, 4, p["accent"], p["accent"], width=1)
+            cb.create_line(5, 9, 8, 12, 13, 6, fill=p["accent_fg"], width=2, capstyle="round", joinstyle="round")
         else:
-            cb.create_rectangle(2, 2, 16, 16, fill=SURFACE, outline=EDGE_STRONG, width=1.5)
+            draw_rounded_outline(cb, 1, 1, 16, 16, 4, p["edge_strong"], p["input_bg"], width=1)
         cb.bind("<Button-1>", lambda _e, i=item_id: self.toggle_complete(i))
 
         mid = tk.Frame(row, bg=row_bg)
@@ -2517,7 +2926,7 @@ class FastpadApp:
             mid,
             text=item["text"],
             bg=row_bg,
-            fg=MUTED if is_done else TEXT,
+            fg=p["muted"] if is_done else p["text"],
             font=self.f_done if is_done else self.f_body,
             wraplength=214,
             justify="left",
@@ -2533,7 +2942,7 @@ class FastpadApp:
             meta_row,
             text=f"● {meta['label']}",
             bg=row_bg,
-            fg=MUTED_SOFT if is_done else meta["color"],
+            fg=p["muted_soft"] if is_done else meta["color"],
             font=self.f_stamp,
             cursor="hand2",
         )
@@ -2545,7 +2954,7 @@ class FastpadApp:
             meta_row,
             text=f"· {created_txt}",
             bg=row_bg,
-            fg=MUTED_SOFT,
+            fg=p["muted_soft"],
             font=self.f_stamp,
             anchor="w",
         )
@@ -2557,7 +2966,7 @@ class FastpadApp:
                 mid,
                 text=f"Done {format_stamp(item.get('completed_at'))}",
                 bg=row_bg,
-                fg=DEEP,
+                fg=p["accent"],
                 font=self.f_stamp,
                 anchor="w",
             )
@@ -2565,8 +2974,8 @@ class FastpadApp:
 
         due_lbl = None
         if due_txt:
-            due_bg = DANGER_SOFT if is_overdue else "#eef7f9"
-            due_fg = DANGER if is_overdue else DEEP
+            due_bg = p["danger_soft"] if is_overdue else p["accent_soft"]
+            due_fg = p["danger"] if is_overdue else p["accent_soft_fg"]
             due_lbl = tk.Label(
                 mid,
                 text=due_txt,
