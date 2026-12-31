@@ -1,0 +1,25 @@
+{
+  "name": "Weather & Prayer",
+  "short_name": "Weather",
+  "description": "Free weather forecast with hourly temperature graphs, interactive maps, UV levels, and local Islamic prayer times.",
+  "id": "/weather",
+  "start_url": "/weather",
+  "scope": "/weather",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0056b3",
+  "icons": [
+    {
+      "src": "/fav/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fav/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
