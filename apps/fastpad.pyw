@@ -39,7 +39,7 @@ import zlib
 
 APP_NAME = "Fastpad"
 APP_FULL_NAME = "gbps Fastpad"
-APP_VERSION = "1.3"
+APP_VERSION = "3.1"
 WEBSITE_URL = "https://gbps.me/apps"
 INSTANCE_PORT = 47931
 BACKUP_FILENAME = "fastpad-backup.json"
@@ -803,29 +803,33 @@ def _encode_png_rgb(width: int, height: int, rgb: bytes) -> bytes:
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
 
 
-def render_badge_photo(
+def _photo_from_rgb(
     size: int,
-    bg_hex: str,
-    accent_hex: str,
-    glyph_hex: str,
+    rgb: bytes,
     master: tk.Misc | None = None,
 ) -> tk.PhotoImage:
-    """Render a smooth SDF anti-aliased Fastpad icon badge as a tk.PhotoImage."""
+    """Create a tk.PhotoImage from RGB bytes via pure-ASCII base64 PNG (with P3 PPM fallback)."""
+    try:
+        png_b64 = base64.b64encode(_encode_png_rgb(size, size, rgb)).decode("ascii")
+        return tk.PhotoImage(master=master, data=png_b64, format="png")
+    except Exception:
+        rows = []
+        stride = size * 3
+        for y in range(size):
+            row = [f"{rgb[y * stride + x * 3]} {rgb[y * stride + x * 3 + 1]} {rgb[y * stride + x * 3 + 2]}" for x in range(size)]
+            rows.append(" ".join(row))
+        ppm_text = f"P3\n{size} {size}\n255\n" + "\n".join(rows) + "\n"
+        return tk.PhotoImage(master=master, data=ppm_text, format="ppm")
+
+
+def _render_sdf_photo(
+    size: int,
+    bg_hex: str,
+    sample_fn,
+    master: tk.Misc | None = None,
+) -> tk.PhotoImage:
+    """2x2 supersampled SDF rasterizer returning a smooth tk.PhotoImage."""
     bgr, bgg, bgb = _hex_to_rgb(bg_hex)
-    ar, ag, ab = _hex_to_rgb(accent_hex)
-    gr, gg, gb = _hex_to_rgb(glyph_hex)
-
-    cx = size / 2.0
-    cy = size / 2.0
-    half = size * 0.46
-    radius = size * 0.23
-    line_half_h = max(0.75, size * 0.036)
-    line_dy = size * 0.155
-    line_x0 = cx - size * 0.20
-    line_x1 = cx + size * 0.20
-    line_x1_short = cx + size * 0.05
-
-    # 2x2 supersampling on top of SDF coverage for silky-smooth edges at any DPI
     offsets = (0.25, 0.75)
     rgb = bytearray(size * size * 3)
     idx = 0
@@ -836,17 +840,7 @@ def render_badge_photo(
                 py = y + oy
                 for ox in offsets:
                     px = x + ox
-                    cr, cg, cb, ca = float(bgr), float(bgg), float(bgb), 1.0
-                    sd_badge = _sd_round_box(px, py, cx, cy, half, half, radius)
-                    cov_badge = _clamp01(0.5 - sd_badge)
-                    if cov_badge > 0.0:
-                        cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
-                        sd_l1 = _sd_segment(px, py, line_x0, cy - line_dy, line_x1, cy - line_dy) - line_half_h
-                        sd_l2 = _sd_segment(px, py, line_x0, cy, line_x1, cy) - line_half_h
-                        sd_l3 = _sd_segment(px, py, line_x0, cy + line_dy, line_x1_short, cy + line_dy) - line_half_h
-                        cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
-                        if cov_line > 0.0:
-                            cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, gr, gg, gb, cov_line)
+                    cr, cg, cb, ca = sample_fn(px, py, float(bgr), float(bgg), float(bgb), 1.0)
                     tr += cr
                     tg += cg
                     tb += cb
@@ -854,20 +848,127 @@ def render_badge_photo(
             rgb[idx + 1] = max(0, min(255, int(round(tg * 0.25))))
             rgb[idx + 2] = max(0, min(255, int(round(tb * 0.25))))
             idx += 3
+    return _photo_from_rgb(size, bytes(rgb), master=master)
 
-    # Pure-ASCII base64 PNG avoids raw binary / null-byte issues in Windows Tcl/Tk PhotoImage
-    try:
-        png_b64 = base64.b64encode(_encode_png_rgb(size, size, bytes(rgb))).decode("ascii")
-        return tk.PhotoImage(master=master, data=png_b64, format="png")
-    except Exception:
-        # Pure-ASCII P3 PPM fallback for older Tk builds
-        rows = []
-        stride = size * 3
-        for y in range(size):
-            row = [f"{rgb[y * stride + x * 3]} {rgb[y * stride + x * 3 + 1]} {rgb[y * stride + x * 3 + 2]}" for x in range(size)]
-            rows.append(" ".join(row))
-        ppm_text = f"P3\n{size} {size}\n255\n" + "\n".join(rows) + "\n"
-        return tk.PhotoImage(master=master, data=ppm_text, format="ppm")
+
+def render_badge_photo(
+    size: int,
+    bg_hex: str,
+    accent_hex: str,
+    glyph_hex: str,
+    master: tk.Misc | None = None,
+) -> tk.PhotoImage:
+    """Render a smooth SDF anti-aliased Fastpad icon badge as a tk.PhotoImage."""
+    ar, ag, ab = _hex_to_rgb(accent_hex)
+    gr, gg, gb = _hex_to_rgb(glyph_hex)
+    cx = size / 2.0
+    cy = size / 2.0
+    half = size * 0.46
+    radius = size * 0.23
+    line_half_h = max(0.75, size * 0.036)
+    line_dy = size * 0.155
+    line_x0 = cx - size * 0.20
+    line_x1 = cx + size * 0.20
+    line_x1_short = cx + size * 0.05
+
+    def sample(px: float, py: float, cr: float, cg: float, cb: float, ca: float):
+        sd_badge = _sd_round_box(px, py, cx, cy, half, half, radius)
+        cov_badge = _clamp01(0.5 - sd_badge)
+        if cov_badge > 0.0:
+            cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, ar, ag, ab, cov_badge)
+            sd_l1 = _sd_segment(px, py, line_x0, cy - line_dy, line_x1, cy - line_dy) - line_half_h
+            sd_l2 = _sd_segment(px, py, line_x0, cy, line_x1, cy) - line_half_h
+            sd_l3 = _sd_segment(px, py, line_x0, cy + line_dy, line_x1_short, cy + line_dy) - line_half_h
+            cov_line = _clamp01(0.5 - min(sd_l1, sd_l2, sd_l3))
+            if cov_line > 0.0:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, gr, gg, gb, cov_line)
+        return cr, cg, cb, ca
+
+    return _render_sdf_photo(size, bg_hex, sample, master=master)
+
+
+def render_pin_photo(
+    size: int,
+    outer_bg_hex: str,
+    tile_bg_hex: str,
+    border_hex: str,
+    fg_hex: str,
+    filled: bool,
+    master: tk.Misc | None = None,
+) -> tk.PhotoImage:
+    """Render a crisp, smooth SDF upright pushpin icon inside a rounded action tile."""
+    tr, tg, tb = _hex_to_rgb(tile_bg_hex)
+    fr, fg, fb = _hex_to_rgb(fg_hex)
+    has_border = bool(border_hex)
+    br, bg, bb = _hex_to_rgb(border_hex) if has_border else (0, 0, 0)
+
+    cx = size / 2.0
+    cy = size / 2.0
+    tile_half = size * 0.45
+    tile_r = size * 0.25
+
+    # Upright pushpin silhouette: rounded cap, tapered waist, wide flange collar, sharp needle
+    cap_y = size * 0.24
+    neck_top = size * 0.28
+    neck_bot = size * 0.54
+    flange_y = size * 0.54
+    needle_tip = size * 0.80
+    stroke_r = max(0.62, size * 0.036)
+
+    def sample(px: float, py: float, cr: float, cg: float, cb: float, ca: float):
+        sd_tile = _sd_round_box(px, py, cx, cy, tile_half, tile_half, tile_r)
+        cov_tile = _clamp01(0.5 - sd_tile)
+        if cov_tile > 0.0:
+            if has_border:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, br, bg, bb, cov_tile)
+                cov_in = _clamp01(0.5 - (sd_tile + 1.0))
+                if cov_in > 0.0:
+                    cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, tr, tg, tb, cov_in * cov_tile)
+            else:
+                cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, tr, tg, tb, cov_tile)
+
+        # Pin head + body geometry
+        sd_cap = _sd_segment(px, py, cx - size * 0.14, cap_y, cx + size * 0.14, cap_y) - size * 0.055
+        sd_body = _sd_round_box(px, py, cx, (neck_top + neck_bot) * 0.5, size * 0.115, (neck_bot - neck_top) * 0.5, size * 0.025)
+        sd_flange = _sd_segment(px, py, cx - size * 0.22, flange_y, cx + size * 0.22, flange_y) - size * 0.052
+        sd_head = min(sd_cap, sd_body, sd_flange)
+        sd_needle = _sd_segment(px, py, cx, flange_y + size * 0.02, cx, needle_tip) - stroke_r
+
+        if filled:
+            cov_pin = _clamp01(0.5 - min(sd_head, sd_needle))
+        else:
+            # Clean hollow outline for unpinned state
+            sd_head_outline = abs(sd_head + stroke_r * 0.8) - stroke_r * 0.85
+            cov_pin = _clamp01(0.5 - min(sd_head_outline, sd_needle))
+
+        if cov_pin > 0.0:
+            cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, fr, fg, fb, cov_pin)
+        return cr, cg, cb, ca
+
+    return _render_sdf_photo(size, outer_bg_hex, sample, master=master)
+
+
+def render_search_photo(
+    size: int,
+    bg_hex: str,
+    fg_hex: str,
+    master: tk.Misc | None = None,
+) -> tk.PhotoImage:
+    """Render a crisp SDF magnifying glass icon for the search bar."""
+    fr, fg, fb = _hex_to_rgb(fg_hex)
+    gcx, gcy = size * 0.43, size * 0.43
+    gr = size * 0.25
+    stroke = max(0.65, size * 0.055)
+
+    def sample(px: float, py: float, cr: float, cg: float, cb: float, ca: float):
+        sd_ring = abs(math.hypot(px - gcx, py - gcy) - gr) - stroke
+        sd_handle = _sd_segment(px, py, gcx + gr * 0.72, gcy + gr * 0.72, size * 0.82, size * 0.82) - stroke
+        cov = _clamp01(0.5 - min(sd_ring, sd_handle))
+        if cov > 0.0:
+            cr, cg, cb, ca = _blend_over(cr, cg, cb, ca, fr, fg, fb, cov)
+        return cr, cg, cb, ca
+
+    return _render_sdf_photo(size, bg_hex, sample, master=master)
 
 
 def update_layered_pill(
@@ -1233,6 +1334,11 @@ class FastpadApp:
         self._apply_theme_tokens()
 
         self.priority_filter = "all"
+        self.search_query = ""
+        self.search_var: tk.StringVar | None = None
+        self.search_entry: tk.Entry | None = None
+        self.search_clear_btn: tk.Label | None = None
+        self._search_placeholder_active = False
         self.is_open = False
         self.composer_open = False
         self.composer_priority = "medium"
@@ -1252,6 +1358,8 @@ class FastpadApp:
         self.app_menu: tk.Menu | None = None
         self._backup_menus: list[tk.Menu] = []
         self._badge_photo: tk.PhotoImage | None = None
+        self._search_photo: tk.PhotoImage | None = None
+        self._icon_cache: dict[tuple, tk.PhotoImage] = {}
         self.foot_lbl: tk.Label | None = None
         self._pill_x = self.screen_w - PILL_W + PILL_TUCK
         self._drag_start_y = 0
@@ -1317,6 +1425,8 @@ class FastpadApp:
             self.panel.destroy()
         except Exception:
             pass
+        self._icon_cache.clear()
+        self._search_photo = None
 
         if not self._use_layered_pill and self.pill_canvas is not None:
             outer = KEY_COLOR if sys.platform == "win32" else self.pal["pill_bg"]
@@ -1796,6 +1906,8 @@ class FastpadApp:
         self.panel.bind("<Escape>", lambda _e: self._on_escape())
         self.panel.bind("<Control-n>", lambda _e: self.show_composer())
         self.panel.bind("<Control-N>", lambda _e: self.show_composer())
+        self.panel.bind("<Control-f>", lambda _e: self.focus_search())
+        self.panel.bind("<Control-F>", lambda _e: self.focus_search())
         self.panel.bind("<FocusOut>", self._on_panel_focus_out)
 
         # Outer canvas paints an unbroken rounded border on Windows 10 / fallback
@@ -1834,9 +1946,20 @@ class FastpadApp:
 
         title_stack = tk.Frame(brand_wrap, bg=p["header"])
         title_stack.pack(side="left", anchor="center")
-        tk.Label(title_stack, text="Fastpad", bg=p["header"], fg=p["text"], font=self.f_title, bd=0, pady=0).pack(
-            anchor="w"
+        title_line = tk.Frame(title_stack, bg=p["header"])
+        title_line.pack(anchor="w")
+        tk.Label(title_line, text="Fastpad", bg=p["header"], fg=p["text"], font=self.f_title, bd=0, pady=0).pack(
+            side="left", anchor="s"
         )
+        tk.Label(
+            title_line,
+            text=f"v{APP_VERSION}",
+            bg=p["header"],
+            fg=p["muted_soft"],
+            font=self.f_stamp,
+            bd=0,
+            pady=0,
+        ).pack(side="left", anchor="s", padx=(5, 0), pady=(0, 1))
         tk.Label(
             title_stack,
             text="Local · Windows 11",
@@ -1958,9 +2081,108 @@ class FastpadApp:
 
         tk.Frame(self.card, bg=p["edge"], height=1).pack(fill="x")
 
+        # ---- Search bar ----
+        search_wrap = tk.Frame(self.card, bg=p["bg"])
+        search_wrap.pack(fill="x", padx=12, pady=(8, 0))
+        search_box = tk.Frame(
+            search_wrap,
+            bg=p["input_bg"],
+            highlightbackground=p["edge"],
+            highlightthickness=1,
+            padx=8,
+            pady=4,
+        )
+        search_box.pack(fill="x")
+
+        try:
+            self._search_photo = render_search_photo(14, p["input_bg"], p["muted_soft"], master=self.panel)
+            s_ico = tk.Label(search_box, image=self._search_photo, bg=p["input_bg"], bd=0, highlightthickness=0)
+            s_ico.pack(side="left", padx=(0, 6))
+        except Exception:
+            pass
+
+        self.search_var = tk.StringVar(value=self.search_query)
+        self.search_entry = tk.Entry(
+            search_box,
+            textvariable=self.search_var,
+            bg=p["input_bg"],
+            fg=p["text"],
+            insertbackground=p["text"],
+            relief="flat",
+            bd=0,
+            highlightthickness=0,
+            font=self.f_small,
+        )
+        self.search_entry.pack(side="left", fill="x", expand=True)
+        self.search_clear_btn = tk.Label(
+            search_box,
+            text="×",
+            bg=p["input_bg"],
+            fg=p["muted_soft"],
+            font=self.f_tab,
+            padx=3,
+            cursor="hand2",
+        )
+        self.search_clear_btn.bind("<Button-1>", lambda _e: self.clear_search())
+        self.search_clear_btn.bind("<Enter>", lambda _e: self.search_clear_btn.configure(fg=p["text"]))
+        self.search_clear_btn.bind("<Leave>", lambda _e: self.search_clear_btn.configure(fg=p["muted_soft"]))
+
+        search_placeholder = "Search notes & tasks…"
+
+        def set_placeholder_state() -> None:
+            if not self.search_entry:
+                return
+            if not self.search_query:
+                self._search_placeholder_active = True
+                self.search_entry.delete(0, "end")
+                self.search_entry.insert(0, search_placeholder)
+                self.search_entry.configure(fg=p["muted_soft"])
+                if self.search_clear_btn:
+                    self.search_clear_btn.pack_forget()
+            else:
+                self._search_placeholder_active = False
+                self.search_entry.configure(fg=p["text"])
+                if self.search_clear_btn:
+                    self.search_clear_btn.pack(side="right")
+
+        def on_search_focus_in(_e=None) -> None:
+            search_box.configure(highlightbackground=p["accent"])
+            if self._search_placeholder_active and self.search_entry:
+                self._search_placeholder_active = False
+                self.search_entry.delete(0, "end")
+                self.search_entry.configure(fg=p["text"])
+
+        def on_search_focus_out(_e=None) -> None:
+            search_box.configure(highlightbackground=p["edge"])
+            if not self.search_query:
+                set_placeholder_state()
+
+        def on_search_key(_e=None) -> None:
+            if self._search_placeholder_active or not self.search_var:
+                return
+            val = self.search_var.get()
+            if val == search_placeholder:
+                return
+            if val != self.search_query:
+                self.search_query = val
+                if self.search_clear_btn:
+                    if val:
+                        self.search_clear_btn.pack(side="right")
+                    else:
+                        self.search_clear_btn.pack_forget()
+                self._render_items()
+
+        self._sync_search_placeholder = set_placeholder_state
+        self.search_entry.bind("<FocusIn>", on_search_focus_in)
+        self.search_entry.bind("<FocusOut>", on_search_focus_out)
+        self.search_entry.bind("<KeyRelease>", on_search_key)
+        self.search_entry.bind("<<Paste>>", lambda _e: self.root.after(15, on_search_key))
+        self.search_entry.bind("<<Cut>>", lambda _e: self.root.after(15, on_search_key))
+        set_placeholder_state()
+
         # ---- Priority filter row ----
         filter_row = tk.Frame(self.card, bg=p["bg"])
-        filter_row.pack(fill="x", padx=12, pady=(9, 4))
+        filter_row.pack(fill="x", padx=12, pady=(7, 4))
 
         self.filter_btns: dict[str, tk.Label] = {}
         for key, label in (("all", "All"), ("high", "High"), ("medium", "Medium"), ("low", "Low")):
@@ -2376,12 +2598,31 @@ class FastpadApp:
         self._draw_pill()
         self.root.after(20, self._style_pill_window)
 
+    def focus_search(self) -> None:
+        if self.search_entry is not None:
+            self.search_entry.focus_set()
+            if not self._search_placeholder_active:
+                self.search_entry.select_range(0, "end")
+
+    def clear_search(self) -> None:
+        self.search_query = ""
+        if self.search_entry is not None:
+            self._search_placeholder_active = False
+            self.search_entry.delete(0, "end")
+            if self.panel.focus_get() != self.search_entry:
+                self._sync_search_placeholder()
+        if self.search_clear_btn is not None:
+            self.search_clear_btn.pack_forget()
+        self._render_items()
+
     def _on_escape(self) -> None:
         if self.editing_id is not None:
             self.editing_id = None
             self._render_items()
         elif self.composer_open:
             self.hide_composer()
+        elif self.search_query:
+            self.clear_search()
         elif not self.pinned:
             self.close_panel()
 
@@ -2841,11 +3082,17 @@ class FastpadApp:
 
     def _render_notes_list(self, pad: tk.Frame) -> None:
         bucket = self.data["notes"]
+        q = self.search_query.strip().lower()
         filtered = (
             [i for i in bucket if i.get("priority", "medium") == self.priority_filter]
             if self.priority_filter != "all"
             else list(bucket)
         )
+        if q:
+            filtered = [
+                i for i in filtered
+                if q in (i.get("title") or "").lower() or q in (i.get("text") or "").lower()
+            ]
         filtered.sort(
             key=lambda x: (
                 0 if x.get("pinned") else 1,
@@ -2854,13 +3101,17 @@ class FastpadApp:
             )
         )
         pinned_n = sum(1 for i in filtered if i.get("pinned"))
-        summary = f"{len(filtered)} note" + ("" if len(filtered) == 1 else "s")
-        if pinned_n:
-            summary += f" · {pinned_n} pinned"
+        if q:
+            summary = f"{len(filtered)} match" + ("" if len(filtered) == 1 else "es")
+        else:
+            summary = f"{len(filtered)} note" + ("" if len(filtered) == 1 else "s")
+            if pinned_n:
+                summary += f" · {pinned_n} pinned"
         self.summary_lbl.configure(text=summary)
 
         if not filtered:
-            self._build_empty_state(pad, "notes", "Click + above to jot down a note with a title, priority, and timestamp.")
+            hint = "Try a different search term or clear the search box." if q else "Click + above to jot down a note with a title, priority, and timestamp."
+            self._build_empty_state(pad, "notes", hint)
             return
 
         for item in filtered:
@@ -2869,11 +3120,18 @@ class FastpadApp:
     def _render_tasks_list(self, pad: tk.Frame) -> None:
         p = self.pal
         bucket = self.data["tasks"]
+        q = self.search_query.strip().lower()
         filtered = (
             [i for i in bucket if i.get("priority", "medium") == self.priority_filter]
             if self.priority_filter != "all"
             else list(bucket)
         )
+        if q:
+            filtered = [
+                i for i in filtered
+                if q in (i.get("text") or "").lower()
+                or q in (format_due(i.get("due_at"))[0] or "").lower()
+            ]
         active = [i for i in filtered if not i.get("completed")]
         completed = [i for i in filtered if i.get("completed")]
 
@@ -2909,13 +3167,18 @@ class FastpadApp:
             for i in active
             if i.get("due_at") and format_due(i.get("due_at"))[1]
         )
-        summary = f"{len(active)} open · {len(completed)} done"
-        if overdue_n:
-            summary += f" · {overdue_n} late"
+        if q:
+            total_m = len(active) + len(completed)
+            summary = f"{total_m} match" + ("" if total_m == 1 else "es")
+        else:
+            summary = f"{len(active)} open · {len(completed)} done"
+            if overdue_n:
+                summary += f" · {overdue_n} late"
         self.summary_lbl.configure(text=summary)
 
         if not active and not completed:
-            self._build_empty_state(pad, "tasks", "Click + above to add a task with optional due time and priority.")
+            hint = "Try a different search term or clear the search box." if q else "Click + above to add a task with optional due time and priority."
+            self._build_empty_state(pad, "tasks", hint)
             return
 
         for item in active:
@@ -2959,7 +3222,12 @@ class FastpadApp:
         p = self.pal
         empty = tk.Frame(pad, bg=p["surface"], highlightbackground=p["edge"], highlightthickness=1, padx=16, pady=24)
         empty.pack(fill="x", pady=(6, 0))
-        msg = f"No {noun} yet." if self.priority_filter == "all" else f"No {self.priority_filter}-priority {noun}."
+        if self.search_query.strip():
+            msg = f"No matching {noun}."
+        elif self.priority_filter == "all":
+            msg = f"No {noun} yet."
+        else:
+            msg = f"No {self.priority_filter}-priority {noun}."
         tk.Label(empty, text=msg, bg=p["surface"], fg=p["text"], font=self.f_body_bold).pack()
         tk.Label(empty, text=hint, bg=p["surface"], fg=p["muted"], font=self.f_small, wraplength=280).pack(pady=(4, 0))
 
@@ -2999,23 +3267,23 @@ class FastpadApp:
 
             pin_btn.delete("all")
             if active_hover or is_pinned:
-                p_bg = p["pin_icon_bg"] if (over == "pin" or is_pinned) else hover_bg
+                outer_bg = hover_bg if active_hover else base_bg
+                tile_bg = p["pin_icon_bg"] if (over == "pin" or is_pinned) else hover_bg
+                tile_border = p["pin_border"] if is_pinned else ""
                 p_fg = p["pin_icon_fg"] if is_pinned else (p["accent"] if over == "pin" else p["muted"])
-                if active_hover or is_pinned:
-                    draw_rounded_outline(
-                        pin_btn,
-                        1,
-                        1,
-                        19,
-                        19,
-                        5,
-                        p["pin_border"] if is_pinned else "",
-                        p_bg,
-                        width=1,
-                    )
-                pin_btn.create_line(7, 6, 13, 6, fill=p_fg, width=1.8, capstyle="round")
-                pin_btn.create_polygon(8, 6, 12, 6, 11, 11, 9, 11, fill=p_fg if is_pinned else "", outline=p_fg, width=1.2)
-                pin_btn.create_line(10, 11, 10, 15, fill=p_fg, width=1.5, capstyle="round")
+                cache_key = ("pin", 20, outer_bg, tile_bg, tile_border, p_fg, is_pinned)
+                try:
+                    pin_img = self._icon_cache.get(cache_key)
+                    if pin_img is None:
+                        pin_img = render_pin_photo(20, outer_bg, tile_bg, tile_border, p_fg, is_pinned, master=self.panel)
+                        self._icon_cache[cache_key] = pin_img
+                    pin_btn.create_image(10, 10, image=pin_img)
+                except Exception:
+                    draw_rounded_outline(pin_btn, 1, 1, 19, 19, 5, tile_border, tile_bg, width=1)
+                    pin_btn.create_line(7, 5, 13, 5, fill=p_fg, width=2, capstyle="round")
+                    pin_btn.create_rectangle(8, 6, 12, 10, fill=p_fg if is_pinned else "", outline=p_fg, width=1)
+                    pin_btn.create_line(6, 11, 14, 11, fill=p_fg, width=2, capstyle="round")
+                    pin_btn.create_line(10, 12, 10, 16, fill=p_fg, width=1.4, capstyle="round")
 
             del_btn.delete("all")
             if active_hover:
