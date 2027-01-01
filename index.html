@@ -646,7 +646,7 @@ dialog .dialog-links a:hover { text-decoration: underline; }
 .to-top {
   position: fixed;
   right: 22px;
-  bottom: 60px;
+  bottom: calc(44px + 16px + env(safe-area-inset-bottom, 0px));
   z-index: 99;
   width: 42px;
   height: 42px;
@@ -687,7 +687,7 @@ dialog .dialog-links a:hover { text-decoration: underline; }
   .app-grid, .spec-strip { grid-template-columns: 1fr; }
   .spec-cell { border-right: 0; border-bottom: 1px solid var(--edge); }
   .spec-cell:last-child { border-bottom: 0; }
-  .to-top { right: 16px; bottom: 18px; width: 40px; height: 40px; }
+  .to-top { right: 16px; width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
